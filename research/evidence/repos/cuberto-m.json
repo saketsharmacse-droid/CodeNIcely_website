@@ -1,0 +1,65 @@
+{
+ "url": "http://127.0.0.1:5190/index.html",
+ "viewport": "m",
+ "console": [
+  "error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "warning: Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation",
+  "error: Failed to load resource: the server responded with a status of 404 (File not found)",
+  "warning: Deprecated API for given entry type."
+ ],
+ "pageerrors": [],
+ "failed": [
+  "https://cdn.cuberto.com/cb/upload/40bf072f506912f62412b0de381e350d.png net::ERR_NAME_NOT_RESOLVED"
+ ],
+ "load_s": 1.52,
+ "gl": "ANGLE (AMD, AMD Radeon(TM) 840M Graphics (0x00001902) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "frames": 8,
+ "metrics": {
+  "requests": 29,
+  "transferKB": 1408,
+  "byTypeKB": {
+   "link": 26,
+   "img": 771,
+   "script": 187,
+   "css": 110,
+   "other": 1,
+   "video": 313
+  },
+  "domContentLoaded": 981,
+  "docHeight": 844,
+  "videos": [
+   {
+    "src": "3.mp4",
+    "poster": false,
+    "preload": "metadata"
+   }
+  ],
+  "imgsNoAlt": 0,
+  "imgsEmptyAlt": 12,
+  "h1": [
+   "We Make It Happen",
+   "Websites",
+   "Apps",
+   "Branding",
+   "featured",
+   "projects",
+   "Official website of Riyadh, Saudi Arabia's capital",
+   "Online platform for distance learning",
+   "Galvanized steel metal frame manufacturer",
+   "Asia's digital magazine, powered by women",
+   "Developers awwards level portfolio crafted eligently",
+   "Sleep app helps millions fall asleep every night",
+   "Development and design resources",
+   "New day \u2014 new inspiro",
+   "Have an idea?",
+   "Tell us about it"
+  ],
+  "landmarks": {
+   "header": false,
+   "nav": false,
+   "main": false,
+   "footer": false
+  },
+  "viewport": "width=device-width, initial-scale=1.0"
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "url": "https://pre-stealth.com/",
+ "viewport": "d",
+ "console": [
+  "warning: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently",
+  "warning: Deprecated API for given entry type."
+ ],
+ "pageerrors": [],
+ "failed": [],
+ "status": 200,
+ "final_url": "https://pre-stealth.com/",
+ "load_s": 4.79,
+ "gl": "ANGLE (AMD, AMD Radeon(TM) 840M Graphics (0x00001902) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "fingerprint": {
+  "title": "Pre-Stealth: Meaning and Definition | Specter",
+  "description": "Pre-stealth: has decided to start a company. Hasn\u2019t told the world. Specter reads 1bn careers to find founders before they go stealth.",
+  "generator": null,
+  "libs": {},
+  "globals": [],
+  "canvases": [
+   {
+    "w": 7,
+    "h": 7,
+    "ctx": null,
+    "cls": "lock"
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "ctx": null,
+    "cls": "m-cv"
+   },
+   {
+    "w": 300,
+    "h": 150,
+    "ctx": null,
+    "cls": ""
+   }
+  ],
+  "videos": 0,
+  "iframes": [],
+  "fontsLoaded": [
+   "Inter",
+   "Instrument Serif"
+  ],
+  "fontsUsed": {
+   "Inter": 23,
+   "Instrument Serif": 11,
+   "Arial": 22
+  },
+  "htmlLang": "en-GB",
+  "bodyBg": "rgb(246, 231, 224)",
+  "bodyColor": "rgb(29, 29, 31)",
+  "scriptHosts": [
+   "www.googletagmanager.com",
+   "pre-stealth.com"
+  ],
+  "scriptFiles": [
+   "gtm.js",
+   "spot.js",
+   "park.js",
+   "model.js"
+  ]
+ },
+ "frames": 16,
+ "metrics": {
+  "requests": 20,
+  "transferKB": 1360,
+  "byTypeKB": {
+   "link": 254,
+   "img": 843,
+   "script": 11,
+   "css": 252,
+   "fetch": 0,
+   "other": 0
+  },
+  "domContentLoaded": 4250,
+  "docHeight": 11738,
+  "videos": [],
+  "imgsNoAlt": 0,
+  "imgsEmptyAlt": 2,
+  "h1": [
+   "One of these people just decided to start a company. Can you"
+  ],
+  "landmarks": {
+   "header": true,
+   "nav": true,
+   "main": true,
+   "footer": true
+  },
+  "viewport": "width=device-width, initial-scale=1, viewport-fit=cover"
+ }
+}

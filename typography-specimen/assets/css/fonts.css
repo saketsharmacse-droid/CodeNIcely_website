@@ -1,0 +1,89 @@
+/*
+  Local @font-face declarations. Every file is the unmodified file as obtained
+  from its source (see README.md and the "Sourcing & licensing" section of index.html).
+
+  font-display: block — this is a specimen. A fallback font flashing in would
+  misrepresent the typeface being judged, so text waits for the real file.
+  Loading status is verified in the page (font status panel) rather than assumed.
+*/
+
+/* ---- SIL OFL 1.1 · via Google Fonts (latin subset as served by Google) ---- */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("../../fonts/fraunces/Fraunces-Variable-latin.woff2") format("woff2-variations"),
+       url("../../fonts/fraunces/Fraunces-Variable-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../../fonts/instrument-sans/InstrumentSans-Variable-latin.woff2") format("woff2-variations"),
+       url("../../fonts/instrument-sans/InstrumentSans-Variable-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../../fonts/space-grotesk/SpaceGrotesk-Variable-latin.woff2") format("woff2-variations"),
+       url("../../fonts/space-grotesk/SpaceGrotesk-Variable-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "DM Mono";
+  src: url("../../fonts/dm-mono/DMMono-300-latin.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("../../fonts/dm-mono/DMMono-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("../../fonts/dm-mono/DMMono-500-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+
+/* ---- ITF Free Font License (FFL) 2.0 · via Fontshare (official, unmodified WEB files) ---- */
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("../../fonts/satoshi/Satoshi-Variable.woff2") format("woff2-variations"),
+       url("../../fonts/satoshi/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("../../fonts/general-sans/GeneralSans-Variable.woff2") format("woff2-variations"),
+       url("../../fonts/general-sans/GeneralSans-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Switzer";
+  src: url("../../fonts/switzer/Switzer-Variable.woff2") format("woff2-variations"),
+       url("../../fonts/switzer/Switzer-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}

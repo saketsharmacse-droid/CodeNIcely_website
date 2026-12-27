@@ -1,0 +1,203 @@
+/* ---------- The strung opening (home) ----------
+   The headline is set as large as the screen allows, one line per wire.
+   Every size below is a fit, not a guess: the measured width of each line
+   (--em, in em) and the viewport height bound the type, so no word is ever
+   clipped and both ends of every line stay on screen. HeroWires adds a
+   measuring safety net (--fit) for fonts that load late or differ. */
+
+.hero {
+  position: sticky;
+  top: var(--stick, 0px);
+  z-index: 0;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--color-forge);
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  container-type: inline-size;
+  max-width: 2200px;
+  margin-inline: auto;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: calc(var(--header-h) + clamp(0.75rem, 2.4vh, 2rem)) var(--margin) clamp(1.25rem, 3.2vh, 2.5rem);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--on-surface-2);
+}
+.hintIcon {
+  position: relative;
+  display: block;
+  width: 1.9rem;
+  height: 0.6rem;
+}
+.hintIcon::before {
+  /* A wire with a pluck in it. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  clip-path: polygon(0 40%, 62% 100%, 100% 40%, 100% 55%, 62% 115%, 0 55%);
+  opacity: 0.7;
+}
+.hintTouch {
+  display: none;
+}
+@media (pointer: coarse) {
+  .hintPointer {
+    display: none;
+  }
+  .hintTouch {
+    display: inline;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hint {
+    display: none;
+  }
+}
+
+/* ---------- Headline ---------- */
+.title {
+  align-self: center;
+  margin-block: clamp(1.25rem, 4.5vh, 3.25rem);
+  color: var(--color-bone);
+  /* Width: the longest line (Transformation, 6.344em) plus its indent fits
+     in 100cqi with room to spare. Height: four lines of 1.02em, plus the
+     meta row and the foot (about 19rem), fit in the viewport. */
+  --hfs: min(11.2cqi, calc((100svh - 19rem) / 4.12), 15rem);
+  font-size: max(2.5rem, calc(var(--hfs) * var(--fit, 1)));
+  user-select: none;
+  -webkit-user-select: none;
+}
+.title [data-line] + [data-line] {
+  margin-top: 0.16em;
+}
+.l2 {
+  padding-left: 12cqi;
+}
+.l4 {
+  padding-left: 4cqi;
+}
+
+/* Narrow and portrait screens: every line is sized to fill the measure, so
+   the four lines lock into one justified block. Line heights follow. */
+@media (max-width: 47.99rem), (orientation: portrait) and (max-width: 63.99rem) {
+  .title {
+    font-size: 1rem;
+    margin-block: clamp(1.5rem, 5vh, 3rem);
+  }
+  .title [data-line] {
+    font-size: min(calc(100cqi / var(--em) * 0.985 * var(--fit, 1)), 24svh);
+    padding-left: 0;
+  }
+  .title [data-line] + [data-line] {
+    margin-top: 0.14em;
+  }
+}
+
+/* ---------- Foot ---------- */
+.foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1.25rem 2.5rem;
+}
+.lead {
+  max-width: 46ch;
+  font-size: clamp(0.975rem, 0.9rem + 0.3vw, 1.15rem);
+  line-height: 1.5;
+  color: var(--on-surface-2);
+  text-wrap: pretty;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+@media (max-width: 63.99rem) {
+  .foot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Atmosphere ----------
+   A low warm light behind the headline, as if from the wires, and a faint
+   cool lift in the upper corner: just enough depth that the opening is a
+   lit room rather than a flat sheet. */
+.atmos {
+  position: absolute;
+  inset: -6% -3%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 48% at 60% 60%, rgb(210 85 43 / 0.085), transparent 72%),
+    radial-gradient(42% 38% at 14% 18%, rgb(238 232 221 / 0.04), transparent 74%);
+}
+
+/* ---------- Entrances ----------
+   The opening is held (html.intro-run until the loader's signature lifts,
+   html.pt-covered while a page-transition plate covers the page) and then
+   arrives in order, each part on its own terms:
+     0 ms     the light comes up and settles (atmosphere)
+     ~0 ms    the wires are drawn in, one after another, each line rising
+              onto its wire as the die passes under it (HeroWires)
+     760 ms   the studio line above the headline
+     1000 ms  the supporting paragraph
+     1200 ms  the two actions
+     then     the header's navigation (Header.module.css)
+   The sheet over the page begins to dissolve 120 ms in, so the first wire
+   is already moving as the page appears. If the app's scripts never run,
+   the failsafe animations below release everything at 11 s, when the
+   loader leaves on its own. */
+@media (prefers-reduced-motion: no-preference) {
+  .atmos {
+    transition:
+      opacity 1800ms var(--ease-out),
+      transform 2600ms var(--ease-out);
+  }
+  .rise {
+    transition:
+      opacity 800ms var(--ease-out),
+      transform 900ms var(--ease-out);
+    transition-delay: calc(760ms + var(--d, 0) * 220ms);
+  }
+  :global(html.intro-run:not(.intro-open)) .atmos,
+  :global(html.pt-covered) .atmos {
+    opacity: 0;
+    transform: scale(1.08);
+    animation: hero-failsafe 0.6s 11s forwards;
+  }
+  :global(html.intro-run:not(.intro-open)) .rise,
+  :global(html.pt-covered) .rise {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    animation: hero-failsafe 0.6s 11s forwards;
+  }
+  /* The lines arrive on their wires: hidden until the wires are drawn. Once
+     HeroWires is live (data-live) it owns the lines' opacity. */
+  :global(html.intro-run) .title:not([data-live]) [data-line] {
+    opacity: 0;
+    animation: hero-failsafe 0.6s 11s forwards;
+  }
+}
+@keyframes hero-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,452 @@
+/* ---------- Home chapters ---------- */
+
+.cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.credit {
+  margin-top: 0.75rem;
+  color: var(--on-surface-2);
+}
+
+/* ---------- The opening: the next chapter slides over the hero ---------- */
+.opening {
+  position: relative;
+}
+.stance {
+  position: relative;
+  z-index: 1;
+  box-shadow:
+    0 -1px 0 var(--rule),
+    0 -2.5rem 5rem -1.5rem rgb(0 0 0 / 0.45);
+}
+
+/* ---------- Large editorial lines (sketch, people) ---------- */
+.bigLine {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+@media (min-width: 64rem) {
+  .indent {
+    padding-left: calc((100% + var(--gutter)) / 12 * 2);
+  }
+}
+
+/* ---------- Sketch ---------- */
+.sketch {
+  position: relative;
+  isolation: isolate;
+}
+.sketchFrame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: var(--color-forge);
+}
+.sketchFrame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.steps {
+  display: grid;
+  gap: 2rem;
+  align-content: start;
+}
+.steps li {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule-strong);
+}
+
+/* ---------- Build: the six pillars ---------- */
+.build {
+  position: relative;
+  isolation: isolate;
+}
+.pillar {
+  border-bottom: 1px solid var(--rule);
+  transition: background-color var(--dur-base) linear;
+}
+.pillar:hover {
+  background: color-mix(in srgb, var(--color-bone) 5%, transparent);
+}
+
+/* ---------- Where it runs: stacked plates ---------- */
+.world {
+  position: relative;
+}
+.stack {
+  position: relative;
+}
+.panel {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: flex;
+  overflow: clip;
+  background: var(--color-carbon);
+}
+/* A hold: each plate rests, fully on screen, before the next slides over it. */
+.panel:not(.panelFar) {
+  margin-bottom: 55svh;
+}
+.panelFar {
+  background: var(--color-forge);
+}
+.panelSink {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transform-origin: 50% 0;
+}
+.panelPhoto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.panelSink:has(.panelPhoto)::after {
+  /* A scrim so the type stays readable over any part of the photograph. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgb(14 11 9 / 0.94) 0%, rgb(14 11 9 / 0.78) 38%, rgb(14 11 9 / 0.28) 70%, rgb(14 11 9 / 0.1) 100%),
+    linear-gradient(to right, rgb(14 11 9 / 0.45), transparent 60%);
+}
+.panelBody {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: calc(var(--header-h) + 2rem) var(--margin) clamp(1.75rem, 5vh, 3.5rem);
+  container-type: inline-size;
+  color: var(--color-bone);
+}
+.panelKicker {
+  color: color-mix(in srgb, var(--color-bone) 78%, transparent);
+}
+.panelTitle {
+  margin-top: 0.9rem;
+  /* The title fills up to the whole measure, but never more than a fifth of the screen's height. */
+  font-size: min(calc(100cqi / var(--em) * 0.96), 12rem, 21svh);
+  white-space: nowrap;
+}
+.panelCols {
+  margin-top: clamp(1.25rem, 3.5vh, 2.5rem);
+  display: grid;
+  gap: 1.5rem 3rem;
+}
+@media (min-width: 56rem) {
+  .panelCols {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+}
+.panelText {
+  max-width: 40ch;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--color-bone) 86%, transparent);
+}
+.panelLinks {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+.panelWork {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-bone) 28%, transparent);
+}
+@media (min-width: 40rem) {
+  .panelWork {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+}
+.panelWork li,
+.farList li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-bone) 18%, transparent);
+}
+.workName {
+  font-weight: 600;
+  justify-self: start;
+}
+.workWhat {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--color-bone) 74%, transparent);
+}
+.panelCredit {
+  margin-top: 1.25rem;
+  color: color-mix(in srgb, var(--color-bone) 55%, transparent);
+}
+.farList {
+  margin-top: clamp(1.25rem, 3.5vh, 2.5rem);
+  display: grid;
+  border-top: 1px solid color-mix(in srgb, var(--color-bone) 28%, transparent);
+}
+@media (min-width: 40rem) {
+  .farList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+}
+@media (min-width: 72rem) {
+  .farList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.farPlace {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-ember-light);
+}
+/* Short screens: the plates simply follow one another. */
+@media (max-height: 32rem) {
+  .panel,
+  .panel:not(.panelFar) {
+    position: relative;
+    margin-bottom: 0;
+  }
+}
+/* As the next plate arrives, the one beneath sinks back and dims. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .panelSink[data-sinks] {
+      animation: sink linear both;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes sink {
+  to {
+    transform: scale(0.94);
+    filter: brightness(0.45);
+  }
+}
+
+/* ---------- Products ---------- */
+.plates {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+@media (min-width: 56rem) {
+  .plates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.plate {
+  min-width: 0;
+}
+.plateLink {
+  display: block;
+  color: inherit;
+}
+.plateChrome {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 2rem;
+  padding: 0 0.75rem;
+  background: color-mix(in srgb, var(--color-bone) 10%, var(--color-carbon));
+  border: 1px solid var(--rule);
+  border-bottom: 0;
+}
+.plateDots {
+  width: 2.25rem;
+  height: 0.5rem;
+  flex: none;
+  background: radial-gradient(circle at 0.25rem 50%, var(--rule-strong) 0.22rem, transparent 0.24rem),
+    radial-gradient(circle at 1.125rem 50%, var(--rule-strong) 0.22rem, transparent 0.24rem),
+    radial-gradient(circle at 2rem 50%, var(--rule-strong) 0.22rem, transparent 0.24rem);
+}
+.plateUrl {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: var(--text-note);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  color: var(--on-surface-2);
+}
+.plateShot {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--rule);
+  background: var(--color-forge);
+}
+.plateShot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  transition: transform 0.9s var(--ease-out);
+}
+.plateLink:hover .plateShot img,
+.plateLink:focus-visible .plateShot img {
+  transform: scale(1.025);
+}
+.plateMeta {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 1rem;
+}
+.plateTag {
+  color: var(--on-surface-2);
+}
+.plateVisit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+
+/* ---------- Client tags ---------- */
+.tags {
+  margin-top: clamp(3rem, 7vw, 5.5rem);
+}
+.tagStage {
+  position: relative;
+  isolation: isolate;
+  padding-block: 0.5rem 1rem;
+  touch-action: pan-y;
+}
+.tagGrid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+  row-gap: 1.25rem;
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+@media (min-width: 48rem) {
+  .tagGrid {
+    grid-template-columns: repeat(auto-fill, minmax(8.25rem, 1fr));
+    row-gap: 1.75rem;
+  }
+}
+.tag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+  /* Without the wire (no script yet) each row still reads as one rule. */
+  border-top: 1px solid var(--rule-strong);
+}
+.tagStage[data-live] .tag {
+  border-top-color: transparent;
+}
+.thread {
+  display: block;
+  width: 1px;
+  height: 1.5rem;
+  background: color-mix(in srgb, var(--on-surface) 45%, transparent);
+}
+.card {
+  display: grid;
+  place-items: center;
+  width: 5.25rem;
+  height: 3.25rem;
+  padding: 0.4rem;
+  background: #fbf8f2;
+  border: 1px solid var(--rule);
+  box-shadow: 0 0.6rem 1rem -0.6rem rgb(40 28 18 / 0.35);
+}
+@media (min-width: 48rem) {
+  .card {
+    width: 7.25rem;
+    height: 4.25rem;
+    padding: 0.55rem;
+  }
+}
+.cardDark {
+  background: var(--color-carbon);
+  border-color: transparent;
+}
+.card img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.tagOthers {
+  margin-top: 1.5rem;
+  color: var(--on-surface-2);
+}
+.tagOthers :global(.t-label) {
+  margin-right: 0.5rem;
+}
+
+/* ---------- People ---------- */
+.people {
+  position: relative;
+  isolation: isolate;
+}
+.prints {
+  position: relative;
+  isolation: isolate;
+  margin-top: clamp(3rem, 7vw, 5.5rem);
+  touch-action: pan-y;
+}
+.printRow {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 2.5rem;
+}
+@media (min-width: 48rem) {
+  .printRow {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: start;
+  }
+}
+.print {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+}
+.printB .thread {
+  height: 3.25rem;
+}
+.printCard {
+  width: 100%;
+  padding: clamp(0.5rem, 1.2vw, 0.9rem) clamp(0.5rem, 1.2vw, 0.9rem) 0.75rem;
+  background: #fbf8f2;
+  border: 1px solid var(--rule);
+  box-shadow: 0 1.2rem 2rem -1.2rem rgb(40 28 18 / 0.4);
+}
+.printCard img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.printCard figcaption {
+  margin-top: 0.6rem;
+  color: var(--on-surface-2);
+}

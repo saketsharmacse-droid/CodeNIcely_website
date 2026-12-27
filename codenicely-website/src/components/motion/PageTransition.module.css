@@ -1,0 +1,70 @@
+/* The plates pass beneath the header (z 50): the frame stays, the sheet changes. */
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  visibility: hidden;
+}
+.root[data-active="true"] {
+  visibility: visible;
+  pointer-events: auto;
+  cursor: progress;
+}
+.back,
+.front {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.back {
+  background: var(--color-forge);
+}
+.front {
+  background: var(--color-carbon);
+  display: grid;
+  place-items: center;
+}
+.inner {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 0 var(--margin, 1.25rem);
+  text-align: center;
+}
+/*
+  The title rises from behind this edge. The mask carries the title's size, so
+  its padding is in the title's own em: room above for ascenders and below
+  for the descenders of g, y, p, j and q. Fraunces' glyphs overhang a
+  line-height of 1 by 0.12em at each edge; padding in the body's em (a few
+  pixels) cut the descenders off. The negative
+  margins give that room back, so the plate's layout does not move. Only the
+  vertical axis is clipped: a final letter's overhang is never shaved.
+*/
+.mask {
+  display: block;
+  font-size: clamp(2.6rem, 1rem + 6vw, 6.5rem);
+  overflow-x: visible;
+  overflow-y: clip;
+  padding-block: 0.1em 0.2em;
+  margin-block: -0.1em -0.2em;
+}
+.title {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variation-settings: "SOFT" 30, "WONK" 0;
+  font-size: 1em;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-bone);
+  text-wrap: balance;
+}
+.line {
+  display: block;
+  width: min(18rem, 50vw);
+  height: 2px;
+  background: var(--color-ember);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}

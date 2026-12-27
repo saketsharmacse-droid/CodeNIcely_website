@@ -1,0 +1,175 @@
+{
+ "1440": {
+  "box": {
+   "x": 115.1875,
+   "y": 202.90625,
+   "w": 1209.625,
+   "h": 160
+  },
+  "rest_d": "M 10 80 Q 768 100 1526 80",
+  "hover": [
+   {
+    "pointer": [
+     242,
+     8
+    ],
+    "d": "M 10 80 Q 604.8125 7.09375 1199.625 80"
+   },
+   {
+    "pointer": [
+     242,
+     48
+    ],
+    "d": "M 10 80 Q 604.8125 47.09375 1199.625 80"
+   },
+   {
+    "pointer": [
+     605,
+     152
+    ],
+    "d": "M 10 80 Q 604.8125 151.09375 1199.625 80"
+   },
+   {
+    "pointer": [
+     1028,
+     144
+    ],
+    "d": "M 10 80 Q 604.8125 143.09375 1199.625 80"
+   },
+   {
+    "pointer": [
+     1028,
+     16
+    ],
+    "d": "M 10 80 Q 604.8125 15.09375 1199.625 80"
+   }
+  ],
+  "release": [
+   {
+    "t": 0,
+    "d": "M 10 80 Q 604.8125 18.8518 1199.625 80"
+   },
+   {
+    "t": 60,
+    "d": "M 10 80 Q 604.8125 57.8103 1199.625 80"
+   },
+   {
+    "t": 120,
+    "d": "M 10 80 Q 604.8125 64.4805 1199.625 80"
+   },
+   {
+    "t": 200,
+    "d": "M 10 80 Q 604.8125 78.061 1199.625 80"
+   },
+   {
+    "t": 300,
+    "d": "M 10 80 Q 604.8125 80 1199.625 80"
+   },
+   {
+    "t": 450,
+    "d": "M 10 80 Q 604.8125 80 1199.625 80"
+   }
+  ],
+  "console": [
+   "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introdu",
+   "GSAP target .fleftelem not found. https://greensock.com",
+   "Element not found: #fimages",
+   "Element not found: .last",
+   "Element not found: .last",
+   "Element not found: .last",
+   "Element not found: .last",
+   "Element not found: .last",
+   "Element not found: .last",
+   "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "svg_viewBox": null,
+  "dividers": 6,
+  "alt_stroke": "rgb(255, 107, 107)"
+ },
+ "820": {
+  "box": {
+   "x": 65.59375,
+   "y": -245.34375,
+   "w": 688.8125,
+   "h": 160
+  },
+  "rest_d": "M 10 80 Q 768 100 1526 80",
+  "hover": [
+   {
+    "pointer": [
+     138,
+     8
+    ],
+    "d": "M 10 80 Q 768 100 1526 80"
+   },
+   {
+    "pointer": [
+     138,
+     48
+    ],
+    "d": "M 10 80 Q 768 100 1526 80"
+   },
+   {
+    "pointer": [
+     344,
+     152
+    ],
+    "d": "M 10 80 Q 768 100 1526 80"
+   },
+   {
+    "pointer": [
+     585,
+     144
+    ],
+    "d": "M 10 80 Q 768 100 1526 80"
+   },
+   {
+    "pointer": [
+     585,
+     16
+    ],
+    "d": "M 10 80 Q 768 100 1526 80"
+   }
+  ],
+  "release": [
+   {
+    "t": 0,
+    "d": "M 10 80 Q 768 100 1526 80"
+   },
+   {
+    "t": 60,
+    "d": "M 10 80 Q 768 100 1526 80"
+   },
+   {
+    "t": 120,
+    "d": "M 10 80 Q 768 100 1526 80"
+   },
+   {
+    "t": 200,
+    "d": "M 10 80 Q 768 100 1526 80"
+   },
+   {
+    "t": 300,
+    "d": "M 10 80 Q 768 100 1526 80"
+   },
+   {
+    "t": 450,
+    "d": "M 10 80 Q 768 100 1526 80"
+   }
+  ],
+  "console": [
+   "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introdu",
+   "GSAP target .fleftelem not found. https://greensock.com",
+   "Element not found: #fimages",
+   "Element not found: .last",
+   "Element not found: .last",
+   "Element not found: .last",
+   "Element not found: .last",
+   "Element not found: .last",
+   "Element not found: .last"
+  ],
+  "svg_viewBox": null,
+  "dividers": 6,
+  "alt_stroke": "rgb(255, 107, 107)"
+ }
+}

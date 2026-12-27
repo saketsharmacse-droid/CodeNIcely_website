@@ -1,0 +1,347 @@
+.root {
+  position: relative;
+  background: #050508;
+  isolation: isolate;
+}
+
+/* ---------- the opening: one planet, approached on scroll ---------- */
+.opening {
+  --p: 0;
+  position: relative;
+  height: 300svh;
+}
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.opening[data-mode="live"] .canvas {
+  opacity: 1;
+}
+/* The same planet as a still: shown without WebGL and under reduced motion. */
+.still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.opening[data-mode="still"] {
+  height: 100svh;
+}
+
+.openText {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: var(--header-h);
+  pointer-events: none;
+  /* Leaves as the approach begins. */
+  opacity: clamp(0, 1 - var(--p) * 4, 1);
+  transform: translate3d(0, calc(var(--p) * -14svh), 0);
+}
+.openText > * {
+  max-width: 40rem;
+}
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.hint::after {
+  content: "";
+  width: 3rem;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  animation: hint 2.4s ease-in-out infinite;
+}
+@keyframes hint {
+  0%,
+  100% {
+    transform: scaleX(0.3);
+  }
+  50% {
+    transform: scaleX(1);
+  }
+}
+
+/* At the horizon, the chapters are named above it. */
+.arrive {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--header-h) + clamp(2rem, 9svh, 6rem));
+  z-index: 2;
+  visibility: hidden;
+  opacity: clamp(0, (var(--p) - 0.72) * 6, 1);
+  transform: translate3d(0, calc((1 - clamp(0, (var(--p) - 0.72) * 6, 1)) * 1.5rem), 0);
+}
+.opening[data-arrived] .arrive {
+  visibility: visible;
+}
+.opening[data-mode="still"] .arrive {
+  display: none;
+}
+.index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
+  max-width: 64rem;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+}
+.fade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 22svh;
+  z-index: 1;
+  background: linear-gradient(to bottom, rgb(5 5 8 / 0), #050508);
+  opacity: clamp(0, (var(--p) - 0.6) * 2.5, 1);
+  pointer-events: none;
+}
+
+/* ---------- the showcase: straight, composed ---------- */
+.showcase {
+  position: relative;
+  z-index: 1;
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+}
+.chapter {
+  padding-block: clamp(4rem, 9vw, 8rem);
+  border-top: 1px solid rgb(238 232 221 / 0.1);
+  scroll-margin-top: var(--header-h);
+}
+.chapter:first-child {
+  border-top: 0;
+}
+@media (min-width: 64rem) {
+  .side {
+    position: sticky;
+    top: calc(var(--header-h) + 2.5rem);
+    align-self: start;
+  }
+}
+.set {
+  display: grid;
+  gap: var(--gutter);
+}
+.row {
+  display: flex;
+  gap: var(--gutter);
+  min-width: 0;
+}
+.cell {
+  min-width: 0;
+}
+@media (max-width: 39.99rem) {
+  .row {
+    flex-direction: column;
+  }
+  .cell {
+    flex-basis: auto !important;
+  }
+}
+.reels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+@media (min-width: 40rem) {
+  .reels {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.tile {
+  margin: 0;
+  min-width: 0;
+}
+.frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #111;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.frame img,
+.frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+button.frame:hover img,
+button.frame:focus-visible img {
+  transform: scale(1.025);
+}
+button.frame:focus-visible,
+.cover:focus-visible,
+.loopBtn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.cover {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.loopBtn {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: rgb(5 5 8 / 0.72);
+  color: var(--color-bone);
+  border: 0;
+  cursor: pointer;
+}
+.playMark {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: rgb(5 5 8 / 0.72);
+  color: var(--color-bone);
+}
+.tileCaption {
+  margin-top: 0.6rem;
+  color: var(--on-surface-2);
+}
+.beliefs {
+  border-top: 1px solid var(--rule-strong);
+}
+.beliefs li {
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+  line-height: 1.1;
+}
+.credit {
+  display: block;
+  margin-top: 2rem;
+  color: var(--on-surface-2);
+}
+
+/* ---------- the viewer ---------- */
+.viewer {
+  /* The base reset zeroes margins; a modal dialog needs auto margins to centre. */
+  margin: auto;
+  max-width: min(94vw, 72rem);
+  max-height: 94svh;
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-bone);
+  overflow: visible;
+}
+.viewer::backdrop {
+  background: rgb(5 5 8 / 0.88);
+  backdrop-filter: blur(6px);
+}
+.figure {
+  display: grid;
+  gap: 0.9rem;
+}
+.media {
+  display: grid;
+  place-items: center;
+}
+.media img,
+.media video {
+  display: block;
+  /* Width from the aspect ratio (--ar), so the dialog, and the caption under
+     it, are exactly as wide as the picture at its height-limited size. */
+  width: min(94vw, 72rem, calc((94svh - 7.5rem) * var(--ar, 1.5)));
+  height: auto;
+  max-height: calc(94svh - 7.5rem);
+  background: #000;
+}
+.caption {
+  /* The picture sets the width; the caption wraps within it. */
+  width: 0;
+  min-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+.controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.iconBtn {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgb(238 232 221 / 0.35);
+  color: var(--color-bone);
+  background: transparent;
+  cursor: pointer;
+}
+.iconBtn:hover,
+.iconBtn:focus-visible {
+  border-color: var(--color-bone);
+}
+
+/* The founders on the office steps, beside "Come and meet us". */
+.cameo {
+  width: 100%;
+  height: clamp(20rem, 62vw, 30rem);
+}
+@media (min-width: 64rem) {
+  .cameo {
+    height: clamp(26rem, 34vw, 32rem);
+  }
+}
+
+/* ---------- portrait screens: their own framing, a shorter approach ---------- */
+@media (max-aspect-ratio: 9/10) {
+  .opening {
+    height: 240svh;
+  }
+  .openText {
+    justify-content: flex-start;
+    padding-top: calc(var(--header-h) + clamp(1.5rem, 6svh, 3rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint::after {
+    animation: none;
+  }
+  .openText {
+    opacity: 1;
+    transform: none;
+  }
+}

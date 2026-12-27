@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeNicely — Colour direction study (Revision 3)</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url("fonts/Fraunces-Variable-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Switzer"; src: url("fonts/Switzer-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("fonts/DMMono-400-latin.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+:root { --study-bg: #f2f1ee; --study-ink: #161514; --study-mute: #6a6761; }
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--study-bg); color: var(--study-ink); font: 400 16px/1.5 "Switzer", system-ui, sans-serif; }
+em, i { font-style: normal; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+.mono { font-family: "DM Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: .02em; }
+.display { font-family: "Fraunces", Georgia, serif; font-variation-settings: "opsz" 144, "SOFT" 20, "WONK" 0; letter-spacing: -0.02em; line-height: .98; font-weight: 420; }
+
+/* ── study chrome ─────────────────────────────────────── */
+.intro { padding: 64px 0 40px; display: grid; gap: 28px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .intro { grid-template-columns: 7fr 5fr; align-items: end; } }
+.intro h1 { font-size: clamp(40px, 6vw, 84px); }
+.intro p { max-width: 56ch; color: var(--study-mute); }
+.rules { display: grid; gap: 10px; font-size: 14px; color: var(--study-mute); }
+.rules b { color: var(--study-ink); font-weight: 600; }
+.tabs { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--study-bg) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid #0001; }
+.tabs .wrap { display: flex; gap: 4px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; }
+.tabs a { white-space: nowrap; padding: 8px 14px; color: var(--study-ink); text-decoration: none; font-weight: 500; font-size: 14px; border: 1px solid #0002; }
+.tabs a:hover { background: #0000000a; }
+
+/* ── a direction ──────────────────────────────────────── */
+.dir { padding: 72px 0 24px; border-top: 1px solid #0002; }
+.dir-head { display: grid; gap: 16px 48px; grid-template-columns: 1fr; margin-bottom: 36px; }
+@media (min-width: 900px) { .dir-head { grid-template-columns: 5fr 7fr; } }
+.dir-head h2 { font-size: clamp(44px, 6vw, 92px); }
+.dir-head .tag { color: var(--study-mute); margin-bottom: 14px; display: block; }
+.dir-head p { max-width: 62ch; }
+.dir-head p + p { margin-top: 10px; color: var(--study-mute); }
+.rec { display: inline-block; margin-left: 10px; padding: 2px 8px; background: var(--study-ink); color: var(--study-bg); vertical-align: middle; }
+
+/* swatches */
+.sw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px; margin-bottom: 40px; }
+.sw { min-height: 150px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; }
+.sw .role { font-weight: 600; font-size: 13px; line-height: 1.25; }
+.sw .hex { font-family: "DM Mono", monospace; font-size: 12px; }
+.sw .cr { font-family: "DM Mono", monospace; font-size: 11px; opacity: .85; }
+.fail { text-decoration: line-through; }
+
+/* specimen boards */
+.boards { display: grid; gap: 2px; grid-template-columns: 1fr; }
+@media (min-width: 1000px) { .boards { grid-template-columns: 1fr 1fr; } .boards .full { grid-column: 1 / -1; } }
+.board { position: relative; overflow: hidden; padding: clamp(20px, 3vw, 40px); min-height: 380px; }
+.board .label { position: absolute; right: 14px; top: 12px; font-family: "DM Mono", monospace; font-size: 11px; opacity: .6; }
+@media (max-width: 640px) { .board .label { position: relative; right: auto; top: auto; display: block; margin-bottom: 16px; z-index: 1; } }
+
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 56px; }
+.nav img { height: 40px; width: auto; display: block; }
+.nav ul { display: flex; gap: 22px; list-style: none; padding: 0; font-size: 14px; font-weight: 500; }
+@media (max-width: 640px) { .nav ul { display: none; } }
+.hero-h { font-size: clamp(42px, 5.2vw, 76px); max-width: 13ch; }
+.lede { margin-top: 20px; max-width: 46ch; font-size: 17px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 20px; font: 600 14px/1 "Switzer", sans-serif; border: 0; cursor: pointer; }
+.btn .arr { display: inline-block; width: 14px; height: 1px; background: currentColor; position: relative; }
+.btn .arr::after { content: ""; position: absolute; right: 0; top: -3px; width: 7px; height: 7px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); }
+.state { font-family: "DM Mono", monospace; font-size: 10px; opacity: .6; display: block; margin-top: 6px; text-align: center; }
+.states { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+.link { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; font-weight: 500; }
+
+.kicker { font-family: "DM Mono", monospace; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 18px; display: block; }
+.h2 { font-size: clamp(32px, 3.4vw, 52px); max-width: 16ch; }
+.pains { margin-top: 28px; display: grid; gap: 0; }
+.pains div { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 14px 0; border-top: 1px solid var(--rule); font-size: 15px; }
+.pains div:last-child { border-bottom: 1px solid var(--rule); }
+.bar { height: 3px; margin-top: 24px; }
+
+.space { min-height: 460px; }
+.stars { position: absolute; inset: 0; pointer-events: none; }
+.planet { position: absolute; right: -120px; bottom: -160px; width: 440px; height: 440px; border-radius: 50%; }
+.frame { position: relative; z-index: 1; width: min(360px, 70%); margin-top: 26px; padding: 8px 8px 30px; transform: rotate(-2.2deg); box-shadow: 0 30px 60px #0008; }
+.frame img { width: 100%; height: auto; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
+.frame span { position: absolute; left: 10px; bottom: 8px; font-family: "DM Mono", monospace; font-size: 10px; }
+
+.assistant { display: grid; gap: 14px; max-width: 440px; margin-top: 8px; }
+.msg { padding: 14px 16px; font-size: 15px; line-height: 1.45; max-width: 36ch; }
+.msg.me { justify-self: end; }
+.composer { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 16px; margin-top: 8px; }
+.composer span { flex: 1; font-size: 14px; opacity: .7; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 13px; padding: 7px 11px; border: 1px solid var(--rule); }
+
+.people { display: grid; gap: 24px; grid-template-columns: 1fr; align-items: end; }
+@media (min-width: 700px) { .people { grid-template-columns: 1.2fr 1fr; } }
+.people img { width: 100%; height: auto; display: block; aspect-ratio: 4/3; object-fit: cover; }
+.sig { font-family: "Switzer", sans-serif; font-weight: 800; font-size: clamp(44px, 7vw, 108px); letter-spacing: -0.04em; line-height: .9; }
+
+.notes { padding: 48px 0 96px; display: grid; gap: 28px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .notes { grid-template-columns: 1fr 1fr 1fr; } }
+.notes h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.notes p, .notes li { font-size: 14px; color: var(--study-mute); }
+.notes ul { padding-left: 18px; display: grid; gap: 4px; }
+footer.study { padding: 32px 0 64px; border-top: 1px solid #0002; color: var(--study-mute); font-size: 13px; }
+</style>
+</head>
+<body>
+
+<div class="wrap intro">
+  <div>
+    <span class="mono" style="color:var(--study-mute)">CodeNicely · Revision 3 · Phase 2 input</span>
+    <h1 class="display" style="margin-top:14px">Three colour directions,<br>one decision.</h1>
+  </div>
+  <div class="rules">
+    <p>Each direction is a full system, not a swap of one hue: light and dark grounds, text, secondary and accent, metal, interactive states, and the moments that matter (industrial section, Our Space, assistant).</p>
+    <p><b>Kept in every direction:</b> no blue or purple, no neon green, no gradients, no italics. The official badge is shown unaltered on every ground.</p>
+    <p><b>Contrast</b> is measured live in your browser (WCAG 2.x). A struck-through figure is below 4.5 : 1 and is only allowed for large display text or decoration.</p>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="Directions"><div class="wrap" id="tabs"></div></nav>
+
+<main id="dirs"></main>
+
+<div class="wrap notes">
+  <div>
+    <h3>Type used in this study (provisional)</h3>
+    <p>Display: Fraunces, upright only, soft optical size. The live CodeNicely site already uses Fraunces, so this keeps continuity while dropping the italic accent. Text: Switzer. Labels: DM Mono. The final pairing is confirmed in Phase 2 with a specimen on the real pages.</p>
+  </div>
+  <div>
+    <h3>About the badge</h3>
+    <p>The official badge is a green-to-teal mark on a white plate. It is shown exactly as supplied. If the company has (or approves) a single-colour version, the header could use it in ink or bone; until then the white plate travels with the mark.</p>
+  </div>
+  <div>
+    <h3>Photographs</h3>
+    <p>Team in the amphitheatre (media/Image-48146.jpg) and Digital Detox Drawing Day (media/Image-21077.jpg), both supplied by you. Used here only to judge how each palette sits with real photography.</p>
+  </div>
+</div>
+<footer class="study"><div class="wrap">Isolated study. Changes nothing in the website, the media folder or the original repositories. Fonts: Fraunces (OFL), Switzer (Fontshare FFL), DM Mono (OFL).</div></footer>
+
+<script>
+const DIRS = [
+  {
+    id: "foundry", name: "Foundry", rec: true,
+    line: "An idea forged into a product.",
+    why: "Warm carbon and bone, with one molten ember accent and a brass metal. It reads as engineering and making, it belongs naturally to the steel, fabrication and trucking clients, and it shares the warmth of Spylt's chocolate and caramel and Storyline's ember-lit dusk.",
+    note: "Patina, an oxidised copper green, is the one cool note. It quietly answers the green-teal badge without competing with it.",
+    c: {
+      bg: "#EEE8DD", bg2: "#E3DACB", ink: "#17130F", ink2: "#5B5248",
+      dark: "#14110E", dark2: "#1F1A15", onDark: "#EEE8DD", onDark2: "#A99E8F",
+      accent: "#D2552B", accentText: "#A23B17", metal: "#B4925A", second: "#2F4A42", onSecond: "#E6E0D3",
+      space: "#07070A", rule: "#17130F22", ruleDark: "#EEE8DD22",
+    },
+  },
+  {
+    id: "observatory", name: "Observatory",
+    line: "Night sky, parchment and sodium light.",
+    why: "Near-black night and warm parchment, lit by a sodium-lamp amber and grounded by oxblood. The most cinematic of the three; it makes Our Space and the homepage story feel like one continuous night, at the cost of a darker overall site.",
+    note: "Risk: amber on parchment is weak for small text, so amber stays a light, mark and dark-ground accent only.",
+    c: {
+      bg: "#F2EDE3", bg2: "#E7DFD0", ink: "#121214", ink2: "#5A5650",
+      dark: "#0B0C0E", dark2: "#16171A", onDark: "#F2EDE3", onDark2: "#9C978E",
+      accent: "#E9A23B", accentText: "#8A5A12", metal: "#A7A39B", second: "#6E2A22", onSecond: "#F2E6DA",
+      space: "#050507", rule: "#12121422", ruleDark: "#F2EDE322",
+    },
+  },
+  {
+    id: "atelier", name: "Atelier",
+    line: "An editorial studio, chalk and olive.",
+    why: "Chalk paper and soot, a deep olive for long sections and a persimmon accent. The most editorial and the lightest of the three; it feels like a design studio's journal and keeps the site bright for long reading.",
+    note: "Risk: olive is close enough to green that it can read as a softened version of the old palette.",
+    c: {
+      bg: "#F4F2EC", bg2: "#E8E4D9", ink: "#1A1917", ink2: "#5C5A53",
+      dark: "#1A1917", dark2: "#24231F", onDark: "#F4F2EC", onDark2: "#A6A397",
+      accent: "#E4572E", accentText: "#B23C17", metal: "#C9BCA2", second: "#39432F", onSecond: "#ECEBDF",
+      space: "#08080A", rule: "#1A191722", ruleDark: "#F4F2EC22",
+    },
+  },
+];
+
+/* WCAG contrast */
+const lum = (hex) => { const n = hex.replace("#", "").slice(0, 6); const v = [0, 2, 4].map((i) => parseInt(n.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const fmt = (r) => r.toFixed(2) + " : 1";
+
+function swatches(c) {
+  const roles = [
+    ["Ground · light", c.bg, c.ink, [["text", c.ink]]],
+    ["Surface · light 2", c.bg2, c.ink, [["text", c.ink], ["muted", c.ink2]]],
+    ["Text", c.ink, c.bg, [["on bone", c.bg]]],
+    ["Text · secondary", c.ink2, c.bg, [["on light", c.bg]]],
+    ["Ground · dark", c.dark, c.onDark, [["text", c.onDark], ["muted", c.onDark2]]],
+    ["Surface · dark 2", c.dark2, c.onDark, [["text", c.onDark]]],
+    ["Accent", c.accent, c.dark, [["on dark", c.dark], ["on light", c.bg]]],
+    ["Accent · text-safe", c.accentText, c.bg, [["on light", c.bg]]],
+    ["Metal", c.metal, c.dark, [["on dark", c.dark]]],
+    ["Secondary ground", c.second, c.onSecond, [["text", c.onSecond]]],
+    ["Space", c.space, c.onDark, [["text", c.onDark]]],
+  ];
+  return roles.map(([role, bg, fg, checks]) => {
+    const lines = checks.map(([k, other]) => { const r = cr(bg, other); return `<span class="cr ${r < 4.5 ? "fail" : ""}">${k} ${fmt(r)}</span>`; }).join("<br>");
+    return `<div class="sw" style="background:${bg};color:${fg}"><span class="role">${role}</span><span><span class="hex">${bg}</span><br>${lines}</span></div>`;
+  }).join("");
+}
+
+function stars(seed, n, col) {
+  let s = seed, out = "";
+  const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < n; i++) { const z = r(); out += `<circle cx="${(r() * 100).toFixed(2)}%" cy="${(r() * 100).toFixed(2)}%" r="${(0.3 + z * 1.1).toFixed(2)}" fill="${col}" opacity="${(0.25 + z * 0.75).toFixed(2)}"/>`; }
+  return `<svg class="stars" width="100%" height="100%" aria-hidden="true">${out}</svg>`;
+}
+
+function board(d) {
+  const c = d.c;
+  const btnStates = [
+    ["default", `background:${c.ink};color:${c.bg}`],
+    ["hover", `background:${c.accentText};color:${c.bg}`],
+    ["focus", `background:${c.ink};color:${c.bg};outline:2px solid ${c.accentText};outline-offset:3px`],
+    ["pressed", `background:${c.dark2};color:${c.bg};transform:translateY(1px)`],
+    ["disabled", `background:${c.bg2};color:${c.ink2}`],
+  ].map(([k, st]) => `<div><button class="btn" style="${st}">Talk to us <span class="arr"></span></button><span class="state">${k}</span></div>`).join("");
+
+  return `
+  <section class="dir" id="${d.id}" style="--rule:${c.rule}">
+    <div class="wrap">
+      <div class="dir-head">
+        <div><span class="mono tag">Direction ${DIRS.indexOf(d) + 1}${d.rec ? '<span class="rec mono">Recommended</span>' : ""}</span><h2 class="display">${d.name}</h2></div>
+        <div><p style="font-size:20px;font-weight:500">${d.line}</p><p>${d.why}</p><p>${d.note}</p></div>
+      </div>
+      <div class="sw-grid">${swatches(c)}</div>
+
+      <div class="boards">
+        <!-- 1 light hero -->
+        <div class="board full" style="background:${c.bg};color:${c.ink}">
+          <span class="label">light page · hero, nav, states</span>
+          <div class="nav"><img src="assets/codenicely-badge.webp" alt="CodeNicely"><ul><li>Services</li><li>Industries</li><li>Work</li><li>Company</li><li style="border-bottom:1px solid ${c.ink}">Our Space</li></ul></div>
+          <h3 class="display hero-h">Product development studio.</h3>
+          <p class="lede" style="color:${c.ink2}">Helping founders ship since 2017. From the first sketch to the system that runs the business.</p>
+          <div class="row"><a class="link" style="color:${c.accentText}">See the work</a><span style="color:${c.ink2}">·</span><a class="link" style="color:${c.ink}">Meet the people</a></div>
+          <div class="states">${btnStates}</div>
+          <div class="bar" style="background:${c.accent};width:96px"></div>
+        </div>
+
+        <!-- 2 industrial -->
+        <div class="board" style="background:${c.dark};color:${c.onDark};--rule:${c.ruleDark}">
+          <span class="label">dark section · industry</span>
+          <span class="kicker" style="color:${c.metal}">Metals distribution</span>
+          <h3 class="display h2">Operations software for US industries.</h3>
+          <div class="pains">
+            <div><span>Quotes go out on gut feel</span><span style="width:8px;height:8px;margin-top:7px;background:${c.accent}"></span></div>
+            <div><span>Landed cost per lot is unknown</span><span style="width:8px;height:8px;margin-top:7px;background:${c.accent}"></span></div>
+            <div><span>MTRs are filed by hand</span><span style="width:8px;height:8px;margin-top:7px;background:${c.accent}"></span></div>
+          </div>
+          <div class="row"><button class="btn" style="background:${c.accent};color:${c.dark}">Read the first project <span class="arr"></span></button></div>
+        </div>
+
+        <!-- 3 secondary ground -->
+        <div class="board" style="background:${c.second};color:${c.onSecond};--rule:${c.onSecond}33">
+          <span class="label">secondary ground · values</span>
+          <span class="kicker" style="color:${c.onSecond};opacity:.75">How we work</span>
+          <h3 class="display h2">Radical clarity.</h3>
+          <p class="lede" style="opacity:.82">Every decision, tradeoff, and plan is simplified for founders to act quickly and decisively.</p>
+          <div class="pains" style="margin-top:36px">
+            <div><span>Outcome-first communication</span><span class="mono">→</span></div>
+            <div><span>Co-creation culture</span><span class="mono">→</span></div>
+          </div>
+        </div>
+
+        <!-- 4 space -->
+        <div class="board full space" style="background:${c.space};color:${c.onDark}">
+          ${stars(DIRS.indexOf(d) * 97 + 11, 160, c.onDark)}
+          <div class="planet" aria-hidden="true" style="background:radial-gradient(circle at 30% 28%, ${c.metal} 0%, ${c.dark2} 46%, ${c.space} 72%);opacity:.9"></div>
+          <span class="label">Our Space · night ground (planet is a flat stand-in, not the 3D)</span>
+          <span class="kicker" style="color:${c.accent}">Our Space</span>
+          <h3 class="display h2" style="max-width:18ch">Same people, different creativity.</h3>
+          <div class="frame" style="background:${c.bg}"><img src="assets/drawing-day.jpg" alt="The team on Digital Detox Drawing Day"><span style="color:${c.ink2}">Digital Detox Drawing Day</span></div>
+        </div>
+
+        <!-- 5 people + signature -->
+        <div class="board full" style="background:${c.bg2};color:${c.ink}">
+          <span class="label">light 2 · people</span>
+          <div class="people">
+            <img src="assets/team.jpg" alt="The CodeNicely team in the amphitheatre">
+            <div><span class="kicker" style="color:${c.ink2}">The people</span><p class="sig">WE CODE NICELY<span style="color:${c.accent}">.</span></p></div>
+          </div>
+        </div>
+
+        <!-- 6 assistant -->
+        <div class="board full" style="background:${c.dark2};color:${c.onDark};--rule:${c.ruleDark}">
+          <span class="label">assistant · docked panel</span>
+          <span class="kicker" style="color:${c.onDark2}">Ask CodeNicely</span>
+          <div class="assistant">
+            <div class="msg me" style="background:${c.onDark};color:${c.dark}">Can you build a custom SaaS product?</div>
+            <div class="msg" style="background:${c.dark};color:${c.onDark};border-left:2px solid ${c.accent}">Yes. Most of our work is product builds for founders, from discovery and design to launch. Want me to set up a call with the team?</div>
+            <div class="chips"><span class="chip">Start a project brief</span><span class="chip">See case studies</span><span class="chip">Careers</span></div>
+            <div class="composer" style="background:${c.dark};border:1px solid ${c.ruleDark}"><span>Ask about services, work or joining…</span><button class="btn" style="height:36px;padding:0 14px;background:${c.accent};color:${c.dark}">Send</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+document.getElementById("dirs").innerHTML = DIRS.map(board).join("");
+document.getElementById("tabs").innerHTML = DIRS.map((d) => `<a href="#${d.id}">${d.name}${d.rec ? " · recommended" : ""}</a>`).join("");
+</script>
+</body>
+</html>

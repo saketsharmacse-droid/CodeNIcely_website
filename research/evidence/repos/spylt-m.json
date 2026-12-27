@@ -1,0 +1,124 @@
+{
+ "url": "http://localhost:5181/",
+ "viewport": "m",
+ "console": [
+  "warning: SplitText called before fonts loaded",
+  "warning: SplitText called before fonts loaded",
+  "warning: SplitText called before fonts loaded",
+  "warning: SplitText called before fonts loaded",
+  "warning: SplitText called before fonts loaded",
+  "warning: SplitText called before fonts loaded",
+  "warning: SplitText called before fonts loaded",
+  "warning: SplitText called before fonts loaded",
+  "warning: SplitText called before fonts loaded",
+  "warning: SplitText called before fonts loaded",
+  "warning: SplitText called before fonts loaded",
+  "warning: SplitText called before fonts loaded",
+  "warning: SplitText called before fonts loaded",
+  "warning: SplitText called before fonts loaded",
+  "warning: SplitText called before fonts loaded",
+  "warning: SplitText called before fonts loaded",
+  "warning: Deprecated API for given entry type."
+ ],
+ "pageerrors": [],
+ "failed": [
+  "http://localhost:5181/videos/f1.mp4 net::ERR_ABORTED",
+  "http://localhost:5181/videos/f2.mp4 net::ERR_ABORTED",
+  "http://localhost:5181/videos/f5.mp4 net::ERR_ABORTED",
+  "http://localhost:5181/videos/f4.mp4 net::ERR_ABORTED",
+  "http://localhost:5181/videos/f3.mp4 net::ERR_ABORTED",
+  "http://localhost:5181/videos/f7.mp4 net::ERR_ABORTED",
+  "http://localhost:5181/videos/f6.mp4 net::ERR_ABORTED",
+  "http://localhost:5181/videos/f1.mp4 net::ERR_ABORTED",
+  "http://localhost:5181/videos/f4.mp4 net::ERR_ABORTED",
+  "http://localhost:5181/videos/f5.mp4 net::ERR_ABORTED",
+  "http://localhost:5181/videos/f6.mp4 net::ERR_ABORTED",
+  "http://localhost:5181/videos/f7.mp4 net::ERR_ABORTED"
+ ],
+ "load_s": 2.19,
+ "gl": "ANGLE (AMD, AMD Radeon(TM) 840M Graphics (0x00001902) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "frames": 14,
+ "metrics": {
+  "requests": 79,
+  "transferKB": 8054,
+  "byTypeKB": {
+   "script": 2253,
+   "css": 93,
+   "img": 2730,
+   "video": 2976,
+   "other": 0
+  },
+  "domContentLoaded": 533,
+  "docHeight": 8984,
+  "videos": [
+   {
+    "src": "pin-video.mp4",
+    "poster": false,
+    "preload": "metadata"
+   },
+   {
+    "src": "f1.mp4",
+    "poster": false,
+    "preload": "metadata"
+   },
+   {
+    "src": "f2.mp4",
+    "poster": false,
+    "preload": "metadata"
+   },
+   {
+    "src": "f3.mp4",
+    "poster": false,
+    "preload": "metadata"
+   },
+   {
+    "src": "f4.mp4",
+    "poster": false,
+    "preload": "metadata"
+   },
+   {
+    "src": "f5.mp4",
+    "poster": false,
+    "preload": "metadata"
+   },
+   {
+    "src": "f6.mp4",
+    "poster": false,
+    "preload": "metadata"
+   },
+   {
+    "src": "f7.mp4",
+    "poster": false,
+    "preload": "metadata"
+   }
+  ],
+  "imgsNoAlt": 3,
+  "imgsEmptyAlt": 26,
+  "h1": [
+   "Freaking Delicious",
+   "Protein + Caffine",
+   "Stir up your fearless past and",
+   "your future with every gulp of Perfect Protein",
+   "We have 6",
+   "delicious flavors",
+   "Chocolate Milk",
+   "Stawberry Milk",
+   "Cookies & Cream",
+   "Peanut Butter Chocolate",
+   "Vanilla Milkshake",
+   "Max Chocolate Milk",
+   "It still does",
+   "What's",
+   "Everyone",
+   "Talking",
+   "#CHUGRESPONSIBLY"
+  ],
+  "landmarks": {
+   "header": false,
+   "nav": true,
+   "main": true,
+   "footer": false
+  },
+  "viewport": "width=device-width, initial-scale=1.0"
+ }
+}

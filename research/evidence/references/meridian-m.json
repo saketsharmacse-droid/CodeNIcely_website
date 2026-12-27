@@ -1,0 +1,179 @@
+{
+ "url": "https://themeridianbureau.com/",
+ "viewport": "m",
+ "console": [
+  "warning: Error with Permissions-Policy header: Unrecognized feature: 'interest-cohort'.",
+  "warning: Mixed Content: The page at 'https://themeridianbureau.com/' was loaded over a secure connection, but contains a form that targets an insecure endpoint 'mailto:business@themeridianbureau.com'. This endpoint should be made available over a secure connection.",
+  "warning: Deprecated API for given entry type."
+ ],
+ "pageerrors": [],
+ "failed": [],
+ "status": 200,
+ "final_url": "https://themeridianbureau.com/",
+ "load_s": 1.8,
+ "gl": "ANGLE (AMD, AMD Radeon(TM) 840M Graphics (0x00001902) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "fingerprint": {
+  "title": "The Meridian Bureau | Websites, Google Ads & AI SEO in Miami",
+  "description": "Meridian Presence: a website, a Google profile, Google Ads, and AI SEO, so customers find you on Google and in AI answers like ChatGPT. Based in Miami.",
+  "generator": null,
+  "libs": {
+   "lenis": true
+  },
+  "globals": [
+   "Lenis"
+  ],
+  "canvases": [],
+  "videos": 18,
+  "iframes": [],
+  "fontsLoaded": [
+   "Mona Sans"
+  ],
+  "fontsUsed": {
+   "Mona Sans": 131
+  },
+  "htmlLang": "en",
+  "bodyBg": "rgb(255, 255, 255)",
+  "bodyColor": "rgb(72, 72, 72)",
+  "scriptHosts": [
+   "themeridianbureau.com"
+  ],
+  "scriptFiles": [
+   "analytics.js",
+   "reveal.js",
+   "seam-fade.js",
+   "ground-fade.js",
+   "home-clients.js",
+   "home-search.js",
+   "home-steps.js",
+   "home-work.js",
+   "home-apps-demo.js",
+   "home-ads-demo.js",
+   "home-ai-demo.js",
+   "contact-form.js",
+   "footer-curtain.js",
+   "nav-theme.js",
+   "glass-backdrops.js",
+   "buttons.js",
+   "lenis.min.js",
+   "scroll-feel.js"
+  ]
+ },
+ "frames": 15,
+ "metrics": {
+  "requests": 98,
+  "transferKB": 5044,
+  "byTypeKB": {
+   "script": 47,
+   "link": 86,
+   "video": 4075,
+   "img": 784,
+   "other": 52
+  },
+  "domContentLoaded": 1489,
+  "docHeight": 10308,
+  "videos": [
+   {
+    "src": "anna-d0.mp4?v=5",
+    "poster": true,
+    "preload": "none"
+   },
+   {
+    "src": "anna-d1.mp4?v=5",
+    "poster": true,
+    "preload": "none"
+   },
+   {
+    "src": "",
+    "poster": true,
+    "preload": "none"
+   },
+   {
+    "src": "",
+    "poster": true,
+    "preload": "none"
+   },
+   {
+    "src": "",
+    "poster": true,
+    "preload": "none"
+   },
+   {
+    "src": "",
+    "poster": true,
+    "preload": "none"
+   },
+   {
+    "src": "",
+    "poster": true,
+    "preload": "none"
+   },
+   {
+    "src": "",
+    "poster": true,
+    "preload": "none"
+   },
+   {
+    "src": "",
+    "poster": true,
+    "preload": "none"
+   },
+   {
+    "src": "",
+    "poster": true,
+    "preload": "none"
+   },
+   {
+    "src": "",
+    "poster": true,
+    "preload": "none"
+   },
+   {
+    "src": "",
+    "poster": true,
+    "preload": "none"
+   },
+   {
+    "src": "",
+    "poster": true,
+    "preload": "none"
+   },
+   {
+    "src": "",
+    "poster": true,
+    "preload": "none"
+   },
+   {
+    "src": "",
+    "poster": true,
+    "preload": "none"
+   },
+   {
+    "src": "",
+    "poster": true,
+    "preload": "none"
+   },
+   {
+    "src": "",
+    "poster": true,
+    "preload": "none"
+   },
+   {
+    "src": "",
+    "poster": true,
+    "preload": "none"
+   }
+  ],
+  "imgsNoAlt": 0,
+  "imgsEmptyAlt": 66,
+  "h1": [
+   "We get youmore calls"
+  ],
+  "landmarks": {
+   "header": false,
+   "nav": true,
+   "main": false,
+   "footer": true
+  },
+  "viewport": "width=device-width, initial-scale=1, viewport-fit=cover"
+ }
+}

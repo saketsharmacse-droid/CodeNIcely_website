@@ -1,0 +1,108 @@
+.day {
+  border-top: 1px solid var(--rule-strong);
+}
+.chart {
+  display: none;
+}
+@media (min-width: 48rem) {
+  .chart {
+    display: block;
+    padding: 1.5rem 2.5rem 2rem 0;
+  }
+}
+.scale,
+.lane {
+  position: relative;
+}
+.scale {
+  height: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+.scale span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  color: var(--on-surface-2);
+}
+.scale span:first-child {
+  transform: none;
+}
+.lanes {
+  padding-top: 0.75rem;
+}
+.lane {
+  height: 2.6rem;
+}
+.point,
+.band,
+.all {
+  position: absolute;
+  top: 0.55rem;
+}
+.point {
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-left: -0.35rem;
+  border-radius: 50%;
+  background: var(--color-ember);
+}
+.band {
+  height: 0.7rem;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--on-surface) 14%, transparent);
+  box-shadow: inset 0 -2px 0 var(--color-ember);
+  transform-origin: 0 50%;
+}
+.all {
+  left: 0;
+  right: 0;
+  top: 0.85rem;
+  border-top: 2px dotted color-mix(in srgb, var(--color-ember) 70%, transparent);
+}
+.laneLabel {
+  position: absolute;
+  top: 1.45rem;
+  white-space: nowrap;
+  color: var(--on-surface-2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global(html.rv) .chart .point,
+  :global(html.rv) .chart .band,
+  :global(html.rv) .chart .all {
+    opacity: 0;
+    transition: opacity 500ms var(--ease-out), transform 900ms var(--ease-out);
+    transition-delay: calc(var(--i) * 240ms + 150ms);
+  }
+  :global(html.rv) .chart .band {
+    transform: scaleX(0);
+  }
+  :global(html.rv) .chart[data-in] .point,
+  :global(html.rv) .chart[data-in] .band,
+  :global(html.rv) .chart[data-in] .all {
+    opacity: 1;
+    transform: none;
+  }
+}
+.list {
+  display: grid;
+}
+.item {
+  padding-block: 1.75rem;
+  border-bottom: 1px solid var(--rule);
+  min-width: 0;
+}
+@media (min-width: 40rem) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+}
+@media (min-width: 64rem) {
+  .list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .item {
+    border-bottom: 0;
+    border-top: 1px solid var(--rule);
+  }
+}

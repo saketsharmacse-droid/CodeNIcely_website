@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8">
+<style>body{margin:0;background:#d8d4cc}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../dl/three/three.module.js","three/addons/":"../dl/three/addons/"}}</script>
+<body><script type="module">
+import * as THREE from "three";
+import { buildHead, sampler } from "./build.js";
+const q = new URLSearchParams(location.search);
+const who = q.get("who") || "meghal";
+const P = JSON.parse(q.get("p") || "{}");
+const d = await (await fetch("shapes.json")).json();
+const skinJ = await (await fetch(`${who}-skin.json`)).json();
+const img = new Image(); img.src = q.get("tex") || `${who}-tex-raw.png`; await img.decode();
+const tex = new THREE.Texture(img); tex.colorSpace = THREE.SRGBColorSpace; tex.flipY = true; tex.needsUpdate = true; tex.anisotropy = 8;
+const o = Object.assign({ skin: skinJ.skin.map(v => v / 255), tex, sample: sampler(img), center: [0, 1.2, -3], axes: { x: 7.9, up: 10.5, down: 8.5, back: 10, front: 9 } }, P);
+const { group } = buildHead(d, who, o);
+const W = 1500, H = 560;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.setPixelRatio(1);
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
+document.body.appendChild(r.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xd8d4cc);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f74, 1.6));
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(30, 40, 60); scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, 0.6); fill.position.set(-40, 10, 30); scene.add(fill);
+scene.add(group);
+const views = (q.get("views") || "0,-30,-70,30").split(",").map(Number);
+const cam = new THREE.PerspectiveCamera(16, (W / views.length) / H, 1, 500);
+r.setScissorTest(true);
+views.forEach((yaw, i) => {
+  const w = W / views.length; r.setViewport(i * w, 0, w, H); r.setScissor(i * w, 0, w, H);
+  const a = THREE.MathUtils.degToRad(yaw);
+  cam.position.set(Math.sin(a) * 120, 4, Math.cos(a) * 120); cam.lookAt(0, 2.5, -2);
+  r.render(scene, cam);
+});
+window.done = true;
+</script>

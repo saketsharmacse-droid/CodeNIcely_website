@@ -1,0 +1,92 @@
+{
+ "url": "https://vineventures.com/",
+ "viewport": "d",
+ "console": [
+  "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+  "warning: Deprecated API for given entry type."
+ ],
+ "pageerrors": [],
+ "failed": [],
+ "status": 200,
+ "final_url": "https://vineventures.com/",
+ "load_s": 2.1,
+ "gl": "ANGLE (AMD, AMD Radeon(TM) 840M Graphics (0x00001902) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "fingerprint": {
+  "title": "Vine Ventures",
+  "description": "Vine Ventures is an early-stage generalist fund with offices in New York, San Francisco, Boston, and Tel Aviv. See the portfolio and meet the team.",
+  "generator": null,
+  "libs": {
+   "next": true
+  },
+  "globals": [],
+  "canvases": [
+   {
+    "w": 1440,
+    "h": 900,
+    "ctx": null,
+    "cls": "corner-vines-module__1Zdq4W__vines corne"
+   },
+   {
+    "w": 720,
+    "h": 450,
+    "ctx": null,
+    "cls": ""
+   }
+  ],
+  "videos": 0,
+  "iframes": [],
+  "fontsLoaded": [
+   "Inter Tight",
+   "Inter Tight Fallback"
+  ],
+  "fontsUsed": {
+   "Inter Tight": 77
+  },
+  "htmlLang": "en",
+  "bodyBg": "rgba(0, 0, 0, 0)",
+  "bodyColor": "rgb(0, 0, 0)",
+  "scriptHosts": [
+   "vineventures.com"
+  ],
+  "scriptFiles": [
+   "2kz7r-o08k95_.js",
+   "0pdwoenin1h7z.js",
+   "07v142o5owpy6.js",
+   "1csrmc479wydq.js",
+   "turbopack-3j7ch1_9e-qvm.js",
+   "0x-9rc1bm-510.js",
+   "0e_3mxtl593i0.js",
+   "1yq3_on_ph5c-.js",
+   "00pdfh7icyx2i.js",
+   "0c0hxoamwjsbw.js",
+   "13vbligain1wy.js"
+  ]
+ },
+ "frames": 16,
+ "metrics": {
+  "requests": 34,
+  "transferKB": 650,
+  "byTypeKB": {
+   "link": 74,
+   "script": 455,
+   "css": 36,
+   "img": 83,
+   "other": 2
+  },
+  "domContentLoaded": 876,
+  "docHeight": 4161,
+  "videos": [],
+  "imgsNoAlt": 0,
+  "imgsEmptyAlt": 6,
+  "h1": [
+   ""
+  ],
+  "landmarks": {
+   "header": true,
+   "nav": false,
+   "main": true,
+   "footer": true
+  },
+  "viewport": "width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+ }
+}

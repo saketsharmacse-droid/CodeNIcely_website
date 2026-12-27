@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8">
+<style>body{margin:0;background:#d8d4cc}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../dl/three/three.module.js","three/addons/":"../dl/three/addons/"}}</script>
+<body><script type="module">
+import * as THREE from "three";
+import { buildHead, buildFigure, sampler } from "./build.js";
+import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
+const q = new URLSearchParams(location.search);
+const d = await (await fetch("shapes.json")).json();
+async function make(who) {
+  const P = await (await fetch(`${who}.json`)).json();
+  const skinJ = await (await fetch(`${who}-skin.json`)).json();
+  const img = new Image(); img.src = `${who}-tex.jpg`; await img.decode();
+  const tex = new THREE.Texture(img); tex.colorSpace = THREE.SRGBColorSpace; tex.flipY = true; tex.needsUpdate = true; tex.anisotropy = 8;
+  tex.userData.mimeType = "image/jpeg";
+  const o = Object.assign({ lo: true, skin: skinJ.skin.map(v => v / 255), tex, sample: sampler(img), center: [0, 1.2, -3], axes: { x: 7.9, up: 10.5, down: 8.5, back: 10, front: 9 } }, P);
+  const { group } = buildHead(d, who, o);
+  const fig = buildFigure(group, o);
+  fig.name = `founder-${who}`;
+  return fig;
+}
+const figs = [await make("meghal"), await make("ujjwal")];
+window.exportGLB = async (i) => {
+  const ex = new GLTFExporter();
+  // the hair's strand bump is generated at runtime by the scene, not shipped
+  figs[i].traverse((m) => { if (m.material && m.material.bumpMap) { m.material.bumpMap = null; m.material.needsUpdate = true; } });
+  const buf = await ex.parseAsync(figs[i], { binary: true });
+  let s = ""; const u = new Uint8Array(buf); for (let k = 0; k < u.length; k += 0x8000) s += String.fromCharCode.apply(null, u.subarray(k, k + 0x8000));
+  return btoa(s);
+};
+const W = 1500, H = 700;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.setPixelRatio(1);
+r.toneMapping = THREE.ACESFilmicToneMapping; document.body.appendChild(r.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xd8d4cc);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f74, 1.6));
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(30, 60, 80); scene.add(key);
+figs[0].position.x = -38; figs[1].position.x = 38; scene.add(...figs);
+// a pose for the preview: forearms forward on a desk
+for (const f of figs) for (const s of ["L", "R"]) { f.getObjectByName("shoulder" + s).rotation.x = -0.35; f.getObjectByName("elbow" + s).rotation.x = -1.2; }
+const views = (q.get("views") || "0,-35").split(",").map(Number);
+const cam = new THREE.PerspectiveCamera(22, (W / views.length) / H, 1, 1000);
+r.setScissorTest(true);
+views.forEach((yaw, i) => {
+  const w = W / views.length; r.setViewport(i * w, 0, w, H); r.setScissor(i * w, 0, w, H);
+  const a = THREE.MathUtils.degToRad(yaw);
+  cam.position.set(Math.sin(a) * 330, 70, Math.cos(a) * 330); cam.lookAt(0, 45, 0); r.render(scene, cam);
+});
+window.done = true;
+</script>

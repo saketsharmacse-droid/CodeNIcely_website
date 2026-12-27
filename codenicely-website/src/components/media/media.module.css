@@ -1,0 +1,182 @@
+.video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  background: var(--color-carbon-2);
+  object-fit: cover;
+}
+
+/* ---------- Founders' Aperture ---------- */
+.aperture {
+  position: relative;
+}
+.apertureFrame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1138 / 640;
+  background: var(--color-carbon-2);
+}
+.apertureFrame .video {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.playButton {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  color: var(--color-bone);
+  background: linear-gradient(to top, rgb(16 24 32 / 0.7), rgb(16 24 32 / 0) 55%);
+  text-align: left;
+}
+.playDisc {
+  display: grid;
+  place-items: center;
+  width: clamp(3.5rem, 7vw, 5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-ember);
+  color: var(--color-carbon);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.playButton:hover .playDisc,
+.playButton:focus-visible .playDisc {
+  transform: scale(1.08);
+}
+.playButton:focus-visible {
+  outline-offset: -6px;
+}
+/* While the silent loop plays, the call to turn sound on is a small pill in
+   the corner, so the picture stays clear. */
+.soundPill {
+  position: absolute;
+  left: clamp(0.6rem, 1.6vw, 1rem);
+  bottom: clamp(0.6rem, 1.6vw, 1rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 1.75rem;
+  padding: 0 0.65rem 0 0.55rem;
+  border-radius: 999px;
+  background: rgb(16 24 32 / 0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  transition: background var(--dur-fast) linear, color var(--dur-fast) linear;
+}
+.soundPill svg {
+  color: var(--color-ember);
+}
+.soundPill:hover,
+.soundPill:focus-visible {
+  background: var(--color-ember);
+  color: var(--color-carbon);
+}
+.soundPill:hover svg,
+.soundPill:focus-visible svg {
+  color: var(--color-carbon);
+}
+.loopToggle {
+  position: absolute;
+  top: clamp(0.6rem, 1.6vw, 1rem);
+  right: clamp(0.6rem, 1.6vw, 1rem);
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: rgb(16 24 32 / 0.62);
+  color: var(--color-bone);
+  transition: background var(--dur-fast) linear;
+}
+.loopToggle:hover {
+  background: var(--color-ink);
+}
+.playText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+.playText :global(.t-note) {
+  color: var(--color-ash);
+}
+
+/* ---------- Team moment ---------- */
+.moment {
+  margin: 0;
+}
+.momentFrame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1280 / 720;
+}
+.momentFrame .video {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.momentButton {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 1.75rem;
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  background: rgb(16 24 32 / 0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--color-bone);
+}
+.momentButton :global(.t-note) {
+  font-size: 0.75rem;
+}
+.momentButton:hover {
+  background: var(--color-ink);
+}
+.momentCaption {
+  margin-top: 0.75rem;
+  color: var(--on-surface-2);
+}
+
+/* ---------- Founder reels (vertical, 9:16) ---------- */
+.reel {
+  margin: 0;
+  /* Never taller than most of the screen, never wider than its column. */
+  width: min(100%, 22rem, calc(min(78svh, 46rem) * 9 / 16));
+}
+.reelFrame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 9 / 16;
+  background: var(--color-carbon-2);
+}
+.reelFrame .video {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.reelFrame .playButton {
+  padding: clamp(0.9rem, 2.4vw, 1.4rem);
+}
+.reelFrame .playDisc {
+  width: clamp(3rem, 5vw, 3.75rem);
+}
+.reelCaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-top: 0.75rem;
+}

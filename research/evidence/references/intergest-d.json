@@ -1,0 +1,95 @@
+{
+ "url": "https://www.intergestcanada.com/",
+ "viewport": "d",
+ "console": [
+  "warning: Deprecated API for given entry type."
+ ],
+ "pageerrors": [],
+ "failed": [],
+ "status": 200,
+ "final_url": "https://www.intergestcanada.com/",
+ "load_s": 4.42,
+ "gl": "ANGLE (AMD, AMD Radeon(TM) 840M Graphics (0x00001902) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "fingerprint": {
+  "title": "InterGest Canada | Your local operating backbone in Canada",
+  "description": "InterGest Canada becomes the local operating backbone of your Canadian business, so headquarters keeps strategy, capital and control while the operation on the ground works.",
+  "generator": null,
+  "libs": {},
+  "globals": [],
+  "canvases": [
+   {
+    "w": 1425,
+    "h": 716,
+    "ctx": "three.js r186",
+    "cls": "svelte-10jhtzk"
+   },
+   {
+    "w": 787,
+    "h": 695,
+    "ctx": "three.js r186",
+    "cls": "svelte-136qqji"
+   },
+   {
+    "w": 1393,
+    "h": 240,
+    "ctx": null,
+    "cls": "svelte-1gy0bis"
+   },
+   {
+    "w": 1425,
+    "h": 900,
+    "ctx": "three.js r186",
+    "cls": "svelte-eu9cb0"
+   }
+  ],
+  "videos": 0,
+  "iframes": [],
+  "fontsLoaded": [
+   "Inter Variable"
+  ],
+  "fontsUsed": {
+   "Inter Variable": 189,
+   "-apple-system": 7
+  },
+  "htmlLang": "en",
+  "bodyBg": "rgb(228, 170, 103)",
+  "bodyColor": "oklch(0.145 0 none)",
+  "scriptHosts": [
+   "www.intergestcanada.com",
+   "api.exeeyes.com"
+  ],
+  "scriptFiles": [
+   "runtime.js",
+   "g.js",
+   "site.js"
+  ]
+ },
+ "frames": 16,
+ "metrics": {
+  "requests": 133,
+  "transferKB": 12807,
+  "byTypeKB": {
+   "link": 28,
+   "script": 513,
+   "img": 11875,
+   "css": 357,
+   "other": 22,
+   "fetch": 13
+  },
+  "domContentLoaded": 3872,
+  "docHeight": 36314,
+  "videos": [],
+  "imgsNoAlt": 0,
+  "imgsEmptyAlt": 48,
+  "h1": [
+   "The art of beinglocal in Canada."
+  ],
+  "landmarks": {
+   "header": true,
+   "nav": true,
+   "main": true,
+   "footer": true
+  },
+  "viewport": "width=device-width, initial-scale=1"
+ }
+}

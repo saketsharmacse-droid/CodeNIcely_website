@@ -1,0 +1,186 @@
+.city {
+  position: relative;
+  /* The model sits on the page's paper; fog in the scene fades to this. */
+  background: var(--color-bone);
+}
+
+/*
+  The intro's middle clause says what the city does. Only the live city builds
+  as the page scrolls; when it is drawn once (reduced motion) or replaced by
+  its photograph (no WebGL, Save-Data, or a failed start), the other clause
+  shows. The server renders the live wording, as it renders the live track.
+*/
+.introStill {
+  display: none;
+}
+.city:has(.track[data-mode="off"]) .introLive,
+.city:has(.track[data-mode="still"]) .introLive {
+  display: none;
+}
+.city:has(.track[data-mode="off"]) .introStill,
+.city:has(.track[data-mode="still"]) .introStill {
+  display: inline;
+}
+
+/* ---------- the held stage ---------- */
+.track {
+  position: relative;
+  height: 250svh;
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+.frame {
+  position: sticky;
+  top: var(--header-h, 4rem);
+  height: calc(100svh - var(--header-h, 4rem));
+  overflow: hidden;
+  /* Soft top and bottom edges: the sky and the harbour fade into the page, never a hard cut. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 6%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 6%, #000 92%, transparent 100%);
+}
+.stage {
+  position: absolute;
+  inset: 0;
+}
+.track[data-mode="still"] {
+  height: auto;
+}
+.track[data-mode="still"] .frame {
+  position: relative;
+  top: auto;
+  height: min(80svh, 56rem);
+}
+/* Low tier (no WebGL): a still of the finished city, no hold, no labels. */
+.track[data-mode="off"] {
+  height: auto;
+}
+.track[data-mode="off"] .frame {
+  position: relative;
+  top: auto;
+  height: min(62svh, 40rem);
+}
+.track[data-mode="off"] .labels {
+  display: none;
+}
+.poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% 60%;
+}
+@media (max-width: 47.99rem) {
+  .track {
+    height: 210svh;
+  }
+}
+
+/* ---------- labels that follow their district ---------- */
+.labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+  color: var(--color-ink);
+}
+/* The wire from the label down to the building, and the point it marks. */
+.label::before {
+  content: "";
+  position: absolute;
+  left: -0.5px;
+  bottom: 0;
+  width: 1px;
+  height: 2.6rem;
+  background: var(--color-ember);
+}
+.label::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-ember);
+}
+.pill {
+  position: absolute;
+  left: 0;
+  bottom: 2.6rem;
+  transform: translateX(calc(-50% + var(--shift, 0px)));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.4rem 0.7rem 0.45rem;
+  border-radius: var(--radius-control, 4px);
+  background: rgb(250 247 241 / 0.92);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.04), 0 6px 18px -8px rgb(40 28 16 / 0.35);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: auto;
+  transition: background var(--dur-fast, 150ms) linear, color var(--dur-fast, 150ms) linear;
+}
+.what {
+  font-size: 0.75rem;
+  color: rgb(23 19 15 / 0.62);
+}
+.label:hover .pill {
+  background: var(--color-ink);
+  color: var(--color-bone);
+}
+.label:hover .what {
+  color: rgb(238 232 221 / 0.7);
+}
+/* Small screens: the list below carries the districts. */
+@media (max-width: 47.99rem) {
+  .labels {
+    display: none;
+  }
+}
+
+/* ---------- the districts as a list ---------- */
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  border-top: 1px solid var(--rule-strong);
+}
+@media (min-width: 40rem) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+}
+@media (min-width: 64rem) {
+  .list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  padding: 1rem 2rem 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.arrow {
+  position: absolute;
+  right: 0.25rem;
+  top: 1.1rem;
+  transition: transform var(--dur-base, 250ms) var(--ease-out, ease-out);
+}
+.item:hover .arrow,
+.item:focus-visible .arrow {
+  transform: translateX(4px);
+}

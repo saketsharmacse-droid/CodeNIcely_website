@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" data-pairing="A">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:," />
+  <title>Typography specimen study · Editorial Engineering · CodeNicely redesign</title>
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/study.css" />
+  <script src="assets/js/pairings.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arrow-right" viewBox="0 0 20 20"><path d="M3 10h13M11 4.5 16.5 10 11 15.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+    <symbol id="arrow-up-right" viewBox="0 0 20 20"><path d="M5 15 15 5M6.5 5H15v8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+  </svg>
+
+  <a class="skip-link t-label" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead__inner t-label">
+      <span>CodeNicely website redesign</span>
+      <span>Typography specimen study</span>
+      <span class="masthead__muted">Discovery phase — not production</span>
+      <span class="masthead__muted">22 December 2026</span>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== Intro ===================================================== -->
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="wrap intro__grid">
+        <p class="t-label intro__kicker">Study 01 · Editorial Engineering</p>
+        <h1 class="intro__title t-display" id="intro-title">Six typographic systems for one engineering company.</h1>
+        <div class="intro__body t-body">
+          <p class="intro__lead">This study compares six display and body pairings for the CodeNicely website. Each one is shown with the same content, the same palette and the same composition. Only the typefaces change.</p>
+          <p>DM Mono carries every label, annotation and piece of metadata in all six systems. The headings on this page follow whichever pairing you select, so you can also judge each pairing as continuous reading.</p>
+        </div>
+
+        <ol class="method t-body" aria-label="Method">
+          <li><span class="t-label">01</span><p><strong>Real font files.</strong> All seven families are self-hosted, unmodified files from Google Fonts and Fontshare. Nothing is substituted.</p></li>
+          <li><span class="t-label">02</span><p><strong>Same scale, best settings.</strong> Sizes are identical across all six. Each display face gets its own weight, tracking and leading, so no face is judged on settings tuned for another.</p></li>
+          <li><span class="t-label">03</span><p><strong>Measured, not described.</strong> Type specifications and the mobile line breaks are read from the rendered pages.</p></li>
+          <li><span class="t-label">04</span><p><strong>No invented evidence.</strong> No authorised product screenshot exists yet. The product frame is a clearly labelled neutral placeholder.</p></li>
+        </ol>
+
+        <aside class="font-status" aria-labelledby="font-status-title">
+          <p class="t-label font-status__title" id="font-status-title">Font loading — checked in this browser</p>
+          <ul class="font-status__list t-mono" data-font-status role="list"></ul>
+          <p class="font-status__warn t-body" data-font-warn hidden></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== At a glance ================================================ -->
+    <section class="glance" id="glance" aria-labelledby="glance-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="t-label">§ 1 — At a glance</p>
+          <h2 class="sec-head__title t-display" id="glance-title">The same headline, six voices.</h2>
+          <p class="sec-head__note t-body">Same size, colour and measure. Select a row to load it into the full specimen below.</p>
+        </header>
+
+        <ol class="glance-list" role="list" data-glance-list></ol>
+      </div>
+
+      <div class="glance-ink">
+        <div class="wrap">
+          <p class="t-label glance-ink__label">Cream on deep ink — product heading with body copy</p>
+          <div class="glance-ink__grid" data-glance-ink></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Specimen =================================================== -->
+    <section class="specimen-sec" id="specimen" aria-labelledby="specimen-title">
+      <div class="switcher-bar">
+        <div class="wrap switcher-bar__inner">
+          <p class="t-label switcher-bar__label" id="switcher-label">Pairing</p>
+          <div class="switcher" role="radiogroup" aria-labelledby="switcher-label" data-switcher></div>
+          <a class="switcher-bar__open t-label" data-open-full href="specimen.html?p=A" target="_blank" rel="noopener">Open full size <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="t-label">§ 2 — Specimen · A to E</p>
+          <h2 class="sec-head__title t-display" id="specimen-title">Five compositions, one system at a time.</h2>
+          <p class="sec-head__note t-body">Hero, corporate communication, product storytelling, technical details and editorial composition, shown as one page. The frame below is a real page rendered at this width; switching pairing changes only the type.</p>
+        </header>
+      </div>
+      <div class="specimen-frame-wrap">
+        <iframe class="specimen-frame" data-main-frame title="Specimen composition for the selected pairing" src="specimen.html?p=A&amp;embed=1&amp;frame=main" loading="eager"></iframe>
+      </div>
+    </section>
+
+    <!-- ===== Responsive ================================================= -->
+    <section class="responsive" id="responsive" aria-labelledby="resp-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="t-label">§ 3 — Specimen F · Responsive behaviour</p>
+          <h2 class="sec-head__title t-display" id="resp-title">Recomposed for small screens, not shrunk.</h2>
+          <p class="sec-head__note t-body">Each frame is a real 390px or 1440px viewport, not a scaled screenshot. On mobile the hero lines flow freely and are balanced, the navigation becomes a menu, and the product frame runs edge to edge.</p>
+        </header>
+
+        <div class="device-pair">
+          <figure class="device device--desktop">
+            <figcaption class="t-label device__cap"><span>Desktop · 1440 × 900 viewport</span><span data-current-label>A</span></figcaption>
+            <div class="device__scaler" data-scaler data-base-width="1440" data-base-height="900">
+              <iframe title="Desktop viewport preview of the selected pairing" data-follow src="specimen.html?p=A&amp;embed=1" width="1440" height="900" loading="lazy" tabindex="-1"></iframe>
+            </div>
+          </figure>
+          <figure class="device device--mobile">
+            <figcaption class="t-label device__cap"><span>Mobile · 390 × 780, scrollable</span><span data-current-label>A</span></figcaption>
+            <div class="device__phone">
+              <iframe title="Mobile viewport of the selected pairing (scrollable)" data-follow src="specimen.html?p=A&amp;embed=1" width="390" height="780" loading="lazy"></iframe>
+            </div>
+          </figure>
+        </div>
+
+        <div class="mobile-row">
+          <div class="mobile-row__head">
+            <p class="t-label">Mobile hero, all six at 390px</p>
+            <p class="t-body mobile-row__note">Same width, same size. The line count shows how much space each face needs.</p>
+          </div>
+          <ol class="mobile-row__list" role="list" data-mobile-row></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Comparison ================================================= -->
+    <section class="compare" id="compare" aria-labelledby="compare-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="t-label">§ 4 — Comparison</p>
+          <h2 class="sec-head__title t-display" id="compare-title">What actually changes.</h2>
+        </header>
+
+        <div class="compare__cross t-body">
+          <div class="compare__cross-item">
+            <p class="t-label">Width</p>
+            <p>Measured at the same size, the widest hero line runs from <strong>7.9em</strong> in Fraunces to <strong>10.4em</strong> in Space Grotesk. That 32% difference decides whether the hero sets in three, four or five lines on a phone, and how much air surrounds it on desktop.</p>
+          </div>
+          <div class="compare__cross-item">
+            <p class="t-label">Number of voices</p>
+            <p>A and B run three distinct voices: serif, sans and mono. C, D and E run two: one sans plus mono. F runs three, but Space Grotesk grew out of Colophon’s Space Mono, and DM Mono is also a Colophon design. The display voice and the annotations share quirks, so they blur together.</p>
+          </div>
+          <div class="compare__cross-item">
+            <p class="t-label">Figures</p>
+            <p>General Sans and Switzer have <strong>no tabular-figures feature</strong>. Instrument Sans, Satoshi and Space Grotesk do. Columns of metrics, prices and dates line up only in the faces that do.</p>
+          </div>
+          <div class="compare__cross-item">
+            <p class="t-label">Brand continuity</p>
+            <p>The current CodeNicely site already uses Fraunces with Inter. Pairings A and B evolve that voice. C to F replace it.</p>
+          </div>
+        </div>
+
+        <ol class="compare__list" role="list" data-compare-list></ol>
+      </div>
+    </section>
+
+    <!-- ===== Evaluation ================================================= -->
+    <section class="evaluation" id="evaluation" aria-labelledby="eval-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="t-label">§ 5 — Evaluation</p>
+          <h2 class="sec-head__title t-display" id="eval-title">Scored against nine criteria.</h2>
+          <p class="sec-head__note t-body">Scores are out of 10. They are a reasoned judgement from the rendered specimens, not a measurement. Totals are shown for convenience; they should not decide the outcome on their own.</p>
+        </header>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Evaluation table, scrolls horizontally on small screens">
+          <table class="eval-table" data-eval-table>
+            <caption class="visually-hidden">Scores out of 10 for each pairing and criterion, with a short reason for each.</caption>
+          </table>
+        </div>
+        <noscript><p class="t-body">The evaluation table needs JavaScript to render.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ===== Sourcing & licensing ======================================= -->
+    <section class="licensing" id="licensing" aria-labelledby="lic-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="t-label">§ 6 — Sourcing &amp; licensing</p>
+          <h2 class="sec-head__title t-display" id="lic-title">Where every file came from.</h2>
+          <p class="sec-head__note t-body">Licence terms are summarised from the licence text included with each download. This is a reading of the licences, not legal advice.</p>
+        </header>
+
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Font sources table, scrolls horizontally on small screens">
+          <table class="lic-table t-body">
+            <thead class="t-label">
+              <tr><th scope="col">Family</th><th scope="col">Source</th><th scope="col">File used</th><th scope="col">Variable</th><th scope="col">Licence</th><th scope="col">Commercial web use</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Fraunces</th><td>Google Fonts (Undercase Type)</td><td class="t-mono">Fraunces-Variable-latin.woff2</td><td>opsz 9–144 · wght 100–900 · SOFT · WONK</td><td>SIL OFL 1.1</td><td>Yes</td></tr>
+              <tr><th scope="row">Instrument Sans</th><td>Google Fonts (Instrument)</td><td class="t-mono">InstrumentSans-Variable-latin.woff2</td><td>wdth 75–100 · wght 400–700</td><td>SIL OFL 1.1</td><td>Yes</td></tr>
+              <tr><th scope="row">Space Grotesk</th><td>Google Fonts (Florian Karsten)</td><td class="t-mono">SpaceGrotesk-Variable-latin.woff2</td><td>wght 300–700</td><td>SIL OFL 1.1</td><td>Yes</td></tr>
+              <tr><th scope="row">DM Mono</th><td>Google Fonts (Colophon)</td><td class="t-mono">DMMono-300/400/500-latin.woff2</td><td>No — three static weights</td><td>SIL OFL 1.1</td><td>Yes</td></tr>
+              <tr><th scope="row">Satoshi</th><td>Fontshare (Indian Type Foundry)</td><td class="t-mono">Satoshi-Variable.woff2</td><td>wght 300–900</td><td>ITF FFL 2.0</td><td>Yes, with restrictions (see below)</td></tr>
+              <tr><th scope="row">General Sans</th><td>Fontshare (Indian Type Foundry)</td><td class="t-mono">GeneralSans-Variable.woff2</td><td>wght 200–700</td><td>ITF FFL 2.0</td><td>Yes, with restrictions (see below)</td></tr>
+              <tr><th scope="row">Switzer</th><td>Fontshare (Indian Type Foundry)</td><td class="t-mono">Switzer-Variable.woff2</td><td>wght 100–900</td><td>ITF FFL 2.0</td><td>Yes, with restrictions (see below)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lic-notes">
+          <div class="lic-note">
+            <p class="t-label">SIL Open Font License 1.1</p>
+            <p class="t-body">Free for commercial use, self-hosting, embedding and bundling. The fonts may not be sold on their own. None of the four families declares a Reserved Font Name. These files are Google’s latin subsets, which is permitted under OFL.</p>
+          </div>
+          <div class="lic-note lic-note--flag">
+            <p class="t-label">ITF Free Font License 2.0 (17 Aug 2026)</p>
+            <ul class="t-body" role="list">
+              <li>Free for personal and commercial use. Self-hosting on <em>your own</em> websites is explicitly allowed (§01).</li>
+              <li><strong>No modification</strong>, including subsetting and format conversion (§02). Only the official files may be used, which is why these are the unmodified WEB files.</li>
+              <li><strong>No redistribution</strong>, and no passing the font files to external designers, agencies or contractors (§02). In practice, <strong>this specimen folder must not be zipped and sent to anyone outside your organisation</strong>, and if CodeNicely adopts one of these faces, CodeNicely should download its own copy from Fontshare.</li>
+              <li>The fonts may not be offered as selectable fonts in a tool used by third parties (§02).</li>
+            </ul>
+          </div>
+          <div class="lic-note">
+            <p class="t-label">Glyph coverage, checked in the files</p>
+            <p class="t-body">Only Satoshi contains the right and up-right arrow glyphs (U+2192, U+2197), so every arrow in this study is drawn as an SVG to keep the comparison fair. None of the families except General Sans includes the Indian rupee sign (U+20B9) in these files. That matters if prices in INR are ever shown.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Conclusion ================================================= -->
+    <section class="conclusion" id="conclusion" aria-labelledby="concl-title">
+      <div class="wrap conclusion__grid">
+        <header class="conclusion__head">
+          <p class="t-label">§ 7 — Assessment</p>
+          <h2 class="conclusion__title t-display" id="concl-title">Two candidates deserve the next round.</h2>
+          <p class="t-body conclusion__note">A recommendation for further exploration, not a final decision.</p>
+        </header>
+
+        <article class="pick">
+          <p class="pick__id t-display" aria-hidden="true">A</p>
+          <div class="pick__body">
+            <h3 class="pick__title t-display">Fraunces + Instrument Sans</h3>
+            <p class="t-label pick__tag">The editorial half of Editorial Engineering</p>
+            <p class="t-body">The strongest hero and the richest editorial hierarchy of the six. At display sizes the optical-size axis produces a crafted, high-contrast headline that none of the sans faces can match. It also continues the Fraunces voice already on CodeNicely’s current site, so the redesign evolves the brand rather than replacing it.</p>
+            <p class="t-body"><strong>Risk:</strong> on its own it can read as literary or lifestyle. It only works as <em>engineering</em> if the mono annotations, grids and architectural 3D stay rigorous around it.</p>
+          </div>
+        </article>
+
+        <article class="pick">
+          <p class="pick__id t-display" aria-hidden="true">C</p>
+          <div class="pick__body">
+            <h3 class="pick__title t-display">Instrument Sans system</h3>
+            <p class="t-label pick__tag">The engineering half of Editorial Engineering</p>
+            <p class="t-body">The most capable system overall. A single family whose width axis gives the display its own voice. It has tabular figures, the best mobile density (the hero sets in three lines at 390px), and it sits most naturally beside diagrams, real interfaces and 3D linework.</p>
+            <p class="t-body"><strong>Risk:</strong> it is quiet. Its distinctiveness would have to come from composition and art direction rather than from the type.</p>
+          </div>
+        </article>
+
+        <div class="conclusion__aside t-body">
+          <p class="t-label">Worth noticing</p>
+          <p>A and C share the same body face. Choosing between them comes down to one question: <strong>should the display voice be a serif?</strong> Everything else in the system can stay the same.</p>
+          <p class="t-label conclusion__sub">Also considered</p>
+          <p><strong>E · Switzer</strong> is the safest choice if CodeNicely’s leadership values conservative credibility over character. <strong>B</strong> has the same hero as A but a trendier body. <strong>D</strong> and <strong>F</strong> are the most tied to current startup and tech-branding fashions.</p>
+          <p class="t-label conclusion__sub">Limits of this study</p>
+          <ul role="list">
+            <li>Rendered and checked in Chromium (Edge) on Windows only. Safari and macOS font smoothing will differ.</li>
+            <li>Each display face is judged at one tuned weight, not across its whole family.</li>
+            <li>No authorised product screenshot was available, so product compatibility is judged against the interface frame, labels and metadata only.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="wrap colophon__inner t-label">
+      <span>Visual research artefact — isolated from the website project</span>
+      <span>Palette is provisional · Wordmark set in each display face, not the official logo</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/study.js"></script>
+</body>
+</html>

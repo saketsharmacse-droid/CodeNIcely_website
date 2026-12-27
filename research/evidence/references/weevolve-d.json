@@ -1,0 +1,130 @@
+{
+ "url": "https://weevolveit.com/",
+ "viewport": "d",
+ "console": [
+  "warning: Error with Permissions-Policy header: Unrecognized feature: 'browsing-topics'.",
+  "error: The Content Security Policy directive 'upgrade-insecure-requests' is ignored when delivered in a report-only policy.",
+  "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+  "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+  "warning: Deprecated API for given entry type."
+ ],
+ "pageerrors": [],
+ "failed": [],
+ "status": 200,
+ "final_url": "https://weevolveit.com/",
+ "load_s": 3.25,
+ "gl": "ANGLE (AMD, AMD Radeon(TM) 840M Graphics (0x00001902) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "fingerprint": {
+  "title": "WeEvolveIT | your tech partner. evolved.",
+  "description": "AI specialists. A five-phase method (Discover, Diagnose, Design, Deliver, Evolve) that transforms how your business runs on technology. HQ Monterrey, presence in Dubai, 17 countries served.",
+  "generator": "Next.js",
+  "libs": {
+   "next": true
+  },
+  "globals": [
+   "lenis"
+  ],
+  "canvases": [
+   {
+    "w": 1440,
+    "h": 900,
+    "ctx": null,
+    "cls": "h-full w-full"
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "ctx": "three.js r184",
+    "cls": "absolute inset-0 h-full w-full"
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "ctx": null,
+    "cls": ""
+   },
+   {
+    "w": 1440,
+    "h": 1515,
+    "ctx": null,
+    "cls": "pointer-events-none absolute inset-0 z-0"
+   }
+  ],
+  "videos": 0,
+  "iframes": [],
+  "fontsLoaded": [
+   "Geist Mono",
+   "JetBrains Mono",
+   "JetBrains Mono Fallback"
+  ],
+  "fontsUsed": {
+   "JetBrains Mono": 247,
+   "Geist Mono": 9
+  },
+  "htmlLang": "en",
+  "bodyBg": "rgb(23, 23, 23)",
+  "bodyColor": "rgb(240, 240, 248)",
+  "scriptHosts": [
+   "weevolveit.com",
+   "www.googletagmanager.com"
+  ],
+  "scriptFiles": [
+   "0ms6ojh.x92gs.js",
+   "0agkg6z.2jb-1.js",
+   "0v_k2lqgkr0a_.js",
+   "turbopack-0n5tkjzgkopib.js",
+   "04ihe-.ouw7x-.js",
+   "00k_p9pdps71v.js",
+   "163ylj9t14851.js",
+   "0sx2c9_7lw-~-.js",
+   "08_jnh.wwpf4_.js",
+   "01tyiq_6dziyl.js",
+   "0n7_6j7_4e8x5.js",
+   "00kwri47spo_1.js",
+   "03l5ncjfn7rm~.js",
+   "0pi~xi3zitnwt.js",
+   "13y4acu3ci-v-.js",
+   "17b79f-qgwfuf.js",
+   "0_~xao1uzum_x.js",
+   "0v4_y.dqbbajg.js",
+   "03~yq9q893hmn.js",
+   "0tv3c5_s70u6u.js",
+   "0w8z8kt2.1._2.js",
+   "0wlno2pmqujb_.js",
+   "0xv5ghm9e7cj6.js",
+   "09q~upl9d6ycf.js",
+   "150jk9z.ygpb1.js",
+   "11d2bg53n6mb7.js",
+   "0nmvb9ka5ro.-.js",
+   "0oce2n39lthd~.js",
+   "js"
+  ]
+ },
+ "frames": 16,
+ "metrics": {
+  "requests": 94,
+  "transferKB": 996,
+  "byTypeKB": {
+   "link": 96,
+   "script": 686,
+   "img": 93,
+   "other": 3,
+   "fetch": 118
+  },
+  "domContentLoaded": 2311,
+  "docHeight": 9617,
+  "videos": [],
+  "imgsNoAlt": 0,
+  "imgsEmptyAlt": 19,
+  "h1": [
+   "Your tech partner. Evolved."
+  ],
+  "landmarks": {
+   "header": true,
+   "nav": true,
+   "main": true,
+   "footer": true
+  },
+  "viewport": "width=device-width, initial-scale=1"
+ }
+}

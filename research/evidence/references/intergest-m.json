@@ -1,0 +1,94 @@
+{
+ "url": "https://www.intergestcanada.com/",
+ "viewport": "m",
+ "console": [
+  "warning: Deprecated API for given entry type."
+ ],
+ "pageerrors": [],
+ "failed": [],
+ "status": 200,
+ "final_url": "https://www.intergestcanada.com/",
+ "load_s": 4.3,
+ "gl": "ANGLE (AMD, AMD Radeon(TM) 840M Graphics (0x00001902) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "fingerprint": {
+  "title": "InterGest Canada | Your local operating backbone in Canada",
+  "description": "InterGest Canada becomes the local operating backbone of your Canadian business, so headquarters keeps strategy, capital and control while the operation on the ground works.",
+  "generator": null,
+  "libs": {},
+  "globals": [],
+  "canvases": [
+   {
+    "w": 780,
+    "h": 1046,
+    "ctx": "three.js r186",
+    "cls": "svelte-10jhtzk"
+   },
+   {
+    "w": 716,
+    "h": 878,
+    "ctx": "three.js r186",
+    "cls": "svelte-136qqji"
+   },
+   {
+    "w": 300,
+    "h": 150,
+    "ctx": null,
+    "cls": "svelte-1gy0bis"
+   },
+   {
+    "w": 585,
+    "h": 1266,
+    "ctx": "three.js r186",
+    "cls": "svelte-eu9cb0"
+   }
+  ],
+  "videos": 0,
+  "iframes": [],
+  "fontsLoaded": [
+   "Inter Variable"
+  ],
+  "fontsUsed": {
+   "Inter Variable": 189,
+   "-apple-system": 7
+  },
+  "htmlLang": "en",
+  "bodyBg": "rgb(255, 255, 255)",
+  "bodyColor": "oklch(0.145 0 none)",
+  "scriptHosts": [
+   "www.intergestcanada.com",
+   "api.exeeyes.com"
+  ],
+  "scriptFiles": [
+   "runtime.js",
+   "g.js",
+   "site.js"
+  ]
+ },
+ "frames": 18,
+ "metrics": {
+  "requests": 115,
+  "transferKB": 12282,
+  "byTypeKB": {
+   "link": 28,
+   "script": 500,
+   "img": 11375,
+   "css": 357,
+   "other": 22
+  },
+  "domContentLoaded": 4231,
+  "docHeight": 26878,
+  "videos": [],
+  "imgsNoAlt": 0,
+  "imgsEmptyAlt": 48,
+  "h1": [
+   "The art of beinglocal in Canada."
+  ],
+  "landmarks": {
+   "header": true,
+   "nav": true,
+   "main": true,
+   "footer": true
+  },
+  "viewport": "width=device-width, initial-scale=1"
+ }
+}

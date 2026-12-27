@@ -1,0 +1,147 @@
+.form {
+  display: block;
+}
+.grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem 1.25rem;
+}
+@media (min-width: 40rem) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.full {
+  grid-column: 1 / -1;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--on-surface);
+}
+.input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-control);
+  /* Component boundary at >= 3:1 (stone on paper 6.0:1); decorative rules stay lighter. */
+  border: 1px solid var(--on-surface-2);
+  background: color-mix(in srgb, var(--surface) 70%, white);
+  color: var(--on-surface);
+  font: inherit;
+  font-size: 1rem;
+  transition:
+    border-color var(--dur-fast) linear,
+    box-shadow var(--dur-fast) linear;
+}
+textarea.input {
+  resize: vertical;
+  min-height: 9rem;
+}
+select.input {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 1.15rem) 52%,
+    calc(100% - 0.8rem) 52%;
+  background-size: 0.35rem 0.35rem;
+  background-repeat: no-repeat;
+  padding-right: 2.5rem;
+}
+.input:hover {
+  border-color: var(--on-surface);
+}
+.input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+  border-color: var(--on-surface);
+}
+.input[aria-invalid="true"] {
+  border-color: var(--color-error);
+  box-shadow: inset 3px 0 0 var(--color-error);
+}
+.input::placeholder {
+  color: var(--on-surface-2);
+  opacity: 1;
+}
+.error {
+  font-size: var(--text-small);
+  color: var(--color-error);
+}
+.error::before {
+  content: "— ";
+}
+.summary {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--color-error);
+  background: color-mix(in srgb, var(--color-error) 6%, var(--surface));
+  outline: none;
+}
+.summary:focus-visible {
+  outline: 2px solid var(--focus);
+}
+.actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+.actions button[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}
+.notice {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--color-bone-2);
+}
+.result {
+  padding-block: 1rem;
+  outline: none;
+}
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* D6 (MOTION_PLAN.md): the focused field's lower edge draws in ember from
+   the left and its label takes the accent, so focus reads at a glance on
+   top of the outline. Text inputs and the message only; the select keeps
+   its arrow layers. */
+@media (prefers-reduced-motion: no-preference) {
+  .input:not(select) {
+    background-image: linear-gradient(var(--color-ember), var(--color-ember));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 2px;
+    transition:
+      background-size 520ms var(--ease-out),
+      border-color var(--dur-fast) linear,
+      box-shadow var(--dur-fast) linear;
+  }
+  .input:not(select):focus {
+    background-size: 100% 2px;
+  }
+  .label {
+    transition: color 200ms ease;
+  }
+}
+.field:focus-within .label {
+  color: var(--accent-text);
+}

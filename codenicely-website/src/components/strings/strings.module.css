@@ -1,0 +1,152 @@
+/* ---------- Tension rule ---------- */
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.5rem;
+  touch-action: pan-y;
+}
+.ruleLabel {
+  flex: none;
+  color: var(--on-surface-2);
+}
+.ruleTrack {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 64px;
+}
+.ruleCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.rule {
+  cursor: pointer;
+}
+
+/* ---------- String map ---------- */
+.map {
+  display: grid;
+  gap: 2.5rem;
+}
+.mapGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  column-gap: clamp(3rem, 14vw, 18rem);
+}
+@media (min-width: 64rem) {
+  .mapGrid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+  }
+}
+.mapSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.mapPath {
+  fill: none;
+  stroke: var(--on-surface);
+  stroke-opacity: 0.18;
+  stroke-width: 1;
+  transition:
+    stroke var(--dur-base) linear,
+    stroke-opacity var(--dur-base) linear;
+}
+.mapPath[data-on="1"] {
+  stroke: var(--mark);
+  stroke-opacity: 1;
+  stroke-width: 1.5;
+}
+.mapCol {
+  position: relative;
+  min-width: 0;
+}
+.mapRightCol {
+  justify-self: end;
+  width: 100%;
+  max-width: 16rem;
+}
+.mapCaption {
+  color: var(--on-surface-2);
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 0.5rem;
+}
+.mapLeft {
+  display: flex;
+  flex-direction: column;
+}
+.mapLeftItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.85rem 0;
+  text-align: left;
+  color: var(--on-surface-2);
+  transition: color var(--dur-base) linear;
+}
+.mapLeftItem[aria-pressed="true"],
+.mapLeftItem:hover {
+  color: var(--on-surface);
+}
+.mapLeftLabel {
+  font-size: var(--text-display-m);
+  line-height: 1.05;
+}
+/* Active state: upright only. The selected name sets a little heavier and
+   takes the ember mark; no italic anywhere on the site. */
+.mapLeftItem[aria-pressed="true"] .mapLeftLabel {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+.mapMeta {
+  color: var(--on-surface-2);
+}
+.mapRight {
+  display: flex;
+  flex-direction: column;
+}
+.mapRightItem {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--on-surface-2);
+  transition: color var(--dur-base) linear;
+}
+.mapRightItem[data-on="1"] {
+  color: var(--on-surface);
+}
+.mapRightItem[data-on="1"]::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.6rem;
+  vertical-align: 0.1em;
+  background: var(--mark);
+}
+.mapDetail {
+  border-top: 1px solid var(--rule-strong);
+  padding-top: 1.5rem;
+}
+@media (max-width: 47.99rem) {
+  .mapGrid {
+    column-gap: 2.75rem;
+  }
+  .mapLeftLabel {
+    font-size: 1.35rem;
+  }
+}

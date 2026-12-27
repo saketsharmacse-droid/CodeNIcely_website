@@ -1,0 +1,66 @@
+/* Strung type: letters that ride a wire (lib/wire/strung.ts). */
+.line {
+  display: block;
+  white-space: nowrap;
+  width: max-content;
+  max-width: none;
+}
+.ch,
+.sp {
+  display: inline-block;
+  transform-origin: 50% 90%;
+  backface-visibility: hidden;
+}
+.sp {
+  width: 0.218em;
+}
+.ch[data-hot] {
+  color: var(--accent-text);
+}
+.baseline {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
+}
+
+/* A wire canvas laid over its stage. */
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- Strung headings (StrungHeading) ---------- */
+.fit {
+  container-type: inline-size;
+}
+.strung {
+  /* Every line shares the size that fits the longest one. */
+  font-size: min(calc(100cqi / var(--em-max) * 0.97 * var(--fit, 1)), var(--cap, 11rem));
+  user-select: none;
+  -webkit-user-select: none;
+}
+.strung [data-line] + [data-line] {
+  margin-top: 0.16em;
+}
+.indent {
+  padding-left: 0.6em;
+}
+@media (max-width: 47.99rem) {
+  /* Narrow screens: each line fills the measure, a justified block. */
+  .strung {
+    font-size: 1rem;
+  }
+  .strung [data-line] {
+    font-size: min(calc(100cqi / var(--em) * 0.97 * var(--fit, 1)), 26vw);
+  }
+  .strung [data-line] + [data-line] {
+    margin-top: 0.14em;
+  }
+  .indent {
+    padding-left: 0;
+  }
+}

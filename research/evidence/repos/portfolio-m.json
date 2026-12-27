@@ -1,0 +1,40 @@
+{
+ "url": "http://localhost:4331/",
+ "viewport": "m",
+ "console": [
+  "warning: THREE.WebGLProgram: Program Info Log: (107,1): warning X4000: use of potentially uninitialized variable (f_motif)",
+  "warning: Deprecated API for given entry type."
+ ],
+ "pageerrors": [],
+ "failed": [],
+ "load_s": 0.83,
+ "gl": "ANGLE (AMD, AMD Radeon(TM) 840M Graphics (0x00001902) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "frames": 34,
+ "metrics": {
+  "requests": 89,
+  "transferKB": 21130,
+  "byTypeKB": {
+   "link": 3544,
+   "script": 10689,
+   "css": 171,
+   "other": 5,
+   "fetch": 5016,
+   "img": 1705
+  },
+  "domContentLoaded": 795,
+  "docHeight": 12421,
+  "videos": [],
+  "imgsNoAlt": 0,
+  "imgsEmptyAlt": 0,
+  "h1": [
+   "Full Stack Developer"
+  ],
+  "landmarks": {
+   "header": true,
+   "nav": true,
+   "main": true,
+   "footer": false
+  },
+  "viewport": "width=device-width, initial-scale=1, viewport-fit=cover"
+ }
+}

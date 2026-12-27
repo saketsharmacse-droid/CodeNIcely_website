@@ -1,0 +1,102 @@
+{
+ "url": "https://axiom-power-template.webflow.io/",
+ "viewport": "m",
+ "console": [
+  "warning: Deprecated API for given entry type."
+ ],
+ "pageerrors": [],
+ "failed": [],
+ "status": 200,
+ "final_url": "https://axiom-power-template.webflow.io/",
+ "load_s": 2.63,
+ "gl": "ANGLE (AMD, AMD Radeon(TM) 840M Graphics (0x00001902) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "fingerprint": {
+  "title": "Axiom Power - Webflow HTML website template",
+  "description": "Axiom Power designs, builds, and operates hyperscale power systems for AI data centers and mission-critical facilities. 99.982% fleet uptime, 3 GW in build.",
+  "generator": "Webflow",
+  "libs": {
+   "gsap": true,
+   "ScrollTrigger": true,
+   "lenis": true,
+   "webflow": true,
+   "jquery": true
+  },
+  "globals": [
+   "gsap",
+   "ScrollTrigger",
+   "Lenis",
+   "Webflow",
+   "jQuery"
+  ],
+  "canvases": [],
+  "videos": 2,
+  "iframes": [],
+  "fontsLoaded": [
+   "Archivo Variablefont Wdth Wght",
+   "Ibmplexmono"
+  ],
+  "fontsUsed": {
+   "Archivo Variablefont Wdth Wght": 109,
+   "Ibmplexmono": 2
+  },
+  "htmlLang": "en",
+  "bodyBg": "rgb(11, 12, 13)",
+  "bodyColor": "rgb(243, 241, 236)",
+  "scriptHosts": [
+   "validation-worker.createsomething.workers.dev",
+   "d3e54v103j8qbb.cloudfront.net",
+   "cdn.prod.website-files.com",
+   "unpkg.com"
+  ],
+  "scriptFiles": [
+   "review.js",
+   "jquery-3.5.1.min.dc5e7f18c8.js",
+   "webflow.schunk.53573634af1db27f.js",
+   "webflow.schunk.9dfb96661114d3db.js",
+   "webflow.c77b9ed1.2343b466b140c1fc.js",
+   "gsap.min.js",
+   "ScrollTrigger.min.js",
+   "SplitText.min.js",
+   "lenis.min.js"
+  ]
+ },
+ "frames": 18,
+ "metrics": {
+  "requests": 35,
+  "transferKB": 0,
+  "byTypeKB": {
+   "link": 0,
+   "script": 0,
+   "css": 0,
+   "img": 0,
+   "video": 0,
+   "other": 0
+  },
+  "domContentLoaded": 2020,
+  "docHeight": 8963,
+  "videos": [
+   {
+    "src": "6a6f262be15ed44701a53fe8%2F6a71e76881c6f6c3ef0c9987_hero-bg_mp4.mp4",
+    "poster": false,
+    "preload": "metadata"
+   },
+   {
+    "src": "6a6f262be15ed44701a53fe8%2F6a74aedd98fb44982f3c1259_magnific_video-upscale_4Rip5dG9Aa_mp4.mp4",
+    "poster": false,
+    "preload": "metadata"
+   }
+  ],
+  "imgsNoAlt": 0,
+  "imgsEmptyAlt": 7,
+  "h1": [
+   "Power that holds under load."
+  ],
+  "landmarks": {
+   "header": true,
+   "nav": true,
+   "main": true,
+   "footer": true
+  },
+  "viewport": "width=device-width, initial-scale=1"
+ }
+}

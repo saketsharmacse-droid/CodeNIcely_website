@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeNicely · Cursor study, two directions</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url(fonts/Fraunces-Variable-latin.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Switzer"; src: url(fonts/Switzer-Variable.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url(fonts/DMMono-400-latin.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+:root {
+  --ink: #17130f; --bone: #eee8dd; --bone-2: #e3dacb; --bone-3: #d6cbb8;
+  --carbon: #14110e; --carbon-2: #1f1a15; --forge: #1c1713;
+  --ember: #d2552b; --ember-text: #a23b17; --ember-light: #e46a3f;
+  --brass: #b4925a; --graphite: #5b5248; --ash: #a99e8f;
+  --display: "Fraunces", Georgia, serif; --sans: "Switzer", system-ui, sans-serif; --mono: "DM Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+em, i { font-style: normal; }
+html { background: var(--carbon); }
+body { margin: 0; background: var(--bone); color: var(--ink); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+.display { font-family: var(--display); font-weight: 400; font-variation-settings: "SOFT" 30, "WONK" 0; letter-spacing: -0.02em; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 60px); }
+.kicker { font: 400 11px/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--graphite); display: flex; gap: 10px; align-items: center; }
+.kicker::before { content: ""; width: 6px; height: 6px; background: var(--ember); }
+[data-surface="carbon"] .kicker { color: var(--ash); }
+
+header.intro { padding-top: 72px; padding-bottom: 40px; display: grid; grid-template-columns: 1fr; gap: 24px; }
+header.intro h1 { font-size: clamp(40px, 5.4vw, 84px); line-height: 0.98; margin: 0; max-width: 14ch; }
+header.intro p { max-width: 62ch; margin: 0; color: var(--graphite); font-size: 18px; }
+.note { font-size: 14px; color: var(--graphite); }
+.touch-note { display: none; margin-top: 8px; padding: 14px 16px; border-left: 2px solid var(--ember); background: var(--bone-2); font-size: 15px; }
+@media (hover: none), (pointer: coarse) { .touch-note { display: block; } }
+
+/* ---------- The two columns ---------- */
+.versus { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding-bottom: 72px; }
+@media (max-width: 1100px) { .versus { grid-template-columns: 1fr; } }
+.col h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1.02; margin: 10px 0 8px; }
+.col .lede { margin: 0 0 18px; color: var(--graphite); max-width: 58ch; }
+.col dl { display: grid; grid-template-columns: 9.5rem 1fr; margin: 0 0 22px; border-top: 1px solid rgba(23,19,15,.22); font-size: 14px; }
+.col dt, .col dd { margin: 0; padding: 8px 0; border-bottom: 1px solid rgba(23,19,15,.12); }
+.col dt { color: var(--graphite); }
+
+/* The stage: a slice of the site, light and dark, with every kind of target. */
+.stage { border: 1px solid rgba(23,19,15,.22); cursor: auto; }
+.stage .light { background: var(--bone); padding: 22px 24px 26px; }
+.stage .dark { background: var(--carbon); color: var(--bone); padding: 22px 24px 26px; }
+.mini-nav { display: flex; gap: 22px; font-size: 14px; font-weight: 500; margin-bottom: 26px; align-items: center; }
+.mini-nav .logo { font: 600 15px var(--display); margin-right: auto; letter-spacing: -0.01em; }
+.mini-nav a { color: inherit; text-decoration: none; }
+.stage h3 { font-size: 34px; line-height: 1.02; margin: 0 0 12px; max-width: 16ch; }
+.stage p { margin: 0 0 18px; color: var(--graphite); font-size: 15px; max-width: 46ch; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 20px; background: var(--ink); color: var(--bone); border: 0; font: 500 14px var(--sans); cursor: pointer; }
+.btn.ember { background: var(--ember); color: var(--carbon); }
+.textlink { color: var(--ink); font-weight: 500; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.field { display: grid; gap: 6px; margin-top: 18px; max-width: 320px; font-size: 13px; font-weight: 500; }
+.field input { height: 42px; border: 1px solid rgba(23,19,15,.35); background: #f2ede4; padding: 0 12px; font: 15px var(--sans); color: var(--ink); }
+.tiles { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 12px; margin-top: 14px; }
+.tile { position: relative; aspect-ratio: 4 / 3.2; overflow: hidden; background: var(--carbon-2); }
+.tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile .cap { position: absolute; left: 10px; bottom: 8px; font-size: 12px; color: var(--bone); text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.tile canvas { width: 100%; height: 100%; display: block; }
+.dark .row { margin-top: 2px; }
+.dark .textlink { color: var(--bone); }
+
+/* ---------- Specimens: every state, frozen, at actual size ---------- */
+.specimens { background: var(--carbon); color: var(--bone); padding: 64px 0 80px; }
+.specimens h2 { font-size: clamp(30px, 3.4vw, 50px); line-height: 1; margin: 12px 0 10px; }
+.specimens > .wrap > p { color: var(--ash); max-width: 64ch; margin: 0 0 32px; }
+.spec-table { display: grid; grid-template-columns: 9rem repeat(6, 1fr); border-top: 1px solid rgba(238,232,221,.22); }
+.spec-table > div { border-bottom: 1px solid rgba(238,232,221,.12); min-height: 132px; position: relative; }
+.spec-table .hd { min-height: auto; padding: 10px 0; font-size: 13px; color: var(--ash); }
+.spec-table .rowname { display: flex; align-items: center; font: 400 26px/1 var(--display); }
+.cell { overflow: hidden; }
+.cell.light { background: var(--bone); }
+.cell.dark { background: var(--forge); }
+.cell .t-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; }
+.cell .t-img { position: absolute; inset: 14px; overflow: hidden; }
+.cell .t-img img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1100px) {
+  .spec-table { grid-template-columns: 6.5rem repeat(3, 1fr); }
+  .spec-table .hd.wide-only, .spec-table .wide-only { display: none; }
+}
+
+footer.foot { padding-top: 40px; padding-bottom: 60px; color: var(--graphite); font-size: 14px; }
+
+/* =========================================================
+   A · CALIPER. Four corner marks that measure what you point at.
+   ========================================================= */
+.cal { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 60; opacity: 0; transition: opacity .18s linear; --c: var(--ink); --hot: var(--ember-text); }
+.cal.on { opacity: 1; }
+.cal.dk { --c: var(--bone); --hot: var(--ember-light); }
+.cal .grp { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.cal .k { position: absolute; left: 0; top: 0; width: 7px; height: 7px; border: 0 solid var(--c); transition: border-color .2s linear; }
+.cal { --sw: 1.5px; }
+.cal.view, .cal.play, .cal.drag { --sw: 2px; }
+.cal .k.tl { border-width: var(--sw) 0 0 var(--sw); }
+.cal .k.tr { border-width: var(--sw) var(--sw) 0 0; margin-left: -7px; }
+.cal .k.bl { border-width: 0 0 var(--sw) var(--sw); margin-top: -7px; }
+.cal .k.br { border-width: 0 var(--sw) var(--sw) 0; margin-left: -7px; margin-top: -7px; }
+/* Over photographs and film the marks carry a hairline shadow so they hold on any image. */
+.cal.view .grp, .cal.play .grp, .cal.drag .grp, .cal.view .lb, .cal.play .lb, .cal.drag .lb { filter: drop-shadow(0 0 1px rgba(0,0,0,.75)) drop-shadow(0 1px 3px rgba(0,0,0,.35)); }
+.cal.view .k, .cal.play .k { width: 10px; height: 10px; }
+.cal.view .k.tr, .cal.play .k.tr, .cal.view .k.br, .cal.play .k.br { margin-left: -10px; }
+.cal.view .k.bl, .cal.play .k.bl, .cal.view .k.br, .cal.play .k.br { margin-top: -10px; }
+.cal.hot .k { border-color: var(--hot); }
+.cal .pt { position: absolute; left: -2px; top: -2px; width: 4px; height: 4px; background: var(--ember); transition: opacity .15s linear, transform .15s; }
+.cal.link .pt, .cal.text .pt { opacity: 0; }
+.cal .tri { position: absolute; left: -6px; top: -8px; width: 0; height: 0; border-style: solid; border-width: 8px 0 8px 14px; border-color: transparent transparent transparent var(--c); opacity: 0; transition: opacity .2s linear; }
+.cal.play .tri { opacity: 1; }
+.cal .lb { position: absolute; left: 0; top: 0; font: 600 12px/1 var(--sans); letter-spacing: 0.01em; color: var(--c); white-space: nowrap; transform: translateX(-50%); opacity: 0; transition: opacity .2s linear; }
+.cal.view .lb, .cal.play .lb, .cal.drag .lb { opacity: 1; }
+.cal.text { opacity: 0; }
+.cal.static { position: absolute; opacity: 1; z-index: 2; }
+
+/* =========================================================
+   B · GIMBAL. A small machined ring set in a second ring; it tilts
+   with your movement, and locks flat over something you can press.
+   ========================================================= */
+.gim { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 60; opacity: 0; transition: opacity .18s linear; }
+.gim.on { opacity: 1; }
+.gim .pos { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.gim .sc { position: absolute; left: 0; top: 0; perspective: 140px; filter: drop-shadow(0 1px 1.2px rgba(20,17,14,.35)); }
+.gim.dk .sc { filter: drop-shadow(0 0 1px rgba(0,0,0,.6)); }
+.gim .tilt { position: absolute; inset: 0; transform-style: preserve-3d; }
+.gim .ring { position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from var(--sheen, 200deg), #7d6a4e, #efe3cc 14%, #8f7b5b 30%, #574a3a 46%, #cdb58a 62%, #f4ead8 70%, #7d6a4e 86%, #5a4c3b);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--t, 2.2px)), #000 calc(100% - var(--t, 2.2px) + 0.6px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - var(--t, 2.2px)), #000 calc(100% - var(--t, 2.2px) + 0.6px)); }
+.gim.view .ring, .gim.play .ring, .gim.drag .ring { --t: 3px; }
+.gim.view .sc, .gim.play .sc, .gim.drag .sc { filter: drop-shadow(0 0 1px rgba(0,0,0,.7)) drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
+.gim .ring.in { inset: 22%; background: conic-gradient(from calc(var(--sheen, 200deg) + 120deg), #6c5a43, #e9dcc3 18%, #8a7656 36%, #4c4033 54%, #d7c29a 72%, #6c5a43); }
+.gim.hot .ring.out { background: conic-gradient(from var(--sheen, 200deg), #a23b17, #f08b62 16%, #d2552b 34%, #7d2a10 52%, #e46a3f 70%, #a23b17); }
+.gim .bead { position: absolute; left: -2px; top: -2px; width: 4px; height: 4px; border-radius: 50%; background: var(--ember); transition: opacity .15s linear; }
+.gim.link .bead, .gim.text .bead { opacity: 0; }
+.gim .lb { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); font: 600 12px/1 var(--sans); color: var(--bone); white-space: nowrap; opacity: 0; transition: opacity .2s linear; text-shadow: 0 1px 2px rgba(0,0,0,.55); }
+.gim.view .lb, .gim.play .lb, .gim.drag .lb { opacity: 1; }
+.gim.view .bead, .gim.play .bead, .gim.drag .bead { opacity: 0; }
+.gim.text { opacity: 0; }
+.gim.static { position: absolute; opacity: 1; z-index: 2; }
+</style>
+</head>
+<body>
+
+<header class="intro wrap">
+  <div class="kicker">Revision 3 · Phase 3 · cursor study</div>
+  <h1 class="display">Two directions for the pointer.</h1>
+  <p>Both designs are live below. Move your mouse into the left panel for A and into the right panel for B. Both panels hold the same targets: navigation, buttons, a text link, a text field, a photograph, a video and a 3D scene.</p>
+  <p class="note">Rules shared by both: the system pointer always stays, so click precision is untouched. The follower never takes clicks (pointer-events off). It disappears over text fields, and it is switched off entirely on touch screens and under reduced motion. Each one is a few DOM nodes moved with transforms; there is no extra WebGL context.</p>
+  <div class="touch-note">This study needs a mouse or trackpad. On touch screens the follower is off by design, so open it on a desktop browser. The frozen specimens further down still show every state.</div>
+</header>
+
+<main class="wrap versus">
+  <section class="col">
+    <div class="kicker">Direction A</div>
+    <h2 class="display">Caliper</h2>
+    <p class="lede">A precision instrument in two dimensions. Four corner marks surround the pointer, then slide out to measure whatever you are about to press. The idea is engineering exactness: quiet at rest, and specific about every target.</p>
+    <dl>
+      <dt>At rest</dt><dd>18 px corners around a 4 px ember point</dd>
+      <dt>Link, button</dt><dd>Corners snap to the element's own edges and turn ember</dd>
+      <dt>Press</dt><dd>The frame closes in by 12%</dd>
+      <dt>Photograph</dt><dd>A 64 px viewfinder, labelled View</dd>
+      <dt>Video</dt><dd>Viewfinder with a play glyph, labelled Play</dd>
+      <dt>3D scene</dt><dd>Turns 45° into a diamond, labelled Drag</dd>
+      <dt>Text field</dt><dd>Hidden; the text caret is enough</dd>
+    </dl>
+    <div class="stage" data-cursor-stage="caliper"></div>
+  </section>
+
+  <section class="col">
+    <div class="kicker">Direction B</div>
+    <h2 class="display">Gimbal</h2>
+    <p class="lede">A small machined object with real depth: a brass ring set inside a second ring. It tilts with the direction and speed of your hand, and its sheen moves as it turns. Over anything you can press, the inner ring locks flat and the outer ring heats to ember.</p>
+    <dl>
+      <dt>At rest</dt><dd>24 px; the inner ring precesses slowly, the whole object tilts as you move</dd>
+      <dt>Link, button</dt><dd>32 px; the inner ring locks flat and the outer ring turns ember</dd>
+      <dt>Press</dt><dd>Squeezes to 82%, like a pressed key</dd>
+      <dt>Photograph</dt><dd>Opens to 64 px, labelled View inside</dd>
+      <dt>Video</dt><dd>Opens to 64 px, labelled Play inside</dd>
+      <dt>3D scene</dt><dd>The inner ring spins on its axis, labelled Drag</dd>
+      <dt>Text field</dt><dd>Hidden; the text caret is enough</dd>
+    </dl>
+    <div class="stage" data-cursor-stage="gimbal"></div>
+  </section>
+</main>
+
+<section class="specimens" data-surface="carbon">
+  <div class="wrap">
+    <div class="kicker">Every state, frozen</div>
+    <h2 class="display">Side by side, at actual size.</h2>
+    <p>These are rendered by the same code as the live versions, with the state fixed, so the two can be compared without a mouse. The system pointer is not drawn here, but it is always present on the site.</p>
+    <div class="spec-table" id="spec"></div>
+  </div>
+</section>
+
+<footer class="foot wrap">
+  Isolated study: it changes nothing in the project. Photographs are CodeNicely's own (team, workshop). Fonts are Fraunces (OFL) and Switzer (Fontshare FFL).
+</footer>
+
+<template id="stage-tpl">
+  <div class="light" data-surface="bone">
+    <nav class="mini-nav"><span class="logo">CodeNicely</span><a href="#">Services</a><a href="#">Products</a><a href="#">Work</a></nav>
+    <h3 class="display">Work that runs real businesses.</h3>
+    <p>From legacy systems to modern platforms. Point at each target to see how the follower answers it.</p>
+    <div class="row">
+      <button class="btn" type="button">Talk to us</button>
+      <a class="textlink" href="#">Read the case study</a>
+    </div>
+    <label class="field">Your email<input type="text" placeholder="name@company.com"></label>
+  </div>
+  <div class="dark" data-surface="carbon">
+    <div class="row"><button class="btn ember" type="button">Book a free consultation</button><a class="textlink" href="#">All products</a></div>
+    <div class="tiles">
+      <div class="tile" data-c="view"><img src="assets/team.jpg" alt="The CodeNicely team"><span class="cap">Photograph</span></div>
+      <div class="tile" data-c="play"><img src="assets/workshop.jpg" alt="A CodeNicely workshop"><span class="cap">Video</span></div>
+      <div class="tile" data-c="drag"><canvas data-cube></canvas><span class="cap">3D scene</span></div>
+    </div>
+  </div>
+</template>
+
+<script>
+(() => {
+  const LABEL = { view: "View", play: "Play", drag: "Drag" };
+  const lerpK = (k, dt) => 1 - Math.pow(1 - k, dt * 60);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  /** What is under the pointer: a target kind, its rect, and the surface. */
+  function read(el) {
+    const surface = el.closest("[data-surface]")?.dataset.surface;
+    const dark = surface === "carbon" || surface === "forge";
+    if (el.closest("input, textarea, select")) return { kind: "text", dark };
+    const link = el.closest("a, button");
+    if (link) return { kind: "link", dark, target: link };
+    const zone = el.closest("[data-c]");
+    if (zone) return { kind: zone.dataset.c, dark, target: zone };
+    return { kind: "rest", dark };
+  }
+
+  // ---------------- A · Caliper ----------------
+  function Caliper(host, opts = {}) {
+    const el = document.createElement("div");
+    el.className = "cal" + (opts.static ? " static" : "");
+    el.innerHTML = '<div class="grp"><span class="k tl"></span><span class="k tr"></span><span class="k bl"></span><span class="k br"></span><span class="tri"></span></div><span class="pt"></span><span class="lb"></span>';
+    host.appendChild(el);
+    const grp = el.querySelector(".grp"), ks = el.querySelectorAll(".k"), pt = el.querySelector(".pt"), lb = el.querySelector(".lb");
+    const s = { x: 0, y: 0, w: 18, h: 18, r: 0, cx: 0, cy: 0 };
+    let st = { kind: "rest", dark: false }, press = 0, pressV = 0;
+    function goal(px, py) {
+      const k = st.kind;
+      if (k === "link" && st.target) {
+        const r = st.target.getBoundingClientRect(), o = opts.origin ? opts.origin() : { x: 0, y: 0 };
+        return { x: r.left - o.x + r.width / 2, y: r.top - o.y + r.height / 2, w: r.width + 12, h: r.height + 12, r: 0 };
+      }
+      if (k === "view" || k === "play") return { x: px, y: py, w: 64, h: 64, r: 0 };
+      if (k === "drag") return { x: px, y: py, w: 40, h: 40, r: 45 };
+      return { x: px, y: py, w: 18, h: 18, r: 0 };
+    }
+    function paint() {
+      const m = 1 - 0.12 * pressV;
+      const w = s.w * m, h = s.h * m;
+      grp.style.transform = `translate(${s.x}px, ${s.y}px) rotate(${s.r}deg)`;
+      ks[0].style.transform = `translate(${-w / 2}px, ${-h / 2}px)`;
+      ks[1].style.transform = `translate(${w / 2}px, ${-h / 2}px)`;
+      ks[2].style.transform = `translate(${-w / 2}px, ${h / 2}px)`;
+      ks[3].style.transform = `translate(${w / 2}px, ${h / 2}px)`;
+      pt.style.transform = `translate(${s.cx}px, ${s.cy}px)`;
+      lb.style.transform = `translate(calc(${s.x}px - 50%), ${s.y + s.h / 2 + 9}px)`;
+    }
+    function setState(n) {
+      st = n;
+      el.className = "cal" + (opts.static ? " static" : "") + (n.dark ? " dk" : "") + " " + n.kind + (n.kind === "link" ? " hot" : "") + (el.classList.contains("on") ? " on" : "");
+      if (LABEL[n.kind]) lb.textContent = LABEL[n.kind];
+    }
+    return {
+      el, setState,
+      show(v) { el.classList.toggle("on", v); },
+      press(v) { press = v ? 1 : 0; },
+      frame(px, py, dt, snap) {
+        const g = goal(px, py);
+        const a = snap ? 1 : lerpK(st.kind === "link" ? 0.26 : 0.22, dt);
+        s.x += (g.x - s.x) * a; s.y += (g.y - s.y) * a; s.w += (g.w - s.w) * a; s.h += (g.h - s.h) * a; s.r += (g.r - s.r) * a;
+        const b = snap ? 1 : lerpK(0.6, dt);
+        s.cx += (px - s.cx) * b; s.cy += (py - s.cy) * b;
+        pressV += (press - pressV) * (snap ? 1 : lerpK(0.35, dt));
+        paint();
+      },
+      forcePress(v) { pressV = v; press = v; },
+    };
+  }
+
+  // ---------------- B · Gimbal ----------------
+  function Gimbal(host, opts = {}) {
+    const el = document.createElement("div");
+    el.className = "gim" + (opts.static ? " static" : "");
+    el.innerHTML = '<div class="pos"><div class="sc"><div class="tilt"><div class="ring out"></div><div class="ring in"></div></div></div><span class="lb"></span></div><span class="bead"></span>';
+    host.appendChild(el);
+    const pos = el.querySelector(".pos"), sc = el.querySelector(".sc"), tilt = el.querySelector(".tilt"), inner = el.querySelector(".ring.in"), bead = el.querySelector(".bead"), lb = el.querySelector(".lb");
+    const s = { x: 0, y: 0, size: 24, tx: 0, ty: 0, ix: 68, spin: 0, vx: 0, vy: 0, lx: null, ly: null, bx: 0, by: 0 };
+    let st = { kind: "rest", dark: false }, press = 0, pressV = 0;
+    function paint() {
+      const size = s.size * (1 - 0.18 * pressV);
+      pos.style.transform = `translate(${s.x}px, ${s.y}px)`;
+      sc.style.cssText = `left:${-size / 2}px; top:${-size / 2}px; width:${size}px; height:${size}px;`;
+      tilt.style.transform = `rotateX(${s.tx}deg) rotateY(${s.ty}deg)`;
+      tilt.style.setProperty("--sheen", `${200 + s.ty * 2.2 - s.tx * 1.4}deg`);
+      inner.style.transform = `rotateZ(${s.spin}deg) rotateX(${s.ix}deg)`;
+      bead.style.transform = `translate(${s.bx}px, ${s.by}px)`;
+    }
+    function setState(n) {
+      st = n;
+      el.className = "gim" + (opts.static ? " static" : "") + (n.dark ? " dk" : "") + " " + n.kind + (n.kind === "link" ? " hot" : "") + (el.classList.contains("on") ? " on" : "");
+      if (LABEL[n.kind]) lb.textContent = LABEL[n.kind];
+    }
+    return {
+      el, setState,
+      show(v) { el.classList.toggle("on", v); },
+      press(v) { press = v ? 1 : 0; },
+      frame(px, py, dt, snap, preset) {
+        const k = st.kind;
+        const size = k === "link" ? 32 : (k === "view" || k === "play") ? 64 : k === "drag" ? 50 : 24;
+        const a = snap ? 1 : lerpK(0.24, dt);
+        // Velocity, smoothed, drives the tilt.
+        if (s.lx !== null && dt > 0) {
+          const vx = (px - s.lx) / dt, vy = (py - s.ly) / dt;
+          s.vx += (vx - s.vx) * lerpK(0.2, dt); s.vy += (vy - s.vy) * lerpK(0.2, dt);
+        }
+        s.lx = px; s.ly = py;
+        const flat = k !== "rest";
+        const tTy = preset ? preset.ty : flat ? 0 : clamp(s.vx * 0.045, -52, 52);
+        const tTx = preset ? preset.tx : flat ? 0 : clamp(-s.vy * 0.045, -52, 52);
+        s.x += (px - s.x) * a; s.y += (py - s.y) * a; s.size += (size - s.size) * a;
+        s.tx += (tTx - s.tx) * (snap ? 1 : lerpK(0.14, dt)); s.ty += (tTy - s.ty) * (snap ? 1 : lerpK(0.14, dt));
+        const ixGoal = k === "link" ? 0 : k === "drag" ? 0 : 68;
+        s.ix += (ixGoal - s.ix) * (snap ? 1 : lerpK(0.16, dt));
+        s.spin += dt * (k === "drag" ? 240 : k === "link" ? 0 : 38);
+        if (preset && preset.spin !== undefined) s.spin = preset.spin;
+        if (k === "drag") inner.style.transform = `rotateY(${s.spin}deg)`;
+        const b = snap ? 1 : lerpK(0.6, dt);
+        s.bx += (px - s.bx) * b; s.by += (py - s.by) * b;
+        pressV += (press - pressV) * (snap ? 1 : lerpK(0.35, dt));
+        paint();
+        if (k === "drag") inner.style.transform = `rotateY(${s.spin}deg)`;
+      },
+      forcePress(v) { pressV = v; press = v; },
+    };
+  }
+
+  // ---------------- Live stages ----------------
+  const tpl = document.getElementById("stage-tpl");
+  const live = [];
+  document.querySelectorAll("[data-cursor-stage]").forEach((stage) => {
+    stage.appendChild(tpl.content.cloneNode(true));
+    const make = stage.dataset.cursorStage === "caliper" ? Caliper : Gimbal;
+    const c = make(document.body);
+    const L = { stage, c, inside: false, x: 0, y: 0, first: true };
+    live.push(L);
+    stage.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      L.x = e.clientX; L.y = e.clientY;
+      if (!L.inside) { L.inside = true; L.first = true; c.show(true); }
+      c.setState(read(e.target));
+    });
+    stage.addEventListener("pointerleave", () => { L.inside = false; c.show(false); });
+    stage.addEventListener("pointerdown", () => c.press(true));
+    window.addEventListener("pointerup", () => c.press(false));
+    stage.querySelectorAll("a").forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
+  });
+  // Re-read the target after a scroll: the rect under a still pointer changes.
+  window.addEventListener("scroll", () => live.forEach((L) => { if (L.inside) { const t = document.elementFromPoint(L.x, L.y); if (t) L.c.setState(read(t)); } }), { passive: true });
+
+  // ---------------- Frozen specimens ----------------
+  const spec = document.getElementById("spec");
+  const states = [
+    { name: "At rest", kind: "rest", surface: "light" },
+    { name: "Link / button", kind: "link", surface: "light" },
+    { name: "Press", kind: "link", surface: "dark", press: 1 },
+    { name: "Photograph", kind: "view", surface: "dark", img: "assets/team.jpg" },
+    { name: "Video", kind: "play", surface: "dark", img: "assets/workshop.jpg", wide: true },
+    { name: "3D scene", kind: "drag", surface: "dark", wide: true },
+  ];
+  const hd = (t, wide) => { const d = document.createElement("div"); d.className = "hd" + (wide ? " wide-only" : ""); d.textContent = t; spec.appendChild(d); };
+  hd("", false); states.forEach((s) => hd(s.name, s.wide));
+  const statics = [];
+  [["A · Caliper", Caliper], ["B · Gimbal", Gimbal]].forEach(([name, make]) => {
+    const rn = document.createElement("div"); rn.className = "rowname"; rn.textContent = name; spec.appendChild(rn);
+    states.forEach((s) => {
+      const cell = document.createElement("div");
+      cell.className = `cell ${s.surface}` + (s.wide ? " wide-only" : "");
+      cell.dataset.surface = s.surface === "light" ? "bone" : "forge";
+      let target = null;
+      if (s.kind === "link") { target = document.createElement("button"); target.type = "button"; target.className = "btn t-btn" + (s.surface === "dark" ? " ember" : ""); target.textContent = "Talk to us"; cell.appendChild(target); }
+      if (s.img) { const w = document.createElement("div"); w.className = "t-img"; w.innerHTML = `<img src="${s.img}" alt="">`; cell.appendChild(w); }
+      spec.appendChild(cell);
+      const c = make(cell, { static: true, origin: () => { const r = cell.getBoundingClientRect(); return { x: r.left, y: r.top }; } });
+      statics.push({ cell, c, s, target });
+    });
+  });
+  function drawStatics() {
+    statics.forEach(({ cell, c, s, target }) => {
+      const w = cell.clientWidth, h = cell.clientHeight;
+      const px = s.kind === "link" ? w / 2 + 30 : w / 2, py = s.kind === "link" ? h / 2 + 6 : h / 2;
+      c.setState({ kind: s.kind, dark: s.surface === "dark", target });
+      c.forcePress(s.press || 0);
+      const preset = s.kind === "rest" ? { tx: 18, ty: -34, spin: 25 } : s.kind === "drag" ? { tx: 0, ty: 0, spin: 62 } : undefined;
+      c.frame(px, py, 0, true, preset);
+    });
+  }
+  // Fonts change the button sizes the calipers measure.
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(drawStatics);
+  window.addEventListener("resize", drawStatics);
+
+  // ---------------- A small wireframe for the 3D tile ----------------
+  const cubes = [...document.querySelectorAll("[data-cube]")];
+  const V = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+  const E = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+  function drawCube(cv, t) {
+    const dpr = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight;
+    if (cv.width !== W * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
+    const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    const a = t * 0.0005, b = 0.55, s = Math.min(W, H) * 0.24;
+    const P = V.map(([x, y, z]) => { const x1 = x * Math.cos(a) - z * Math.sin(a), z1 = x * Math.sin(a) + z * Math.cos(a); const y1 = y * Math.cos(b) - z1 * Math.sin(b), z2 = y * Math.sin(b) + z1 * Math.cos(b); const p = 3.4 / (3.4 + z2); return [W / 2 + x1 * s * p, H / 2 + y1 * s * p]; });
+    g.lineWidth = 1; g.strokeStyle = "rgba(238,232,221,.7)";
+    E.forEach(([i, j], n) => { g.strokeStyle = n === 6 ? "#d2552b" : "rgba(238,232,221,.62)"; g.beginPath(); g.moveTo(...P[i]); g.lineTo(...P[j]); g.stroke(); });
+  }
+
+  // ---------------- One loop for everything ----------------
+  let last = performance.now();
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function loop(t) {
+    const dt = Math.min(0.05, (t - last) / 1000); last = t;
+    live.forEach((L) => { if (L.inside) { L.c.frame(L.x, L.y, dt, L.first); L.first = false; } });
+    cubes.forEach((cv) => drawCube(cv, reduce ? 0 : t));
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

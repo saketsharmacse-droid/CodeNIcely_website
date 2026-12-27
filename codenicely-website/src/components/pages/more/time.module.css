@@ -1,0 +1,99 @@
+.bridge {
+  border-top: 1px solid var(--rule-strong);
+  padding-top: 1.75rem;
+}
+.rows {
+  --label-w: 4.5rem;
+  position: relative;
+  margin-top: 2rem;
+}
+.row {
+  display: grid;
+  grid-template-columns: var(--label-w) minmax(0, 1fr);
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+  padding-block: 0.65rem;
+}
+.rowLabel {
+  color: var(--on-surface-2);
+}
+.cells {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  /* Labels may run into the next (unlabelled) hours, never past the edge. */
+  overflow: hidden;
+}
+.cells span {
+  overflow: visible;
+  white-space: nowrap;
+  border-left: 1px solid var(--rule);
+  padding-left: 0.2rem;
+}
+.minor3,
+.minor6 {
+  color: transparent;
+}
+@media (min-width: 40rem) {
+  .minor6 {
+    color: inherit;
+  }
+}
+@media (min-width: 80rem) {
+  .minor3 {
+    color: inherit;
+  }
+}
+.now {
+  position: absolute;
+  top: -0.5rem;
+  bottom: -0.5rem;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--color-ember);
+}
+.now::before {
+  content: "";
+  position: absolute;
+  top: -0.3rem;
+  left: -0.25rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--color-ember);
+}
+/* The day so far in the visitor's city: a faint band from midnight to the
+   marker. When the bridge scrolls in the band sweeps across the hours and
+   the marker drops in where it stops. */
+.past {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--label-w);
+  background: color-mix(in oklab, var(--color-ember) 8%, transparent);
+  transform-origin: left;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global(html.rv) .rows .past {
+    transform: scaleX(0);
+    transition: transform 1200ms var(--ease-out) 150ms;
+  }
+  :global(html.rv) .rows .now {
+    opacity: 0;
+    translate: 0 -0.5rem;
+    transition: opacity 300ms ease 1200ms, translate 450ms var(--ease-out) 1200ms;
+  }
+  :global(html.rv) .rows[data-in] .past {
+    transform: none;
+  }
+  :global(html.rv) .rows[data-in] .now {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.clocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+  margin-top: 2rem;
+}

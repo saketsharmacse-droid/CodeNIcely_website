@@ -1,0 +1,58 @@
+/*
+ * Cast type: a headline is poured, not typed. It enters as an outline; a
+ * molten ember band rises from each line's baseline and cools to the
+ * surface's ink as it passes. One per page at most.
+ *
+ * Progressive enhancement: the text is filled by default. Only with JS
+ * (html.rv: the reveal observer is running) and no reduced-motion preference
+ * does it start as an outline,
+ * and the site's RevealObserver adds data-in when it enters the viewport.
+ */
+@property --cast {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 130%;
+}
+
+.cast {
+  --cast: 130%;
+  /* box-decoration-break gives every wrapped line its own pour. */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background-image: linear-gradient(
+    to top,
+    var(--on-surface) calc(var(--cast) - 14%),
+    var(--color-ember) calc(var(--cast) - 5%),
+    var(--color-ember-light) var(--cast),
+    transparent var(--cast)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Descenders and the optical overshoot stay inside the painted box. */
+  padding-block: 0.04em 0.12em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html.rv) .cast {
+    --cast: 0%;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--on-surface) 55%, transparent);
+    transition:
+      --cast 1500ms cubic-bezier(0.55, 0.05, 0.25, 1),
+      -webkit-text-stroke-color 600ms linear 1300ms;
+    transition-delay: calc(var(--reveal-delay, 0) * 1ms), 1300ms;
+  }
+  :global(html.rv) .cast[data-in] {
+    --cast: 130%;
+    -webkit-text-stroke-color: transparent;
+  }
+}
+
+/* Forced colours: no clipped backgrounds, plain system text. */
+@media (forced-colors: active) {
+  .cast {
+    background: none;
+    color: CanvasText;
+    -webkit-text-stroke: 0;
+  }
+}

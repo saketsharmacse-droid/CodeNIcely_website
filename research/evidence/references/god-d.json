@@ -1,0 +1,82 @@
+{
+ "url": "https://d3m0q7z5oju837.cloudfront.net/#/",
+ "viewport": "d",
+ "console": [
+  "warning: Deprecated API for given entry type."
+ ],
+ "pageerrors": [],
+ "failed": [],
+ "status": 200,
+ "final_url": "https://d3m0q7z5oju837.cloudfront.net/#/",
+ "load_s": 4.95,
+ "gl": "ANGLE (AMD, AMD Radeon(TM) 840M Graphics (0x00001902) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "fingerprint": {
+  "title": "Gift Guide - A Journey of Wonder | Brunello Cucinelli",
+  "description": "Embark on a journey to find the perfect gift. Let our Gift Finder guide you and discover gift ideas for him, for her and for the home.",
+  "generator": null,
+  "libs": {},
+  "globals": [],
+  "canvases": [
+   {
+    "w": 1600,
+    "h": 900,
+    "ctx": "three.js r186 webgpu",
+    "cls": "size-full"
+   }
+  ],
+  "videos": 0,
+  "iframes": [],
+  "fontsLoaded": [
+   "GTEestiDisplay"
+  ],
+  "fontsUsed": {
+   "GTEestiDisplay": 4
+  },
+  "htmlLang": "en-us",
+  "bodyBg": "rgba(0, 0, 0, 0)",
+  "bodyColor": "rgb(68, 68, 68)",
+  "scriptHosts": [
+   "d3m0q7z5oju837.cloudfront.net"
+  ],
+  "scriptFiles": [
+   "app-C7SveeKd.js",
+   "polyfills-legacy-BlGkId7X.js"
+  ]
+ },
+ "frames": 16,
+ "metrics": {
+  "requests": 46,
+  "transferKB": 8321,
+  "byTypeKB": {
+   "script": 98,
+   "other": 643,
+   "link": 12,
+   "css": 162,
+   "fetch": 5300,
+   "img": 95,
+   "xmlhttprequest": 1289,
+   "video": 722
+  },
+  "domContentLoaded": 2728,
+  "docHeight": 900,
+  "videos": [
+   {
+    "src": "griffin-flight-DaAZe-nT.webm",
+    "poster": false,
+    "preload": "auto"
+   }
+  ],
+  "imgsNoAlt": 0,
+  "imgsEmptyAlt": 1,
+  "h1": [
+   ""
+  ],
+  "landmarks": {
+   "header": true,
+   "nav": false,
+   "main": false,
+   "footer": false
+  },
+  "viewport": "width=device-width,initial-scale=1,viewport-fit=cover"
+ }
+}

@@ -1,0 +1,312 @@
+/*
+  The brand intro. It only renders when the boot script set html.intro-run
+  (every full page load, motion allowed). It is drawn with CSS from the first
+  paint and never waits for JavaScript to appear. It holds the logo and the
+  words WE CODE NICELY., and nothing else.
+
+  The build is a function of --ld-p (0..1), set on <html> by the boot script:
+  the build's position, moving at the designed pace but never past the real
+  loading progress (see LogoLoader.tsx). Each part of the badge is a window
+  onto the artwork's own pixels, opened over its own stretch:
+    0.00–0.16 the disc opens from its centre
+    0.08–0.28 the panel slides out from behind it
+    0.16–0.46 the C sweeps round, from its lower tip
+    0.40–0.66 the N: up the left stem, down the diagonal, up the right stem
+    0.66–0.78 the rule, the bar the words hang from, draws across on its own
+    0.79–0.97 CODE rises off the rule, NICELY drops from it, letter by letter
+    0.90–1.00 the mark settles to its exact size
+    0.965–0.995 the untouched artwork is laid over the top
+  Coordinates are percentages of the artwork (936 × 497). The signature and
+  the leaving are choreographed by data-phase.
+*/
+
+.root {
+  display: none;
+  --p: var(--ld-p, 0);
+}
+/* data-surface would paint the root in the surface colour (globals.css) in
+   every phase: only the sheet may be opaque, or the root keeps covering the
+   page after the sheet has dissolved. */
+.root[data-surface] {
+  background: transparent;
+}
+
+:global(html.js.intro-run) .root {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  pointer-events: auto;
+  cursor: progress;
+  color: var(--color-bone);
+  /* Safety net: if the app's JavaScript never arrives, leave on our own. */
+  animation: ld-autoleave 0.6s var(--ease-in-out) 11s forwards;
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  background: var(--color-forge);
+  transition: opacity 0.6s var(--ease-in-out);
+}
+
+/* ----- The badge ----- */
+.mark {
+  /* The badge is the centre of the screen; the signature sits beneath it. */
+  --mh: min(27svh, 250px, 44vw);
+  position: absolute;
+  left: 50%;
+  top: calc(44% - var(--mh));
+  width: calc(var(--mh) * 936 / 497);
+  height: var(--mh);
+  margin-left: calc(var(--mh) * -468 / 497);
+  transform-origin: 0 0;
+  transition:
+    transform 0.78s var(--ease-in-out),
+    opacity 0.25s linear;
+  /* The settle: a touch large while it is built, exact once it is complete. */
+  --sk: clamp(0, (var(--p) - 0.9) / 0.1, 1);
+  --settle: calc(1.02 - 0.02 * (1 - (1 - var(--sk)) * (1 - var(--sk)) * (1 - var(--sk))));
+}
+.build,
+.layer,
+.window,
+.badge,
+.shine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.layer {
+  display: block;
+  max-width: none;
+}
+.build,
+.badge {
+  transform: scale(var(--settle));
+}
+
+/* The disc opens from its own centre (248, 248.5; radius 244). */
+.disc {
+  --k: clamp(0, var(--p) / 0.16, 1);
+  --e: calc(var(--k) * (2 - var(--k)));
+  clip-path: circle(calc(var(--mh) * 0.4955 * var(--e)) at calc(var(--mh) * 0.499) 50%);
+}
+/* The panel slides out from behind the disc, to the right. */
+.panel {
+  --k: clamp(0, (var(--p) - 0.08) / 0.2, 1);
+  --e: calc(var(--k) * (2 - var(--k)));
+  clip-path: inset(0 calc(59.5% - var(--e) * 59.5%) 0 41%);
+}
+/* The C, swept clockwise from its lower tip (136°) to its upper tip (404°).
+   The inner radial mask keeps the N, inside the ring, out of the sweep. */
+.ring {
+  --k: clamp(0, (var(--p) - 0.16) / 0.3, 1);
+  /* ease-in-out: the pen starts and finishes the stroke unhurried */
+  --e: calc(var(--k) * var(--k) * (3 - 2 * var(--k)));
+  clip-path: inset(13.4% 59.4% 13.6% 6.9%);
+  -webkit-mask-image:
+    conic-gradient(from 136deg at 26.5% 50%, #000 calc(var(--e) * 272deg), transparent calc(var(--e) * 272deg + 0.5deg)),
+    radial-gradient(circle at 26.5% 50%, transparent calc(var(--mh) * 0.27), #000 calc(var(--mh) * 0.27 + 1px));
+  mask-image:
+    conic-gradient(from 136deg at 26.5% 50%, #000 calc(var(--e) * 272deg), transparent calc(var(--e) * 272deg + 0.5deg)),
+    radial-gradient(circle at 26.5% 50%, transparent calc(var(--mh) * 0.27), #000 calc(var(--mh) * 0.27 + 1px));
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+/* The N, as a hand would write it: up, down the diagonal, up. */
+.stemL {
+  --k: clamp(0, (var(--p) - 0.4) / 0.09, 1);
+  clip-path: inset(calc(32.193% + (1 - var(--k)) * 35.413%) 77.137% 32.394% 19.231%);
+  opacity: min(1, var(--k) * 400);
+}
+.diag {
+  --k: clamp(0, (var(--p) - 0.47) / 0.12, 1);
+  opacity: min(1, var(--k) * 400);
+  clip-path: polygon(
+    19.231% 32.193%,
+    23.504% 32.193%,
+    calc(23.504% + 10.47% * var(--k)) calc(32.193% + 35.211% * var(--k)),
+    calc(19.231% + 11.111% * var(--k)) calc(32.193% + 35.211% * var(--k))
+  );
+}
+.stemR {
+  --k: clamp(0, (var(--p) - 0.57) / 0.09, 1);
+  clip-path: inset(calc(32.193% + (1 - var(--k)) * 35.413%) 66.132% 32.394% 30.235%);
+  opacity: min(1, var(--k) * 400);
+}
+/* The rule, drawn left to right (365–869, 233–264), after a beat of its own. */
+.rule {
+  --k: clamp(0, (var(--p) - 0.66) / 0.12, 1);
+  --e: calc(var(--k) * var(--k) * (3 - 2 * var(--k)));
+  clip-path: inset(46.479% calc(61.111% - var(--e) * 54.06%) 46.278% 38.889%);
+}
+/* CODE rises out from behind the rule; NICELY drops out from under it. */
+.window {
+  --k: clamp(0, (var(--p) - var(--at)) / 0.09, 1);
+  --e: calc(1 - (1 - var(--k)) * (1 - var(--k)) * (1 - var(--k)));
+  clip-path: inset(var(--wy0) var(--wx1) var(--wy1) var(--wx0));
+}
+.up .layer {
+  transform: translate3d(0, calc((1 - var(--e)) * 24%), 0);
+}
+.down .layer {
+  transform: translate3d(0, calc((var(--e) - 1) * 24%), 0);
+}
+/* The original file, over the top: what the visitor ends up seeing. */
+.badge {
+  opacity: clamp(0, (var(--p) - 0.965) / 0.03, 1);
+}
+/* A light passing across the finished badge as it leaves. */
+.shine {
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.62) 50%, transparent 62%) no-repeat;
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  -webkit-mask: url("/brand/codenicely-badge.webp") center / 100% 100% no-repeat;
+  mask: url("/brand/codenicely-badge.webp") center / 100% 100% no-repeat;
+  mix-blend-mode: soft-light;
+}
+
+/* Where the header shows the logo (measured from the header when possible). */
+.dock {
+  position: absolute;
+  top: calc((var(--header-h) - 30px) / 2);
+  left: calc(max(0px, (100% - var(--page-max)) / 2) + var(--margin));
+  width: calc(30px * 936 / 497);
+  height: 30px;
+  visibility: hidden;
+}
+@media (min-width: 64rem) {
+  .dock {
+    top: calc((var(--header-h) - 34px) / 2);
+    width: calc(34px * 936 / 497);
+    height: 34px;
+  }
+}
+
+/* ----- WE CODE NICELY., rising letter by letter once the mark has settled ----- */
+.rig {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(44% + min(5svh, 2.75rem));
+  /* WE CODE NICELY. is about 6em wide: 13vw keeps it inside 80% of the width. */
+  font-size: min(13vw, 14svh);
+}
+.signature {
+  display: flex;
+  justify-content: center;
+  line-height: 0.86;
+  white-space: nowrap;
+  transition:
+    opacity 0.5s var(--ease-out),
+    transform 0.6s var(--ease-out);
+}
+.cell {
+  display: inline-block;
+  overflow: clip;
+  padding-block: 0.05em 0.03em;
+}
+.space {
+  display: inline-block;
+  width: 0.2em;
+}
+.letter {
+  display: inline-block;
+  transform: translate3d(0, 108%, 0);
+  color: var(--color-ember-light);
+  transition:
+    transform 0.6s var(--ease-out) calc(var(--k, 0) * 420ms),
+    color 0.9s var(--ease-out) calc(180ms + var(--k, 0) * 420ms);
+}
+.letter.stop {
+  color: var(--color-ember);
+}
+.root:is([data-phase="sign"], [data-phase="shine"], [data-phase="lift"], [data-phase="glide"]) .letter {
+  transform: none;
+}
+.root:is([data-phase="sign"], [data-phase="shine"], [data-phase="lift"], [data-phase="glide"]) .letter:not(.stop) {
+  color: var(--color-bone);
+}
+
+/* ----- Leaving ----- */
+.root[data-phase="shine"] .shine,
+.root[data-phase="lift"] .shine,
+.root[data-phase="glide"] .shine {
+  animation: ld-shine 0.9s var(--ease-in-out) forwards;
+}
+.root[data-phase="lift"] .signature,
+.root[data-phase="glide"] .signature {
+  opacity: 0;
+  transform: translate3d(0, -0.28em, 0);
+}
+.root[data-phase="glide"] .sheet {
+  opacity: 0;
+}
+.root[data-phase="shine"] .mark,
+.root[data-phase="lift"] .mark,
+.root[data-phase="glide"] .mark,
+.root[data-phase="handoff"] .mark {
+  transform: var(--fly, none);
+}
+.root[data-phase="sign"] .badge,
+.root[data-phase="shine"] .badge,
+.root[data-phase="lift"] .badge,
+.root[data-phase="glide"] .badge,
+.root[data-phase="handoff"] .badge {
+  opacity: 1;
+}
+/* Once built, the mark is exact whatever --ld-p does (it is cleared at the hand-over). */
+.root:not([data-phase="run"]) .mark {
+  --settle: 1;
+}
+.root[data-phase="handoff"] .build,
+.root[data-phase="glide"] .build {
+  visibility: hidden;
+}
+
+/* Hand-over: the page is open; only the badge remains, over the header's
+   own logo, until the header has faded in beneath it. */
+.root[data-phase="handoff"] {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+.root[data-phase="handoff"] > :not(.mark) {
+  visibility: hidden;
+}
+.root[data-phase="handoff"] .shine {
+  display: none;
+}
+/* No fade: the badge covers the identical header logo, pixel for pixel, and
+   is removed once the header is fully in (LogoLoader holds it 1s). */
+.root[data-phase="glide"] {
+  pointer-events: none;
+}
+
+@keyframes ld-shine {
+  0% {
+    opacity: 1;
+    background-position: 130% 0;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    background-position: -30% 0;
+  }
+}
+@keyframes ld-autoleave {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}

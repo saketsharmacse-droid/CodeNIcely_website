@@ -1,0 +1,163 @@
+/* ---------- Roles index ---------- */
+.roles {
+  border-top: 1px solid var(--rule-strong);
+}
+.rolesHead {
+  display: none;
+}
+.roleRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "title icon" "meta icon";
+  align-items: start;
+  gap: 0.35rem 1rem;
+  min-height: 2.75rem;
+  padding-block: 1.4rem;
+  cursor: pointer;
+  list-style: none;
+}
+.roleRow::-webkit-details-marker {
+  display: none;
+}
+.roleRow > :first-child {
+  grid-area: title;
+}
+.roleMeta {
+  color: var(--on-surface-2);
+  font-size: var(--text-small);
+}
+.roleRow > .roleMeta:nth-child(2) {
+  grid-area: meta;
+}
+.roleRow > .roleMeta:nth-child(3) {
+  display: none;
+}
+.roleIcon {
+  grid-area: icon;
+  margin-top: 0.35rem;
+  transition: transform 300ms var(--ease-out);
+}
+.role {
+  border-bottom: 1px solid var(--rule);
+}
+.role[open] .roleIcon {
+  transform: rotate(45deg);
+}
+.roleRow:hover > :first-child {
+  color: var(--accent-text);
+}
+.roleRow:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.roleBody {
+  display: grid;
+  gap: 2rem;
+  padding-bottom: 2.5rem;
+}
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.skills li {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  font-size: var(--text-small);
+}
+@media (min-width: 48rem) {
+  .rolesHead,
+  .roleRow {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 2.5fr) minmax(0, 1.5fr) 2rem;
+    grid-template-areas: none;
+    gap: var(--gutter);
+    align-items: baseline;
+  }
+  .rolesHead {
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--on-surface-2);
+  }
+  .roleRow > :first-child,
+  .roleRow > .roleMeta:nth-child(2),
+  .roleIcon {
+    grid-area: auto;
+  }
+  .roleRow > .roleMeta:nth-child(3) {
+    display: block;
+  }
+  .roleBody {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: var(--gutter);
+  }
+}
+
+/* ---------- Life at CodeNicely: a composed set, not a scatter ---------- */
+.life {
+  display: grid;
+  gap: var(--gutter);
+}
+.life figure {
+  margin: 0;
+  min-width: 0;
+}
+.life img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+}
+.lifeMain {
+  aspect-ratio: 4 / 3;
+}
+.lifeSide {
+  display: grid;
+  gap: var(--gutter);
+  grid-template-columns: 1fr 1fr;
+}
+.lifeSide figure > div {
+  aspect-ratio: 4 / 3;
+}
+.lifeMain > div {
+  height: 100%;
+}
+@media (min-width: 64rem) {
+  .life {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+  .lifeSide {
+    grid-template-columns: 1fr;
+  }
+}
+.caption {
+  margin-top: 0.6rem;
+  color: var(--on-surface-2);
+}
+
+/* ---------- Values: large type ---------- */
+.values {
+  counter-reset: v;
+  border-top: 1px solid var(--rule-strong);
+}
+.value {
+  display: grid;
+  gap: 0.75rem var(--gutter);
+  padding-block: 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+@media (min-width: 64rem) {
+  .value {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: baseline;
+    padding-block: 2.5rem;
+  }
+}
+.valueTitle {
+  font-size: clamp(1.75rem, 4.2vw, 3.5rem);
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+}

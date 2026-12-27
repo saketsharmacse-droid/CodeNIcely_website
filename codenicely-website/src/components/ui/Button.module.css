@@ -1,0 +1,100 @@
+/* One button system for the whole site: same height, radius, timing. */
+.button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 3.25rem;
+  padding: 0 1.15rem 0 1.35rem;
+  border-radius: var(--radius-control);
+  font-family: var(--font-sans);
+  font-size: 0.975rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.1;
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
+}
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.45s var(--ease-out);
+}
+.button:hover::before,
+.button:focus-visible::before {
+  transform: scaleX(1);
+}
+.icon {
+  flex: none;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.button:hover .icon {
+  transform: translateX(3px);
+}
+.label {
+  padding-block: 0.85rem;
+}
+
+/* Primary. Light grounds: ink, wiping to text-safe ember (bone label 5.4:1).
+   Dark grounds: ember with a carbon label (4.6:1; bone on ember would be
+   3.4:1), wiping to bone. */
+.primary {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+}
+.primary::before {
+  background: var(--btn-wipe);
+}
+.primary:hover,
+.primary:focus-visible {
+  color: var(--btn-wipe-fg);
+}
+
+/* Secondary: drawn outline. */
+.secondary {
+  color: var(--on-surface);
+  /* Outline at >= 3:1 against every surface (graphite on bone, ash on carbon/forge). */
+  box-shadow: inset 0 0 0 1px var(--on-surface-2);
+}
+.secondary::before {
+  background: var(--on-surface);
+}
+.secondary:hover,
+.secondary:focus-visible {
+  color: var(--surface);
+}
+
+/* Quiet: a text link with an arrow, for tertiary actions. */
+.quiet {
+  min-height: 2.75rem;
+  padding: 0;
+  gap: 0.6rem;
+  justify-content: flex-start;
+  color: var(--on-surface);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: var(--rule-strong);
+}
+.quiet::before {
+  display: none;
+}
+.quiet:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button::before {
+    transition: none;
+  }
+}

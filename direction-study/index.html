@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en" data-type="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeNicely · Direction study 02 · Drawn Wire</title>
+<style>
+@font-face { font-family: "Big Shoulders"; src: url(fonts/BigShoulders.ttf) format("truetype"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Fraunces"; src: url(fonts/Fraunces-Variable-latin.woff2) format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Switzer"; src: url(fonts/Switzer-Variable.woff2) format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Zodiak"; src: url(fonts/Zodiak-Variable.woff2) format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Panchang"; src: url(fonts/Panchang-Variable.woff2) format("woff2"); font-weight: 200 800; font-display: block; }
+@font-face { font-family: "DM Mono"; src: url(fonts/DMMono-400-latin.woff2) format("woff2"); font-weight: 400; font-display: block; }
+
+:root {
+  --ink: #17130f; --bone: #eee8dd; --bone-2: #e4ddcf; --carbon: #14110e; --forge: #1c1713;
+  --ember: #d2552b; --ember-text: #a23b17; --ember-light: #e46a3f; --patina: #2f4a42; --brass: #b08d57;
+  --steel: #8f8980; --ash: #8c857a;
+  --sans: "Switzer", system-ui, sans-serif; --mono: "DM Mono", ui-monospace, monospace;
+  --pad: clamp(20px, 4vw, 64px);
+}
+/* Three type systems. The switch at the top right changes every specimen on the page. */
+html[data-type="A"] { --claim: "Big Shoulders", sans-serif; --claim-w: 800; --claim-case: uppercase; --claim-track: -0.004em; --claim-lh: .84; --claim-k: 1;   --claim-vs: normal;
+  --state: "Fraunces", serif; --state-w: 400; --state-vs: "opsz" 96, "SOFT" 30, "WONK" 0; }
+html[data-type="B"] { --claim: "Fraunces", serif; --claim-w: 760; --claim-case: none; --claim-track: -0.04em; --claim-lh: .88; --claim-k: .78; --claim-vs: "opsz" 144, "SOFT" 0, "WONK" 1;
+  --state: "Fraunces", serif; --state-w: 380; --state-vs: "opsz" 96, "SOFT" 50, "WONK" 0; }
+html[data-type="C"] { --claim: "Panchang", sans-serif; --claim-w: 760; --claim-case: uppercase; --claim-track: -0.02em; --claim-lh: .9; --claim-k: .5; --claim-vs: normal;
+  --state: "Zodiak", serif; --state-w: 400; --state-vs: normal; }
+
+* { box-sizing: border-box; }
+html { background: var(--carbon); color: var(--bone); font-family: var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { margin: 0; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+.claim { font-family: var(--claim); font-weight: var(--claim-w); text-transform: var(--claim-case); letter-spacing: var(--claim-track); line-height: var(--claim-lh); font-variation-settings: var(--claim-vs); }
+.state { font-family: var(--state); font-weight: var(--state-w); font-variation-settings: var(--state-vs); letter-spacing: -0.015em; }
+.label { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ash); }
+.note { font-size: 14px; line-height: 1.5; color: color-mix(in srgb, var(--bone) 70%, transparent); }
+.hot { color: var(--ember-light); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Study chrome ---------- */
+.bar { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; align-items: center; gap: 18px; height: 52px; padding: 0 var(--pad);
+  background: color-mix(in srgb, var(--carbon) 88%, transparent); border-bottom: 1px solid #2a241e; font-size: 13px; }
+.bar b { font-weight: 600; letter-spacing: .01em; }
+.bar nav { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+.bar nav a { text-decoration: none; color: var(--ash); white-space: nowrap; }
+.bar nav a:hover { color: var(--bone); }
+.switch { display: flex; gap: 0; border: 1px solid #3a332b; }
+.switch button { font: 500 12px var(--sans); background: none; color: var(--ash); border: 0; padding: 7px 11px; cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--bone); color: var(--ink); }
+.switch .sound { border-left: 1px solid #3a332b; }
+section { position: relative; }
+.wrap { padding: 120px var(--pad); max-width: 1440px; margin: 0 auto; }
+.kicker { display: flex; gap: 14px; align-items: baseline; margin-bottom: 28px; }
+.kicker .label { color: var(--ember-light); }
+h2.state { font-size: clamp(34px, 4.6vw, 72px); line-height: 1.02; margin: 0 0 28px; max-width: 18ch; }
+.cols { display: grid; grid-template-columns: repeat(12, 1fr); gap: 28px; }
+
+/* ---------- 1 · Live hero: strung type ---------- */
+.hero { min-height: 100svh; background: var(--forge); overflow: hidden; touch-action: pan-y; cursor: default; }
+.hero canvas, .strung canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero-inner { position: relative; padding: 108px var(--pad) 40px; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; }
+.hero-meta { display: flex; justify-content: space-between; gap: 20px; }
+.headline { align-self: center; margin: 4vh 0 2vh; font-size: calc(clamp(58px, 11.4vw, 214px) * var(--claim-k)); }
+.headline .line { display: block; white-space: nowrap; position: relative; }
+.headline .line + .line { margin-top: .16em; }
+.headline .in1 { padding-left: 13vw; }
+.headline .in2 { padding-left: 4vw; }
+html[data-type="C"] .headline .in1 { padding-left: 5vw; }
+.ch { display: inline-block; transform-origin: 50% 92%; will-change: transform; }
+.ch.sp { width: .24em; }
+.hero-foot { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: end; }
+.hero-foot p { margin: 0; max-width: 46ch; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.5; color: color-mix(in srgb, var(--bone) 78%, transparent); }
+.ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { font: 500 14px var(--sans); padding: 14px 18px; border: 1px solid var(--bone); color: var(--bone); background: none; text-decoration: none; display: inline-flex; gap: 10px; }
+.btn.solid { background: var(--ember); border-color: var(--ember); color: var(--carbon); }
+.hint { position: absolute; left: var(--pad); bottom: 14px; }
+
+/* ---------- prose blocks ---------- */
+.lede { font-size: clamp(20px, 1.9vw, 30px); line-height: 1.35; max-width: 34ch; }
+.list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+.list li { display: grid; grid-template-columns: 2.2rem 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid #2d2620; }
+.list li:last-child { border-bottom: 1px solid #2d2620; }
+.list .n { font-family: var(--mono); font-size: 12px; color: var(--ember-light); padding-top: 4px; }
+.list h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+.list p { margin: 0; }
+.shot { border: 1px solid #2d2620; }
+figure { margin: 0; }
+figcaption { margin-top: 8px; }
+.evidence { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.evidence figure img { aspect-ratio: 16/10; object-fit: cover; width: 100%; }
+
+/* idea */
+.idea { background: var(--bone); color: var(--ink); }
+.idea .label { color: var(--ember-text); }
+.idea .note { color: color-mix(in srgb, var(--ink) 72%, transparent); }
+.idea .list li { border-color: #cfc6b6; }
+.idea .list .n { color: var(--ember-text); }
+.bigline { font-size: calc(clamp(52px, 9vw, 168px) * var(--claim-k)); margin: 0 0 40px; }
+
+/* ---------- loader ---------- */
+.loader { height: 100svh; min-height: 620px; background: var(--carbon); overflow: hidden; }
+.loader .mark { position: absolute; left: 0; right: 0; top: 36%; text-align: center; font-size: calc(clamp(44px, 8.6vw, 156px) * var(--claim-k)); white-space: nowrap; }
+.loader .ch { color: transparent; -webkit-text-stroke: 1px rgb(238 232 221 / 0.1); transition: color .9s ease, -webkit-text-stroke-color .4s; }
+.loader .ch.drawn { color: var(--bone); -webkit-text-stroke-color: transparent; }
+.loader .ch.heat { color: var(--ember-light); transition: none; }
+.loader .ch.dot { color: transparent; }
+.loader .ch.dot.drawn { color: var(--ember); }
+.ld-cap { position: absolute; left: var(--pad); bottom: 92px; }
+.ld-cap .label { display: block; line-height: 1.9; }
+.ld-cap .label.done { color: var(--bone); }
+.ld-cap .label.done::after { content: "  ✓"; color: var(--ember-light); }
+.ld-ui { position: absolute; left: var(--pad); right: var(--pad); bottom: 28px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ld-ui .switch button { padding: 6px 10px; }
+.ld-pct { position: absolute; font-family: var(--mono); font-size: 11px; color: var(--ash); transform: translate(10px, -50%); white-space: nowrap; }
+.handoff { position: absolute; inset: 0; pointer-events: none; }
+.handoff .line { position: absolute; left: var(--pad); font-size: calc(clamp(58px, 11.4vw, 214px) * var(--claim-k)); opacity: 0; transform: translateY(30%); transition: opacity .7s, transform .9s cubic-bezier(.2,.8,.2,1); white-space: nowrap; }
+.handoff.on .line { opacity: 1; transform: none; }
+
+/* ---------- type ---------- */
+.type { background: var(--forge); }
+.spec { display: grid; grid-template-columns: 1fr; gap: 40px; }
+.spec .claimbig { font-size: calc(clamp(56px, 10vw, 190px) * var(--claim-k)); margin: 0; }
+.spec .statement { font-size: clamp(30px, 3.6vw, 58px); line-height: 1.06; margin: 0; max-width: 20ch; }
+.spec .body { font-size: 17px; line-height: 1.55; max-width: 56ch; color: color-mix(in srgb, var(--bone) 80%, transparent); margin: 0; }
+.compare { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 56px; }
+.compare button { all: unset; cursor: pointer; display: block; padding: 22px; border: 1px solid #332b24; }
+.compare button[aria-pressed="true"] { border-color: var(--ember); }
+.compare .s { display: block; margin: 14px 0 10px; color: var(--bone); white-space: nowrap; overflow: hidden; }
+.cA .s { font: 800 48px/0.86 "Big Shoulders"; text-transform: uppercase; }
+.cB .s { font: 760 40px/0.9 "Fraunces"; font-variation-settings: "opsz" 144, "WONK" 1; letter-spacing: -0.04em; }
+.cC .s { font: 760 30px/0.9 "Panchang"; text-transform: uppercase; letter-spacing: -0.02em; }
+.cA .t { font: 400 20px "Fraunces"; } .cB .t { font: 400 20px "Fraunces"; } .cC .t { font: 400 20px "Zodiak"; }
+
+.fx { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 80px; }
+.fx > div { border-top: 1px solid #332b24; padding-top: 18px; min-height: 260px; position: relative; overflow: hidden; }
+.fx h3 { margin: 6px 0 16px; font-size: 16px; font-weight: 600; }
+/* E2 masked rise */
+.rise { font-size: clamp(34px, 3.6vw, 56px); line-height: 1.05; margin: 0; cursor: pointer; }
+.rise .ln { display: block; overflow: clip; padding-bottom: .08em; }
+.rise .c { display: inline-block; transform: translateY(105%); transition: transform .8s cubic-bezier(.16,1,.3,1); }
+.rise.in .c { transform: none; }
+/* E3 reading fill */
+.fill { font-size: clamp(24px, 2.4vw, 38px); line-height: 1.22; margin: 0; }
+.fill .w { opacity: .2; transition: opacity .2s linear; }
+.fill .w.on { opacity: 1; }
+/* E5 heat mark */
+.heatmark { font-size: clamp(34px, 3.6vw, 56px); line-height: 1.05; margin: 0; cursor: pointer; }
+.heatmark .m { position: relative; white-space: nowrap; }
+.heatmark .m::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.06em; height: .07em; background: linear-gradient(90deg, var(--ember) 0 40%, var(--ember-light) 50%, var(--ember) 60%) 0 0 / 250% 100%; transform: scaleX(0); transform-origin: 0 50%; transition: transform .9s cubic-bezier(.65,0,.35,1); }
+.heatmark.in .m::after { transform: none; animation: sweep 1.6s .8s ease-out 1 both; }
+@keyframes sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
+/* E6 odometer */
+.odo { display: flex; gap: 34px; flex-wrap: wrap; }
+.odo .fig { font-size: calc(clamp(48px, 5.4vw, 92px) * var(--claim-k)); display: flex; }
+.odo .d { display: inline-block; height: 1em; overflow: clip; }
+.odo .d span { display: block; transition: transform 1.4s cubic-bezier(.2,.75,.15,1); }
+.odo small { display: block; margin-top: 8px; }
+/* E4 scenery words */
+.scenery { height: 140vh; background: var(--carbon); overflow: clip; }
+.scenery .sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; place-items: center; }
+.scenery .word { position: absolute; left: 50%; font-size: calc(clamp(90px, 21vw, 380px) * var(--claim-k)); white-space: nowrap; color: var(--bone); will-change: transform; }
+.scenery .w1 { top: 6vh; } .scenery .w2 { top: 38vh; color: var(--ember); } .scenery .w3 { top: 70vh; }
+.scenery .cards { position: relative; display: flex; gap: 18px; z-index: 2; }
+.scenery .cards img { width: clamp(160px, 18vw, 300px); aspect-ratio: 4/5; object-fit: cover; filter: url(#foundry); box-shadow: 0 30px 60px -20px rgb(0 0 0 / .6); }
+.scenery .cards img:nth-child(1) { transform: translateY(-6vh) rotate(-1.5deg); } .scenery .cards img:nth-child(3) { transform: translateY(5vh) rotate(1.2deg); }
+
+/* ---------- storyboard ---------- */
+.story { background: var(--carbon); }
+.beat { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 40px; padding: 48px 0; border-top: 1px solid #2a241e; }
+.frame { position: relative; aspect-ratio: 16/10; overflow: hidden; background: var(--forge); container-type: inline-size; }
+.frame img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: url(#foundry); }
+.frame .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(20 17 14 / .1), rgb(20 17 14 / .65)); }
+.frame .t { position: absolute; left: 6cqw; right: 6cqw; }
+.frame svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.beat dl { display: grid; grid-template-columns: 7.5rem 1fr; gap: 10px 16px; margin: 0; font-size: 14px; line-height: 1.5; }
+.beat dt { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ash); padding-top: 3px; }
+.beat dd { margin: 0; color: color-mix(in srgb, var(--bone) 84%, transparent); }
+.beat h3 { margin: 0 0 18px; font-size: clamp(26px, 2.6vw, 40px); line-height: 1.05; }
+.beat .label { color: var(--ember-light); }
+.arc { display: flex; height: 14px; margin: 26px 0 0; }
+.arc i { flex: 1; }
+
+/* ---------- clients on the wire ---------- */
+.clients { background: var(--bone); color: var(--ink); }
+.clients .label { color: var(--ember-text); }
+.clients .note { color: color-mix(in srgb, var(--ink) 70%, transparent); }
+.strung { position: relative; height: 560px; margin-top: 40px; touch-action: pan-y; }
+.tag { position: absolute; top: 0; left: 0; width: 112px; transform-origin: 50% 0; will-change: transform; }
+.tag .thread { display: block; width: 1px; height: 34px; margin: 0 auto; background: #9c9387; }
+.tag .card { display: grid; place-items: center; height: 62px; padding: 10px 12px; background: #f6f2ea; border: 1px solid #d3cbbd; box-shadow: 0 10px 18px -12px rgb(0 0 0 / .35); }
+.tag img { max-height: 36px; max-width: 86px; object-fit: contain; filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; opacity: .82; transition: filter .3s, opacity .3s; }
+.tag.dark img { mix-blend-mode: normal; filter: grayscale(1) invert(1) contrast(1.2); }
+.tag:hover img { filter: none; opacity: 1; }
+
+/* ---------- assets ---------- */
+.assets { background: var(--forge); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 12px 12px 12px 0; border-top: 1px solid #2f2822; }
+th { font-family: var(--mono); font-size: 11px; font-weight: 400; text-transform: uppercase; letter-spacing: .06em; color: var(--ash); }
+.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 26px 0 50px; }
+.thumbs figure img { aspect-ratio: 3/2; object-fit: cover; width: 100%; filter: url(#foundry); }
+.thumbs figcaption { font-size: 11px; color: var(--ash); }
+.decisions { background: var(--bone); color: var(--ink); }
+.decisions .label { color: var(--ember-text); }
+.decisions .list li { border-color: #cfc6b6; }
+.decisions .list .n { color: var(--ember-text); }
+.decisions .note { color: color-mix(in srgb, var(--ink) 72%, transparent); }
+
+@media (max-width: 900px) {
+  .bar nav { display: none; }
+  .cols > * { grid-column: 1 / -1 !important; }
+  .evidence, .compare, .fx { grid-template-columns: 1fr; }
+  .beat { grid-template-columns: 1fr; }
+  .hero-foot { grid-template-columns: 1fr; }
+  .headline { font-size: calc(clamp(40px, 13.2vw, 214px) * var(--claim-k)); }
+  html[data-type="C"] .headline { font-size: 6.6vw; }
+  .headline .in1, html[data-type="C"] .headline .in1 { padding-left: 0; } .headline .in2 { padding-left: 0; }
+  .hint { position: static; margin-top: 18px; }
+  .compare .s { white-space: normal; }
+  .strung { height: 760px; }
+  .tag { width: 60px; } .tag .thread { height: 22px; } .tag .card { height: 42px; padding: 6px; }
+  .tag img { max-width: 48px; max-height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .rise .c { transform: none; transition: none; } .fill .w { opacity: 1; } }
+</style>
+</head>
+<body>
+<!-- The Foundry grade: every photograph is pulled into the same warm-dark light (here as an SVG filter; in the site, pre-processed at build time). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="foundry" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values=".62 .3 .08 0 .012  .24 .62 .1 0 0  .18 .3 .44 0 -.01  0 0 0 1 0"/>
+    <feComponentTransfer><feFuncR type="gamma" exponent="1.08" amplitude="1.02"/><feFuncG type="gamma" exponent="1.1"/><feFuncB type="gamma" exponent="1.16" amplitude=".94"/></feComponentTransfer>
+  </filter>
+</svg>
+
+<header class="bar">
+  <b>Drawn Wire</b>
+  <nav aria-label="Study sections">
+    <a href="#hero">Hero</a><a href="#idea">The idea</a><a href="#diagnosis">What’s generic</a><a href="#research">Research</a>
+    <a href="#loader">Loader</a><a href="#type">Typography</a><a href="#story">Homepage story</a><a href="#clients">Clients</a><a href="#assets">Assets</a><a href="#decisions">Decisions</a>
+  </nav>
+  <div class="switch" role="group" aria-label="Type system">
+    <button data-set="A" aria-pressed="true">A · Mill</button><button data-set="B" aria-pressed="false">B · Cast</button><button data-set="C" aria-pressed="false">C · Machined</button>
+    <button class="sound" id="sound" aria-pressed="false">Sound off</button>
+  </div>
+</header>
+
+<!-- ============ 1 · HERO (live) ============ -->
+<section class="hero" id="hero" data-strung-stage>
+  <canvas aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <div class="hero-meta"><span class="label">Software studio · Raipur, India · Since 2017</span><span class="label">01 / Live prototype</span></div>
+    <h1 class="headline claim" aria-label="Digital Transformation for Growing Businesses">
+      <span class="line" data-wire>Digital</span>
+      <span class="line in1" data-wire>Transformation</span>
+      <span class="line" data-wire data-hot="Growing">for Growing</span>
+      <span class="line in2" data-wire>Businesses</span>
+    </h1>
+    <div class="hero-foot">
+      <p>The systems behind your business, rebuilt for what comes next. We modernize what slows you down, build what’s missing and put AI where it earns its keep — in weeks, and every line of it yours.</p>
+      <div class="ctas"><a class="btn solid" href="#story">Book a Free Consultation →</a><a class="btn" href="#clients">Get in Touch →</a></div>
+    </div>
+  </div>
+  <p class="hint label">Pull the pointer across a wire to pluck it. On touch: tap a wire, or scroll. The heading is the site’s official H1, unchanged.</p>
+</section>
+
+<!-- ============ 2 · THE IDEA ============ -->
+<section class="idea" id="idea">
+  <div class="wrap">
+    <div class="kicker"><span class="label">02 · The idea</span></div>
+    <p class="bigline claim">Software,<br>drawn like wire.</p>
+    <div class="cols">
+      <div style="grid-column: 1 / 7">
+        <p class="lede state">CodeNicely works from Raipur, in the middle of one of India’s steel regions. Its own product runs steel businesses, and its clients include a steel maker, a steel trader and the market’s data house.</p>
+        <p class="note" style="margin-top:22px;max-width:52ch">Wire is what steel becomes when it is drawn: pulled through a die again and again until it is thin, exact and strong under tension. That is the house metaphor for coding nicely — a rough idea, drawn until it is precise and can carry load. It is true to where the company is and to what it builds, so nobody else can claim it.</p>
+        <p class="note" style="max-width:52ch">Facts used: Raipur office, founded 2017 (live site). SteelOS (own product). Hira Power &amp; Steels, Tirupati Structures and BigMint (client logos published on codenicelystudio.com). The phrasing is mine and needs your approval.</p>
+      </div>
+      <div style="grid-column: 8 / 13">
+        <ol class="list">
+          <li><span class="n">01</span><div><h3>One wire, end to end</h3><p class="note">A single tensioned steel wire threads the site. The loader draws it, the hero strings its headline on it, it becomes the freight route through the industries, it holds the client tags, and it ties off at the full stop of WE CODE NICELY. You can pluck it anywhere it appears.</p></div></li>
+          <li><span class="n">02</span><div><h3>Strung type</h3><p class="note">The most important line on a page rides on the wire. Pluck it and the words move with it, then settle perfectly set. Used twice: the hero and the sign-off.</p></div></li>
+          <li><span class="n">03</span><div><h3>Heat</h3><p class="note">Ember is the only saturated colour and it always means heat: the hot point drawing the wire, the heated stretch under the key word, the cursor’s accent.</p></div></li>
+          <li><span class="n">04</span><div><h3>Real light</h3><p class="note">Real places and people — steel, freight, pharmacy, ledgers, the team — graded into one warm, low light, so photographs and 3D live in the same world.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 · DIAGNOSIS ============ -->
+<section id="diagnosis">
+  <div class="wrap">
+    <div class="kicker"><span class="label">03 · Where the current homepage goes generic</span></div>
+    <h2 class="state">It is well made, and it could belong to anyone.</h2>
+    <div class="cols">
+      <figure style="grid-column: 1 / 6"><img class="shot" src="assets/research/current-hero.jpg" alt="Current homepage hero"><figcaption class="label">Current first viewport (1440 × 900)</figcaption>
+        <img class="shot" style="margin-top:22px" src="assets/research/current-home-strip.jpg" alt="Current homepage, whole length"><figcaption class="label">Current homepage, top to bottom</figcaption></figure>
+      <ol class="list" style="grid-column: 7 / 13">
+        <li><span class="n">01</span><div><h3>A template hero</h3><p class="note">Headline left, object right, two buttons: the most common agency layout. Nothing in the first viewport could only be CodeNicely, and the 3D (a lattice of boxes) decorates rather than says anything.</p></div></li>
+        <li><span class="n">02</span><div><h3>One rhythm, ten times</h3><p class="note">Eyebrow, serif heading, paragraph, ruled list — repeated down the page. Scale, medium and pace barely change, so nothing feels like a chapter and there is no moment where the page slows down.</p></div></li>
+        <li><span class="n">03</span><div><h3>Polite type</h3><p class="note">Fraunces at moderate sizes with even weight. Our biggest heading tops out at 88 px (about 5.5vw at 1440); Spylt’s claims run at 9–20vw. The type never becomes the picture.</p></div></li>
+        <li><span class="n">04</span><div><h3>Almost no world</h3><p class="note">One team photo and one video on the homepage. No industry, no product, no place. The work is described, never shown.</p></div></li>
+        <li><span class="n">05</span><div><h3>The strings lost their stage</h3><p class="note">They survive as thin lines inside the product and work maps and one closing rule. The tactile idea is still there, but no longer where anyone feels it.</p></div></li>
+        <li><span class="n">06</span><div><h3>A loader without a story</h3><p class="note">Quick, and drawn with guides and a grid that mean nothing to a visitor. It ends instead of handing over.</p></div></li>
+        <li><span class="n">07</span><div><h3>No through-line</h3><p class="note">Each section ends and the next begins. Nothing carries from one to the next, so scrolling is just moving down a page.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 · RESEARCH ============ -->
+<section id="research" style="background:var(--forge)">
+  <div class="wrap">
+    <div class="kicker"><span class="label">04 · What the research actually says</span></div>
+    <h2 class="state">Spylt and Storyline are memorable for the same reason: one world, told in chapters.</h2>
+    <div class="evidence">
+      <figure><img src="assets/research/spylt-17-scenery.jpg" alt="Spylt testimonials: giant words as scenery"><figcaption class="note"><b>Type as scenery.</b> At 20vw the words stop being text and become architecture behind the cards. We adopt it once, in the industries chapter.</figcaption></figure>
+      <figure><img src="assets/research/spylt-00-promise.jpg" alt="Spylt hero with key phrase on a band"><figcaption class="note"><b>One marked phrase, one voice.</b> Condensed claims plus small plain text, with nothing in between. Our mark is heat: the wire glows under the key word.</figcaption></figure>
+      <figure><img src="assets/research/spylt-01-manifesto.jpg" alt="Spylt hero sinking under the manifesto"><figcaption class="note"><b>Overlap, never cut.</b> The hero tilts under the next slab; each chapter is covered, not ended. Our handover is the wire passing from one chapter to the next.</figcaption></figure>
+      <figure><img src="assets/research/story-05-dusk.jpg" alt="Storyline: positioning line at dusk"><figcaption class="note"><b>One world, changing light.</b> Golden → dusk → night → sunrise across one camera path. Our arc: forge night → paper → workshop → the industries → night with the team → ember.</figcaption></figure>
+      <figure><img src="assets/research/story-09-hall.jpg" alt="Storyline: the great hall"><figcaption class="note"><b>Captions at rest.</b> Text appears only while the camera holds still. Our 3D chapter speaks only when its scene settles.</figcaption></figure>
+      <figure><img src="assets/research/spylt-15-aperture.jpg" alt="Spylt video aperture"><figcaption class="note"><b>The product is the picture.</b> Spylt’s hero is a real can, not a shape. Ours are real industries, real screens and real people.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 · LOADER (live, simulated progress) ============ -->
+<section class="loader" id="loader" data-loader>
+  <canvas aria-hidden="true"></canvas>
+  <p class="mark claim" aria-label="We code nicely"></p>
+  <span class="ld-pct" aria-hidden="true">0%</span>
+  <div class="handoff" aria-hidden="true"><span class="line claim">Digital</span></div>
+  <div class="ld-cap" aria-live="polite"></div>
+  <div class="ld-ui">
+    <span class="label">05 · Loader · progress simulated for the study</span>
+    <div class="switch" role="group" aria-label="Network">
+      <button data-net="fast" aria-pressed="false">Fast (cached)</button><button data-net="typical" aria-pressed="true">Typical 4G</button><button data-net="slow" aria-pressed="false">Slow</button>
+    </div>
+    <button class="btn" id="replay" style="padding:7px 12px">Replay</button>
+  </div>
+</section>
+<section style="background:var(--carbon)">
+  <div class="wrap" style="padding-top:60px">
+    <div class="cols">
+      <div style="grid-column: 1 / 7"><h2 class="state" style="font-size:clamp(28px,3vw,44px)">The loader is chapter one: it draws the wire the whole site hangs on.</h2></div>
+      <ol class="list" style="grid-column: 7 / 13">
+        <li><span class="n">01</span><div><h3>Only real things on screen</h3><p class="note">The grid, guides and blueprint marks are gone. What remains is the wire, the hot point drawing it, the wordmark strung on it, and an honest percentage.</p></div></li>
+        <li><span class="n">02</span><div><h3>Every caption is a real task</h3><p class="note">“Setting the type” is the font load, “Lighting the floor” the hero photograph, “Tuning the wires” the string engine, “Assembling the scene” the WebGL compile. The wire advances only as they finish.</p></div></li>
+        <li><span class="n">03</span><div><h3>Longer because there is more to load, never padded</h3><p class="note">The new homepage genuinely needs more before it can open well (a photograph, a compiled scene). Waiting for those, rather than leaving early, is what makes the opening smooth. Nothing is invented: a cached visit can finish in well under a second.</p></div></li>
+        <li><span class="n">04</span><div><h3>The exit is the first shot</h3><p class="note">At 100% the wire is pulled taut and rings once; the wordmark lifts away and the same wire becomes the hero’s first line. That transition (about 1.2 s, skippable) is the handover, not a wait. Client-side navigation never replays it.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 · TYPOGRAPHY ============ -->
+<section class="type" id="type">
+  <div class="wrap">
+    <div class="kicker"><span class="label">06 · Typography</span><span class="label" id="typename">System A · Mill</span></div>
+    <div class="spec">
+      <p class="claimbig claim">Built to carry load.</p>
+      <p class="statement state">You’ve built a real business. The next chapter is making your systems as strong as your ambition.</p>
+      <p class="body">Text is Switzer in every system: calm, wide apertures, excellent at 15–18 px, and already licensed for the site. Hierarchy has three voices and nothing in between: <b>claims</b> (the display face, huge, few words), <b>statements</b> (a serif, one or two sentences), and <b>text</b>. Mono survives only for tiny labels.</p>
+    </div>
+    <div class="compare">
+      <button class="cA" data-set="A" aria-pressed="true"><span class="label">A · Mill · recommended</span><span class="s">Built to carry load.</span><span class="t">Big Shoulders + Fraunces</span><p class="note">Big Shoulders is a condensed American Gothic made as a city’s public voice (the Chicago Design System, rooted in its railways and working history). It reads like stamped plate, and condensed caps give Spylt-scale claims without borrowing Spylt’s face. Fraunces stays for statements, so the live site’s serif carries over. Both OFL.</p></button>
+      <button class="cB" data-set="B" aria-pressed="false"><span class="label">B · Cast</span><span class="s">Built to carry load.</span><span class="t">Fraunces, pushed</span><p class="note">One family, finally used at full strength: weight 760, optical size 144, the WONK axis on, tight tracking. The most continuity with the live brand, the least change of voice.</p></button>
+      <button class="cC" data-set="C" aria-pressed="false"><span class="label">C · Machined</span><span class="s">Built to carry load.</span><span class="t">Panchang + Zodiak</span><p class="note">Both by the Indian Type Foundry (Fontshare licence, free commercially). Wide, engineered caps and a sharp serif. The most unusual voice, but wide caps need short claims.</p></button>
+    </div>
+
+    <div class="fx">
+      <div><span class="label">E1 · Strung type — hero and sign-off only</span><h3>Letters ride the wire</h3><p class="note">See the hero at the top. It is the signature, so it appears twice on the whole site.</p></div>
+      <div><span class="label">E2 · Masked rise, per-character stagger — section claims (click to replay)</span><h3>Characters rise through their own line</h3><p class="rise state" data-rise>Software we’re proud<br>to use ourselves.</p></div>
+      <div><span class="label">E3 · Reading fill — the manifesto (scroll)</span><h3>Your scroll speed is your reading speed</h3><p class="fill state" data-fill>You’ve built a real business. You have customers, revenue, and a team. The next chapter is making your systems as strong as your ambition.</p></div>
+      <div><span class="label">E5 · Heat mark — one phrase per statement (click to replay)</span><h3>The key phrase is heated, not boxed</h3><p class="heatmark state" data-heat>Work that runs <span class="m">real businesses.</span></p></div>
+      <div style="grid-column:1/-1"><span class="label">E6 · Odometer — verified figures only (live site)</span><h3>Numbers roll like a meter</h3>
+        <div class="odo" data-odo>
+          <div><span class="fig claim" data-v="5M+"></span><small class="label">End users</small></div>
+          <div><span class="fig claim" data-v="50+"></span><small class="label">Products built</small></div>
+          <div><span class="fig claim" data-v="25K+"></span><small class="label">SMBs served</small></div>
+          <div><span class="fig claim" data-v="2017"></span><small class="label">Founded, Raipur</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="scenery" data-scenery aria-label="E4 · Scenery words">
+  <div class="sticky">
+    <span class="label" style="position:absolute;top:70px;left:var(--pad);z-index:3">E4 · Scenery words — the industries chapter (scroll)</span>
+    <span class="word claim w1" data-dir="-1">Steel · Freight</span>
+    <span class="word claim w2" data-dir="1">Pharmacy · Ledgers</span>
+    <span class="word claim w3" data-dir="-1">Communities</span>
+    <div class="cards"><img src="assets/photos/steel-pour.jpg" alt=""><img src="assets/photos/freight-ghat-road.jpg" alt=""><img src="assets/photos/ledger.jpg" alt=""></div>
+  </div>
+</section>
+
+<!-- ============ 7 · STORYBOARD ============ -->
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="kicker"><span class="label">07 · Homepage story</span></div>
+    <h2 class="state">From a sketch to a system that runs the business.</h2>
+    <p class="note" style="max-width:62ch">Nine beats, one wire, one light arc. Three deliberate slow-downs (the build, the industries, the people); everything between them flows. Scroll stays native: pinned chapters scrub, nothing hijacks. Roughly 9 viewports on desktop — shorter than Storyline, longer than a template.</p>
+    <div class="arc" aria-label="Light arc across the page"><i style="background:#14110e"></i><i style="background:#1c1713"></i><i style="background:#eee8dd"></i><i style="background:#3a2a1f"></i><i style="background:linear-gradient(90deg,#5b3a22,#2b3a3a,#4b4a3a)"></i><i style="background:#eee8dd"></i><i style="background:#2f4a42"></i><i style="background:#14110e"></i><i style="background:#d2552b"></i></div>
+    <div id="beats"></div>
+  </div>
+</section>
+
+<!-- ============ 8 · CLIENTS ON THE WIRE (live) ============ -->
+<section class="clients" id="clients">
+  <div class="wrap">
+    <div class="kicker"><span class="label">08 · Proof · live</span></div>
+    <h2 class="state">Held by the same wire.</h2>
+    <p class="note" style="max-width:60ch">The 22 client marks CodeNicely already publishes on codenicelystudio.com, hung as tags. Pluck a wire and its tags swing; hover a tag for its own colours. One monochrome treatment makes 22 unrelated logos read as one set. Please confirm the list is still current before launch.</p>
+    <div class="strung" data-strung-stage data-tags>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 · ASSETS ============ -->
+<section class="assets" id="assets">
+  <div class="wrap">
+    <div class="kicker"><span class="label">09 · Assets</span></div>
+    <h2 class="state">What I sourced, and what has to come from you.</h2>
+    <p class="note">Sourced photographs, shown in the Foundry grade (originals and credits in <code>assets/CREDITS.md</code>):</p>
+    <div class="thumbs" id="thumbs"></div>
+    <table>
+      <thead><tr><th style="width:22%">Asset</th><th style="width:30%">Source</th><th style="width:22%">Licence / status</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td>13 industry and process photographs</td><td>Unsplash (searched with Unsplash+ and Getty excluded)</td><td>Unsplash License: free commercial use. No model or property releases, so I avoided identifiable faces and visible brands.</td><td>Sketch chapter, industries chapter, industry pages</td></tr>
+        <tr><td>22 client logos</td><td>codenicelystudio.com/client-logos/ (CodeNicely’s own published set)</td><td><b>Already public on your site.</b> Please confirm each is still a client and may be shown.</td><td>Clients on the wire; /clients</td></tr>
+        <tr><td>Big Shoulders, Fraunces</td><td>Google Fonts</td><td>SIL Open Font License</td><td>Claims, statements</td></tr>
+        <tr><td>Switzer, Panchang, Zodiak</td><td>Fontshare (Indian Type Foundry)</td><td>Fontshare Free Font License (commercial use allowed)</td><td>Text; option C</td></tr>
+        <tr><td>Lighting for 3D</td><td>Poly Haven HDRIs (to fetch in Phase 4)</td><td>CC0</td><td>Build chapter, industry scenes</td></tr>
+        <tr><td>Device and module models</td><td>Built procedurally (rounded bodies, PBR)</td><td>Ours</td><td>Build chapter</td></tr>
+        <tr><td>Team, founders, office reels</td><td>Your media (already in the build)</td><td>Yours</td><td>People chapter, Our Space</td></tr>
+      </tbody>
+    </table>
+    <h3 style="margin:56px 0 8px;font-size:18px">Needed from CodeNicely</h3>
+    <table>
+      <thead><tr><th style="width:30%">Asset</th><th style="width:40%">Why it matters</th><th>Without it</th></tr></thead>
+      <tbody>
+        <tr><td>App screenshots: SteelOS, RecruitNicely, PerformNicely, OutPilot (desktop + mobile, real or demo data)</td><td>The build chapter ends on a real screen, and the products chapter is made of them. This is the single biggest quality lever.</td><td>Public marketing pages only, clearly weaker</td></tr>
+        <tr><td>Permission to show client product screens (GimBooks, Vahak, HealthPotli, KarroFin)</td><td>“Work that runs real businesses” becomes visible</td><td>Names, sectors and photographs only</td></tr>
+        <tr><td>Current office photos (Raipur), wide and detail</td><td>The people chapter and Our Space</td><td>The existing team photos only</td></tr>
+        <tr><td>Founder portraits + consent</td><td>Relief portraits, Journey</td><td>Video poster frames only</td></tr>
+        <tr><td>Journey milestones with dates</td><td>Company Journey page</td><td>Page stays unbuilt (no invented dates)</td></tr>
+        <tr><td>Vector logo (SVG)</td><td>Crisp mark at every size; loader handover</td><td>Current raster logo</td></tr>
+        <tr><td>Approval of new copy lines (marked “proposed” in the story)</td><td>Chapters need one line each</td><td>Existing copy re-used</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 10 · DECISIONS ============ -->
+<section class="decisions" id="decisions">
+  <div class="wrap">
+    <div class="kicker"><span class="label">10 · What I need from you</span></div>
+    <h2 class="state">Four decisions, then I build.</h2>
+    <ol class="list" style="max-width:860px">
+      <li><span class="n">01</span><div><h3>The direction: “Drawn Wire”</h3><p class="note">The wire as the through-line, strung type in the hero and sign-off, heat as the only colour, real graded photography. Foundry palette, Caliper, transitions and the architecture stay.</p></div></li>
+      <li><span class="n">02</span><div><h3>Type system: A, B or C</h3><p class="note">Switch at the top right and look at the hero, loader and storyboard in each. I recommend A.</p></div></li>
+      <li><span class="n">03</span><div><h3>The Raipur and steel framing</h3><p class="note">May the site say plainly that CodeNicely is in Raipur, in a steel region, and lean on it visually? All the steel facts come from your own site.</p></div></li>
+      <li><span class="n">04</span><div><h3>Sound</h3><p class="note">The wires can sound (a synthesised plucked string, quiet, off by default, one toggle). Keep it or drop it.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<script src="study.js"></script>
+</body>
+</html>

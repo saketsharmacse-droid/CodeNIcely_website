@@ -1,0 +1,150 @@
+/* ---------- Week track: a plan drawn to scale ---------- */
+.track {
+  border-top: 1px solid var(--rule-strong);
+}
+.trackChart {
+  display: none;
+}
+@media (min-width: 64rem) {
+  .trackChart {
+    display: block;
+    padding-block: 1.25rem 2.5rem;
+  }
+  .trackScale,
+  .trackBars {
+    display: grid;
+    grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
+  }
+  .trackScale span {
+    padding-left: 0.5rem;
+    border-left: 1px solid var(--rule);
+    color: var(--on-surface-2);
+  }
+  .trackBars {
+    margin-top: 0.75rem;
+    row-gap: 0.4rem;
+  }
+  .trackBar {
+    grid-row: 1;
+    position: relative;
+    margin-right: 3px;
+    height: 2.25rem;
+    display: flex;
+    align-items: center;
+    padding-inline: 0.75rem;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .trackBar::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 2px;
+    background: var(--color-ember);
+    transform-origin: 0 50%;
+  }
+  .trackBar span {
+    position: relative;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  :global(html.rv) .trackBar::before {
+    transform: scaleX(0);
+    transition: transform 900ms var(--ease-out);
+    transition-delay: calc(var(--i) * 260ms + 200ms);
+  }
+  :global(html.rv) [data-in] .trackBar::before {
+    transform: none;
+  }
+}
+.trackPhases {
+  display: grid;
+  gap: 0;
+}
+.trackPhase {
+  padding-block: 1.75rem;
+  border-bottom: 1px solid var(--rule);
+  min-width: 0;
+}
+@media (min-width: 40rem) {
+  .trackPhases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+}
+@media (min-width: 64rem) {
+  .trackPhases {
+    grid-template-columns: repeat(var(--phases), minmax(0, 1fr));
+  }
+  .trackPhase {
+    padding-top: 1.5rem;
+    border-bottom: 0;
+    border-top: 1px solid var(--rule);
+  }
+}
+.feel {
+  padding-left: 0.85rem;
+  border-left: 2px solid var(--color-ember);
+}
+
+/* ---------- Step rail ---------- */
+.rail {
+  border-top: 1px solid var(--rule-strong);
+}
+.railStep {
+  display: grid;
+  grid-template-columns: minmax(3.25rem, 0.12fr) minmax(0, 1fr);
+  gap: var(--gutter);
+  padding-block: 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+.railNo {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1;
+  color: var(--on-surface-2);
+}
+
+/* ---------- Groups: the examples as a run of text ---------- */
+.run {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0;
+}
+.run span {
+  white-space: normal;
+}
+.run span + span::before {
+  content: "·";
+  padding-inline: 0.6rem;
+  color: var(--color-ember);
+}
+
+/* ---------- Proof ---------- */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem var(--gutter);
+}
+@media (min-width: 40rem) {
+  .metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.metrics > div {
+  border-top: 1px solid var(--rule-strong);
+  padding-top: 0.75rem;
+  min-width: 0;
+}
+.metrics dd {
+  margin-top: 0.4rem;
+  overflow-wrap: anywhere;
+}
+.quote {
+  margin-top: 2.5rem;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--color-ember);
+}

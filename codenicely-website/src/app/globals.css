@@ -1,0 +1,943 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   CodeNicely design tokens: FOUNDRY — "an idea forged into a product".
+
+   Grounds:  bone / bone-2   the editorial page (warm, light)
+             carbon          the cinematic page (warm black)
+             forge           the working dark: hero and page openings
+             patina          rare: one quiet section where the page needs a
+                             change of air. Never a page's dominant ground.
+   Accents:  ember   the single hot accent (marks, rules, focus on dark, CTAs
+                     on dark). On light grounds ember is never body text; use
+                     ember-text (5.4 : 1) for accent words and links.
+             brass   metal: kickers on dark, 3D highlights. Not body text.
+   Text:     ink, graphite (light grounds) · bone, ash (dark grounds).
+   Measured contrast (WCAG): ink/bone 15.2  graphite/bone 6.3  graphite/bone-2 5.5
+     bone/carbon 15.4  ash/carbon 7.1  bone/forge 14.6  ash/forge 6.8
+     ember-text/bone 5.4  ember-text/bone-2 4.8  ember-light/carbon 5.8
+     ember-light/forge 5.4  carbon/ember 4.6 (button labels on ember are
+     carbon, never bone: 3.4)  patina text 7.8  brass/patina 3.3 (marks only)
+   ========================================================================== */
+
+@theme {
+  /* Palette (raw) */
+  --color-ink: #17130f;
+  --color-bone: #eee8dd;
+  --color-bone-2: #e3dacb;
+  --color-bone-3: #d6cbb8;
+  --color-carbon: #14110e;
+  --color-carbon-2: #1f1a15;
+  --color-carbon-3: #2a231c;
+  --color-forge: #1c1713;
+  --color-ember: #d2552b;
+  --color-ember-text: #a23b17;
+  --color-ember-light: #e46a3f;
+  --color-brass: #b4925a;
+  --color-patina: #2f4a42;
+  --color-space: #07070a;
+  --color-graphite: #5b5248;
+  --color-ash: #a99e8f;
+  --color-error: #a3152b;
+
+  /* Type: Big Shoulders for claims, Fraunces (upright only) for statements,
+     Switzer for text and interface. Self-hosted. See "Typographic roles". */
+  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-claim: var(--font-big-shoulders), "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-sans: var(--font-switzer), ui-sans-serif, system-ui, sans-serif;
+
+  /* The statement scale (Fraunces). Weight and tracking are set per size,
+     as a typesetter would: the largest sizes are a touch lighter and tighter
+     (Fraunces' optical size already sharpens them), the smaller ones a touch
+     heavier and more open so they hold up beside text. */
+  --text-display-xl: clamp(2.875rem, 0.6rem + 8.2vw, 8.5rem);
+  --text-display-xl--line-height: 0.95;
+  --text-display-xl--letter-spacing: -0.03em;
+  --text-display-xl--font-weight: 380;
+  --text-display-l: clamp(2.35rem, 1.1rem + 4vw, 5.25rem);
+  --text-display-l--line-height: 0.99;
+  --text-display-l--letter-spacing: -0.024em;
+  --text-display-l--font-weight: 390;
+  --text-display-m: clamp(1.75rem, 1.15rem + 2vw, 3.125rem);
+  --text-display-m--line-height: 1.06;
+  --text-display-m--letter-spacing: -0.017em;
+  --text-display-m--font-weight: 420;
+  --text-display-s: clamp(1.375rem, 1.12rem + 0.8vw, 1.875rem);
+  --text-display-s--line-height: 1.14;
+  --text-display-s--letter-spacing: -0.01em;
+  --text-display-s--font-weight: 440;
+  --text-lead: clamp(1.125rem, 1.02rem + 0.4vw, 1.375rem);
+  --text-lead--line-height: 1.45;
+  --text-lead--letter-spacing: -0.006em;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.55;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.3;
+  --text-note: 0.6875rem;
+  --text-note--line-height: 1.3;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-draw: cubic-bezier(0.45, 0, 0.15, 1);
+
+  /* Breakpoints (mobile first) */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+
+  --radius-control: 2px;
+}
+
+/* Small phones (under 360 px): display-l steps down 4% so two-word last
+   lines ("Engineering Pods") fit the 280 px measure instead of leaving one word. */
+@media (max-width: 22.49rem) {
+  :root {
+    --text-display-l: clamp(2.25rem, 1.1rem + 4vw, 5.25rem);
+  }
+}
+
+:root {
+  --margin: clamp(1.25rem, 4.2vw, 4.5rem);
+  --gutter: clamp(1rem, 2vw, 2rem);
+  --section-y: clamp(5rem, 10vw, 9.5rem);
+  --page-max: 1520px;
+  --header-h: 4.5rem;
+  --measure: 62ch;
+  --measure-lead: 42ch;
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --dur-slow: 640ms;
+  --dur-draw: 1100ms;
+
+  /* Semantic surface roles (set per section by data-surface) */
+  --surface: var(--color-bone);
+  --on-surface: var(--color-ink);
+  --on-surface-2: var(--color-graphite);
+  --accent-text: var(--color-ember-text);
+  --rule: color-mix(in srgb, var(--color-ink) 15%, transparent);
+  --rule-strong: color-mix(in srgb, var(--color-ink) 40%, transparent);
+  --grid-line: color-mix(in srgb, var(--color-ink) 6%, transparent);
+  --focus: var(--color-ink);
+  --mark: var(--color-ember);
+  --btn-bg: var(--color-ink);
+  --btn-fg: var(--color-bone);
+  --btn-wipe: var(--color-ember-text);
+  --btn-wipe-fg: var(--color-bone);
+}
+
+[data-surface="bone"] {
+  --surface: var(--color-bone);
+  --on-surface: var(--color-ink);
+  --on-surface-2: var(--color-graphite);
+  --accent-text: var(--color-ember-text);
+  --rule: color-mix(in srgb, var(--color-ink) 15%, transparent);
+  --rule-strong: color-mix(in srgb, var(--color-ink) 40%, transparent);
+  --grid-line: color-mix(in srgb, var(--color-ink) 6%, transparent);
+  --focus: var(--color-ink);
+  --mark: var(--color-ember);
+  --btn-bg: var(--color-ink);
+  --btn-fg: var(--color-bone);
+  --btn-wipe: var(--color-ember-text);
+  --btn-wipe-fg: var(--color-bone);
+}
+[data-surface="bone-2"] {
+  --surface: var(--color-bone-2);
+  --on-surface: var(--color-ink);
+  --on-surface-2: var(--color-graphite);
+  --accent-text: var(--color-ember-text);
+  --rule: color-mix(in srgb, var(--color-ink) 17%, transparent);
+  --rule-strong: color-mix(in srgb, var(--color-ink) 44%, transparent);
+  --grid-line: color-mix(in srgb, var(--color-ink) 7%, transparent);
+  --focus: var(--color-ink);
+  --mark: var(--color-ember);
+  --btn-bg: var(--color-ink);
+  --btn-fg: var(--color-bone);
+  --btn-wipe: var(--color-ember-text);
+  --btn-wipe-fg: var(--color-bone);
+}
+[data-surface="carbon"] {
+  --surface: var(--color-carbon);
+  --on-surface: var(--color-bone);
+  --on-surface-2: var(--color-ash);
+  --accent-text: var(--color-ember-light);
+  --rule: color-mix(in srgb, var(--color-bone) 14%, transparent);
+  --rule-strong: color-mix(in srgb, var(--color-bone) 38%, transparent);
+  --grid-line: color-mix(in srgb, var(--color-bone) 5%, transparent);
+  --focus: var(--color-ember-light);
+  --mark: var(--color-ember);
+  --btn-bg: var(--color-ember);
+  --btn-fg: var(--color-carbon);
+  --btn-wipe: var(--color-bone);
+  --btn-wipe-fg: var(--color-carbon);
+}
+[data-surface="forge"] {
+  --surface: var(--color-forge);
+  --on-surface: var(--color-bone);
+  --on-surface-2: var(--color-ash);
+  --accent-text: var(--color-ember-light);
+  --rule: color-mix(in srgb, var(--color-bone) 15%, transparent);
+  --rule-strong: color-mix(in srgb, var(--color-bone) 40%, transparent);
+  --grid-line: color-mix(in srgb, var(--color-bone) 5%, transparent);
+  --focus: var(--color-ember-light);
+  --mark: var(--color-ember);
+  --btn-bg: var(--color-ember);
+  --btn-fg: var(--color-carbon);
+  --btn-wipe: var(--color-bone);
+  --btn-wipe-fg: var(--color-carbon);
+}
+[data-surface="patina"] {
+  --surface: var(--color-patina);
+  --on-surface: #ece6da;
+  --on-surface-2: color-mix(in srgb, #ece6da 78%, var(--color-patina));
+  --accent-text: #ece6da;
+  --rule: color-mix(in srgb, #ece6da 18%, transparent);
+  --rule-strong: color-mix(in srgb, #ece6da 45%, transparent);
+  --grid-line: color-mix(in srgb, #ece6da 6%, transparent);
+  --focus: #ece6da;
+  --mark: var(--color-brass);
+  --btn-bg: #ece6da;
+  --btn-fg: var(--color-patina);
+  --btn-wipe: var(--color-bone);
+  --btn-wipe-fg: var(--color-ink);
+}
+
+[data-surface] {
+  background-color: var(--surface);
+  color: var(--on-surface);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--color-carbon);
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    background: var(--color-bone);
+    color: var(--color-ink);
+    font-feature-settings: "kern" 1;
+    overflow-x: clip;
+  }
+  /* No visible scrollbars anywhere (owner's call, 26 Dec 2026). Scrolling
+     itself is untouched: wheel, touch, keyboard and the menu and assistant
+     panels all still scroll. */
+  * {
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
+  ::selection {
+    background: var(--color-ember);
+    color: var(--color-carbon);
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* Display type outside headings (statements, card titles, list entries) is
+     short enough to balance; pretty alone still left one word on a last line. */
+  .t-display,
+  .t-claim {
+    text-wrap: balance;
+  }
+  img, video, svg, canvas {
+    display: block;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* ---------- Typographic roles ---------- */
+@layer components {
+  .t-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-style: normal;
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 30, "WONK" 0;
+    letter-spacing: -0.02em;
+  }
+  /* Emphasis inside a display line: no italics. A lighter cut of the same
+     upright face gives editorial contrast without a second style. */
+  .t-display em,
+  .t-display i {
+    font-style: normal;
+    font-weight: 300;
+    font-variation-settings: "SOFT" 60, "WONK" 0;
+  }
+  em,
+  i {
+    font-style: normal;
+  }
+  /* Claims: Big Shoulders in capitals, very large, few words. Three voices on
+     the site and nothing between: claims (this), statements (.t-display,
+     Fraunces) and text (Switzer). */
+  .t-claim {
+    font-family: var(--font-claim);
+    font-weight: 800;
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: -0.004em;
+    line-height: 0.86;
+    font-kerning: normal;
+  }
+  /* Small labels (group headings, field groups, status words): sentence-case
+     sans. Phase 6 removed the mono uppercase eyebrow style site-wide. */
+  .t-label {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    letter-spacing: 0;
+    font-weight: 500;
+  }
+  /* A kicker above a heading, in sentence case. Used only where it informs. */
+  .t-kicker {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    letter-spacing: 0;
+    font-weight: 500;
+  }
+  .t-note {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    letter-spacing: 0.005em;
+    font-weight: 500;
+  }
+  .t-tabular {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .measure {
+    max-width: var(--measure);
+  }
+  .measure-lead {
+    max-width: var(--measure-lead);
+  }
+
+  /* Page container: one horizontal rhythm for every section. */
+  .container-page {
+    width: 100%;
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-inline: var(--margin);
+  }
+  .section-y {
+    padding-block: var(--section-y);
+  }
+
+  /* 12-column editorial grid */
+  .grid-page {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+  @media (min-width: 48rem) {
+    .grid-page {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .grid-page {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+
+  /* The marked phrase: one per statement, a precise drawn rule. */
+  .mark {
+    background-image: linear-gradient(var(--mark), var(--mark));
+    background-repeat: no-repeat;
+    background-size: 100% 0.09em;
+    background-position: 0 92%;
+    padding-bottom: 0.04em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  html.rv .mark[data-draw] {
+    background-size: 0% 0.09em;
+    transition: background-size var(--dur-draw) var(--ease-draw) 350ms;
+  }
+  html.rv [data-in] .mark[data-draw],
+  html.rv .mark[data-draw][data-in] {
+    background-size: 100% 0.09em;
+  }
+
+  .rule {
+    border-color: var(--rule);
+  }
+
+  /* Text links */
+  .link-u {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: var(--rule-strong);
+    transition: text-decoration-color var(--dur-fast) linear;
+  }
+  .link-u:hover {
+    text-decoration-color: currentColor;
+  }
+  /* Links in lists (footer, menus): the underline appears on hover and focus. */
+  .link-h {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: transparent;
+    transition: text-decoration-color var(--dur-fast) linear;
+  }
+  .link-h:hover,
+  .link-h:focus-visible {
+    text-decoration-color: currentColor;
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: 1rem;
+    z-index: 100;
+    transform: translateY(-200%);
+    background: var(--color-bone);
+    color: var(--color-ink);
+    padding: 0.75rem 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+}
+
+/* ---------- Reveal system (progressive enhancement) ----------
+   Content is visible by default. Only once the reveal observer is running
+   (html.rv, components/motion/RevealObserver) and the visitor has not asked
+   for reduced motion do elements start hidden, so content never stays
+   hidden if the scripts fail. Variants, each for its kind of content:
+     (default)  text blocks rise a little and settle
+     "fade"     opacity only, for things that must not move (figures, rules)
+     "clip"     a cover in the surface colour retracts (plates, diagrams)
+     "media"    photographs and video open through a mask from the lower
+                edge while the picture rises a little into place
+   Headings below the first screen arrive line by line from behind a mask
+   (ScrollStory); page openings have their own sequence ("Opening"). */
+@property --cover {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.rv [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity var(--dur-slow) var(--ease-out),
+      transform var(--dur-slow) var(--ease-out);
+    transition-delay: calc(var(--reveal-delay, 0) * 1ms);
+  }
+  html.rv [data-reveal="fade"] {
+    transform: none;
+  }
+  /* "clip": a cover in the surface colour retracts. The element itself is
+     never clipped, so IntersectionObserver still sees it (Chromium counts a
+     target's own clip-path, which would leave it at zero visible area). */
+  html.rv [data-reveal="clip"] {
+    opacity: 1;
+    transform: none;
+    position: relative;
+  }
+  html.rv [data-reveal="clip"]::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 3;
+    pointer-events: none;
+    background: var(--surface);
+    transform-origin: 50% 100%;
+    transition: transform 900ms var(--ease-out);
+    transition-delay: calc(var(--reveal-delay, 0) * 1ms);
+  }
+  html.rv [data-reveal="clip"][data-in]::after {
+    transform: scaleY(0);
+  }
+  html.rv [data-reveal="media"] {
+    opacity: 1;
+    transform: none;
+    --cover: 1;
+    transition: --cover 1150ms var(--ease-out);
+    transition-delay: calc(var(--reveal-delay, 0) * 1ms);
+  }
+  html.rv [data-reveal="media"][data-in] {
+    --cover: 0;
+  }
+  /* The mask opens past the edges once done, so focus rings are never cut. */
+  html.rv [data-reveal="media"] > * {
+    clip-path: inset(calc(var(--cover) * 100% - (1 - var(--cover)) * 12px) -12px -12px);
+  }
+  html.rv [data-reveal="media"] :is(img, video) {
+    /* A vertical settle, never a scale: a scaled picture would widen the
+       page (scrollable overflow ignores masks) on narrow screens. */
+    translate: 0 calc(var(--cover) * 7%);
+  }
+  html.rv [data-reveal][data-in] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Motion devices (MOTION_PLAN.md, section 2) ----------
+   Each is switched on per section by an attribute, never site-wide, and
+   each has a reason in the content it sits on. All of them are additions to
+   what is already visible: without scripts, without scroll timelines or
+   under reduced motion the page shows the finished state. */
+
+/* D1 Rules that draw: a ruled list's row rule extends from the left as the
+   row arrives (data-in from the reveal observer). The real border keeps its
+   width, so nothing moves; it only turns transparent while its drawn twin
+   is in play. */
+@media (prefers-reduced-motion: no-preference) {
+  html.rv [data-rules] > * {
+    position: relative;
+    border-bottom-color: transparent;
+  }
+  html.rv [data-rules] > *::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 1px;
+    background: var(--rule);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 1.25s var(--ease-out);
+    transition-delay: calc(var(--reveal-delay, 0) * 1ms + 140ms);
+    pointer-events: none;
+  }
+  html.rv [data-rules] > [data-in]::after {
+    transform: scaleX(1);
+  }
+}
+
+/* D2 Step track: the rule above each numbered step fills in ember as the
+   reader moves through the sequence, a marker rides the head of the fill,
+   and the step's number turns from outline (or secondary ink) to solid.
+   Scroll-linked, so it runs backwards too; nothing is pinned. Wide screens
+   (steps side by side) share one timeline across the list so the steps fill
+   in order; narrower screens (steps stacked) give each step its own. */
+@property --step {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+@keyframes step-fill {
+  from { --step: 0; }
+  to { --step: 1; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-steps] > li {
+      position: relative;
+    }
+    /* data-steps="js": the page sets --step itself (components/pages/services/ProcessTrack),
+       so the list, its caption and its 3D scene share one measure. */
+    [data-steps]:not([data-steps="js"]) > li {
+      --step: 0;
+      animation: step-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 90% cover 48%;
+    }
+    @media (min-width: 64rem) {
+      [data-steps]:not([data-steps="js"]) {
+        view-timeline: --steps block;
+      }
+      [data-steps]:not([data-steps="js"]) > li {
+        animation-timeline: --steps;
+        animation-range: cover calc(14% + var(--i, 0) * 6%) cover calc(22% + var(--i, 0) * 6%);
+      }
+    }
+    [data-steps] > li::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: -1px;
+      height: 1px;
+      background: var(--color-ember);
+      transform: scaleX(var(--step));
+      transform-origin: 0 50%;
+      pointer-events: none;
+    }
+    /* The marker: an ember stop at the head of the fill, gone once the step is complete. */
+    [data-steps] > li::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: calc(var(--step) * 100% - 5px);
+      width: 5px;
+      height: 5px;
+      background: var(--color-ember);
+      opacity: calc(min(var(--step) * 12, 1) * min((1 - var(--step)) * 12, 1));
+      pointer-events: none;
+    }
+    [data-steps] [data-step-no] {
+      color: color-mix(in oklab, var(--on-surface) calc(var(--step) * 100%), var(--on-surface-2));
+    }
+    /* Display-size numbers start as outlines and fill. */
+    [data-steps] [data-step-no="outline"] {
+      -webkit-text-stroke: 1px var(--on-surface-2);
+      color: color-mix(in oklab, var(--on-surface) calc(var(--step) * 100%), transparent);
+    }
+  }
+}
+
+/* The Offerings process (components/pages/services/ProcessTrack): on wide
+   screens the steps not being read step back a little, so the active one
+   leads; the caption beside the scene changes with a short rise. */
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .process-step h3 {
+    transition: color 450ms ease;
+  }
+  html.rv .process-step:not([data-active]) h3 {
+    color: color-mix(in oklab, var(--on-surface) 58%, var(--surface));
+  }
+  .process-caption {
+    display: inline-block;
+    animation: caption-in 480ms var(--ease-out) both;
+  }
+}
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    translate: 0 0.4em;
+  }
+}
+
+/* Stack rows on /offerings (components/pages/services/StackList): the row
+   being pointed at answers the rack beside the heading, whose module eases
+   out and lights. The label takes the accent; the rule under it fills. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .stack-row {
+    position: relative;
+  }
+  .stack-row::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px 0;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 520ms var(--ease-out);
+  }
+  .stack-row dt {
+    transition: color 300ms ease;
+  }
+  .stack-row:hover::after {
+    transform: scaleX(1);
+  }
+  .stack-row:hover dt {
+    color: var(--accent-text);
+  }
+}
+
+/* Comparison on /why-codenicely: the CodeNicely column is a band. As the
+   table arrives the band pours down it row by row and each check draws
+   once its cell is filled; the other columns stay still. */
+.cmp .cmp-us {
+  background: linear-gradient(var(--color-bone-2), var(--color-bone-2)) no-repeat top / 100% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.rv .cmp .cmp-us {
+    background-size: 100% 0%;
+    transition: background-size 260ms linear calc(250ms + var(--r) * 110ms);
+  }
+  html.rv .cmp .cmp-us svg * {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    transition: stroke-dashoffset 420ms var(--ease-out) calc(420ms + var(--r) * 110ms);
+  }
+  html.rv .cmp[data-in] .cmp-us {
+    background-size: 100% 100%;
+  }
+  html.rv .cmp[data-in] .cmp-us svg * {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Stack diagram (case studies, "Built with"): the strings draw out from the
+   product to each technology in turn, and the names follow. */
+@media (prefers-reduced-motion: no-preference) {
+  html.rv .stack-diagram path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 800ms var(--ease-out) calc(var(--i) * 90ms);
+  }
+  html.rv .stack-diagram g rect,
+  html.rv .stack-diagram g text {
+    opacity: 0;
+    transition: opacity 380ms ease calc(560ms + var(--i) * 90ms);
+  }
+  html.rv .stack-diagram[data-in] path {
+    stroke-dashoffset: 0;
+  }
+  html.rv .stack-diagram[data-in] g rect,
+  html.rv .stack-diagram[data-in] g text {
+    opacity: 1;
+  }
+}
+
+/* D4 Answers that open: a <details> grows to its answer and the answer
+   settles in, instead of snapping. Chromium only (::details-content);
+   elsewhere it opens as before. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(::details-content) {
+    main details {
+      interpolate-size: allow-keywords;
+    }
+    main details::details-content {
+      block-size: 0;
+      overflow-y: clip;
+      transition:
+        block-size 420ms var(--ease-out),
+        content-visibility 420ms allow-discrete;
+    }
+    main details[open]::details-content {
+      block-size: auto;
+    }
+    main details > :not(summary) {
+      opacity: 0;
+      translate: 0 -0.4rem;
+      transition:
+        opacity 300ms ease 60ms,
+        translate 420ms var(--ease-out);
+    }
+    main details[open] > :not(summary) {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+
+/* D7 Directional hover: on a row that links somewhere, the title leans a
+   little towards its arrow while the arrow moves on, so the row says where
+   it goes. Pointer devices only; touch navigates on tap. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .go-title {
+    transition: translate 520ms var(--ease-out);
+  }
+  .group:is(:hover, :focus-visible) .go-title {
+    translate: 0.28em 0;
+  }
+}
+
+/* D8 Name sweep: in a roll call of names, each name brightens from the
+   secondary to the primary ink as it crosses the middle of the screen. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes name-sweep {
+      from { color: var(--on-surface-2); }
+      to { color: var(--on-surface); }
+    }
+    [data-sweep] > * {
+      animation: name-sweep linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 50%;
+    }
+  }
+}
+
+/* ---------- Opening (components/sections/PageHeader) ----------
+   An inner page arrives in order: the kicker slides in from the margin, the
+   heading's words rise out of their masks one after another (55 ms apart),
+   the marked phrase is underlined once they are up, then the introduction
+   and the actions settle. Everything is paused while the page is covered
+   (the intro loader until its signature lifts, a transition plate), so the
+   sequence plays as the page is uncovered. The masks are a little larger
+   than the type, so no ascender, accent or descender is ever cut. */
+.rw {
+  display: inline-block;
+  overflow: clip;
+  padding: 0.14em 0.08em 0.2em;
+  margin: -0.14em -0.08em -0.2em;
+}
+.rw-i {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.rv .ph .rw-i {
+    animation: rw-rise 1.05s var(--ease-out) both;
+    animation-delay: calc(90ms + var(--wi, 0) * 55ms);
+  }
+  html.rv .ph-kicker {
+    animation: ph-in-x 0.8s var(--ease-out) both;
+  }
+  html.rv .ph-intro {
+    animation: ph-in-y 0.95s var(--ease-out) both;
+    animation-delay: calc(var(--wc, 6) * 55ms + 420ms);
+  }
+  html.rv .ph-more {
+    animation: ph-in-y 0.95s var(--ease-out) both;
+    animation-delay: calc(var(--wc, 6) * 55ms + 600ms);
+  }
+  html.rv .ph h1 .mark[data-draw] {
+    transition-delay: calc(var(--wc, 6) * 55ms + 300ms);
+  }
+  html.pt-covered .ph :is(.rw-i, .ph-kicker, .ph-intro, .ph-more),
+  html.intro-run:not(.intro-open) .ph :is(.rw-i, .ph-kicker, .ph-intro, .ph-more) {
+    animation-play-state: paused;
+  }
+}
+/* D9 Leader to the model (MOTION_PLAN.md): where an opening carries a 3D
+   scene beside the text, a hairline runs from the kicker to the edge of
+   the text column, ending at the ember stop, drawn once the heading is up,
+   so the page's label points at its model. Wide screens only, where the
+   scene sits beside the text. */
+@media (min-width: 64rem) {
+  .ph-lead {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .ph-lead::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 5px;
+    background:
+      linear-gradient(var(--color-ember), var(--color-ember)) right center / 5px 5px no-repeat,
+      linear-gradient(var(--rule-strong), var(--rule-strong)) left center / 100% 1px no-repeat;
+    transform-origin: 0 50%;
+  }
+}
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  html.rv .ph-lead::after {
+    animation: lead-draw 1.3s var(--ease-out) both;
+    animation-delay: calc(var(--wc, 6) * 55ms + 520ms);
+  }
+  html.pt-covered .ph .ph-lead::after,
+  html.intro-run:not(.intro-open) .ph .ph-lead::after {
+    animation-play-state: paused;
+  }
+}
+@keyframes lead-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes rw-rise {
+  from {
+    transform: translate3d(0, 115%, 0);
+  }
+}
+@keyframes ph-in-x {
+  from {
+    opacity: 0;
+    transform: translate3d(-16px, 0, 0);
+  }
+}
+@keyframes ph-in-y {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}
+
+/* Scroll-linked reveals (components/motion/ScrollStory): GSAP owns these, so
+   the CSS transition steps aside; the clip cover follows --cover. */
+@media (prefers-reduced-motion: no-preference) {
+  html.rv [data-reveal][data-scrub] {
+    transition: none !important;
+  }
+  html.rv [data-reveal="clip"][data-scrub]::after,
+  html.rv [data-reveal="clip"][data-scrub][data-in]::after {
+    transition: none;
+    transform: scaleY(var(--cover, 1));
+  }
+  .st-line-mask {
+    padding-block: 0.06em 0.14em;
+    margin-block: -0.06em -0.14em;
+  }
+}
+
+/* Rattle (components/motion/Rattle): the chosen headings' words, wrapped on
+   first touch. While a heading shivers its reveal masks open, so the few
+   hundredths of an em it moves never cut a letter; the masks have no effect
+   on layout, so nothing shifts. */
+.rt-w {
+  display: inline-block;
+}
+/* Page titles: the last two short words stay on one line on wide screens (splitWords.tsx). */
+@media (min-width: 64rem) {
+  .rw-keep {
+    white-space: nowrap;
+  }
+}
+[data-rattling] :is(.rw, .st-line-mask) {
+  overflow: visible !important;
+}
+
+/* Lenis (components/motion/SmoothScroll). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Page settle on client-side navigation (app/template.tsx). */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes page-enter-fade {
+  from {
+    opacity: 0;
+  }
+}
+.page-enter {
+  animation: page-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation-name: page-enter-fade;
+  }
+}

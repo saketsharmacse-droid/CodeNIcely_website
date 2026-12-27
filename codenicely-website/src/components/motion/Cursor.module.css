@@ -1,0 +1,160 @@
+/* Caliper: corner marks and an ember point. Above content and the header; never takes pointer events. */
+.cursor {
+  --c: color-mix(in oklab, var(--color-ink) 72%, transparent);
+  --hot: var(--color-ember-text);
+  --sw: 1.5px;
+  --arm: 7px;
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.18s linear;
+}
+:global(html.has-cursor) .cursor {
+  display: block;
+}
+.cursor[data-on="true"] {
+  opacity: 1;
+}
+.cursor[data-dark="true"] {
+  --c: color-mix(in oklab, var(--color-bone) 72%, transparent);
+  --hot: var(--color-ember-light);
+}
+/* Meaningful states draw at full strength; the idle marks stay quiet. */
+.cursor:not([data-kind="rest"]) {
+  --c: var(--color-ink);
+}
+.cursor[data-dark="true"]:not([data-kind="rest"]) {
+  --c: var(--color-bone);
+}
+/* Over photographs and video: bone line work with a hairline shadow, readable on any image. */
+.cursor[data-media="true"] {
+  --c: var(--color-bone);
+  --hot: var(--color-ember-light);
+  --sw: 2px;
+  --arm: 10px;
+}
+.cursor[data-media="true"] .grp,
+.cursor[data-media="true"] .lb {
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.7)) drop-shadow(0 1px 3px rgb(0 0 0 / 0.3));
+}
+.cursor[data-kind="explore"] {
+  --sw: 1.75px;
+}
+
+.grp,
+.pt,
+.lb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.grp {
+  width: 0;
+  height: 0;
+}
+.k {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--arm);
+  height: var(--arm);
+  border: 0 solid var(--c);
+  transition: border-color 0.2s linear;
+}
+.tl {
+  border-width: var(--sw) 0 0 var(--sw);
+}
+.tr {
+  border-width: var(--sw) var(--sw) 0 0;
+  margin-left: calc(var(--arm) * -1);
+}
+.bl {
+  border-width: 0 0 var(--sw) var(--sw);
+  margin-top: calc(var(--arm) * -1);
+}
+.br {
+  border-width: 0 var(--sw) var(--sw) 0;
+  margin-left: calc(var(--arm) * -1);
+  margin-top: calc(var(--arm) * -1);
+}
+/* Strings: short jaws, as if measuring a wire. */
+.cursor[data-kind="pluck"] .k {
+  width: 6px;
+  height: 4px;
+}
+.cursor[data-kind="pluck"] .tr,
+.cursor[data-kind="pluck"] .br {
+  margin-left: -6px;
+}
+.cursor[data-kind="pluck"] .bl,
+.cursor[data-kind="pluck"] .br {
+  margin-top: -4px;
+}
+
+/* The ember accent: links, cards and strings. */
+.cursor[data-kind="link"] .k,
+.cursor[data-kind="card"] .k,
+.cursor[data-kind="pluck"] .k {
+  border-color: var(--hot);
+}
+
+.pt {
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  background: var(--color-ember);
+  transition: opacity 0.15s linear;
+}
+.cursor[data-kind="link"] .pt,
+.cursor[data-kind="play"] .pt {
+  opacity: 0;
+}
+
+.tri {
+  position: absolute;
+  left: -5px;
+  top: -7px;
+  border-style: solid;
+  border-width: 7px 0 7px 12px;
+  border-color: transparent transparent transparent var(--c);
+  opacity: 0;
+  transition: opacity 0.2s linear;
+}
+.cursor[data-kind="play"] .tri {
+  opacity: 1;
+}
+
+.lb {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--c);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s linear;
+}
+.lb:not(:empty) {
+  opacity: 1;
+}
+
+/* Text fields keep the caret alone; "none" zones hide the follower. */
+.cursor[data-kind="text"] .grp,
+.cursor[data-kind="text"] .pt,
+.cursor[data-kind="text"] .lb,
+.cursor[data-kind="hidden"] .grp,
+.cursor[data-kind="hidden"] .pt,
+.cursor[data-kind="hidden"] .lb {
+  opacity: 0;
+}
+
+@media (forced-colors: active) {
+  .cursor {
+    display: none !important;
+  }
+}

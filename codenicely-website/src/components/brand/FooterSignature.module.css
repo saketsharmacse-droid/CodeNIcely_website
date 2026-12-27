@@ -1,0 +1,72 @@
+/* WE CODE NICELY. — the footer's closing line. */
+.root {
+  --measure: calc(min(100vw, var(--page-max)) - 2 * var(--margin));
+  padding-top: clamp(2.5rem, 6vw, 5rem);
+}
+.sig {
+  display: flex;
+  flex-direction: column;
+  /* Big Shoulders 800 capitals: the line's width is a fixed multiple of its
+     size (measured in the browser), so it is sized to fill the measure. On
+     narrow screens it stacks as WE CODE / NICELY. and the longer first line
+     fills the measure. */
+  font-size: calc(var(--measure) / var(--ratio-stacked, 3.17));
+  line-height: 0.9;
+  color: var(--on-surface);
+  padding-bottom: clamp(0.75rem, 1.6vw, 1.5rem);
+}
+.line {
+  display: flex;
+  column-gap: 0.2em;
+  white-space: nowrap;
+}
+@media (min-width: 40rem) {
+  .sig {
+    flex-direction: row;
+    column-gap: 0.2em;
+    font-size: calc(var(--measure) / var(--ratio-single, 5.83));
+  }
+}
+/* Each word climbs out of its own window. The window is a little taller than
+   the capitals so nothing is clipped once a word has arrived. */
+.mask {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.04em;
+  padding-block: 0.05em 0.05em;
+  perspective: 6em;
+}
+.word {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.settle {
+  display: inline-block;
+}
+.stop {
+  color: var(--mark);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root[data-live] .word {
+    /* --k (0..1) is written by the script from the scroll. */
+    transform: translate3d(0, calc((1 - var(--k, 0)) * 112%), 0) rotateX(calc((1 - var(--k, 0)) * -38deg));
+    opacity: calc(0.25 + var(--k, 0) * 0.75);
+  }
+  .root[data-settled] .settle {
+    animation: settle 900ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+}
+@keyframes settle {
+  0% {
+    transform: translateY(0);
+  }
+  38% {
+    transform: translateY(-3.5%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
