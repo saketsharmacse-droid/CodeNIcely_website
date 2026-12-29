@@ -9,6 +9,9 @@ import { HalfFloatType, LinearFilter, LinearMipmapLinearFilter, Matrix4, type Ob
 
 export const MIRRORED = 1;
 
+/** While the runtime only asks a world where its camera stands, no mirror draws. */
+export const mirrors = { asleep: false };
+
 /** `mirrored(p, lift, blur)`: rgb is the reflection seen at world point p, a is how much of it there is. */
 export const MIRROR_GLSL = /* glsl */ `
 uniform sampler2D tMirror; uniform mat4 uMirror;
@@ -26,6 +29,7 @@ export function createMirror(renderer: WebGLRenderer, o: { y: number; scale: num
     level: (y: number) => { o.y = y; },
     /** Call once the camera is final. `hide` must include the surface itself. */
     render(scene: Scene, camera: PerspectiveCamera, hide: Object3D[]) {
+      if (mirrors.asleep) return;
       camera.updateMatrixWorld();
       const from = renderer.getRenderTarget();
       renderer.getViewport(size);

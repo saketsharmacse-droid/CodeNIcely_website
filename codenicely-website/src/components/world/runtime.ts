@@ -33,6 +33,7 @@ import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.j
 import { loadGsap } from "@/lib/gsap";
 import { releaseContext } from "@/lib/webgl";
 import type { Finish } from "./finish";
+import { mirrors } from "./mirror";
 
 export type WorldName = "forest" | "dive" | "fabrication" | "metropolis" | "spark" | "door" | "engine" | "highway" | "coast" | "london" | "bazaar" | "workshop" | "studio" | "cableway" | "years" | "origin" | "ledger" | "ghat" | "dispensary" | "files" | "isles" | "circuit" | "swarm" | "house" | "viaduct" | "planet" | "coilhall" | "freight" | "river" | "blueprint" | "constellation" | "podcast" | "circle" | "archive" | "gallery" | "vault" | "clock" | "observatory";
 
@@ -275,7 +276,9 @@ export function createWorld(o: {
       let at = poses.get(name);
       if (!at) {
         const cam = world!.camera, m = marks.find((q) => q.name === name);
+        mirrors.asleep = true;
         world!.frame({ at: typeof k === "number" ? k : (k[0] + k[1]) / 2, speed: 0, dt: 0.05, time: 0, aspect, wide: true, px: 0, py: 0, probe: true, beats: [{ name, el: beat, side: m?.side ?? "", at: 0, weight: 1 }] });
+        mirrors.asleep = false;
         cam.updateMatrixWorld();
         at = { view: cam.matrixWorld.clone(), x: 1 / cam.projectionMatrix.elements[0], y: 1 / cam.projectionMatrix.elements[5] };
         poses.set(name, at);
@@ -604,7 +607,15 @@ export function createWorld(o: {
       const seen = new Set<number>(Object.values(made.keys).flatMap((k) => (typeof k === "number" ? [k] : [k[0]])));
       for (const k of [...seen].sort((a, b) => a - b)) {
         for (const j of [k, k + 0.5]) {
-          made.frame({ at: j, speed: 0, dt: 0.05, time: 0, aspect: w / h, wide: spots.length > 0, px: 0, py: 0, beats: [] });
+          const still: Frame = { at: j, speed: 0, dt: 0.05, time: 0, aspect: w / h, wide: spots.length > 0, px: 0, py: 0, beats: [] };
+          mirrors.asleep = true;
+          made.frame({ ...still, probe: true });
+          mirrors.asleep = false;
+          // A light or a shadow switched off at this stop means another version of every material: built off the main thread, not in the draw.
+          renderer.setRenderTarget(made.finish.target);
+          await renderer.compileAsync(made.scene, made.camera);
+          if (dead) return;
+          made.frame(still);
           made.finish.render(made.scene, made.camera);
         }
         await new Promise((r) => setTimeout(r));
