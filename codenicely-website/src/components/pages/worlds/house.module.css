@@ -46,3 +46,6 @@
 .world .three {
   grid-template-columns: repeat(3, auto);
 }
+.world [data-beat="why"] p {
+  color: var(--on-surface);
+}

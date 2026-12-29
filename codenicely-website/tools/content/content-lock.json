@@ -4982,7 +4982,11 @@
     false
    ],
    [
-    "United States · Europe · United Arab Emirates · Singapore · India",
+    "United States, Europe, United Arab Emirates, Singapore, India",
+    false
+   ],
+   [
+    "United States",
     false
    ],
    [
@@ -5034,6 +5038,10 @@
     false
    ],
    [
+    "Ireland, United Arab Emirates, Singapore",
+    false
+   ],
+   [
     "Pygmalion",
     false
    ],
@@ -5079,6 +5087,10 @@
    ],
    [
     "eblity.com (opens in a new tab)",
+    false
+   ],
+   [
+    "India",
     false
    ],
    [
@@ -5146,6 +5158,10 @@
     false
    ],
    [
+    "India",
+    false
+   ],
+   [
     "BodSquad",
     false
    ],
@@ -5207,6 +5223,10 @@
    ],
    [
     "karya.live (opens in a new tab)",
+    false
+   ],
+   [
+    "India",
     false
    ],
    [
@@ -5274,6 +5294,10 @@
     false
    ],
    [
+    "India",
+    false
+   ],
+   [
     "EarthMet",
     false
    ],
@@ -5322,6 +5346,10 @@
     false
    ],
    [
+    "India",
+    false
+   ],
+   [
     "Vahak",
     false
    ],
@@ -5334,7 +5362,7 @@
     false
    ],
    [
-    "Read the case study vahak.in (opens in a new tab)",
+    "vahak.in (opens in a new tab)Read the case study",
     false
    ],
    [
@@ -5350,7 +5378,7 @@
     false
    ],
    [
-    "Read the case study gimbooks.com (opens in a new tab)",
+    "gimbooks.com (opens in a new tab)Read the case study",
     false
    ],
    [
@@ -5366,7 +5394,11 @@
     false
    ],
    [
-    "Read the case study healthpotli.com (opens in a new tab)",
+    "healthpotli.com (opens in a new tab)Read the case study",
+    false
+   ],
+   [
+    "India",
     false
    ],
    [
@@ -5382,7 +5414,7 @@
     false
    ],
    [
-    "Read the case study karrofin.com (opens in a new tab)",
+    "karrofin.com (opens in a new tab)Read the case study",
     false
    ],
    [
@@ -5589,30 +5621,38 @@
   "heads": [
    "The systems behind other people’s businesses",
    "Who trusted us with it, and exactly what we built.",
+   "United States",
    "Community Management Associates",
    "Harlem Wizards",
    "Creekside PTSA",
+   "Ireland, United Arab Emirates, Singapore",
    "Pygmalion",
    "Furhour",
    "Eblity",
+   "India",
    "LensWorks",
    "BigMint",
    "Racketlon",
    "Mind Power Education",
+   "India",
    "BodSquad",
    "MedX",
    "Advice Bazaar",
    "Kārya",
+   "India",
    "Chikoo Kids",
    "Finavenue",
    "Touchstone",
    "Hira Group",
+   "India",
    "EarthMet",
    "The Dhobi App",
    "Tirupati Structures",
+   "India",
    "Vahak",
    "GimBooks",
    "HealthPotli",
+   "India",
    "KarroFin",
    "Orrish Finance",
    "VNR Seeds",
@@ -5644,14 +5684,14 @@
    "https://earthmet.co.in/",
    "https://thedhobiapp.com/",
    "https://www.tirupati.one/",
-   "/case-studies/vahak",
    "https://www.vahak.in/",
-   "/case-studies/gimbooks",
+   "/case-studies/vahak",
    "https://gimbooks.com/",
-   "/case-studies/healthpotli",
+   "/case-studies/gimbooks",
    "https://healthpotli.com/",
-   "/case-studies/cashpo",
+   "/case-studies/healthpotli",
    "https://karrofin.com/",
+   "/case-studies/cashpo",
    "https://orrishfinance.in/",
    "https://vnrseeds.com/",
    "https://cal.com/codenicely/30min",

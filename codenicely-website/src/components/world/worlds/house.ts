@@ -132,7 +132,7 @@ export async function house(kit: WorldKit): Promise<World> {
       // ---- the evening ----
       air.sun.value.set(-0.5, 0.75, 0.62).normalize(); sun.color.setRGB(0.58, 0.70, 0.90); sun.intensity = mix(0.95, 0.6, last); fill.color.setRGB(0.32, 0.42, 0.56); fill.groundColor.setRGB(0.26, 0.19, 0.13); fill.intensity = mix(0.62, 0.46, last);
       air.body.value.set(0.0035, 0.04, -0.5, 18); air.colour.value.setRGB(0.055, 0.075, 0.105); air.glow.value.setRGB(0.13, 0.105, 0.10);
-      look.exposure = 1.04; look.contrast = 0.36; look.saturation = 1.08; look.vignette = 0.26; look.veilColour.setRGB(0.011, 0.0135, 0.0175); dust.mesh.visible = s > 1.4 && s < 9.6;
+      look.exposure = mix(1.04, 0.78, wide); look.contrast = 0.36; look.saturation = 1.08; look.vignette = 0.26; look.veilColour.setRGB(0.011, 0.0135, 0.0175); dust.mesh.visible = s > 1.4 && s < 9.6;
       // Three real lamps follow the reader: on the desk that is spoken of, over the street, in the shaft.
       const near = roles.reduce((a, q) => (Math.abs(q[2] - s) < Math.abs(a[2] - s) ? q : a)), w = clamp(1.3 - Math.abs(near[2] - s) * 2); T.lamp(0, X(near[0]) + 0.7, F(near[1]) + 1.25, -3.7, 1.7 * w, 0.95 * w, 0.42 * w, 0.7); T.lamp(1, 0, 6, 0.6, 1.0, 0.56, 0.26, 0.12); T.lamp(2, s > 8.5 && s < 9.6 ? 12 : -17.4, s > 8.5 && s < 9.6 ? 9.4 : 4.3, s > 8.5 && s < 9.6 ? -2.6 : 5.5, 1.9, 1.05, 0.48, 0.16);
     },
