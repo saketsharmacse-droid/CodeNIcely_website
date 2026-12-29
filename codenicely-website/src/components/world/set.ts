@@ -411,3 +411,21 @@ export const view = (eye: V3, see: V3, put = 0, o: { fov?: number; up?: number; 
   const x = (dx * c + dz * s) / flat, z = (-dx * s + dz * c) / flat;
   return { eye, at: [eye[0] + x * Math.cos(pitch) * len, eye[1] + Math.sin(pitch) * len, eye[2] + z * Math.cos(pitch) * len], fov, tall: { at: see, ...o.tall } };
 };
+
+/** A value for each stop, never turning back between them: the way something travels. */
+export const steady = (v: number[]) => (s: number) => {
+  const n = v.length - 1, i = clamp(Math.floor(s), 0, n - 1), t = s - i, t2 = t * t, t3 = t2 * t, d = (k: number) => (k < 0 || k >= n ? 0 : v[k + 1] - v[k]);
+  const slope = (k: number) => { const a = d(k - 1), b = d(k); return a * b <= 0 ? 0 : (2 * a * b) / (a + b); };
+  return (2 * t3 - 3 * t2 + 1) * v[i] + (t3 - 2 * t2 + t) * slope(i) + (-2 * t3 + 3 * t2) * v[i + 1] + (t3 - t2) * slope(i + 1);
+};
+/** A camera that keeps its distance to something that moves. `places`: where that thing is at each stop. Call from `ride`'s `move`. */
+export const following = (stops: StopAt[], places: V3[]) => {
+  const off = (pick: (s: StopAt) => V3) => new CatmullRomCurve3(stops.map((s, i) => new Vector3(...pick(s)).sub(new Vector3(...places[i]))), false, "centripetal");
+  const eye = off((s) => s.eye), at = off((s) => s.at), eyeTall = off((s) => s.tall?.eye ?? s.eye), atTall = off((s) => s.tall?.at ?? s.at), q = new Vector3();
+  return (m: Moment, where: Vector3) => {
+    const u = m.s / (stops.length - 1);
+    eye.getPoint(u, m.eye); at.getPoint(u, m.aim);
+    if (m.portrait > 0) { m.eye.lerp(eyeTall.getPoint(u, q), m.portrait); m.aim.lerp(atTall.getPoint(u, q), m.portrait); }
+    m.eye.add(where); m.aim.add(where);
+  };
+};

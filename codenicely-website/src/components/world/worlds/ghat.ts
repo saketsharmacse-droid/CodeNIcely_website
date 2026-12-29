@@ -12,7 +12,7 @@
  */
 import { BufferGeometry, CatmullRomCurve3, Euler, Float32BufferAttribute, Matrix4, Quaternion, Vector3 } from "three";
 import type { Thing, World, WorldKit } from "../runtime";
-import { clamp, createSet, during, mix, seeded, smooth, type V3, view } from "../set";
+import { clamp, createSet, during, following, mix, seeded, smooth, steady, type V3, view } from "../set";
 
 // ---- the road: along the yard, four bends up, over the pass and down to the plain ----
 const WAY: V3[] = [[-110, 0, 52], [-60, 0, 49], [-10, 0, 48], [36, 0.6, 47], [66, 3, 43], [82, 5.6, 32], [80, 7.6, 19], [62, 9.4, 11], [30, 12, 9], [-10, 15.4, 7], [-44, 18.6, 3], [-60, 20.8, -6], [-59, 22.6, -18], [-42, 24.6, -25], [-8, 27.6, -28], [28, 31, -31], [58, 34, -36], [71, 36.4, -46], [67, 38.4, -57], [48, 40.4, -63], [20, 43.4, -66], [-8, 46.6, -71], [-24, 49.4, -82], [-22, 52, -95], [-8, 54.6, -108], [6, 56.6, -122], [12, 57.4, -138], [8, 55.6, -160], [-10, 49, -194], [-34, 38, -236], [-40, 26, -284], [-18, 13, -336], [10, 4, -388], [18, 0.6, -440], [16, 0, -520], [14, 0, -640], [14, 0, -800], [14, 0, -960], [40, 0, -1100], [120, 0, -1260], [160, 0, -1500]];
@@ -196,11 +196,10 @@ export async function ghat(kit: WorldKit): Promise<World> {
   const birds = T.flock({ count: 26, at: [20, 70, -190], round: 46, size: 0.6, colour: [0.16, 0.15, 0.14] });
 
   // ---- the ride: the camera keeps its distance to the lorry, not to the ground it left ----
-  const places = STOPS.map((_, i) => onRoad(AT[i], 1.75, new Vector3(), DIR).clone());
-  const off = (pick: (s: (typeof STOPS)[number]) => V3) => new CatmullRomCurve3(STOPS.map((s, i) => new Vector3(...pick(s)).sub(places[i])), false, "centripetal");
-  const eyes = off((s) => s.eye), aims = off((s) => s.at), eyesTall = off((s) => s.tall?.eye ?? s.eye), aimsTall = off((s) => s.tall?.at ?? s.at);
+  const places = STOPS.map((_, i) => onRoad(AT[i], 1.75, new Vector3(), DIR).toArray() as V3);
+  const follow = following(STOPS, places);
   // Monotone, so the lorry never rolls back.
-  const run = (s: number) => { const i = clamp(Math.floor(s), 0, LAST - 1), t = s - i, d = (k: number) => (k < 0 || k >= LAST ? 0 : AT[k + 1] - AT[k]), slope = (k: number) => { const a = d(k - 1), b = d(k); return a <= 0 || b <= 0 ? 0 : (2 * a * b) / (a + b); }, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * AT[i] + (t3 - 2 * t2 + t) * slope(i) + (-2 * t3 + 3 * t2) * AT[i + 1] + (t3 - t2) * slope(i + 1); };
+  const run = steady(AT);
   let now = 0, horn = 0, low = 0;
   const things: Thing[] = [
     { at: new Vector3(), r: 3.2, hover: 0, on: () => now < 6.6 || now > 8.6, act: () => { horn = 1; } },
@@ -237,10 +236,7 @@ export async function ghat(kit: WorldKit): Promise<World> {
 
       const day = Math.max(noon, dawn * 0.0);
       T.ride(f, { side: 0.94, foot: 0.92, near: mix(1.5, 8, smooth(6, 7, s) * (1 - smooth(8.2, 8.8, s)) + smooth(10.4, 11, s)), far: mix(mix(9, 60, smooth(6, 7, s) * (1 - smooth(8.2, 8.8, s)) + smooth(10.4, 11, s)), 15, during(2, 3, 5.4, 6, s)), colour: [mix(mix(0.010, 0.05, dawn), 0.80, day), mix(mix(0.017, 0.06, dawn), 0.755, day), mix(mix(0.024, 0.075, dawn), 0.66, day)], left: [0.36, 0.64], right: [0.38, 0.64] }, (w) => {
-        const u = s / LAST;
-        w.eye.copy(eyes.getPoint(u, q)); w.aim.copy(aims.getPoint(u, dir));
-        if (w.portrait > 0) { w.eye.lerp(eyesTall.getPoint(u, q), w.portrait); w.aim.lerp(aimsTall.getPoint(u, dir), w.portrait); }
-        w.eye.add(p); w.aim.add(p);
+        follow(w, p);
         // Never into the hillside: the ground pushes the camera up, softly.
         const lift = Math.max(0, ground(w.eye.x, w.eye.z) + 1.0 - w.eye.y); low = f.probe ? lift : mix(low, lift, 1 - Math.exp(-w.dt * 6)); w.eye.y += Math.max(low, lift);
       });

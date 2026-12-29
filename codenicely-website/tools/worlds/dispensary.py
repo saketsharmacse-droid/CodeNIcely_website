@@ -14,6 +14,7 @@ def inside():
     for i in range(n + 1): x = X0 + i * bay; b(k, x, Y + .05, 0, .34, .5, 6.9, "white", .02); b(k, x, Y - .2, 3.4, .42, .3, .12, "white", .02)
     for i in range(n): # the high windows
         x = X0 + (i + .5) * bay; b(k, x, Y + .25, 3.5, bay, .34, .08, "white", .01); [b(k, x + (j - 1.5) * bay / 4.2, Y + .25, 3.5, .05, .08, 2.4, "green", 0) for j in range(4)]; [b(k, x, Y + .25, z, bay, .08, .05, "green", 0) for z in (4.3, 5.1, 5.86)]
+    b(k, X1 + .1, 3.7, 0, .3, 3.6, 3.5, "wall", 0); b(k, X1 + .1, 3.7, 5.9, .3, 3.6, 1.0, "wall", 0); b(k, X1 + .1, -.25, 3.3, .3, 4.3, 3.6, "wall", 0); [b(k, X1 + .1, y, 0, .4, .22, 3.4, "green", .02) for y in (1.9, -2.3)]; b(k, X1 + .1, -.2, 3.25, .44, 4.6, .24, "green", .02); b(k, X1 + 1.0, -.2, 3.6, 1.9, 5, .08, "green", .01)
     A.append(k.done("hall", 9, 1.4)); k = Kit() # one truss of the roof, repeated
     for y in (-3, 1, 5): b(k, 0, y, 6.1, .1, .1, .75, "green", 0)
     b(k, 0, 1, 6.05, .14, 9, .1, "green", 0); b(k, 0, 1, 6.8, .14, 9, .1, "green", 0); [k.tube([(0, -3 + i, 6.1), (0, -2 + i, 6.8)] if i % 2 else [(0, -3 + i, 6.8), (0, -2 + i, 6.1)], .03, "green", 5) for i in range(8)]; A.append(k.done("truss", 6, .5)); k = Kit() # a pendant

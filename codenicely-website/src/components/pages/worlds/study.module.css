@@ -29,6 +29,19 @@
   --in-y: 0em;
   --in-t: 1s;
 }
+.dispensary {
+  --pale: #ebe8dc;
+  --dark: #14110f;
+  --mark-ink: #1f5145;
+  --in-x: 1.4em;
+  --in-y: 0em;
+  --in-t: 0.8s;
+}
+.files {
+  --in-x: 0em;
+  --in-y: 1.1em;
+  --in-t: 0.9s;
+}
 .lead {
   font-weight: 600;
 }
