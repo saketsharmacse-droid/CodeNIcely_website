@@ -8,7 +8,15 @@
 export type LegalBlock =
   | { type: "p"; text: string }
   | { type: "h3"; text: string }
-  | { type: "ul"; items: string[] };
+  | { type: "ul"; items: string[] }
+  | { type: "contact" };
+
+/** The company's own address block, the same on both pages, in the official wording. */
+export const legalContact = [
+  { label: "Email", value: "hello@codenicelystudio.com", href: "mailto:hello@codenicelystudio.com" },
+  { label: "Phone", value: "+91 6263971724", href: "tel:+916263971724" },
+  { label: "Address", value: "CodeNicely Office, 2nd Floor, 106/3, Avanti Vihar Rd, Geetanjali Nagar, Sector - 3, Shankar Nagar, Raipur, Chhattisgarh 492004, India" },
+];
 
 export type LegalSection = { title: string; blocks: LegalBlock[] };
 export type LegalDoc = { title: string; updated: string; sections: LegalSection[] };
@@ -69,7 +77,11 @@ export const privacy: LegalDoc = {
       title: "4. Third-Party Services",
       blocks: [
         { type: "p", text: "We use the following third-party services that may collect data:" },
-        { type: "ul", items: ["Google Analytics", "Cal.com", "Google Fonts"] },
+        { type: "ul", items: [
+            "Google Analytics — for website traffic analysis and conversion tracking",
+            "Cal.com — for scheduling discovery calls",
+            "Google Fonts — for typography (Inter and Fraunces font families)",
+          ] },
         {
           type: "p",
           text: "Each third-party service operates under its own privacy policy. We encourage you to review their policies.",
@@ -98,7 +110,13 @@ export const privacy: LegalDoc = {
       title: "7. Your Rights",
       blocks: [
         { type: "p", text: "Depending on your jurisdiction, you may have the following rights regarding your personal data:" },
-        { type: "ul", items: ["Access", "Correction", "Deletion", "Portability", "Objection"] },
+        { type: "ul", items: [
+            "Access — Request a copy of the personal data we hold about you",
+            "Correction — Request correction of inaccurate or incomplete data",
+            "Deletion — Request deletion of your personal data",
+            "Portability — Request transfer of your data in a machine-readable format",
+            "Objection — Object to processing of your personal data",
+          ] },
         {
           type: "p",
           text: "For GDPR (EU/EEA residents) and CCPA (California residents) requests, please contact us using the details below. We will respond within 30 days.",
@@ -139,6 +157,7 @@ export const privacy: LegalDoc = {
           type: "p",
           text: "If you have any questions about this privacy policy or wish to exercise your rights, please contact us:",
         },
+        { type: "contact" },
       ],
     },
   ],
@@ -250,7 +269,7 @@ export const terms: LegalDoc = {
     },
     {
       title: "11. Contact",
-      blocks: [{ type: "p", text: "For any questions about these Terms of Service, please contact us:" }],
+      blocks: [{ type: "p", text: "For any questions about these Terms of Service, please contact us:" }, { type: "contact" }],
     },
   ],
 };

@@ -34,7 +34,7 @@ import { loadGsap } from "@/lib/gsap";
 import { releaseContext } from "@/lib/webgl";
 import type { Finish } from "./finish";
 
-export type WorldName = "forest" | "dive" | "fabrication" | "metropolis" | "spark" | "door" | "engine" | "highway" | "coast" | "london" | "bazaar" | "workshop" | "studio" | "cableway" | "years" | "origin" | "ledger" | "ghat" | "dispensary" | "files" | "isles" | "circuit" | "swarm" | "house" | "viaduct" | "planet" | "coilhall" | "freight" | "river" | "blueprint" | "constellation" | "podcast" | "circle" | "archive" | "gallery";
+export type WorldName = "forest" | "dive" | "fabrication" | "metropolis" | "spark" | "door" | "engine" | "highway" | "coast" | "london" | "bazaar" | "workshop" | "studio" | "cableway" | "years" | "origin" | "ledger" | "ghat" | "dispensary" | "files" | "isles" | "circuit" | "swarm" | "house" | "viaduct" | "planet" | "coilhall" | "freight" | "river" | "blueprint" | "constellation" | "podcast" | "circle" | "archive" | "gallery" | "vault" | "clock";
 
 export type WorldKit = {
   tier: 1 | 2;
@@ -561,6 +561,8 @@ export function createWorld(o: {
     circle: () => import("./worlds/circle").then((m) => m.circle),
     archive: () => import("./worlds/archive").then((m) => m.archive),
     gallery: () => import("./worlds/gallery").then((m) => m.gallery),
+    vault: () => import("./worlds/vault").then((m) => m.vault),
+    clock: () => import("./worlds/clock").then((m) => m.clock),
     london: () => import("./worlds/london").then((m) => m.london),
     highway: () => import("./worlds/highway").then((m) => m.highway),
     spark: () => import("./worlds/spark").then((m) => m.spark),

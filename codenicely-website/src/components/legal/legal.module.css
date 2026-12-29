@@ -1,0 +1,39 @@
+.world {
+  --claim: min(5vw, 8.8svh);
+  --claim-w: 38vw;
+  --title: min(7vw, 12.4svh);
+  --title-w: 40vw;
+  --in-x: 0;
+  --in-y: 0.3em;
+  --in-t: 0.9s;
+}
+.night {
+  --ground: #16110e;
+  --ink-2: #ddd2c2;
+  --mark-ink: #f0a07c;
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+.day {
+  --ground: #ebe2d1;
+  --ink-2: #3b342b;
+  --mark-ink: #7a2a0e;
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+.contact {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.8rem;
+  max-width: 32rem;
+}
+.contact dt {
+  color: var(--mark-ink);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.contact dd {
+  margin: 0.1rem 0 0;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}

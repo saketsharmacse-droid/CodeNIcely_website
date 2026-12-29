@@ -11564,7 +11564,7 @@
     false
    ],
    [
-    "Last updated April 10, 2026.",
+    "Last updated: April 10, 2026",
     false
    ],
    [
@@ -11692,15 +11692,15 @@
     false
    ],
    [
-    "Google Analytics",
+    "Google Analytics — for website traffic analysis and conversion tracking",
     false
    ],
    [
-    "Cal.com",
+    "Cal.com — for scheduling discovery calls",
     false
    ],
    [
-    "Google Fonts",
+    "Google Fonts — for typography (Inter and Fraunces font families)",
     false
    ],
    [
@@ -11732,23 +11732,23 @@
     false
    ],
    [
-    "Access",
+    "Access — Request a copy of the personal data we hold about you",
     false
    ],
    [
-    "Correction",
+    "Correction — Request correction of inaccurate or incomplete data",
     false
    ],
    [
-    "Deletion",
+    "Deletion — Request deletion of your personal data",
     false
    ],
    [
-    "Portability",
+    "Portability — Request transfer of your data in a machine-readable format",
     false
    ],
    [
-    "Objection",
+    "Objection — Object to processing of your personal data",
     false
    ],
    [
@@ -11780,11 +11780,35 @@
     false
    ],
    [
-    "11Contact Us",
+    "Contact Us",
     false
    ],
    [
     "If you have any questions about this privacy policy or wish to exercise your rights, please contact us:",
+    false
+   ],
+   [
+    "Email",
+    false
+   ],
+   [
+    "hello@codenicelystudio.com",
+    false
+   ],
+   [
+    "Phone",
+    false
+   ],
+   [
+    "+91 6263971724",
+    false
+   ],
+   [
+    "Address",
+    false
+   ],
+   [
+    "CodeNicely Office, 2nd Floor, 106/3, Avanti Vihar Rd, Geetanjali Nagar, Sector - 3, Shankar Nagar, Raipur, Chhattisgarh 492004, India",
     false
    ]
   ],
@@ -11802,7 +11826,7 @@
    "08Data Security",
    "09Children’s Privacy",
    "10Changes to This Policy",
-   "11Contact Us"
+   "Contact Us"
   ],
   "links": [
    "#1-introduction",
@@ -11815,7 +11839,9 @@
    "#8-data-security",
    "#9-children-s-privacy",
    "#10-changes-to-this-policy",
-   "#11-contact-us"
+   "#11-contact-us",
+   "mailto:hello@codenicelystudio.com",
+   "tel:+916263971724"
   ],
   "alts": [],
   "title": "Privacy Policy · CodeNicely",

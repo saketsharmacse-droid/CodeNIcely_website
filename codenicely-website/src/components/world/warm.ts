@@ -30,6 +30,8 @@ const worlds: Record<string, () => Promise<unknown>> = {
   "/founder-circle": () => import("./worlds/circle"),
   "/resources": () => import("./worlds/archive"),
   "/faq": () => import("./worlds/gallery"),
+  "/privacy": () => import("./worlds/vault"),
+  "/terms": () => import("./worlds/clock"),
   "/software-development-company-uk": () => import("./worlds/london"),
   "/software-development-company-dubai": () => import("./worlds/coast"),
   "/ai-development-company-usa": () => import("./worlds/highway"),

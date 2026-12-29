@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function TermsPage() {
-  return <LegalPage doc={terms} />;
+  return <LegalPage doc={terms} world="clock" tone="day" />;
 }

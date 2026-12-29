@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPage() {
-  return <LegalPage doc={privacy} />;
+  return <LegalPage doc={privacy} world="vault" tone="night" />;
 }
