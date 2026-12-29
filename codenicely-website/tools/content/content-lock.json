@@ -7656,7 +7656,7 @@
     false
    ],
    [
-    "Earth maps: Solar System Scope, NASA-based, CC BY 4.0",
+    "Our Mission",
     false
    ],
    [
@@ -7668,39 +7668,51 @@
     false
    ],
    [
-    "Products — our long-term goal1,000",
+    "Products — our long-term goal",
     false
    ],
    [
-    "1,0001,000",
-    true
+    "1,000",
+    false
    ],
    [
     "The mission we are building towards, not a number we have reached",
     false
    ],
    [
-    "Founder stories1,000",
+    "Founder Stories",
     false
    ],
    [
-    "1,0001,000",
-    true
-   ],
-   [
-    "The other half of the 1000×1000 mission",
+    "1,000",
     false
    ],
    [
-    "Countries served5",
+    "Real journeys, real impact, real success",
     false
    ],
    [
-    "55",
-    true
+    "Countries Served",
+    false
    ],
    [
-    "The US, Europe, the UAE, Singapore and India",
+    "5",
+    false
+   ],
+   [
+    "The US, Europe, the UAE, Singapore and India — clients you can check",
+    false
+   ],
+   [
+    "Value Created",
+    false
+   ],
+   [
+    "₹100Cr+",
+    false
+   ],
+   [
+    "Combined valuation of funded startups",
     false
    ],
    [
@@ -7732,35 +7744,35 @@
     false
    ],
    [
-    "AI-first development",
+    "AI-First Development",
     false
    ],
    [
-    "Pioneering the future of product development with AI-human collaboration.",
+    "Pioneering the future of product development with AI-human collaboration",
     false
    ],
    [
-    "Democratized innovation",
+    "Democratized Innovation",
     false
    ],
    [
-    "Making world-class product development accessible to every founder.",
+    "Making world-class product development accessible to every founder",
     false
    ],
    [
-    "Global startup ecosystem",
+    "Global Startup Ecosystem",
     false
    ],
    [
-    "Building bridges between ideas and reality across borders.",
+    "Building bridges between ideas and reality across borders",
     false
    ],
    [
-    "Future of work",
+    "Future of Work",
     false
    ],
    [
-    "Redefining how creative and technical work gets done.",
+    "Redefining how creative and technical work gets done",
     false
    ],
    [
@@ -7772,11 +7784,15 @@
     false
    ],
    [
-    "Book a Free Consultation (opens in a new tab)Tell Us What You Need",
+    "Start Your Journey (opens in a new tab)Learn About 1000×1000",
     false
    ],
    [
     "Start a project",
+    false
+   ],
+   [
+    "Earth maps: Solar System Scope, NASA-based, CC BY 4.0",
     false
    ]
   ],
@@ -7784,18 +7800,19 @@
    "Global Impact: The 1000×1000 Mission",
    "Help 1,000 teams build ₹1,000 crore companies",
    "Clients you can check, across five markets.",
+   "United States",
+   "United Kingdom & Europe",
+   "Dubai & UAE",
+   "Singapore",
+   "India",
    "The future of how products get built.",
-   "AI-first development",
-   "Democratized innovation",
-   "Global startup ecosystem",
-   "Future of work",
    "Join the 1000×1000 Movement"
   ],
   "links": [
-   "https://www.solarsystemscope.com/textures/",
-   "https://creativecommons.org/licenses/by/4.0/",
    "https://cal.com/codenicely/30min",
-   "/contact"
+   "/manifesto",
+   "https://www.solarsystemscope.com/textures/",
+   "https://creativecommons.org/licenses/by/4.0/"
   ],
   "alts": [],
   "title": "Global Impact — The 1000×1000 Mission · CodeNicely",
