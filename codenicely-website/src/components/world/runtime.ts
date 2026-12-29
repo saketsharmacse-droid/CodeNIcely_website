@@ -221,7 +221,7 @@ export function createWorld(o: {
       const place = world!.places?.[el.dataset.place ?? ""], box = el.offsetParent as HTMLElement | null, beat = el.closest<HTMLElement>("[data-beat]");
       if (!wide || !place || !box || !beat) {
         el.removeAttribute("data-on");
-        el.style.transform = el.style.width = el.style.height = el.style.opacity = el.style.visibility = "";
+        el.style.transform = el.style.width = el.style.height = el.style.opacity = el.style.pointerEvents = "";
         return;
       }
       const px = Number(el.dataset.px) || 720;
@@ -280,7 +280,8 @@ export function createWorld(o: {
     // Read every box first, then write, so the page is laid out at most once.
     const boxes = spots.map((s) => (beats.find((b) => b.name === s.mark)?.weight ?? 0) > 0.001 ? s.box.getBoundingClientRect() : null);
     spots.forEach((s, i) => {
-      const b = boxes[i], on = b ? smooth(0, 0.35, beats.find((q) => q.name === s.mark)!.weight) : 0;
+      const b = boxes[i];
+      let on = b ? smooth(0, 0.35, beats.find((q) => q.name === s.mark)!.weight) : 0;
       if (b) {
         const k = s.place.w / s.px;
         local.set(k, 0, 0, -s.place.w / 2, 0, -k, 0, s.place.h / 2, 0, 0, k, 0, 0, 0, 0, 1);
@@ -290,15 +291,25 @@ export function createWorld(o: {
         // Scaled so the last term is one: browsers are happiest with that.
         const q = 1 / (e[15] || 1);
         s.el.style.transform = `matrix3d(${e.map((v) => +(v * q).toPrecision(8)).join(",")})`;
-        if (e[15] <= 0) s.el.style.visibility = "hidden";
+        if (e[15] <= 0) on = 0;
       }
       if (on === s.on) return;
       s.on = on;
       s.el.style.opacity = on.toFixed(3);
-      s.el.style.visibility = on > 0 ? "visible" : "hidden";
+      // Unseen, it still belongs to screen readers, search and the Tab key, but must not
+      // catch the pointer or stretch the page.
+      s.el.style.pointerEvents = on > 0.5 ? "" : "none";
+      if (on === 0) s.el.style.transform = "none";
       s.el.toggleAttribute("data-on", on > 0.6);
     });
   };
+
+  // Tabbing to a link on a surface goes to where that surface can be read.
+  const onFocus = (e: FocusEvent) => {
+    const s = spots.find((q) => q.el.contains(e.target as Node)), m = s && marks.find((q) => q.name === s.mark);
+    if (s && m && s.on < 0.9) window.scrollTo({ top: m.mid - vh / 2, behavior: "instant" });
+  };
+  root.addEventListener("focusin", onFocus);
 
   // ---- the loop ----
   let last = 0, time = 0, at = 0, speed = 0, first = true, still = 0, odd = false, slow = 0, count = 0;
@@ -412,6 +423,7 @@ export function createWorld(o: {
       cancelAnimationFrame(raf);
       raf = 0;
       off();
+      root.removeEventListener("focusin", onFocus);
       ctx?.revert();
       ro.disconnect();
       io.disconnect();

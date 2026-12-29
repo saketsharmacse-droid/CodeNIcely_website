@@ -1,11 +1,13 @@
 /* The page is a descent: its height is its depth. */
 .head {
+  --on-surface-2: #332c25;
   min-height: 100svh;
 }
 .plunge {
   height: 110svh;
 }
 .text {
+  --on-surface-2: #d8d0c2;
   width: min(100%, 36rem);
 }
 .name {

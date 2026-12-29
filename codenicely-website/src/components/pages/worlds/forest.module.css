@@ -42,6 +42,7 @@
   max-width: 27rem;
 }
 .mark {
+  --on-surface-2: #463e35;
   width: min(100%, 37rem);
 }
 .name {

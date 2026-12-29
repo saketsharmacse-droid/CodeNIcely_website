@@ -8,6 +8,7 @@
   --brass: #b4925a;
 }
 .head {
+  --on-surface-2: #c9c0b2;
   min-height: 100svh;
 }
 .head h1 {

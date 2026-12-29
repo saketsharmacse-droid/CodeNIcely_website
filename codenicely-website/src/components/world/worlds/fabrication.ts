@@ -41,6 +41,8 @@ import {
 } from "three";
 import { AIR_GLSL, airUniforms, createAir, inAir } from "../air";
 import { createFinish, createLook } from "../finish";
+import { createMirror, MIRROR_GLSL } from "../mirror";
+import { SKY_GLSL } from "../sky";
 import { curve, type World, type WorldKit } from "../runtime";
 
 type Place = { c: [number, number, number]; yaw: number; w: number; h: number };
@@ -121,6 +123,14 @@ const SHINE = /* glsl */ `
   reflectedLight.indirectSpecular = g * f; }
 `;
 
+/** The same floor as a real mirror: the shop drawn from beneath it, blurred where the concrete is worn, sharp where it is wet. */
+const POLISH = /* glsl */ `
+{ vec3 v = normalize(vWorld - cameraPosition); vec2 b = texture2D(tFine, vWorld.xz * 0.45).xy - 0.5; float f = 0.045 + 0.7 * pow(1.0 - max(-v.y, 0.0), 5.0);
+  float wear = texture2D(tFloor, vWorld.xz * 0.11 + 0.3).r, wet = WET;
+  vec3 g = mirrored(vec3(vWorld.x, 0.0, vWorld.z), b * mix(0.05, 0.006, wet), mix(3.2 - 1.6 * smoothstep(0.12, 0.42, wear), 0.4, wet)).rgb;
+  reflectedLight.indirectDiffuse *= 1.0 - 0.55 * wet; reflectedLight.indirectSpecular = g * f * mix(0.35 + 1.4 * smoothstep(0.10, 0.42, wear), 4.2, wet); }
+`;
+
 type Kind = { c: number; r?: number; m?: number; map?: string; s?: number; n?: string; ns?: number; colour?: string; double?: boolean };
 /** Paint, steel, rubber. Colours stay within the site's palette. */
 const KINDS: Record<string, Kind> = {
@@ -157,7 +167,7 @@ export async function fabrication(kit: WorldKit): Promise<World> {
   /** x: how far down the hall the lamps are on, y: the arc, z: daylight */
   const lit = { value: new Vector4(-12, 0, 0, 0) }, door = { value: 0 }, coat = { value: -4 };
   const air = createAir();
-  air.sun.value.set(1, 0.3, 0.34).normalize();
+  air.sun.value.set(1, 0.17, 0.32).normalize();
   air.focus.value = 3;
   air.extra = { uLit: lit, uDoor: door };
 
@@ -205,24 +215,27 @@ export async function fabrication(kit: WorldKit): Promise<World> {
     made.set(id, out);
     return out;
   };
+  // The floor and the wet yard outside reflect the scene itself; small devices keep the worked-out lamps.
+  const mirror = tier === 2 ? createMirror(renderer, { y: 0, scale: 0.34, all: true }) : null;
+  const glass = mirror?.uniforms ?? {}, look_ = mirror ? MIRROR_GLSL : "";
   const fine = map("concrete_n", true), floorMap = map("concrete");
   const floor = inAir(new MeshStandardMaterial({ color: 0xffffff, roughness: 0.6, map: floorMap }), air, {
     key: "floor",
     vert: "attribute vec2 uv1;\nvarying vec2 vUv2;\n",
     move: "vUv2 = uv1; vMapUv = uv * 0.33;",
-    frag: `varying vec2 vUv2; uniform sampler2D tNight, tMix, tFine, tFloor;\n${LIGHT}`,
+    frag: `varying vec2 vUv2; uniform sampler2D tNight, tMix, tFine, tFloor;\n${LIGHT}${look_}`,
     colour: "{ float w = diffuseColor.r, big = texture2D(tFloor, vWorld.xz * 0.07).r; float seam = min(abs(fract(vWorld.x / 6.0) - 0.5), abs(fract(vWorld.z / 6.0 + 0.5) - 0.5)) * 6.0; diffuseColor.rgb = vec3(1.0, 0.97, 0.92) * (0.05 + w * 1.35) * (0.45 + big * 6.0) * (0.55 + 0.45 * smoothstep(0.0, 0.03, seam)); }\n",
-    light: BAKED + SHINE,
-    uniforms: { uLit: lit, uDoor: door, tFine: { value: fine }, tFloor: { value: floorMap }, ...bakes.shell },
+    light: BAKED + (mirror ? POLISH.replace("WET", "smoothstep(0.52, 0.64, n3(vec3(vWorld.xz * 0.45, 2.0)) * 0.75 + n3(vec3(vWorld.xz * 1.7, 5.0)) * 0.25)") : SHINE),
+    uniforms: { uLit: lit, uDoor: door, tFine: { value: fine }, tFloor: { value: floorMap }, ...bakes.shell, ...glass },
   });
   const slab = inAir(new MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, map: floorMap }), air, {
     key: "slab",
     vert: "attribute vec2 uv1;\nvarying vec2 vUv2;\n",
     move: "vUv2 = uv1; vMapUv = uv * 0.2;",
-    frag: `varying vec2 vUv2; uniform sampler2D tNight, tFloor;\n${LIGHT}`,
+    frag: `varying vec2 vUv2; uniform sampler2D tNight, tFloor, tFine;\n${LIGHT}${look_}`,
     colour: "{ float big = texture2D(tFloor, vWorld.xz * 0.04).r; diffuseColor.rgb = vec3(1.0, 0.95, 0.88) * (0.12 + diffuseColor.r * 1.3) * (0.4 + big * 6.0); }\n",
-    light: "{ vec3 a = texture2D(tNight, vUv2).rgb; reflectedLight.directDiffuse = vec3(0.0); reflectedLight.indirectDiffuse = a * a * uGain.x * uLit.z * diffuseColor.rgb; reflectedLight.indirectSpecular *= 0.0; }\n",
-    uniforms: { uLit: lit, uDoor: door, tFloor: { value: floorMap }, ...bakes.yard },
+    light: "{ vec3 a = texture2D(tNight, vUv2).rgb; reflectedLight.directDiffuse = vec3(0.0); reflectedLight.indirectDiffuse = a * a * uGain.x * uLit.z * diffuseColor.rgb; reflectedLight.indirectSpecular *= 0.0; }\n" + (mirror ? POLISH.replace("WET", "smoothstep(0.50, 0.62, n3(vec3(vWorld.xz * 0.24, 7.0)) * 0.7 + n3(vec3(vWorld.xz * 0.9, 3.0)) * 0.3) * uLit.z") : ""),
+    uniforms: { uLit: lit, uDoor: door, tFloor: { value: floorMap }, tFine: { value: fine }, ...bakes.yard, ...glass },
   });
   const glowing = (frag: string, uniforms: Record<string, { value: unknown }> = {}) =>
     new ShaderMaterial({
@@ -238,7 +251,7 @@ export async function fabrication(kit: WorldKit): Promise<World> {
     bay: glowing("void main() { float r = floor((vWorld.x + 9.4) / 4.8333) * 4.8333 - 7.0; gl_FragColor = vec4(throughAir(mix(vec3(0.02), LAMP * 7.0, smoothstep(0.0, 1.0, (uLit.x - 3.0 - r))), vWorld), 1.0); }"),
     // A screen wakes as the beam reaches its machine: faint grid, a line that keeps sweeping.
     screen: glowing(
-      "uniform float uAt; void main() { float on = smoothstep(9.5, 5.0, abs(vWorld.x - uAt)); vec2 g = abs(fract(vUv * 8.0) - 0.5); float l = smoothstep(0.485, 0.5, max(g.x, g.y)); vec3 c = mix(vec3(0.006, 0.008, 0.008), vec3(0.010, 0.026, 0.023) + l * vec3(0.012, 0.030, 0.026), on); c += on * vec3(0.03, 0.06, 0.05) * smoothstep(0.06, 0.0, abs(fract(vUv.y * 0.55 - uTime * 0.11) - 0.5)); gl_FragColor = vec4(throughAir(c, vWorld), 1.0); }",
+      "uniform float uAt; void main() { float on = smoothstep(9.5, 5.0, abs(vWorld.x - uAt)); vec2 g = abs(fract(vUv * 8.0) - 0.5); float l = smoothstep(0.485, 0.5, max(g.x, g.y)); vec3 c = mix(vec3(0.006, 0.008, 0.008), vec3(0.010, 0.026, 0.023) + l * vec3(0.012, 0.030, 0.026), on); c += on * vec3(0.014, 0.030, 0.026) * smoothstep(0.06, 0.0, abs(fract(vUv.y * 0.55 - uTime * 0.11) - 0.5)); gl_FragColor = vec4(throughAir(c, vWorld), 1.0); }",
       { uAt: { value: 0 } },
     ),
     // Weld curtains: orange film with the arc behind it.
@@ -249,6 +262,8 @@ export async function fabrication(kit: WorldKit): Promise<World> {
   };
   for (const [g, name] of [["shell", "shell"], ["props", "props"], ["yard", "yard"]] as const)
     for (const p of shop.get(name) ?? []) scene.add(Object.assign(new Mesh(p.geometry, own[p.material] ?? material(p.material, g)), { name: p.material }));
+
+  const floorMesh = scene.getObjectByName("floor")!, slabMesh = scene.getObjectByName("slab")!;
 
   // ---- the beam ----
   const steel = inAir(new MeshStandardMaterial({ color: 0xffffff, roughness: 0.42, metalness: 0.45, map: map("rust") }), air, {
@@ -345,10 +360,10 @@ export async function fabrication(kit: WorldKit): Promise<World> {
       depthWrite: false,
       uniforms: { ...airUniforms(air) },
       vertexShader: "varying vec3 vDir; void main() { vDir = position; gl_Position = projectionMatrix * viewMatrix * vec4(cameraPosition + position, 1.0); }",
-      fragmentShader: `varying vec3 vDir; ${AIR_GLSL} ${LIGHT} void main() { vec3 d = normalize(vDir); float y = max(d.y, 0.0), s = max(dot(d, uAirSun), 0.0);
+      fragmentShader: `varying vec3 vDir; ${AIR_GLSL} ${LIGHT} ${SKY_GLSL} void main() { vec3 d = normalize(vDir); float y = max(d.y, 0.0), s = max(dot(d, uAirSun), 0.0);
         float c = n3(vec3(d.xz / (y + 0.18) * 1.3, 0.0)) * 0.6 + n3(vec3(d.xz / (y + 0.18) * 3.1, 4.0)) * 0.4;
-        vec3 night = mix(vec3(0.030, 0.055, 0.085), vec3(0.008, 0.014, 0.026), smoothstep(0.0, 0.6, y)), day = mix(vec3(1.05, 0.72, 0.48), vec3(0.62, 0.66, 0.68), smoothstep(0.02, 0.5, y));
-        day = mix(day, vec3(1.0, 0.80, 0.62), 0.45 * smoothstep(0.48, 0.8, c) * smoothstep(0.0, 0.15, y)) + vec3(1.0, 0.62, 0.32) * (pow(s, 9.0) * 0.55 + pow(s, 200.0) * 2.5);
+        vec3 night = mix(vec3(0.030, 0.055, 0.085), vec3(0.008, 0.014, 0.026), smoothstep(0.0, 0.6, y)), day = physicalSky(vec3(d.x, max(d.y, 0.015), d.z), uAirSun, 14.0) * 1.8;
+        day = mix(day, day * 0.55 + sunlight(uAirSun, 11.0) * (1.5 + 1.2 * pow(s, 3.0)), 0.6 * smoothstep(0.46, 0.8, c) * smoothstep(0.02, 0.2, y));
         gl_FragColor = vec4(mix(night, day, uLit.z), 1.0); }`,
     }),
   );
@@ -497,9 +512,10 @@ export async function fabrication(kit: WorldKit): Promise<World> {
       }
 
       // ---- picture ----
+      const last = f.beats.reduce((m, b) => (b.name === "close" ? Math.max(m, b.weight) : m), 0);
       const words = !f.wide ? f.beats.reduce((m, b) => (b.name === "mark" || b.name === "close" ? Math.max(m, b.weight) : m), 0) : 0;
       look.veil.z = portrait ? words * 0.96 : 0;
-      look.veil.x = portrait ? 0 : words * 0.9;
+      look.veil.x = portrait ? 0 : Math.max(words * 0.9, last * 0.5);
       look.veil.w = portrait && s > 9.4 ? words * 0.62 : 0;
       look.veilColour.set(s < 5 ? 0x100f0e : 0xe6ddd0);
       look.exposure = mix(mix(3.4, 2.75, on), 0.98, out);
@@ -509,6 +525,8 @@ export async function fabrication(kit: WorldKit): Promise<World> {
       look.saturation = 1.04;
       look.contrast = mix(0.3, 0.12, out);
       look.vignette = mix(0.34, 0.12, out);
+      mirror?.render(scene, camera, [floorMesh, slabMesh]);
     },
+    dispose: () => mirror?.dispose(),
   };
 }

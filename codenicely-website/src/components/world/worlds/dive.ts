@@ -37,6 +37,7 @@ import {
 } from "three";
 import { airUniforms, createAir, inAir, type Patch } from "../air";
 import { createFinish, createLook } from "../finish";
+import { createMirror, MIRROR_GLSL, MIRRORED } from "../mirror";
 import { curve, type World, type WorldKit } from "../runtime";
 
 type Layout = { floor: number; items: Record<string, [number, number, number, number, number, number, number, number][]> };
@@ -66,7 +67,7 @@ float sea(vec2 p) { return ${WAVES.map(([kx, kz, a, w]) => `${a.toFixed(3)} * si
 float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }
 /** 1 where this pixel's ray starts under the water: the waterline is cut at the lens. */
-float beneath(vec3 dir) { vec3 n = cameraPosition + dir * ${NEAR.toFixed(2)} / max(dot(dir, uForward), 0.05); return step(n.y, sea(n.xz)); }
+float beneath(vec3 dir) { if (uAirBody.w > 0.5) return 0.0; vec3 n = cameraPosition + dir * ${NEAR.toFixed(2)} / max(dot(dir, uForward), 0.05); return step(n.y, sea(n.xz)); }
 vec3 sky(vec3 d) {
   float y = max(d.y, 0.0); vec3 c = mix(vec3(0.80, 0.755, 0.67), vec3(0.50, 0.545, 0.55), smoothstep(0.0, 0.55, y));
   vec2 p = d.xz / (y + 0.16); float cl = n2(p * 0.9 + uTime * 0.006) * 0.55 + n2(p * 2.3 - uTime * 0.008) * 0.3 + n2(p * 5.1) * 0.15; c *= 0.9 + 0.24 * smoothstep(0.3, 0.75, cl) * smoothstep(0.0, 0.2, y);
@@ -270,6 +271,7 @@ export async function dive(kit: WorldKit): Promise<World> {
       scene.add(o);
     }
     const buoy = new Mesh(life.get("buoy")?.[0].geometry, mats.buoy);
+    buoy.layers.enable(MIRRORED);
     scene.add(buoy);
     return { stop, a, lamp, glow, buoy, top: new Vector3([9.6, 1, -9, -19][i], 0, [-1.7, -5.6, -3.2, 1.5][i]), spin: i * 1.9 };
   });
@@ -288,11 +290,13 @@ export async function dive(kit: WorldKit): Promise<World> {
   const seaGeo = new BufferGeometry();
   seaGeo.setAttribute("position", new Float32BufferAttribute(pos, 3));
   seaGeo.setIndex(idx);
+  // The sea is a mirror first: buoys stand on their own reflections, broken up by the ripples.
+  const mirror = createMirror(kit.renderer, { y: 0, scale: tier === 2 ? 0.5 : 0.33 });
   const seaMat = new ShaderMaterial({
-    uniforms: airUniforms(air),
+    uniforms: { ...airUniforms(air), ...mirror.uniforms },
     side: DoubleSide,
     vertexShader: `varying vec3 vWorld; ${WATER} void main() { vec3 p = position; p.xz += cameraPosition.xz; p.y = sea(p.xz) * smoothstep(500.0, 60.0, length(position.xz)); vWorld = p; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); }`,
-    fragmentShader: /* glsl */ `varying vec3 vWorld; ${WATER}
+    fragmentShader: /* glsl */ `varying vec3 vWorld; ${WATER} ${MIRROR_GLSL}
       vec2 slope(vec2 p, float d) { vec2 g = vec2(0.0); float e = 0.02, a = 0.034, f = 2.3; mat2 r = mat2(0.8, -0.6, 0.6, 0.8);
         for (int i = 0; i < 5; i++) { float k = a * smoothstep(1.0, 0.1, d * f * 0.0045); vec2 q = p * f + uTime * vec2(0.32, 0.21) * float(i + 1); float n = n2(q); g += k * vec2(n2(q + vec2(e, 0.0)) - n, n2(q + vec2(0.0, e)) - n) / e; p = r * p + 3.1; f *= 1.9; a *= 0.82; } return g * 3.2; }
       void main() {
@@ -302,6 +306,7 @@ export async function dive(kit: WorldKit): Promise<World> {
         if (below < 0.5) {
           float f = 0.02 + 0.98 * pow(1.0 - max(dot(-v, n), 0.0), 5.0); vec3 r = reflect(v, n); r.y = abs(r.y);
           c = mix(vec3(0.045, 0.085, 0.075) + vec3(0.03, 0.05, 0.04) * max(n.x * 4.0, 0.0), sky(r), f);
+          vec4 m = mirrored(vec3(vWorld.x, 0.0, vWorld.z), vec2(g.x * 0.10, g.y * 0.34) / (1.0 + d * 0.03), 0.6); c = mix(c, m.rgb, m.a * clamp(f * 2.2 + 0.22, 0.0, 0.85));
           c += vec3(1.0, 0.88, 0.68) * pow(max(dot(r, uAirSun), 0.0), 260.0) * 5.0;
           c = throughAir(c, vWorld);
         } else {
@@ -487,6 +492,11 @@ export async function dive(kit: WorldKit): Promise<World> {
         k.buoy.position.set(k.top.x, h, k.top.z);
         k.buoy.rotation.set((swell(k.top.x, k.top.z + 1.5, f.time) - h) * 0.9, k.spin, (h - swell(k.top.x + 1.5, k.top.z, f.time)) * 0.9);
       });
+      if (s < 1.05 && camera.position.y > 0) {
+        air.body.value.w = 1; // for the reflection, everything is above the water
+        mirror.render(scene, camera, []);
+        air.body.value.w = 0;
+      }
       const tied = smooth(5.15, 5.9, s);
       lampLight[4].set(base.x * 1.13, base.y + 1.9, base.z * 1.13, tied * 9);
       lampLight[5].set(base.x * 0.86, base.y + 2.6, base.z * 0.86, tied * 6);
@@ -501,6 +511,6 @@ export async function dive(kit: WorldKit): Promise<World> {
       bubbles.uniforms.uSize.value = 26;
       bubbles.uniforms.uOn.value = smooth(0.7, 1, s) * (1 - smooth(1.15, 1.8, s));
     },
-    dispose() {},
+    dispose: () => mirror.dispose(),
   };
 }

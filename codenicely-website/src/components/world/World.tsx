@@ -85,7 +85,6 @@ export function World({ name, stills, className, children }: { name: WorldName; 
           // Upright screens have their own framing, so they have their own stills.
           <picture key={s}>
             <source media="(max-aspect-ratio: 1/1)" srcSet={i === 0 ? `/3d/worlds/${name}/still-${s}-tall.webp` : undefined} data-srcset={`/3d/worlds/${name}/still-${s}-tall.webp`} />
-            {/* eslint-disable-next-line @next/next/no-img-element -- decorative, swapped by hand */}
             <img data-still={s} data-on={i === 0 ? "" : undefined} src={i === 0 ? `/3d/worlds/${name}/still-${s}.webp` : undefined} data-src={`/3d/worlds/${name}/still-${s}.webp`} alt="" decoding="async" fetchPriority={i === 0 ? "high" : undefined} />
           </picture>
         ))}

@@ -42,6 +42,7 @@ import {
   Vector3,
 } from "three";
 import { AIR_GLSL, airUniforms, createAir, inAir, type Patch } from "../air";
+import { SKY_GLSL } from "../sky";
 import { createFinish, createLook } from "../finish";
 import type { World, WorldKit } from "../runtime";
 
@@ -311,8 +312,8 @@ export async function forest(kit: WorldKit): Promise<World> {
     new ShaderMaterial({
       uniforms: airUniforms(air),
       vertexShader: "varying vec3 vDir; void main() { vDir = position; vec4 p = projectionMatrix * viewMatrix * vec4(cameraPosition + position, 1.0); gl_Position = p; }",
-      fragmentShader: /* glsl */ `varying vec3 vDir; ${AIR_GLSL}
-        void main() { vec3 d = normalize(vDir); vec3 c = mix(airColour(d), vec3(0.50, 0.60, 0.66), smoothstep(0.05, 0.6, d.y) * 0.75);
+      fragmentShader: /* glsl */ `varying vec3 vDir; ${AIR_GLSL} ${SKY_GLSL}
+        void main() { vec3 d = normalize(vDir); vec3 c = mix(airColour(d), physicalSky(vec3(d.x, max(d.y, 0.02), d.z), uAirSun, 6.0) * 0.9, smoothstep(0.0, 0.42, d.y) * 0.9);
           float s = max(dot(d, uAirSun), 0.0); c += vec3(1.0, 0.82, 0.55) * (pow(s, 40.0) * 0.5 + pow(s, 420.0) * 1.6 + smoothstep(0.99975, 0.99985, s) * 14.0);
           gl_FragColor = vec4(c, 1.0); }`,
       side: BackSide,
