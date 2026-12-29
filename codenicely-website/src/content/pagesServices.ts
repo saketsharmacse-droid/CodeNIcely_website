@@ -106,6 +106,10 @@ export const productsPage = {
   title: "Our Products",
   closingTitle: "Ready to Transform Your Business?",
   closingBody: "Join hundreds of companies already using our products to streamline their operations.",
+  cta: "Schedule a Discovery Call",
+  live: "Live",
+  features: "Key features",
+  benefits: "Benefits",
 };
 
 export const enterprisePage = {
