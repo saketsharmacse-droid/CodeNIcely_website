@@ -34,7 +34,7 @@ import { loadGsap } from "@/lib/gsap";
 import { releaseContext } from "@/lib/webgl";
 import type { Finish } from "./finish";
 
-export type WorldName = "forest" | "dive" | "fabrication" | "metropolis" | "spark" | "door" | "engine" | "highway" | "coast" | "london" | "bazaar" | "workshop" | "studio" | "cableway" | "years" | "origin" | "ledger" | "ghat" | "dispensary" | "files" | "isles" | "circuit" | "swarm" | "house" | "viaduct" | "planet" | "coilhall" | "freight" | "river" | "blueprint" | "constellation" | "podcast" | "circle";
+export type WorldName = "forest" | "dive" | "fabrication" | "metropolis" | "spark" | "door" | "engine" | "highway" | "coast" | "london" | "bazaar" | "workshop" | "studio" | "cableway" | "years" | "origin" | "ledger" | "ghat" | "dispensary" | "files" | "isles" | "circuit" | "swarm" | "house" | "viaduct" | "planet" | "coilhall" | "freight" | "river" | "blueprint" | "constellation" | "podcast" | "circle" | "archive";
 
 export type WorldKit = {
   tier: 1 | 2;
@@ -88,6 +88,8 @@ export type World = {
   finish: Finish;
   /** Where each beat sits on the timeline. A pair spans a section read from top to bottom. */
   keys: Record<string, number | [number, number]>;
+  /** How far the camera goes on moving while a stop is read, as a share of the way to its neighbour (0.05). Less where that way is long and the words stand close. */
+  drift?: Record<string, number>;
   frame: (f: Frame) => void;
   /** Surfaces in the scene that carry the page's words: centre and facing (x right, y up), and size in metres. */
   places?: Record<string, { matrix: Matrix4; w: number; h: number }>;
@@ -211,7 +213,7 @@ export function createWorld(o: {
     top = r.top + y0;
     span = Math.max(1, r.height - window.innerHeight);
     const pts: [number, number][] = [];
-    const stops: { a: number; z: number; k0: number; k1: number }[] = [];
+    const stops: { a: number; z: number; k0: number; k1: number; drift: number }[] = [];
     marks = [];
     const wide = window.matchMedia("(min-width: 64rem) and (min-aspect-ratio: 1/1)").matches;
     // Below 64rem every page sets its words on the left, whatever side they take on wide screens.
@@ -237,7 +239,7 @@ export function createWorld(o: {
       // Sections taller than a stop (a form, a list) hold for as long as they take to read.
       const mid = y + b.height / 2 - vh / 2;
       const hold = wide ? Math.max((b.height - vh * 0.8) * 0.62, b.height - vh * 1.3, vh * 0.2) : Math.max(b.height - vh * 0.52, vh * 0.2);
-      stops.push({ a: mid - hold / 2, z: mid + hold / 2, k0: typeof k === "number" ? k : k[0], k1: typeof k === "number" ? k : k[1] });
+      stops.push({ a: mid - hold / 2, z: mid + hold / 2, k0: typeof k === "number" ? k : k[0], k1: typeof k === "number" ? k : k[1], drift: world!.drift?.[name] ?? 0.05 });
       marks.push({ name, el, mid: y + b.height / 2, half: b.height / 2, side: sideOf(el) });
     });
     // `data-place` puts a piece of the page on a surface in the world. It stays the
@@ -290,7 +292,7 @@ export function createWorld(o: {
     stops.sort((a, b) => a.a - b.a);
     stops.forEach((s, i) => {
       const before = stops[i - 1], after = stops[i + 1];
-      const drift = 0.05 * Math.min(before ? s.k0 - before.k1 : Infinity, after ? after.k0 - s.k1 : Infinity);
+      const drift = s.drift * Math.min(before ? s.k0 - before.k1 : Infinity, after ? after.k0 - s.k1 : Infinity);
       if (Number.isFinite(drift) && drift > 0) {
         const c = (s.k0 + s.k1) / 2;
         if (before) s.k0 = Math.min(s.k0, c - drift);
@@ -557,6 +559,7 @@ export function createWorld(o: {
     constellation: () => import("./worlds/constellation").then((m) => m.constellation),
     podcast: () => import("./worlds/podcast").then((m) => m.podcast),
     circle: () => import("./worlds/circle").then((m) => m.circle),
+    archive: () => import("./worlds/archive").then((m) => m.archive),
     london: () => import("./worlds/london").then((m) => m.london),
     highway: () => import("./worlds/highway").then((m) => m.highway),
     spark: () => import("./worlds/spark").then((m) => m.spark),

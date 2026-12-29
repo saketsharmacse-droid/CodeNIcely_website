@@ -86,6 +86,7 @@ export async function podcast(kit: WorldKit): Promise<World> {
     finish: T.finish,
     things,
     keys: { arrival: 0, soon: 1, "plan-1": 2, "plan-2": 3, "plan-3": 4, "plan-4": 5, figures: [5.93, 6.07], close: 7 },
+    drift: { close: 0.012 },
     frame(f) {
       now = clamp(f.at, 0, LAST);
       const s = now, t = f.time, dt = f.probe ? 0 : f.dt; kick = Math.max(0, kick - dt * 0.45); if (ring < 9) { ring += dt; hit.value.z = Math.min(ring, 9); } talk.value = kick;

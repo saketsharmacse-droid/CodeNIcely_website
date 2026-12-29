@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PreparingPage } from "@/components/pages/more/PreparingPage";
+import { WaitingPage } from "@/components/pages/worlds/WaitingPage";
 import { preparing } from "@/content/pagesMore";
 
 const p = preparing.resources;
@@ -12,8 +12,9 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PreparingPage
+    <WaitingPage
       p={p}
+      at={{ world: "archive", soon: "right", plans: ["left", "right", "left"], figuresFirst: true, dark: [], set: 2.4 }}
       meanwhile={[
         { label: "FAQ", href: "/faq", body: "Answers on process, pricing, ownership and timelines." },
         { label: "Case Studies", href: "/case-studies", body: "Real businesses, real results." },

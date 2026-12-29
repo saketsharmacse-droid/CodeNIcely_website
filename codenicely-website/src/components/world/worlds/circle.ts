@@ -109,6 +109,7 @@ export async function circle(kit: WorldKit): Promise<World> {
     finish: T.finish,
     things,
     keys: { arrival: 0, soon: 1, "plan-1": 2, "plan-2": 3, "plan-3": 4, close: 5 },
+    drift: { close: 0.015 },
     frame(f) {
       now = clamp(f.at, 0, LAST);
       const s = now, t = f.time, dt = f.probe ? 0 : f.dt, d = smooth(4.1, 4.85, s); warm = Math.max(0, warm - dt * 0.3); nudge = Math.max(0, nudge - dt * 0.35); dawn.value = d;

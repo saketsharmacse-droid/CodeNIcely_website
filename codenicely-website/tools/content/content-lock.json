@@ -11836,6 +11836,42 @@
     false
    ],
    [
+    "Join WaitlistView Case Studies",
+    false
+   ],
+   [
+    "Users Served Globally",
+    false
+   ],
+   [
+    "5M+",
+    false
+   ],
+   [
+    "Products Built",
+    false
+   ],
+   [
+    "50+",
+    false
+   ],
+   [
+    "Inbound Leads (Zero Marketing)",
+    false
+   ],
+   [
+    "200+",
+    false
+   ],
+   [
+    "Since",
+    false
+   ],
+   [
+    "2017",
+    false
+   ],
+   [
     "Coming soon",
     false
    ],
@@ -11844,23 +11880,35 @@
     false
    ],
    [
-    "Tell me when Resources Hub is ready",
+    "In Development",
     false
    ],
    [
-    "Email address",
+    "We’re working on resources for founders",
     false
    ],
    [
-    "Website",
-    true
-   ],
-   [
-    "Notify me",
+    "Learning Resources",
     false
    ],
    [
-    "One email when it launches. Your address goes only to our team.",
+    "Educational content for founders",
+    false
+   ],
+   [
+    "Tools & Frameworks",
+    false
+   ],
+   [
+    "Practical guides and templates",
+    false
+   ],
+   [
+    "Founder Resources",
+    false
+   ],
+   [
+    "Curated content and insights",
     false
    ],
    [
@@ -11908,29 +11956,51 @@
     false
    ],
    [
-    "Let’s modernize what matters.",
+    "Stay Updated",
     false
    ],
    [
-    "No jargon. No fluff. Just a team that treats your business like its own — and knows how to ship software that moves the numbers.",
+    "Get notified when this launches.",
     false
    ],
    [
-    "Book a Free Consultation (opens in a new tab)Tell Us What You Need",
+    "Tell me when Resources Hub is ready",
     false
    ],
    [
-    "Start a project",
+    "Email address",
+    false
+   ],
+   [
+    "Website",
+    true
+   ],
+   [
+    "Notify me",
+    false
+   ],
+   [
+    "One email when it launches. Your address goes only to our team.",
+    false
+   ],
+   [
+    "Schedule a Discovery Call (opens in a new tab)Tell Us What You Need",
     false
    ]
   ],
   "heads": [
    "Resources Hub",
    "Coming soon",
+   "In Development",
+   "Learning Resources",
+   "Tools & Frameworks",
+   "Founder Resources",
    "Already here",
-   "Let’s modernize what matters."
+   "Stay Updated"
   ],
   "links": [
+   "#join",
+   "/case-studies",
    "/faq",
    "/case-studies",
    "/ai-studio",
