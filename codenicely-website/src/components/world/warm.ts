@@ -3,6 +3,7 @@ const worlds: Record<string, () => Promise<unknown>> = {
   "/non-tech-founders": () => import("./worlds/forest"),
   "/enterprises": () => import("./worlds/metropolis"),
   "/startups": () => import("./worlds/spark"),
+  "/contact": () => import("./worlds/door"),
   "/case-studies": () => import("./worlds/dive"),
   "/industries/metal-fabrication": () => import("./worlds/fabrication"),
 };

@@ -54,6 +54,8 @@ Poly Haven assets are released under **CC0 1.0**: public domain, with no attribu
 
 | File (`/public/3d/tex`) | Source | Licence |
 |---|---|---|
+| `../worlds/door/plaster*.webp` | Poly Haven, Painted Plaster Wall | CC0 1.0 |
+| `../worlds/spark/wood*.webp`, `../worlds/door/wood*.webp` | Poly Haven, Wood Table Worn | CC0 1.0 |
 | `oak-veneer.webp`, `oak-veneer-rough.webp` | Poly Haven "Oak Veneer 01" by Jenelle van Heerden (diffuse and roughness maps) | CC0 |
 
 ## Planet and sky textures: Solar System Scope (CC BY 4.0, attribution required)

@@ -28,7 +28,7 @@
     content: "";
     position: absolute;
     inset: 30svh 0 0;
-    background: linear-gradient(to bottom, transparent, var(--ground, #14110e) 36svh);
+    background: linear-gradient(to bottom, transparent, var(--ground, #14110e) 25svh);
   }
 }
 /* A phone on its side: the words keep the left, the picture the right. */
