@@ -31,13 +31,19 @@ export function World({ name, stills, className, children }: { name: WorldName; 
     if (tier === 0) {
       // Stills: show the one whose beat is nearest the middle of the screen.
       const imgs = Array.from(s.querySelectorAll<HTMLImageElement>("img[data-still]"));
-      s.querySelectorAll("source").forEach((q) => {
-        if (q.dataset.srcset) q.srcset = q.dataset.srcset;
-      });
-      imgs.forEach((i) => {
+      // Each is fetched when it is next in line, never all at once.
+      const fetch_ = (i?: HTMLImageElement) => {
+        if (!i || i.getAttribute("src")) return;
+        const q = i.previousElementSibling as HTMLSourceElement | null;
+        if (q?.dataset.srcset) q.srcset = q.dataset.srcset;
         if (i.dataset.src) i.src = i.dataset.src;
-      });
-      const show = (n: string) => imgs.forEach((i) => i.toggleAttribute("data-on", i.dataset.still === n));
+      };
+      const show = (n: string) => {
+        const k = imgs.findIndex((i) => i.dataset.still === n);
+        fetch_(imgs[k]);
+        fetch_(imgs[k + 1]);
+        imgs.forEach((i, j) => i.toggleAttribute("data-on", j === k));
+      };
       // A beat without a picture of its own keeps the last one before it, however you got there.
       const beats = Array.from(r.querySelectorAll<HTMLElement>("[data-beat]"));
       const io = new IntersectionObserver(

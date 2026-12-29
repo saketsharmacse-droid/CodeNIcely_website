@@ -20,7 +20,7 @@ import styles from "./metropolis.module.css";
  */
 export function MetropolisPage() {
   return (
-    <World name="metropolis" stills={["arrival", "need-0", "models", "story-0", "mind"]} className={styles.world}>
+    <World name="metropolis" stills={["arrival", "power", "need-0", "need-1", "need-2", "need-3", "build", "models", "stories", "story-0", "story-1", "mind", "leave", "close"]} className={styles.world}>
       <div data-beat="arrival" data-side="left">
         <PageHeader
           surface="carbon"

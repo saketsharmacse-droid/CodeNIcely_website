@@ -32,7 +32,7 @@ const weeks = (when: string) => {
 export function SparkPage() {
   const last = Math.max(...plan.phases.map((p) => weeks(p.when)[1]));
   return (
-    <World name="spark" stills={["arrival", "phase-1", "phase-3", "build", "close"]} className={styles.world}>
+    <World name="spark" stills={["arrival", "process", "phase-0", "phase-1", "phase-2", "phase-3", "build", "stories", "story-0", "story-1", "leave", "close"]} className={styles.world}>
       <div data-beat="arrival" data-side="left">
         <PageHeader
           surface="carbon"

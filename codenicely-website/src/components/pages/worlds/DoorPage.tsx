@@ -22,7 +22,7 @@ const WHATSAPP = "https://wa.me/918109109457";
  */
 export function DoorPage() {
   return (
-    <World name="door" stills={["arrival", "form", "talk", "leave"]} className={styles.world}>
+    <World name="door" stills={["arrival", "form", "talk", "ask", "leave"]} className={styles.world}>
       <div data-beat="arrival" data-side="left">
         <PageHeader
           className={styles.head}

@@ -19,7 +19,7 @@ import styles from "./dive.module.css";
  */
 export function DivePage() {
   return (
-    <World name="dive" stills={["surface", "study-0", "study-2", "foundation"]}>
+    <World name="dive" stills={["surface", "plunge", "study-0", "study-1", "study-2", "study-3", "seabed", "foundation", "ascent"]}>
       <div data-beat="surface" data-side="left">
         <PageHeader
           className={styles.head}

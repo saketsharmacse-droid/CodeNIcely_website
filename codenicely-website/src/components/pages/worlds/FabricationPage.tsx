@@ -26,7 +26,7 @@ export function FabricationPage({ ind }: { ind: Industry }) {
   const proof = ind.proof.map((name) => clientWork.find((c) => c.name === name) ?? { name, sector: "", built: "" });
   const [gap, offcuts, board] = ind.pains;
   return (
-    <World name="fabrication" stills={["mark", "offcuts", "plan", "weld", "frame"]} className={cn(styles.shop)}>
+    <World name="fabrication" stills={["mark", "gap", "offcuts", "board", "plan", "cut", "drill", "weld", "lift", "frame", "close"]} className={cn(styles.shop)}>
       <div data-beat="mark" data-side="left">
         <PageHeader className={styles.head} surface="carbon" eyebrow={ind.badge} title={ind.heading} intro={ind.intro}>
           <ul className="t-note mb-8 flex flex-wrap gap-x-8 gap-y-2">

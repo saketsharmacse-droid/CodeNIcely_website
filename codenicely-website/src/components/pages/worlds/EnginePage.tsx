@@ -34,7 +34,7 @@ const whole = (t: string) =>
  */
 export function EnginePage() {
   return (
-    <World name="engine" stills={["arrival", "pair-0", "pair-1", "pods", "close"]} className={styles.world}>
+    <World name="engine" stills={["arrival", "why", "pair-0", "pair-1", "pair-2", "pair-3", "pods", "stories", "story-0", "story-1", "story-2", "close"]} className={styles.world}>
       <div data-beat="arrival" data-side="left">
         <PageHeader
           className={styles.head}
