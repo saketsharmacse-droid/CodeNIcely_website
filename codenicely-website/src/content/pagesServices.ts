@@ -36,6 +36,14 @@ export const offeringsPage = {
   intro:
     "From legacy modernization to enterprise-grade platforms — we partner with you to design, build, and scale software that moves your business forward.",
   line: "We’re not just building software. We’re helping businesses succeed — one winning product at a time.",
+  method: "Our team uses AI-assisted development tools to deliver faster without compromising quality.",
+  numbersTitle: "Our Impact in Numbers",
+  numbers: [
+    { value: "5M+", label: "Users Served Globally" },
+    { value: "25K+", label: "SMBs Using Our Products" },
+    { value: "50+", label: "Products Built" },
+    { value: "300+", label: "CodeNicely got inbound leads just in 2024" },
+  ],
   offeringsTitle: "Our Core Offerings",
   offeringsIntro:
     "We don’t just offer services — we build AI-first software that creates lasting impact across SMBs, enterprises, and everything in between.",

@@ -13,6 +13,8 @@ export type Product = {
   description: string;
   features: string[];
   benefits: string[];
+  /** Published beside the product on the official page. */
+  stats?: string[];
   url: string;
   domain: string;
   relationship: string;
@@ -26,7 +28,7 @@ export const products: Product[] = [
     slug: "steelos",
     name: "SteelOS",
     tagline: "The operating system for the steel business",
-    description: "Our steel trading and fabrication ERP, live at thesteelos.com. We built it, for the steel business in India.",
+    description: "The operating system for the steel business. Steel trading and fabrication ERP.",
     features: ["Steel trading ERP", "Steel fabrication ERP"],
     benefits: ["Built for India and not offered in the US"],
     url: "https://thesteelos.com",
@@ -48,7 +50,8 @@ export const products: Product[] = [
       "Advanced analytics dashboard",
       "Integration with popular ATS systems",
     ],
-    benefits: ["Improve candidate quality", "Streamline team collaboration", "Data-driven hiring decisions"],
+    benefits: ["Reduce hiring time by 60%", "Improve candidate quality", "Streamline team collaboration", "Data-driven hiring decisions"],
+    stats: ["500+ users", "Rated 4.8"],
     url: "https://recruitnicely.com",
     domain: "recruitnicely.com",
     relationship: "CodeNicely product",

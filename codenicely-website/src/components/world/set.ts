@@ -257,7 +257,7 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
   scene.add(dome);
 
   /** Open water, or a river: it reflects what stands on it and shows the sky's own colour in its slopes. */
-  const water = (w: number, d: number, x: number, z: number, c: { deep: V3; chop?: number; size?: number; flow?: [number, number]; gain?: number }) => {
+  const water = (w: number, d: number, x: number, z: number, c: { deep: V3; chop?: number; size?: number; flow?: [number, number]; gain?: number | string }) => {
     const chop = c.chop ?? 1, size = c.size ?? 1, flow = c.flow ?? [0.35, 0.2];
     const m = new Mesh(new PlaneGeometry(w, d, 1, 1).rotateX(-Math.PI / 2), new ShaderMaterial({
       uniforms: { ...airUniforms(air), ...shared, ...(mirror?.uniforms ?? {}), uDeep: { value: new Color(...c.deep) }, uFlow: { value: new Vector3(flow[0], flow[1], size) } },
@@ -270,7 +270,7 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
           float f = 0.03 + 0.97 * pow(1.0 - max(dot(-v, n), 0.0), 5.0); f *= 0.86;
           vec3 sky = skyIn(normalize(d)); ${mirror ? "vec4 q = mirrored(vWorld, s * vec2(0.55, 0.9) * (0.35 + far), 0.6 + length(s) * 5.0); sky = mix(sky, q.rgb, clamp(q.a, 0.0, 1.0));" : ""}
           vec3 body = uDeep * (0.55 + 0.75 * max(uToSun.y, 0.12)) + uDeep * 1.6 * max(0.0, s.x + s.y);
-          vec3 h = normalize(uToSun - v); float glint = pow(max(dot(n, h), 0.0), 420.0) * ${(c.gain ?? 1).toFixed(2)} * 9.0;
+          vec3 h = normalize(uToSun - v); float glint = pow(max(dot(n, h), 0.0), 420.0) * ${typeof c.gain === "string" ? c.gain : (c.gain ?? 1).toFixed(2)} * 9.0;
           gl_FragColor = vec4(throughAir(mix(body, sky, f) + skyIn(uToSun) * 0.0 + vec3(1.0, 0.82, 0.58) * glint, vWorld), 1.0); }`,
     }));
     m.position.set(x, o.mirror?.y ?? 0, z);

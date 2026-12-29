@@ -4506,7 +4506,7 @@
     false
    ],
    [
-    "All case studiesVisit Vahak (opens in a new tab)",
+    "All case studiesVahak website (vahak.in, opens in a new tab)",
     false
    ],
    [
@@ -4518,20 +4518,12 @@
     false
    ],
    [
-    "10K+10K+",
-    true
-   ],
-   [
     "Trucks registered",
     false
    ],
    [
     "8L+",
     false
-   ],
-   [
-    "8L+8L+",
-    true
    ],
    [
     "App downloads",
@@ -4567,6 +4559,10 @@
    ],
    [
     "Vahak aimed to empower India’s fragmented transport sector with a digital backbone — giving thousands of truck owners and freight companies a way to find, post, and manage loads in real time. Their vision was to become the largest open marketplace for B2B transport in India.",
+    false
+   ],
+   [
+    "Bengaluru, India · 2.5 years partnership",
     false
    ],
    [
@@ -4646,6 +4642,30 @@
     false
    ],
    [
+    "Technical achievement",
+    false
+   ],
+   [
+    "Scalable architecture handling millions of transactions",
+    false
+   ],
+   [
+    "Real-time matching algorithms",
+    false
+   ],
+   [
+    "8+ Indian languages integration",
+    false
+   ],
+   [
+    "GPS tracking and route optimization",
+    false
+   ],
+   [
+    "In-app bidding and insurance systems",
+    false
+   ],
+   [
     "Business impact",
     false
    ],
@@ -4674,31 +4694,47 @@
     false
    ],
    [
-    "Technical achievement",
-    false
-   ],
-   [
-    "Scalable architecture handling millions of transactions",
-    false
-   ],
-   [
-    "Real-time matching algorithms",
-    false
-   ],
-   [
-    "8+ Indian languages integration",
-    false
-   ],
-   [
-    "GPS tracking and route optimization",
-    false
-   ],
-   [
-    "In-app bidding and insurance systems",
-    false
-   ],
-   [
     "Built with",
+    false
+   ],
+   [
+    "Android",
+    false
+   ],
+   [
+    "Java/Kotlin",
+    false
+   ],
+   [
+    "Node.js",
+    false
+   ],
+   [
+    "MongoDB",
+    false
+   ],
+   [
+    "Firebase",
+    false
+   ],
+   [
+    "REST APIs",
+    false
+   ],
+   [
+    "Duration",
+    false
+   ],
+   [
+    "2.5 years partnership",
+    false
+   ],
+   [
+    "Team size",
+    false
+   ],
+   [
+    "5 members",
     false
    ],
    [
@@ -4726,35 +4762,15 @@
     false
    ],
    [
-    "Duration",
-    false
-   ],
-   [
-    "2.5 years partnership",
-    false
-   ],
-   [
     "Client testimonial",
     false
    ],
    [
-    "“",
-    true
-   ],
-   [
-    "CodeNicely was instrumental in our early journey. They didn’t just build features—they helped us shape the product and scale quickly.",
+    "“CodeNicely was instrumental in our early journey. They didn’t just build features—they helped us shape the product and scale quickly.”",
     false
-   ],
-   [
-    "”",
-    true
    ],
    [
     "— Vahak founding team",
-    false
-   ],
-   [
-    "Next case studyHealthPotliHealthcare Technology",
     false
    ],
    [
@@ -4772,6 +4788,10 @@
    [
     "Start a project",
     false
+   ],
+   [
+    "Next case studyHealthPotliHealthcare Technology",
+    false
    ]
   ],
   "heads": [
@@ -4782,17 +4802,18 @@
    "Our Solution",
    "Core platform features",
    "What it took, and what it did.",
-   "Business impact",
    "Technical achievement",
+   "Business impact",
    "Built with",
+   "Client testimonial",
    "Let’s modernize what matters."
   ],
   "links": [
    "/case-studies",
    "https://www.vahak.in/",
-   "/case-studies/healthpotli",
    "https://cal.com/codenicely/30min",
-   "/contact"
+   "/contact",
+   "/case-studies/healthpotli"
   ],
   "alts": [],
   "title": "Vahak Case Study · CodeNicely",
@@ -9744,6 +9765,46 @@
     false
    ],
    [
+    "Our Impact in Numbers",
+    false
+   ],
+   [
+    "Users Served Globally",
+    false
+   ],
+   [
+    "5M+",
+    false
+   ],
+   [
+    "SMBs Using Our Products",
+    false
+   ],
+   [
+    "25K+",
+    false
+   ],
+   [
+    "Products Built",
+    false
+   ],
+   [
+    "50+",
+    false
+   ],
+   [
+    "CodeNicely got inbound leads just in 2024",
+    false
+   ],
+   [
+    "300+",
+    false
+   ],
+   [
+    "Our team uses AI-assisted development tools to deliver faster without compromising quality.",
+    false
+   ],
+   [
     "Our Core Offerings",
     false
    ],
@@ -9880,7 +9941,7 @@
     false
    ],
    [
-    "Includes AdviceBazaar, a global expert marketplace.",
+    "Built AI-first apps across industries — from finance to wellness — including AdviceBazaar, a global expert marketplace.",
     false
    ],
    [
@@ -9904,7 +9965,7 @@
     false
    ],
    [
-    "For fast-moving startups, agencies, and enterprise innovation labs",
+    "Ideal for fast-moving startups, agencies, and enterprise innovation labs",
     false
    ],
    [
@@ -9916,11 +9977,11 @@
     false
    ],
    [
-    "Perks",
+    "Use case",
     false
    ],
    [
-    "Scale the team up or down based on project needs.",
+    "Flexible bandwidth: scale your AI team up or down based on project needs — no overhead, no hassle.",
     false
    ],
    [
@@ -9984,23 +10045,11 @@
     false
    ],
    [
-    "01 / 05Product workflow development",
-    true
-   ],
-   [
-    "01",
-    false
-   ],
-   [
     "Product workflow development",
     false
    ],
    [
     "Strategic planning and architecture design",
-    false
-   ],
-   [
-    "02",
     false
    ],
    [
@@ -10012,10 +10061,6 @@
     false
    ],
    [
-    "03",
-    false
-   ],
-   [
     "AI-assisted development",
     false
    ],
@@ -10024,19 +10069,11 @@
     false
    ],
    [
-    "04",
-    false
-   ],
-   [
     "Quality assurance",
     false
    ],
    [
     "AI-based testing and optimization",
-    false
-   ],
-   [
-    "05",
     false
    ],
    [
@@ -10152,10 +10189,6 @@
     false
    ],
    [
-    "Who",
-    false
-   ],
-   [
     "Who We Build For",
     false
    ],
@@ -10177,10 +10210,6 @@
    ],
    [
     "Scaleups & funded startups",
-    false
-   ],
-   [
-    "Why",
     false
    ],
    [
@@ -10266,6 +10295,7 @@
   ],
   "heads": [
    "Building Future-Ready Products with AI at the Core",
+   "Our Impact in Numbers",
    "Our Core Offerings",
    "AI-Powered Product Development",
    "Rapid MVP & New Product Development",
@@ -10275,11 +10305,6 @@
    "AI for Business Automation",
    "Long-Term Product Partnerships",
    "Our Process (How We Work)",
-   "Product workflow development",
-   "UI/UX design",
-   "AI-assisted development",
-   "Quality assurance",
-   "Support & maintenance",
    "Technology Stack We Use",
    "AI Tools We Use",
    "Who We Build For",

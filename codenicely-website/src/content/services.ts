@@ -150,7 +150,7 @@ export const offerings: Offering[] = [
       "eCommerce sites & multi-vendor marketplaces",
       "Custom pricing engines & product configurators",
     ],
-    example: "Includes AdviceBazaar, a global expert marketplace.",
+    example: "Built AI-first apps across industries — from finance to wellness — including AdviceBazaar, a global expert marketplace.",
     perks: "Modular, scalable architecture with integrated analytics.",
   },
   {
@@ -159,11 +159,11 @@ export const offerings: Offering[] = [
     description: "Your plug-and-play AI product team — on demand.",
     features: [
       "Dedicated AI-powered designers, engineers, and PMs",
-      "For fast-moving startups, agencies, and enterprise innovation labs",
+      "Ideal for fast-moving startups, agencies, and enterprise innovation labs",
       "Full-stack, cross-functional, LLM-native squads",
       "Built-in DevOps and observability tooling",
     ],
-    perks: "Scale the team up or down based on project needs.",
+    example: "Flexible bandwidth: scale your AI team up or down based on project needs — no overhead, no hassle.",
   },
   {
     code: "F",
