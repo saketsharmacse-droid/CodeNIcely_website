@@ -522,7 +522,7 @@
     false
    ],
    [
-    "Our steel trading and fabrication ERP, live at thesteelos.com. We built it, for the steel business in India.",
+    "The operating system for the steel business. Steel trading and fabrication ERP.",
     false
    ],
    [
@@ -4344,7 +4344,7 @@
     false
    ],
    [
-    "All case studies",
+    "All case studiesHealthPotli website (healthpotli.com, opens in a new tab)",
     false
    ],
    [
@@ -4356,10 +4356,6 @@
     false
    ],
    [
-    "10L+10L+",
-    true
-   ],
-   [
     "App downloads",
     false
    ],
@@ -4368,20 +4364,12 @@
     false
    ],
    [
-    "50K+50K+",
-    true
-   ],
-   [
     "Cities served",
     false
    ],
    [
     "10+",
     false
-   ],
-   [
-    "10+10+",
-    true
    ],
    [
     "Rated pharmacy app in Chhattisgarh",
@@ -4409,6 +4397,10 @@
    ],
    [
     "HealthPotli set out to revolutionize medicine access in tier-2 and tier-3 Indian cities. Their mission: ensure fast, affordable, and genuine medicine delivery to people’s doorsteps, becoming the region’s most trusted pharmacy tech brand.",
+    false
+   ],
+   [
+    "Raipur, India · Ongoing since 2020",
     false
    ],
    [
@@ -4488,30 +4480,6 @@
     false
    ],
    [
-    "Business impact",
-    false
-   ],
-   [
-    "10 lakh+successful orders delivered",
-    false
-   ],
-   [
-    "50,000+mobile app downloads",
-    false
-   ],
-   [
-    "Serving 10+ cities across Chhattisgarh and neighboring states",
-    false
-   ],
-   [
-    "Achieved #1 rating among pharmacy apps in Chhattisgarh",
-    false
-   ],
-   [
-    "Scalable backend ready for 25+ city expansion",
-    false
-   ],
-   [
     "Technical achievement",
     false
    ],
@@ -4536,7 +4504,71 @@
     false
    ],
    [
+    "Business impact",
+    false
+   ],
+   [
+    "10 lakh+successful orders delivered",
+    false
+   ],
+   [
+    "50,000+mobile app downloads",
+    false
+   ],
+   [
+    "Serving 10+ cities across Chhattisgarh and neighboring states",
+    false
+   ],
+   [
+    "Achieved #1 rating among pharmacy apps in Chhattisgarh",
+    false
+   ],
+   [
+    "Scalable backend ready for 25+ city expansion",
+    false
+   ],
+   [
     "Built with",
+    false
+   ],
+   [
+    "Flutter",
+    false
+   ],
+   [
+    "Django",
+    false
+   ],
+   [
+    "PostgreSQL",
+    false
+   ],
+   [
+    "Firebase",
+    false
+   ],
+   [
+    "Razorpay",
+    false
+   ],
+   [
+    "Google Maps API",
+    false
+   ],
+   [
+    "Duration",
+    false
+   ],
+   [
+    "Ongoing since 2020",
+    false
+   ],
+   [
+    "Team size",
+    false
+   ],
+   [
+    "6 members",
     false
    ],
    [
@@ -4564,35 +4596,15 @@
     false
    ],
    [
-    "Duration",
-    false
-   ],
-   [
-    "Ongoing since 2020",
-    false
-   ],
-   [
     "Client testimonial",
     false
    ],
    [
-    "“",
-    true
-   ],
-   [
-    "CodeNicely built our entire tech from scratch. We couldn’t have scaled so fast without their ownership and clarity.",
+    "“CodeNicely built our entire tech from scratch. We couldn’t have scaled so fast without their ownership and clarity.”",
     false
-   ],
-   [
-    "”",
-    true
    ],
    [
     "— HealthPotli founders",
-    false
-   ],
-   [
-    "Next case studyKarroFinFinTech / Lending",
     false
    ],
    [
@@ -4610,6 +4622,10 @@
    [
     "Start a project",
     false
+   ],
+   [
+    "Next case studyKarroFinFinTech / Lending",
+    false
    ]
   ],
   "heads": [
@@ -4620,16 +4636,18 @@
    "Our Solution",
    "Core platform features",
    "What it took, and what it did.",
-   "Business impact",
    "Technical achievement",
+   "Business impact",
    "Built with",
+   "Client testimonial",
    "Let’s modernize what matters."
   ],
   "links": [
    "/case-studies",
-   "/case-studies/cashpo",
+   "https://healthpotli.com/",
    "https://cal.com/codenicely/30min",
-   "/contact"
+   "/contact",
+   "/case-studies/cashpo"
   ],
   "alts": [],
   "title": "HealthPotli Case Study · CodeNicely",
@@ -14333,7 +14351,7 @@
     false
    ],
    [
-    "Ujjwal AgrawalCo-founder & CTO",
+    "Ujjwal AgrawalCo-founder & CTO – CodeNicely | CTO – GimBooks",
     false
    ],
    [

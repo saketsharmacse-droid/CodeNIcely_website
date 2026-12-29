@@ -80,7 +80,7 @@ const WIDE: Stop[] = [
 ];
 const TALL: Stop[] = [
   [0, 0.4, 1.7, 4.8, 3.4, 0.3, -4],
-  [1, 4.6, 1.95, 2.2, 5.0, 1.75, -3],
+  [1, 4.2, 2.0, 3.5, 5.0, 1.6, -3],
   [2, 11.5, 2.2, 1.7, 11.95, 1.35, -3.8],
   [3, 16.4, 2.0, 2.6, 17.0, 1.7, -4.4],
   [4, 15.6, 2.4, 1.6, 26, 3.2, -0.6],
@@ -591,7 +591,8 @@ export async function fabrication(kit: WorldKit): Promise<World> {
       look.veil.x = portrait ? 0 : Math.max(words * 0.9, last * 0.5);
       look.veil.w = portrait && s > 9.4 ? words * 0.62 : 0;
       look.veilColour.set(s < 5 ? 0x100f0e : 0xe6ddd0);
-      look.exposure = mix(mix(3.4, 2.75, on), 0.98, out);
+      // Upright, the empty level is all there is to see before the lamps come on, so the eye opens for it.
+      look.exposure = mix(mix(3.4 + (portrait ? 3.4 * smooth(0.5, 1, s) * (1 - smooth(1.1, 1.8, s)) : 0), 2.75, on), 0.98, out);
       look.shafts = mix(0.16, 0.14, smooth(7.6, 7.9, s));
       look.shaftColour.setRGB(mix(0.45, 1, smooth(7.5, 7.9, s)), mix(0.62, 0.66, smooth(7.5, 7.9, s)), mix(0.9, 0.4, smooth(7.5, 7.9, s)));
       look.bloom = mix(0.38, 0.22, out);

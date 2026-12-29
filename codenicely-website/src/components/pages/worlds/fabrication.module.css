@@ -28,13 +28,14 @@
   .head {
     display: flex;
     align-items: flex-end;
-    padding-block: 24svh 4svh;
+    padding-block: 36svh 4svh;
   }
   .head > div {
     width: 100%;
   }
   .head h1 {
-    font-size: clamp(2.5rem, min(13.4vw, 15svh), 6.5rem);
+    max-width: none;
+    font-size: clamp(2.2rem, min(10.8vw, 6.6svh), 6rem);
   }
   .head :global(.ph-kicker) {
     margin-bottom: 1rem;
@@ -45,6 +46,12 @@
   .head ul {
     margin-bottom: 1.5rem;
   }
+}
+.close {
+  --on-surface-2: #332c25;
+}
+.close section {
+  --on-surface-2: #332c25;
 }
 .words,
 .kicker {
@@ -177,6 +184,11 @@
   }
   .close h2 {
     max-width: 11ch;
+    font-size: min(5.2vw, 8.7svh);
+  }
+  /* Two short rows, so the promises stop before the building starts. */
+  .close ul {
+    max-width: 39rem;
   }
   .words.job {
     top: 13svh;
@@ -276,6 +288,8 @@
   top: 24px;
   right: auto;
   left: 22px;
+  /* The panel stands in its own shade, so the ember is a step deeper here. */
+  color: #842a0c;
   font-size: 66px;
 }
 

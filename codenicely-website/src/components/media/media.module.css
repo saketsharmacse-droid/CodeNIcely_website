@@ -67,7 +67,7 @@
   backdrop-filter: blur(6px);
   color: var(--color-bone);
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0;
   transition: background var(--dur-fast) linear, color var(--dur-fast) linear;
@@ -140,7 +140,7 @@
   color: var(--color-bone);
 }
 .momentButton :global(.t-note) {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 .momentButton:hover {
   background: var(--color-ink);

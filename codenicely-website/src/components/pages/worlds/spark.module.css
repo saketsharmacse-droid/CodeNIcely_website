@@ -16,6 +16,19 @@
 .head h1 {
   max-width: 12ch;
 }
+/* Upright: the ember has the top third to itself and the words start under the dish. */
+@media (max-width: 63.99rem) and (max-aspect-ratio: 1/1) {
+  .head {
+    padding-block: max(37svh, 19rem) 5svh;
+  }
+  .head :global(.ph-kicker) {
+    color: #f3e9da;
+  }
+  .head h1 {
+    max-width: none;
+    font-size: clamp(2.2rem, min(10.4vw, 6.4svh), 5rem);
+  }
+}
 .words {
   width: 100%;
   color: #f3e9da;
