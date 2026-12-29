@@ -19,6 +19,19 @@ export function useReducedMotion() {
   return useSyncExternalStore(subscribe, prefersReducedMotion, () => false);
 }
 
+/**
+ * One set of curves for everything tied to the scroll, so type, sections and
+ * scenes start and stop alike: never at full speed, never dead.
+ */
+/** How long scroll-tied movement takes to catch up, in seconds. */
+export const SCRUB = 0.9;
+/** Arriving: quick under its mask, then a long settle. */
+export const SETTLE = "power2.out";
+/** Ink, light and opacity: gentle at both ends. */
+export const FADE = "sine.inOut";
+/** Setting off: from rest. */
+export const DEPART = "sine.in";
+
 /** Intro coordination between the loader and the hero. */
 export const INTRO_EVENT = "cn:intro-done";
 /** Fired when the page-transition plates have fully lifted. */

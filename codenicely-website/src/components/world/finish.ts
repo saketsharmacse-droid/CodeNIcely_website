@@ -274,6 +274,8 @@ export function createFinish(renderer: WebGLRenderer, air: Air, look: Look, o: F
     resize(w: number, h: number) {
       const sw = Math.round(w * o.detail), sh = Math.round(h * o.detail);
       main.setSize(sw, sh);
+      air.bankAt.value.z = sw;
+      air.bankAt.value.w = sh;
       keep.setSize(w, h);
       prev.setSize(w, h);
       gather.uniforms.uSmall.value.set(1 / sw, 1 / sh);

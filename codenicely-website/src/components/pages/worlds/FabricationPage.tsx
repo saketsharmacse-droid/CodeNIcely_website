@@ -5,6 +5,7 @@ import { Bullets } from "@/components/pages/services/Bullets";
 import { CtaPair } from "@/components/pages/services/CtaPair";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { PageHeader } from "@/components/sections/PageHeader";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { World } from "@/components/world/World";
 import { clientWork } from "@/content/company";
 import { type Industry, industryFaq } from "@/content/industries";
@@ -23,15 +24,14 @@ const stencil = localFont({
   fallback: ["Arial Narrow", "sans-serif"],
 });
 
-/** What the shop does while each part of the scope is read. */
-const steps = ["Cut", "Drill", "Weld", "Raise"];
+/** Which machine is at work while each part of the scope is read. */
 const beats = ["cut", "drill", "weld", "lift"];
 
 /**
  * /industries/metal-fabrication, "Piece mark by piece mark": one beam from the
- * rack to the frame. On wide screens the words are fixed to the things in the
- * shop that would carry them (`data-place`); on small ones each stop has a plate
- * under its picture. World: world/worlds/fabrication.ts.
+ * rack to the frame. At every stop one half of the picture is the work and the
+ * other is dark wall, and the words stand there at the size of shop lettering
+ * (`data-set`); the terms are on the finished frame. World: world/worlds/fabrication.ts.
  */
 export function FabricationPage({ ind }: { ind: Industry }) {
   const proof = ind.proof.map((name) => clientWork.find((c) => c.name === name) ?? { name, sector: "", built: "" });
@@ -50,27 +50,27 @@ export function FabricationPage({ ind }: { ind: Industry }) {
       </div>
 
       <section data-surface="carbon" aria-labelledby="stuck">
-        <div data-beat="gap" className={stage.stop}>
-          <div className={stage.hold}>
-            <div data-place="gap" data-px="1000" className={cn(styles.plate, styles.gap)}>
-              <h2 id="stuck" className={styles.kicker}>Where the work gets stuck today</h2>
-              <h3>{gap.title}</h3>
+        <div data-beat="gap" data-side="left" className={stage.stop}>
+          <div data-hold className={cn(stage.hold, styles.gap)}>
+            <h2 id="stuck" data-set="5.3" className={styles.kicker}>Where the work gets stuck today</h2>
+            <div data-set="5.3" className={styles.words}>
+              <h3 className={styles.huge}>{gap.title}</h3>
               <p>{gap.body}</p>
             </div>
           </div>
         </div>
-        <div data-beat="offcuts" className={stage.stop}>
-          <div className={stage.hold}>
-            <div data-place="chalk" data-px="800" className={cn(styles.plate, styles.chalk)}>
-              <h3>{offcuts.title}</h3>
+        <div data-beat="offcuts" data-side="left" className={stage.stop}>
+          <div data-hold className={stage.hold}>
+            <div data-set="6" className={styles.words}>
+              <h3 className={styles.huge}>{offcuts.title}</h3>
               <p>{offcuts.body}</p>
             </div>
           </div>
         </div>
-        <div data-beat="board" className={stage.stop}>
-          <div className={stage.hold}>
-            <div data-place="white" data-px="800" className={cn(styles.plate, styles.white)}>
-              <h3>{board.title}</h3>
+        <div data-beat="board" data-side="right" className={stage.stop}>
+          <div data-hold className={cn(stage.hold, styles.right)}>
+            <div data-set="6" className={styles.words}>
+              <h3 className={styles.huge}>{board.title}</h3>
               <p>{board.body}</p>
             </div>
           </div>
@@ -78,10 +78,10 @@ export function FabricationPage({ ind }: { ind: Industry }) {
       </section>
 
       <section data-surface="carbon" aria-labelledby="project">
-        <div data-beat="plan" className={cn(stage.stop, stage.long)}>
-          <div className={stage.hold}>
-            <div data-place="sign" data-px="1040" className={cn(styles.plate, styles.sign)}>
-              <h2 id="project">{ind.firstProject.title}</h2>
+        <div data-beat="plan" data-side="left" className={cn(stage.stop, stage.long)}>
+          <div data-hold className={stage.hold}>
+            <div data-set="9" className={cn(styles.words, styles.sign)}>
+              <h2 id="project" className={styles.huge}>{ind.firstProject.title}</h2>
               <p>{ind.firstProject.summary}</p>
               <dl>
                 <dt>Timeline</dt>
@@ -90,13 +90,12 @@ export function FabricationPage({ ind }: { ind: Industry }) {
             </div>
           </div>
         </div>
-        <h3 className="sr-only">Scope</h3>
         <ol>
           {ind.firstProject.scope.map((s, i) => (
-            <li key={s} data-beat={beats[i]} className={cn(stage.stop, stage.long)}>
-              <div className={stage.hold}>
-                <div data-place={beats[i]} data-px="680" className={cn(styles.plate, styles.screen)}>
-                  <p aria-hidden className={styles.step}>{steps[i]}</p>
+            <li key={s} data-beat={beats[i]} data-side={i % 2 ? "right" : "left"} className={cn(stage.stop, stage.long)}>
+              <div data-hold className={cn(stage.hold, i % 2 ? styles.right : "")}>
+                <div data-set="6.5" className={cn(styles.words, styles.job)}>
+                  {i === 0 && <h3 className={styles.kicker}>Scope</h3>}
                   <p className={styles.scope}>{s}</p>
                 </div>
               </div>
@@ -114,7 +113,7 @@ export function FabricationPage({ ind }: { ind: Industry }) {
             <ol className={styles.bays}>
               {firstProject.map((s, i) => (
                 <li key={s.title} data-place={`bay-${i}`} data-px="280" className={styles.bay}>
-                  <span aria-hidden className={styles.no}>{i + 1}</span>
+                  <span className={styles.no}>0{i + 1}</span>
                   <h3>{s.title}</h3>
                   <p>{s.body}</p>
                 </li>
@@ -151,7 +150,10 @@ export function FabricationPage({ ind }: { ind: Industry }) {
             ))}
           </ul>
           <div className="grid-page mt-24 gap-y-10">
-            <h2 className={cn("col-span-full lg:col-span-4", styles.claim)}>Before you call</h2>
+            <div className="col-span-full lg:col-span-4">
+              <Eyebrow>Questions</Eyebrow>
+              <h2 className={cn("mt-6", styles.claim)}>Before you call</h2>
+            </div>
             <div className="col-span-full lg:col-span-8">
               {industryFaq(ind).map((f) => (
                 <details key={f.q} className="group border-b border-[var(--rule-strong)] first:border-t">

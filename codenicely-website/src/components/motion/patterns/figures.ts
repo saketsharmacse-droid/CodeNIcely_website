@@ -1,5 +1,6 @@
 "use client";
 
+import { SETTLE } from "@/lib/motion";
 import { readScrub, type Pattern } from "./index";
 
 /**
@@ -15,7 +16,7 @@ export const figures: Pattern = (root, { gsap, below, claim }) => {
     claim(item);
     const fig = item.querySelector<HTMLElement>("[data-fig], dd");
     const cap = item.querySelector<HTMLElement>("[data-cap], dt");
-    const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: readScrub(root, `top+=${i * 24} 95%`, `clamp(top+=${i * 24} 62%)`) });
+    const tl = gsap.timeline({ defaults: { ease: SETTLE }, scrollTrigger: readScrub(root, `top+=${i * 24} 95%`, `clamp(top+=${i * 24} 62%)`) });
     if (fig) tl.fromTo(fig, { clipPath: "inset(0% -8% 100% -8%)", y: "0.18em" }, { clipPath: "inset(-12% -8% -12% -8%)", y: 0, duration: 0.7 }, 0);
     if (cap) tl.fromTo(cap, { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45 }, 0.35);
   });

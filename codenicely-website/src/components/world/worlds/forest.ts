@@ -13,7 +13,6 @@
 import {
   AdditiveBlending,
   BackSide,
-  BoxGeometry,
   BufferGeometry,
   CatmullRomCurve3,
   Color,
@@ -34,17 +33,20 @@ import {
   PointLight,
   Points,
   Quaternion,
+  Raycaster,
   Scene,
   ShaderMaterial,
   SphereGeometry,
   TubeGeometry,
   Vector2,
   Vector3,
+  Vector4,
 } from "three";
 import { AIR_GLSL, airUniforms, createAir, inAir, type Patch } from "../air";
 import { SKY_GLSL } from "../sky";
 import { createFinish, createLook } from "../finish";
-import type { World, WorldKit } from "../runtime";
+import { createBirds } from "../birds";
+import type { Thing, World, WorldKit } from "../runtime";
 
 type Item = [number, number, number, number, number, number];
 type Layout = { trail: [number, number, number][]; bounds: [number, number, number, number]; items: Record<string, Item[]> };
@@ -70,7 +72,7 @@ const KEEP_COVER = `{ vec2 tx = vMapUv * vec2(textureSize(map, 0)); vec2 dx = dF
 
 export async function forest(kit: WorldKit): Promise<World> {
   const { tier } = kit;
-  const [trees, floor, land, post, plan] = await Promise.all([kit.meshes("trees"), kit.meshes("floor"), kit.meshes("land"), kit.meshes("post"), kit.json<Layout>("layout")]);
+  const [deer, trees, floor, land, post, plan] = await Promise.all([kit.meshes("deer"), kit.meshes("trees"), kit.meshes("floor"), kit.meshes("land"), kit.meshes("post"), kit.json<Layout>("layout")]);
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(46, 1.6, 0.12, 420);
@@ -79,6 +81,8 @@ export async function forest(kit: WorldKit): Promise<World> {
   air.colour.value.set(0xcfcdc0);
   air.glow.value.setRGB(1.3, 1.12, 0.87);
   air.focus.value = 6;
+  air.bankAt.value.set(1.3, 5, 1, 1);
+  air.bankColour.value.setRGB(0.99, 0.90, 0.745);
 
   // ---- light ----
   const HIGH = air.sun.value.clone(), LOW = new Vector3(0.34, 0.235, -0.9).normalize();
@@ -302,7 +306,7 @@ export async function forest(kit: WorldKit): Promise<World> {
     fragmentShader: /* glsl */ `varying vec3 vWorld; ${AIR_GLSL}
       void main() { vec3 d = normalize(vWorld - cameraPosition); float far = length(vWorld - cameraPosition);
         float a = mix(0.62, 0.9, smoothstep(140.0, 330.0, far)); a = max(a, 1.0 - smoothstep(-30.0, -8.0, vWorld.y));
-        gl_FragColor = vec4(mix(vec3(0.05, 0.062, 0.05), airColour(d), a), 1.0); }`,
+        gl_FragColor = vec4(banked(mix(vec3(0.05, 0.062, 0.05), airColour(d), a), far), 1.0); }`,
     side: DoubleSide,
   });
   const beyond = new Group();
@@ -315,7 +319,7 @@ export async function forest(kit: WorldKit): Promise<World> {
       fragmentShader: /* glsl */ `varying vec3 vDir; ${AIR_GLSL} ${SKY_GLSL}
         void main() { vec3 d = normalize(vDir); vec3 c = mix(airColour(d), physicalSky(vec3(d.x, max(d.y, 0.02), d.z), uAirSun, 6.0) * 0.9, smoothstep(0.0, 0.42, d.y) * 0.9);
           float s = max(dot(d, uAirSun), 0.0); c += vec3(1.0, 0.82, 0.55) * (pow(s, 40.0) * 0.5 + pow(s, 420.0) * 1.6 + smoothstep(0.99975, 0.99985, s) * 14.0);
-          gl_FragColor = vec4(c, 1.0); }`,
+          gl_FragColor = vec4(banked(c, 999.0), 1.0); }`,
       side: BackSide,
       depthWrite: false,
     }),
@@ -326,7 +330,7 @@ export async function forest(kit: WorldKit): Promise<World> {
 
   // ---- the guide rope, its posts and their lanterns ----
   const posts = plan.items.post ?? [];
-  const lamps: { at: number; glass: Mesh; pos: Vector3; lit: number }[] = [];
+  const lamps: { at: number; glass: Mesh; pos: Vector3; lit: number; flare: number }[] = [];
   const poles = (name: string, list: Item[], mat: Material) => {
     for (const p of post.get(name) ?? []) {
       const mesh = new InstancedMesh(p.geometry, mat, list.length);
@@ -345,7 +349,7 @@ export async function forest(kit: WorldKit): Promise<World> {
       const glass = new Mesh(glassGeo, mat);
       glass.applyMatrix4(place([it[0], it[1], it[2], it[3], 1, it[5]], M));
       scene.add(glass);
-      lamps.push({ at: it[1], glass, pos: new Vector3(-0.315, 1.24, 0).applyMatrix4(M), lit: 0 });
+      lamps.push({ at: it[1], glass, pos: new Vector3(-0.315, 1.24, 0).applyMatrix4(M), lit: 0, flare: 0 });
     }
   }
   const tie = posts.map((it) => new Vector3(it[0], it[2] + 0.967, -it[1]));
@@ -359,10 +363,13 @@ export async function forest(kit: WorldKit): Promise<World> {
       line.push(a.clone().lerp(b, t).setY(mix(a.y, b.y, t) - sag * 4 * t * (1 - t)));
     }
   });
+  const pluck = { uPluck: { value: new Vector4(0, 0, 9, 0) } };
   const ropeMat = inAir(new MeshLambertMaterial({ color: 0xd2552b, emissive: 0x7a2408, emissiveIntensity: 0.55 }), air, {
     key: "rope",
-    vert: "varying vec2 vR;\n",
-    move: "vR = uv;",
+    vert: "varying vec2 vR; uniform vec4 uPluck;\n",
+    // Plucked: x, how far along; y, how hard; z, for how long it has been ringing.
+    move: "vR = uv; { float d = transformed.z - uPluck.x; transformed.y += uPluck.y * exp(-d * d * 0.28) * exp(-uPluck.z * 2.2) * sin(uPluck.z * 34.0 - abs(d) * 5.0) * 0.07; }",
+    uniforms: pluck,
     frag: "varying vec2 vR;\n",
     // Three strands, laid over each other.
     colour: "{ float s = fract(vR.x * 900.0 + vR.y * 3.0); diffuseColor.rgb *= 0.55 + 0.75 * sin(s * 3.14159); }\n",
@@ -432,93 +439,93 @@ export async function forest(kit: WorldKit): Promise<World> {
   const eye = new Vector3(), aim = new Vector3(), foot = new Vector3(), side = new Vector3();
   let turn = 0;
 
-  // ---- trail boards: the four worries, lettered where a walker would read them ----
-  const BW = 2.2, BH = 1.28;
-  const plank = inAir(new MeshLambertMaterial({ color: 0xffffff }), air, {
-    key: "plank",
-    vert: "varying vec3 vP;\n",
-    move: "vP = position;",
-    frag: `varying vec3 vP;
-      float ph(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-      float pn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(ph(i), ph(i + vec2(1, 0)), f.x), mix(ph(i + vec2(0, 1)), ph(i + vec2(1, 1)), f.x), f.y); }\n`,
-    colour: "{ float row = floor((vP.y + 9.6) / 0.256); vec2 g = vec2(vP.x * 1.1 + row * 7.3, vP.y * 34.0 + 1.5 * pn(vec2(vP.x * 1.6, row))); float n = pn(g) * 0.6 + pn(g * vec2(2.0, 3.1)) * 0.4; float damp = pn(vP.xy * 2.3 + 9.0); diffuseColor.rgb = mix(vec3(0.055, 0.036, 0.023), vec3(0.20, 0.13, 0.078), n) * (0.75 + 0.25 * ph(vec2(row, 3.0))) * (0.75 + 0.35 * damp); diffuseColor.rgb *= 1.0 - 0.6 * smoothstep(0.118, 0.127, abs(fract((vP.y + 9.6) / 0.256) - 0.5) * 0.256); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.08, 0.10, 0.03), 0.75 * smoothstep(0.55, 0.75, damp) * smoothstep(0.35, 0.95, abs(vP.y) / 0.64)); }\n",
+  // ---- who lives here ----
+  // A stag keeps ahead of you from one client to the next, always on the side the words leave free.
+  const landMeshes = [...land].map(([name]) => scene.getObjectByName(name)).filter((m): m is Mesh => m instanceof Mesh);
+  const down = new Raycaster(new Vector3(), new Vector3(0, -1, 0));
+  const beat = { uStep: { value: 0 }, uGo: { value: 0 }, uHead: { value: new Vector2() } };
+  const stag = new Group(), stagAt = new Vector3(), ahead = new Vector3();
+  const stands = [[46, -1.8], [52.4, -1.5], [56.5, 0], [60.8, 0.95], [66.5, 0.6], [73, -0.35], [79, 0.4], [85.6, 0.75], [92, 0.4], [99, -4]].map(([y, x]) => {
+    onTrail(y, foot);
+    onTrail(y + 2, aim);
+    side.subVectors(aim, foot).setY(0).normalize().cross(UP);
+    const p = foot.clone().addScaledVector(side, -x);
+    down.ray.origin.set(p.x, p.y + 6, p.z);
+    p.y = down.intersectObjects(landMeshes, false)[0]?.point.y ?? p.y;
+    return p;
   });
-  const places: NonNullable<World["places"]> = {};
-  const boards = [8.4, 20.4, 32.4, 44.4].map((stop, i) => {
-    const g = new Group();
-    const add = (w: number, h: number, d: number, x: number, y: number, z: number, tilt = 0) => {
-      const m = new Mesh(new BoxGeometry(w, h, d).translate(x, y, z), plank);
-      m.rotation.z = tilt;
-      m.receiveShadow = true;
-      g.add(m);
-    };
-    for (let k = 0; k < 5; k++) add(BW + 0.08 + Math.sin(k * 5 + i) * 0.03, 0.253, 0.04, Math.sin(k * 3.1 + i * 2) * 0.016, (k - 2) * 0.256, 0);
-    add(BW - 0.02, BH - 0.02, 0.02, 0, 0, -0.022);
-    for (const x of [-0.84, 0.84]) add(0.1, 3.4, 0.1, x, -0.98, -0.08);
-    add(BW + 0.26, 0.04, 0.24, 0, BH / 2 + 0.035, 0.02);
-    scene.add(g);
-    const p = { matrix: new Matrix4(), w: BW, h: BH };
-    places[`pair-${i}`] = p;
-    return { stop, g, p, left: i % 2 === 0 ? 1 : -1 };
-  });
-  const probe = new PerspectiveCamera(), step_ = new Vector3();
-  let laid = 0;
-  const lay = (aspect: number) => {
-    laid = aspect;
-    for (const b of boards) {
-      const D = 3.7, half = Math.tan((46 * Math.PI) / 360) * D * aspect;
-      onTrail(b.stop, foot);
-      onTrail(b.stop + 7.5, aim);
-      side.subVectors(aim, foot).setY(0).normalize().cross(UP);
-      probe.position.copy(foot).addScaledVector(side, -0.35);
-      const ground = probe.position.y;
-      probe.position.y += 1.62;
-      aim.y = probe.position.y;
-      probe.lookAt(aim);
-      probe.rotateY(b.left * (b.left < 0 ? 0.36 : 0.18));
-      step_.set(-b.left * Math.max(0.3, half - BW / 2 - 0.34), 0, -D).applyQuaternion(probe.quaternion);
-      probe.position.add(step_).setY(ground + 1.62);
-      probe.rotateY(b.left * 0.13);
-      probe.updateMatrix();
-      b.g.position.copy(probe.position);
-      b.g.quaternion.copy(probe.quaternion);
-      probe.translateZ(0.034);
-      probe.updateMatrix();
-      b.p.matrix.copy(probe.matrix);
-    }
-  };
+  const wander = new CatmullRomCurve3(stands, false, "centripetal"), range = wander.getLength();
+  for (const p of deer.get("deer") ?? []) {
+    const m = new Mesh(
+      p.geometry,
+      inAir(new MeshLambertMaterial({ color: 0xffffff }), air, {
+        key: "stag",
+        vert: "attribute vec2 uv1; uniform float uStep, uGo; uniform vec2 uHead; varying float vCoat;\n",
+        move: /* glsl */ `{ float leg = uv.x, ph = uStep + (1.0 - uv.y) * 6.2832, neck = uv1.x; vCoat = 1.0 - uv1.y;
+          transformed.x += sin(ph) * leg * leg * 0.34 * uGo; transformed.y += max(cos(ph), 0.0) * leg * 0.12 * uGo + (1.0 - leg) * abs(sin(uStep)) * 0.025 * uGo;
+          float a = -uHead.x * 1.75 * neck, c = cos(a), s = sin(a); vec2 q = transformed.xy - vec2(0.44, 1.05); q = mat2(c, s, -s, c) * q; transformed.xy = q + vec2(0.44, 1.05);
+          a = uHead.y * neck; c = cos(a); s = sin(a); q = transformed.xz - vec2(0.55, 0.0); q = mat2(c, s, -s, c) * q; transformed.xz = q + vec2(0.55, 0.0); }`,
+        frag: "varying float vCoat;\n",
+        colour: "diffuseColor.rgb = vCoat < 0.15 ? vec3(0.20, 0.13, 0.075) : mix(vec3(0.155, 0.075, 0.034), vec3(0.50, 0.40, 0.29), smoothstep(0.4, 1.0, vCoat));\n",
+        uniforms: beat,
+      }),
+    );
+    m.frustumCulled = false;
+    stag.add(m);
+  }
+  const under = new Mesh(
+    new PlaneGeometry(1.9, 0.9).rotateX(-Math.PI / 2).translate(-0.05, 0.03, 0),
+    inAir(new MeshBasicMaterial({ color: 0x0c0a07, transparent: true, depthWrite: false }), air, { key: "under", vert: "varying vec2 vQ;\n", move: "vQ = uv * 2.0 - 1.0;", frag: "varying vec2 vQ;\n", colour: "diffuseColor.a = 0.55 * smoothstep(1.0, 0.1, length(vQ));\n" }),
+  );
+  stag.add(under);
+  scene.add(stag);
+  let gone = 0, hurry = 0, gaze = 0, graze = 1;
+  const stagThing: Thing = { at: stagAt, r: 1.1, hover: 0, on: () => stag.visible, act: () => (hurry = 5) };
+
+  // Robins sit along the rope and fly on to the next post as you come up to them.
+  const flock = createBirds(air, { count: tier === 2 ? 6 : 4, size: 0.25, back: 0x6b5a40, breast: 0xd0561f });
+  scene.add(flock.mesh);
+  const seat = (post: number, i: number) => line[Math.min(line.length - 1, Math.max(0, (post - 1) * 10 + [5, 7, 8, 9, 6, 4][i]))];
+  const wing = new Vector3();
+  let perch = -1, early = 0;
+  const birdThings: Thing[] = flock.birds.map((b) => ({ at: b.at, r: 0.22, hover: 0, on: () => b.shown, act: () => (early = 7) }));
+
+  // The rope can be plucked; a lantern flares when you touch it.
+  const ropeThings: (Thing & { was: number })[] = tie.slice(0, -1).map((a, i) => ({ at: line[i * 10 + 5], r: 0.3, hover: 0, was: 0, on: () => Math.abs(-a.z - walked) < 12 }));
+  const lampThings: Thing[] = lamps.map((k) => ({ at: k.pos, r: 0.26, hover: 0, on: () => Math.abs(k.at - walked) < 16, act: () => (k.flare = 1) }));
+  let walked = 0;
+
   const veil = { l: 0, r: 0, b: 0 };
 
   return {
     scene,
     camera,
     finish,
-    places,
-    keys: { trailhead: -3.5, simple: 3, "pair-0": [7.9, 8.9], "pair-1": [19.9, 20.9], "pair-2": [31.9, 32.9], "pair-3": [43.9, 44.9], results: 50, "proof-0": 56.4, "proof-1": 68.4, "proof-2": 80.4, plan: [84, 91], lookout: 97.5, vision: 99 },
+    things: [stagThing, ...birdThings, ...lampThings, ...ropeThings],
+    keys: { trailhead: -3.5, simple: [2.7, 3.3], "pair-0": [11.1, 11.9], "pair-1": [19.8, 20.6], "pair-2": [28.6, 29.4], "pair-3": [37.4, 38.2], results: [45.3, 45.9], "proof-0": [54.0, 54.8], "proof-1": [66.2, 67], "proof-2": [78.4, 79.2], plan: [87.3, 88.3], lookout: 97.5, vision: 99 },
     frame(f) {
       const s = clamp(f.at, -5, 101);
       const out = smooth(88, 100, s); // how far into the open
       air.time.value = f.time;
-      if (f.wide && Math.abs(laid - f.aspect) > 0.004) lay(f.aspect);
-      for (const b of boards) b.g.visible = f.wide && s > b.stop - 13 && s < b.stop + 8;
+      walked = s;
       onTrail(s, foot);
       onTrail(Math.min(s + 7.5, Y1), aim);
       const portrait = clamp((1.05 - f.aspect) / 0.3);
 
       // Which side the words are on: look a little away from them.
-      let l = 0, r = 0, haze = 0;
+      let l = 0, r = 0, haze = 0, foot_ = 0;
       for (const b of f.beats) {
-        if (b.side === "left" || b.side === "wide") l = Math.max(l, b.weight);
-        if (b.side === "wide") haze = b.weight * (f.wide ? 0.14 : 0.5);
+        if (b.side === "left" || (b.side === "wide" && !f.wide)) l = Math.max(l, b.weight);
+        if (b.side === "wide") haze = b.weight * (f.wide ? 0.74 : 0.5);
         if (b.side === "right") r = Math.max(r, b.weight);
+        // On small screens a stop brings its own ground (stage.module.css); the first and last do not.
+        if (b.name === "trailhead" || b.name === "vision") foot_ = Math.max(foot_, b.weight);
       }
       const ease = Math.min(1, f.dt * 2.5);
       turn += ((l - r) * (1 - portrait) - turn) * (f.dt > 0.04 ? 1 : ease);
-      // A board carries its own words: no mist needed behind them.
-      if (f.wide && f.beats.some((b) => b.weight > 0.4 && b.name.startsWith("pair"))) l = r = 0;
       veil.l = l * (1 - portrait);
       veil.r = r * (1 - portrait);
-      veil.b = Math.max(l, r) * portrait;
+      veil.b = foot_ * portrait;
 
       // Eye height, with the slight rise and fall of a walk (none at rest).
       const gait = clamp(Math.abs(f.speed) / 3) * 0.022;
@@ -540,7 +547,7 @@ export async function forest(kit: WorldKit): Promise<World> {
 
       // Mist: closed in at the trailhead, opening as you go, wide at the lookout.
       const deep = smooth(-4, 40, s);
-      air.body.value.set(mix(mix(0.034, 0.023, deep), 0.0052, out), mix(0.11, 0.1, out), mix(foot.y, -13, out), mix(5, 10, out));
+      air.body.value.set(mix(mix(0.034, 0.0165, deep), 0.0052, out), mix(0.11, 0.1, out), mix(foot.y, -13, out), mix(5, 10, out));
       air.focus.value = mix(6, 11, out);
       air.colour.value.setRGB(mix(0.62, 0.55, out), mix(0.61, 0.56, out), mix(0.527, 0.54, out));
       air.glow.value.setRGB(mix(1.3, 1.75, out), mix(1.12, 1.22, out), mix(0.87, 0.74, out));
@@ -553,13 +560,74 @@ export async function forest(kit: WorldKit): Promise<World> {
       look.bloom = 0.42;
       look.saturation = 1.1;
       look.contrast = 0.35;
-      look.vignette = mix(0.26, 0.12, out);
-      look.veil.set(veil.l * 0.93, veil.r * 0.93, veil.b * 0.95, haze);
+      look.vignette = f.wide ? 0.07 : mix(0.26, 0.12, out);
+      // On wide screens the words stand in a bank of mist with real depth: what is nearer
+      // than they are is in front of it. Small screens have the words below the picture.
+      if (f.wide) {
+        air.bank.value.set(veil.l * 0.95, veil.r * 0.95, 0, haze);
+        look.veil.set(veil.l * 0.4, veil.r * 0.4, 0, 0);
+      } else {
+        air.bank.value.set(0, 0, 0, 0);
+        look.veil.set(foot_ * (1 - portrait) * 0.93, 0, veil.b * 0.95, haze * 0.4);
+      }
+
+      // ---- the living part ----
+      // The stag stands while you read and moves on when you do.
+      const legs = [[40, 0.121], [48, 0.121], [52, 0.284], [57.5, 0.284], [63.5, 0.51], [69.5, 0.51], [75.5, 0.74], [81.5, 0.74], [90, 1]];
+      let want = 0;
+      for (let i = 0; i < legs.length - 1; i++) if (s >= legs[i][0]) want = mix(legs[i][1], legs[i + 1][1], smooth(legs[i][0], legs[i + 1][0], s));
+      hurry = Math.max(0, hurry - f.dt);
+      if (hurry > 0) want = Math.min(1, want + 0.1);
+      // It trots if you hurry, and is simply there already if you jump.
+      const left_ = Math.abs(want - gone) * range, pace = (3 + Math.max(0, left_ - 2) * 1.6) / range, move = f.probe || left_ > 13 ? want - gone : Math.max(-pace * f.dt, Math.min(pace * f.dt, want - gone));
+      gone += move;
+      const going = Math.min(1, Math.abs(move) / Math.max(1e-6, pace * f.dt * 0.6));
+      stag.visible = s > 38 && s < 93;
+      if (stag.visible) {
+        wander.getPointAt(clamp(gone), stagAt);
+        wander.getPointAt(clamp(gone + 0.01), ahead);
+        beat.uGo.value += (going - beat.uGo.value) * Math.min(1, f.dt * 5);
+        beat.uStep.value += Math.abs(move) * range * 4.1;
+        stag.position.copy(stagAt);
+        const head = Math.atan2(-(ahead.z - stagAt.z), ahead.x - stagAt.x) + 1.15 * (1 - beat.uGo.value) * (Math.sin(gone * 9) > 0 ? 1 : -1);
+        stag.rotation.y += Math.atan2(Math.sin(head - stag.rotation.y), Math.cos(head - stag.rotation.y)) * Math.min(1, f.dt * 3);
+        const close = Math.hypot(camera.position.x - stagAt.x, camera.position.z - stagAt.z), look_ = Math.atan2(-(camera.position.z - stagAt.z), camera.position.x - stagAt.x) - stag.rotation.y;
+        const turn_ = Math.max(-1.5, Math.min(1.5, Math.atan2(Math.sin(look_), Math.cos(look_))));
+        // It grazes until you are near, or until you point at it: then it looks up, at you.
+        const alert = Math.max(smooth(13, 9.5, close), stagThing.hover, going * 0.8);
+        graze += ((1 - alert) * (0.72 + 0.1 * Math.sin(f.time * 0.9)) - graze) * Math.min(1, f.dt * 2.2);
+        gaze += (turn_ * Math.max(stagThing.hover, smooth(12, 9, close) * (0.5 + 0.5 * Math.sin(f.time * 0.35))) * (1 - going) - gaze) * Math.min(1, f.dt * 2.6);
+        beat.uHead.value.set(graze, gaze);
+        stagAt.y += 1.1;
+      }
+      early = Math.max(0, early - f.dt);
+      let next = posts.findIndex((p) => p[1] > s + 3.4);
+      if (next < 0) next = posts.length - 1;
+      if (early > 0) next = Math.min(posts.length - 1, next + 1);
+      const last = s > 92.5 ? 99 : next;
+      if (last !== perch) {
+        flock.birds.forEach((b, i) => {
+          wing.copy(seat(next, i));
+          wing.y += 0.045;
+          // At the lookout there is nothing left to lead you to: they go out over the valley.
+          if (last === 99) wing.set(8 + i * 3.1, wing.y + 5 + i * 0.7, -150 - i * 6);
+          if (perch < 0 || f.probe || (last !== 99 && b.at.distanceTo(wing) > 22)) b.put(wing, i * 1.3);
+          else b.go(wing, { delay: i * 0.13, speed: last === 99 ? 9 : 5.2, bow: last === 99 ? 3 : 0.7 });
+        });
+        perch = last;
+      }
+      flock.update(f.dt, f.time);
+      pluck.uPluck.value.z += f.dt;
+      for (const t of ropeThings) {
+        if (t.hover > 0.3 && t.was <= 0.3) pluck.uPluck.value.set(t.at.z, 1, 0, 0);
+        t.was = t.hover;
+      }
 
       // Lanterns light a few steps before you reach them, and stay lit.
       const near = [...lamps].sort((a, b) => Math.abs(a.at - s - 2.5) - Math.abs(b.at - s - 2.5));
       for (const k of lamps) {
-        k.lit = smooth(9.5, 5.5, k.at - s) * (1 - out * 0.4);
+        k.flare = Math.max(0, k.flare - f.dt * 0.35);
+        k.lit = smooth(9.5, 5.5, k.at - s) * (1 - out * 0.4) * (1 + lampThings[lamps.indexOf(k)].hover * 0.9 + k.flare * 1.6);
         const flick = 1 + Math.sin(f.time * 9 + k.at) * 0.03 + Math.sin(f.time * 23 + k.at * 3) * 0.02;
         (k.glass.material as MeshBasicMaterial).color.setRGB(mix(0.05, 9, k.lit) * flick, mix(0.045, 3.6, k.lit) * flick, mix(0.04, 1.05, k.lit) * flick);
       }

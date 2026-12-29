@@ -35,8 +35,8 @@
 /*
   The title rises from behind this edge. The mask carries the title's size, so
   its padding is in the title's own em: room above for ascenders and below
-  for the descenders of g, y, p, j and q. Fraunces' glyphs overhang a
-  line-height of 1 by 0.12em at each edge; padding in the body's em (a few
+  for the descenders of g, y, p, j and q. Glyphs overhang a
+  line-height of 1 at each edge; padding in the body's em (a few
   pixels) cut the descenders off. The negative
   margins give that room back, so the plate's layout does not move. Only the
   vertical axis is clipped: a final letter's overhang is never shaved.
@@ -52,11 +52,11 @@
 .title {
   display: block;
   font-family: var(--font-display);
-  font-weight: 400;
-  font-variation-settings: "SOFT" 30, "WONK" 0;
+  font-weight: 800;
+  text-transform: uppercase;
   font-size: 1em;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.004em;
   color: var(--color-bone);
   text-wrap: balance;
 }

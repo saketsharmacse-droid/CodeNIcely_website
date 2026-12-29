@@ -4,9 +4,13 @@
  * One beam, from the rack to its place in the frame. The camera belongs to the
  * beam and the shop moves past: the empty level in the rack, the offcuts nobody
  * recorded, the whiteboard nobody trusts; then the lamps come on down the hall
- * and it is cut, drilled, welded, primed and raised. The page's words are on the
- * things that would carry them: a blackboard, a sign, the machines' screens and
+ * and it is cut, drilled, welded, primed and raised. The words stand at the size
+ * of shop lettering in the dark half of every picture, and at the end they are on
  * the panels of the finished frame.
+ *
+ * The shop is at work: a forklift goes up and down the far aisle, sparrows sit in
+ * the crane and leave by the big door. Touch the beam and it rings, the saw and
+ * it cuts, the welder and the arc flares, the hook and it swings.
  *
  * The timeline counts stops: 0 rack, 1 gap, 2 offcuts, 3 whiteboard, 4 lamps,
  * 5 cut, 6 drill, 7 weld, 8 lift, 9 frame, 10 close. Built and lit by
@@ -40,10 +44,11 @@ import {
   Vector4,
 } from "three";
 import { AIR_GLSL, airUniforms, createAir, inAir } from "../air";
+import { createBirds } from "../birds";
 import { createFinish, createLook } from "../finish";
 import { createMirror, MIRROR_GLSL } from "../mirror";
 import { SKY_GLSL } from "../sky";
-import { curve, type World, type WorldKit } from "../runtime";
+import { curve, type Thing, type World, type WorldKit } from "../runtime";
 
 type Place = { c: [number, number, number]; yaw: number; w: number; h: number };
 type Layout = { places: Record<string, Place>; gain: { shell: number[]; props: number[]; yard: number[] } };
@@ -61,14 +66,14 @@ const DOOR_X = 54, ROLL = 0.95, WELD = 38, DRILL = 29;
 type Stop = [number, number, number, number, number, number, number];
 const WIDE: Stop[] = [
   [0, -1.5, 1.75, 4.7, 0.9, 2.05, -4],
-  [1, 5.2, 1.95, 2.35, 5.2, 1.86, -3],
-  [2, 11.3, 2.0, 0.95, 11.9, 1.72, -4.6],
-  [3, 16.2, 2.1, 0.75, 16.95, 1.9, -4.4],
-  [4, 17.1, 3.1, 2.3, 25.6, 3.95, -1.9],
-  [5, 20.35, 1.95, 3.9, 20.5, 1.62, -0.6],
-  [6, 32.9, 2.1, 4.9, 30.85, 1.6, -0.4],
-  [7, 36.4, 1.78, 3.9, 36.55, 1.56, -0.6],
-  [8, 45.6, 1.9, 5.1, 47.1, 2.4, -1],
+  [1, 5.2, 2.0, 2.35, 5.2, 2.02, -3],
+  [2, 9.6, 1.95, 1.2, 10.5, 1.55, -4.6],
+  [3, 17.5, 1.95, 1.7, 17.1, 1.75, -4.4],
+  [4, 15.4, 2.5, 4.2, 23.9, 2.75, -2.4],
+  [5, 18.9, 1.7, 5.0, 19.9, 2.3, -0.6],
+  [6, 32.9, 1.7, 5.4, 31.5, 2.2, -0.4],
+  [7, 35.4, 1.6, 4.4, 36.0, 1.95, -0.6],
+  [8, 47.9, 1.9, 5.9, 48.7, 2.75, -1],
   [8.5, 50.6, 2.5, 1.7, 60, 3.4, 0],
   [9, 54.6, 3.6, 0, 69, 4.4, 0],
   [10, 57.2, 1.7, 5.6, 69, 6.1, -12.4],
@@ -169,6 +174,7 @@ export async function fabrication(kit: WorldKit): Promise<World> {
   const air = createAir();
   air.sun.value.set(1, 0.17, 0.32).normalize();
   air.focus.value = 3;
+  air.bankColour.value.setRGB(0.0045, 0.0062, 0.0068);
   air.extra = { uLit: lit, uDoor: door };
 
   // ---- materials ----
@@ -297,6 +303,16 @@ export async function fabrication(kit: WorldKit): Promise<World> {
   fill(trolley, "trolley");
   fill(cable, "cable");
   fill(gate, "door");
+  const truck = fill(new Group(), "truck");
+  const beacon = new Mesh(new SphereGeometry(0.055, 12, 8), new MeshBasicMaterial({ color: 0x000000 }));
+  beacon.position.set(-0.62, 2.23, 0.3);
+  truck.add(beacon);
+  // Sparrows: along the crane's runway until the door goes up.
+  const flock = createBirds(air, { count: tier === 2 ? 9 : 5, size: 0.3, back: 0x4a3a2a, breast: 0xb7a890, light: LOOSE, frag: LIGHT, uniforms: { uLit: lit, uDoor: door, uGain: { value: new Vector4() } } });
+  scene.add(flock.mesh);
+  const perch = flock.birds.map((_, i) => new Vector3(41.2 + i * 0.62 + (i % 3) * 0.2, 6.33, -8.12));
+  flock.birds.forEach((b, i) => b.put(perch[i], -1.2));
+  let roost = 0; // 0 indoors, 1 gone out
   // The section size, stencilled on the web.
   const ink = document.createElement("canvas");
   ink.width = 512;
@@ -396,13 +412,23 @@ export async function fabrication(kit: WorldKit): Promise<World> {
   const home = new Vector3(...plan.places.missing.c);
   const bx = curve([[0, 5.2], [100, 5.2], [200, 11.4], [300, 16.2], [400, 18.4], [490, 19], [520, 19], [560, 25.6], [640, 32.4], [690, 40.55], [735, 40.55], [780, 45], [835, 45], [870, 55], [905, home.x], [1000, home.x]]);
   const eye = new Vector3(), aim = new Vector3();
-  let prepared = false;
+  let prepared = false, stop = 0, ringing = 0, sawing = 0, flare = 0, push = 0, swingAt = 0, swingV = 0, honk = 0, way = 0;
+  const thing = (r: number, a: number, b: number, act?: () => void): Thing => ({ at: new Vector3(), r, hover: 0, on: () => stop > a && stop < b, act });
+  const things = {
+    beam: thing(0.55, -0.5, 7.35, () => (ringing = 1)),
+    saw: thing(0.7, 4.4, 5.6, () => (sawing = 1)),
+    welder: thing(0.6, 6.4, 7.5, () => (flare = 1)),
+    hook: thing(0.6, 7.4, 8.5, () => (push = 1)),
+    truck: thing(1.1, 3.6, 8.4, () => (honk = 1)),
+    birds: thing(1.4, 7.2, 8.3, () => flock.birds.forEach((b, i) => !b.flying && b.go(perch[(i * 4 + 1) % perch.length].clone().add(new Vector3(-0.3, 0, 0)), { delay: i * 0.07, bow: 0.9 }))),
+  };
 
   return {
     scene,
     camera,
     finish,
     places,
+    things: Object.values(things),
     keys: { mark: 0, gap: [0.95, 1.05], offcuts: [1.96, 2.04], board: [2.97, 3.03], plan: [3.9, 4.1], cut: [4.9, 5.1], drill: [5.9, 6.1], weld: [6.93, 7.08], lift: [7.9, 8.1], frame: [8.97, 9.05], close: 10 },
     frame(f) {
       if (!prepared) {
@@ -419,6 +445,12 @@ export async function fabrication(kit: WorldKit): Promise<World> {
       }
       const s = clamp(f.at, 0, 10), portrait = f.aspect < 1, c = portrait ? tall : wide, u = s * 100;
       air.time.value = f.time;
+      stop = s;
+      const fade = (v: number, rate: number) => Math.max(0, v - f.dt * rate);
+      ringing = fade(ringing, 0.7);
+      sawing = fade(sawing, 0.75);
+      flare = fade(flare, 0.8);
+      honk = fade(honk, 0.6);
 
       // ---- light ----
       const day = smooth(7.95, 8.75, s), on = smooth(3.35, 4.15, s);
@@ -427,7 +459,7 @@ export async function fabrication(kit: WorldKit): Promise<World> {
       const strike = smooth(6.72, 6.8, s) * (1 - smooth(7.24, 7.32, s));
       const flick = 0.72 + 0.28 * Math.sin(f.time * 61) * Math.sin(f.time * 37.3) + 0.2 * Math.sin(f.time * 173);
       const burst = Math.sin(f.time * 1.7) + Math.sin(f.time * 2.9 + 1) > -1.35 ? 1 : 0.06;
-      lit.value.set(mix(-12, 80, on), strike * flick * burst, day, 0);
+      lit.value.set(mix(-12, 80, on), strike * flick * Math.max(burst, flare, things.welder.hover) * (1 + flare * 1.6), day, 0);
       const out = smooth(8.35, 8.8, s);
       air.colour.value.setRGB(mix(mix(0.008, 0.03, on), 0.86, out), mix(mix(0.013, 0.031, on), 0.66, out), mix(mix(0.02, 0.03, on), 0.52, out));
       air.glow.value.setRGB(mix(air.colour.value.r, 1.1, out), mix(air.colour.value.g, 0.78, out), mix(air.colour.value.b, 0.52, out));
@@ -443,13 +475,21 @@ export async function fabrication(kit: WorldKit): Promise<World> {
       z = mix(z, home.z, away);
       const yaw = away * (Math.PI / 2), swing = up * (1 - land) * 0.012;
       beam.position.set(x, y, z);
-      beam.rotation.set(Math.sin(f.time * 0.9) * swing, yaw + Math.sin(f.time * 0.5) * swing * 2, Math.sin(f.time * 0.7) * swing);
+      beam.rotation.set(Math.sin(f.time * 0.9) * swing, yaw + Math.sin(f.time * 0.5) * swing * 2 + swingAt * 0.5, Math.sin(f.time * 0.7) * swing);
+      // Knocked, steel rings; leant on, it rolls a hand's width.
+      beam.position.y += Math.sin(f.time * 88) * ringing * ringing * 0.007;
+      beam.position.x += things.beam.hover * 0.05 * (1 - up);
+      things.beam.at.set(clamp(camera.position.x + (aim.x - camera.position.x) * 0.9, x - 2.8, x + 2.8), y + 0.155, z);
+      (tag.material as MeshBasicMaterial).color.setHex(0x8a8378).multiplyScalar(1 + things.beam.hover * 0.9 + ringing);
       coat.value = mix(-3.4, 3.4, smooth(7.3, 7.62, s));
       cleats.visible = s > 6.45;
       holes.uniforms.uAll.value = s > 6.6 ? 1 : 0;
       tag.visible = s < 7.4;
 
-      const cutDown = smooth(4.72, 5.05, s) * (1 - smooth(5.16, 5.34, s)), cutting = smooth(4.8, 4.86, s) * (1 - smooth(5.02, 5.06, s));
+      const again = Math.sin(Math.PI * clamp(sawing)) * (s > 5.1 || s < 4.75 ? 1 : 0);
+      const cutDown = Math.max(smooth(4.72, 5.05, s) * (1 - smooth(5.16, 5.34, s)), again * 0.82, things.saw.hover * 0.12), cutting = Math.max(smooth(4.8, 4.86, s) * (1 - smooth(5.02, 5.06, s)), smooth(0.7, 0.95, again));
+      things.saw.at.set(22, 1.9, 0.6);
+      things.welder.at.set(WELD + 0.05, 1.45, 0);
       const off = smooth(5.05, 5.5, s);
       drop.visible = s < 5.6;
       drop.position.set(x + 3.404 + off * 0.5, y - off * off * 1.2, z - off * 1.7);
@@ -471,7 +511,32 @@ export async function fabrication(kit: WorldKit): Promise<World> {
       const inside = s < 8.52, held = smooth(7.45, 7.62, s) * (1 - smooth(9.05, 9.25, s));
       const hy = held > 0 ? mix(5.2, y + 0.33, held) : s > 9 ? 40 : 5.2, hx = s < 7.45 ? mix(47.5, 45, smooth(7.2, 7.45, s)) : x;
       hook.position.set(hx, hy + (s > 9 ? smooth(9.05, 9.6, s) * 12 : 0), z);
-      hook.rotation.set(0, yaw, 0);
+      // A shove sets the hook swinging; it takes its time to settle.
+      swingV += (-swingAt * 7.5 - swingV * 0.55) * f.dt + push * 0.42;
+      push = 0;
+      swingAt += swingV * f.dt;
+      hook.rotation.set(swingAt * 0.5 + things.hook.hover * 0.02 * Math.sin(f.time * 3), yaw, swingAt);
+      things.hook.at.set(hx, hy + 0.7, z);
+      // The forklift: out with a bundle, back in reverse, slower when it is being watched.
+      way = (way + f.dt * (1 - 0.75 * things.truck.hover) * 0.062) % 2;
+      const lane = way < 1 ? way : 2 - way;
+      truck.position.set(mix(19.5, 49, lane * lane * (3 - 2 * lane)), 0, -3.95);
+      truck.visible = s > 3.3 && s < 8.5;
+      things.truck.at.copy(truck.position).setY(1.2);
+      const turnLight = (Math.sin(f.time * 7) > 0.2 ? 1 : 0.12) * (1 + honk * 3);
+      (beacon.material as MeshBasicMaterial).color.setRGB(6 * turnLight, 2.2 * turnLight, 0.3 * turnLight);
+      // The door goes up and the sparrows take their chance.
+      const leave = s > 8.12 ? 1 : 0;
+      if (leave !== roost) {
+        roost = leave;
+        flock.birds.forEach((b, i) => {
+          if (leave) b.go(new Vector3(92 + i * 3, 13 + (i % 4) * 2.2, -9 + i * 2.6), { delay: i * 0.16, speed: 8.5, bow: -1.6 });
+          else b.put(perch[i], -1.2);
+        });
+      }
+      flock.mesh.visible = s > 6.9 && s < 9.4;
+      if (flock.mesh.visible) flock.update(f.dt, f.time);
+      things.birds.at.copy(perch[Math.floor(perch.length / 2)]);
       bridge.position.set(hx, 6.36, 0);
       trolley.position.set(hx, 6.98, z);
       bridge.visible = trolley.visible = inside;
@@ -513,6 +578,14 @@ export async function fabrication(kit: WorldKit): Promise<World> {
 
       // ---- picture ----
       const last = f.beats.reduce((m, b) => (b.name === "close" ? Math.max(m, b.weight) : m), 0);
+      // Behind the lettering the far side of the shop sinks into the dark; what is near stays.
+      const bank = air.bank.value.set(0, 0, 0, 0);
+      if (f.wide && s < 8.6) for (const b of f.beats) if (b.name !== "mark") {
+        if (b.side === "left") bank.x = Math.max(bank.x, b.weight * 0.9);
+        if (b.side === "right") bank.y = Math.max(bank.y, b.weight * 0.9);
+      }
+      air.bankAt.value.x = mix(4.4, 5.6, smooth(3.2, 4, s));
+      air.bankAt.value.y = mix(6.5, 8.6, smooth(3.2, 4, s));
       const words = !f.wide ? f.beats.reduce((m, b) => (b.name === "mark" || b.name === "close" ? Math.max(m, b.weight) : m), 0) : 0;
       look.veil.z = portrait ? words * 0.96 : 0;
       look.veil.x = portrait ? 0 : Math.max(words * 0.9, last * 0.5);
@@ -525,7 +598,11 @@ export async function fabrication(kit: WorldKit): Promise<World> {
       look.saturation = 1.04;
       look.contrast = mix(0.3, 0.12, out);
       look.vignette = mix(0.34, 0.12, out);
+      if (f.probe) return;
+      const l = bank.x, r = bank.y;
+      bank.set(0, 0, 0, 0); // measured in the picture's own pixels, not the mirror's
       mirror?.render(scene, camera, [floorMesh, slabMesh]);
+      bank.set(l, r, 0, 0);
     },
     dispose: () => mirror?.dispose(),
   };

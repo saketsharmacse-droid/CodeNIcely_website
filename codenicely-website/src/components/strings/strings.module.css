@@ -104,10 +104,9 @@
   font-size: var(--text-display-m);
   line-height: 1.05;
 }
-/* Active state: upright only. The selected name sets a little heavier and
+/* Active state: upright only. The selected name
    takes the ember mark; no italic anywhere on the site. */
 .mapLeftItem[aria-pressed="true"] .mapLeftLabel {
-  font-weight: 500;
   text-decoration: underline;
   text-decoration-color: var(--mark);
   text-decoration-thickness: 2px;

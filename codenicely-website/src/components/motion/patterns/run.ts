@@ -1,5 +1,6 @@
 "use client";
 
+import { SETTLE } from "@/lib/motion";
 import { readScrub, type Pattern } from "./index";
 
 /**
@@ -16,6 +17,6 @@ export const run: Pattern = (root, { gsap, narrow, below, claim }) => {
   gsap.fromTo(
     items,
     { y: narrow ? 10 : 16, autoAlpha: 0 },
-    { y: 0, autoAlpha: 1, ease: "none", stagger: 0.08, scrollTrigger: readScrub(root, "top 94%", "clamp(top 64%)") },
+    { y: 0, autoAlpha: 1, ease: SETTLE, stagger: 0.08, scrollTrigger: readScrub(root, "top 94%", "clamp(top 64%)") },
   );
 };

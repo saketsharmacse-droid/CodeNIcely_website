@@ -25,6 +25,7 @@ import {
   SRGBColorSpace,
   type Texture,
   TextureLoader,
+  Vector3,
   WebGLRenderer,
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -62,6 +63,23 @@ export type Frame = {
   py: number;
   /** How present each beat's words are, 0..1. */
   beats: Beat[];
+  /** Only the camera is wanted (to compose words at a stop): skip anything expensive. */
+  probe?: boolean;
+};
+
+/**
+ * Something in the scene that notices the pointer. The runtime works out what is
+ * under it; the world decides what that means. Never needed to read the page.
+ */
+export type Thing = {
+  /** Where it is, kept up to date by the world. */
+  at: Vector3;
+  /** How near the pointer has to come, in metres. */
+  r: number;
+  /** 0..1, eased by the runtime. */
+  hover: number;
+  on?: () => boolean;
+  act?: () => void;
 };
 
 export type World = {
@@ -73,6 +91,7 @@ export type World = {
   frame: (f: Frame) => void;
   /** Surfaces in the scene that carry the page's words: centre and facing (x right, y up), and size in metres. */
   places?: Record<string, { matrix: Matrix4; w: number; h: number }>;
+  things?: Thing[];
   dispose?: () => void;
 };
 
@@ -174,7 +193,10 @@ export function createWorld(o: {
   let to: (scroll: number) => number = () => 0;
   let marks: { name: string; el: HTMLElement; mid: number; half: number; side: string }[] = [];
   let solids: [number, number][] = [];
-  let spots: { el: HTMLElement; box: HTMLElement; mark: string; place: { matrix: Matrix4; w: number; h: number }; px: number; on: number }[] = [];
+  /** Words that stand in the scene: `to` takes the element's own pixels to where they are in the world. */
+  let spots: { el: HTMLElement; box: HTMLElement; mark: string; to: Matrix4; ox: number; oy: number; on: number }[] = [];
+  const poses = new Map<string, { view: Matrix4; x: number; y: number }>();
+  let posed = 0, snap = false;
   let top = 0;
   let span = 1;
   let vh = window.innerHeight;
@@ -210,7 +232,12 @@ export function createWorld(o: {
         return;
       }
       if (typeof k === "number") pts.push([Math.max(0, y + b.height / 2 - vh / 2), k]);
-      else pts.push([Math.max(0, y - vh * 0.35), k[0]], [y + b.height - vh * 0.65, k[1]]);
+      else {
+        // The stop holds only while its words are being read; the rest of the scroll is
+        // travel, so the camera glides between stops and never has to rush.
+        const lead = wide ? 0.1 : 0.35;
+        pts.push([Math.max(0, y - vh * lead), k[0]], [y + b.height - vh * (1 - lead), k[1]]);
+      }
       marks.push({ name, el, mid: y + b.height / 2, half: b.height / 2, side: sideOf(el) });
     });
     // `data-place` puts a piece of the page on a surface in the world. It stays the
@@ -227,7 +254,38 @@ export function createWorld(o: {
       const px = Number(el.dataset.px) || 720;
       el.style.width = `${px}px`;
       el.style.height = `${(px * place.h) / place.w}px`;
-      spots.push({ el, box, mark: beat.dataset.beat ?? "", place, px, on: -1 });
+      const k = place.w / px;
+      spots.push({ el, box, mark: beat.dataset.beat ?? "", to: new Matrix4().set(k, 0, 0, -place.w / 2, 0, -k, 0, place.h / 2, 0, 0, k, 0, 0, 0, 0, 1).premultiply(place.matrix), ox: 0, oy: 0, on: -1 });
+    });
+    // `data-set="7"` is composed by the page's own styles, on its own grid, and then stands
+    // in the world seven metres from where you stop: at the stop it is exactly as designed,
+    // on the way there and past it, it is part of the scene.
+    const cw = stage.clientWidth, ch = stage.clientHeight, aspect = cw / ch;
+    if (Math.abs(aspect - posed) > 0.001) poses.clear();
+    posed = aspect;
+    root.querySelectorAll<HTMLElement>("[data-set]").forEach((el) => {
+      const beat = el.closest<HTMLElement>("[data-beat]"), box = el.closest<HTMLElement>("[data-hold]"), name = beat?.dataset.beat ?? "", k = world!.keys[name];
+      if (!wide || !beat || !box || k === undefined) {
+        el.removeAttribute("data-on");
+        el.style.transform = el.style.opacity = el.style.pointerEvents = "";
+        return;
+      }
+      let at = poses.get(name);
+      if (!at) {
+        const cam = world!.camera, m = marks.find((q) => q.name === name);
+        world!.frame({ at: typeof k === "number" ? k : (k[0] + k[1]) / 2, speed: 0, dt: 0.05, time: 0, aspect, wide: true, px: 0, py: 0, probe: true, beats: [{ name, el: beat, side: m?.side ?? "", at: 0, weight: 1 }] });
+        cam.updateMatrixWorld();
+        at = { view: cam.matrixWorld.clone(), x: 1 / cam.projectionMatrix.elements[0], y: 1 / cam.projectionMatrix.elements[5] };
+        poses.set(name, at);
+        snap = true;
+      }
+      let x = 0, y = 0;
+      for (let q: HTMLElement | null = el; q && q !== box; q = q.offsetParent as HTMLElement | null) {
+        x += q.offsetLeft;
+        y += q.offsetTop;
+      }
+      const d = Number(el.dataset.set) || 6, u = at.x * d, v = at.y * d;
+      spots.push({ el, box, mark: name, to: new Matrix4().set((2 * u) / cw, 0, 0, ((2 * x) / cw - 1) * u, 0, (-2 * v) / ch, 0, (1 - (2 * y) / ch) * v, 0, 0, 1, -d, 0, 0, 0, 1).premultiply(at.view), ox: x, oy: y, on: -1 });
     });
     pts.sort((a, b) => a[0] - b[0]);
     to = curve(pts);
@@ -269,9 +327,48 @@ export function createWorld(o: {
     ty = (e.clientY / window.innerHeight) * 2 - 1;
   };
   window.addEventListener("pointermove", onPointer, { passive: true });
+  // What the pointer is over, unless it is over words or a control.
+  let mx = -1, my = -1, near: Thing | null = null;
+  const WORDS = "a,button,summary,input,label,h1,h2,h3,p,dl,figure,li>div>*,[data-solid],[data-set],[data-place]";
+  const open = (t: EventTarget | null) => t instanceof Element && root.contains(t) && !t.closest(WORDS);
+  const spot = new Vector3();
+  const under = (x: number, y: number) => {
+    let best: Thing | null = null, least = Infinity;
+    const cam = world?.camera, box = stage.getBoundingClientRect();
+    if (!cam || !world?.things) return null;
+    for (const t of world.things) {
+      if (t.on && !t.on()) continue;
+      spot.copy(t.at).project(cam);
+      if (spot.z > 1 || spot.z < -1) continue;
+      const depth = spot.copy(t.at).applyMatrix4(cam.matrixWorldInverse).z, reach = Math.max(22, (t.r * cam.projectionMatrix.elements[5] * box.height) / 2 / Math.max(0.1, -depth));
+      spot.copy(t.at).project(cam);
+      const d = Math.hypot(((spot.x + 1) / 2) * box.width + box.left - x, ((1 - spot.y) / 2) * box.height + box.top - y);
+      if (d < reach && -depth < least) {
+        least = -depth;
+        best = t;
+      }
+    }
+    return best;
+  };
+  const onOver = (e: PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    const free = open(e.target);
+    mx = free ? e.clientX : -1;
+    my = free ? e.clientY : -1;
+  };
+  const onTap = (e: MouseEvent) => {
+    if (!open(e.target)) return;
+    const t = under(e.clientX, e.clientY);
+    if (!t) return;
+    t.hover = 1;
+    t.act?.();
+    still = 0;
+  };
+  window.addEventListener("pointermove", onOver, { passive: true });
+  root.addEventListener("click", onTap);
 
   // ---- words on surfaces ----
-  const lens = new Matrix4(), local = new Matrix4(), page = new Matrix4(), all = new Matrix4();
+  const lens = new Matrix4(), page = new Matrix4(), all = new Matrix4();
   const pin = (beats: Beat[]) => {
     if (!world || !spots.length) return;
     const cam = world.camera, cw = stage.clientWidth, ch = stage.clientHeight, s0 = stage.getBoundingClientRect();
@@ -283,10 +380,8 @@ export function createWorld(o: {
       const b = boxes[i];
       let on = b ? smooth(0, 0.35, beats.find((q) => q.name === s.mark)!.weight) : 0;
       if (b) {
-        const k = s.place.w / s.px;
-        local.set(k, 0, 0, -s.place.w / 2, 0, -k, 0, s.place.h / 2, 0, 0, k, 0, 0, 0, 0, 1);
-        page.set(cw / 2, 0, 0, cw / 2 + s0.left - b.left, 0, -ch / 2, 0, ch / 2 + s0.top - b.top, 0, 0, 1, 0, 0, 0, 0, 1);
-        all.multiplyMatrices(page, lens).multiply(s.place.matrix).multiply(local);
+        page.set(cw / 2, 0, 0, cw / 2 + s0.left - b.left - s.ox, 0, -ch / 2, 0, ch / 2 + s0.top - b.top - s.oy, 0, 0, 1, 0, 0, 0, 0, 1);
+        all.multiplyMatrices(page, lens).multiply(s.to);
         const e = all.elements;
         // Scaled so the last term is one: browsers are happiest with that.
         const q = 1 / (e[15] || 1);
@@ -312,15 +407,34 @@ export function createWorld(o: {
   root.addEventListener("focusin", onFocus);
 
   // ---- the loop ----
+  const PULL = 8.5;
+  let pos = 0, vel = 0;
   let last = 0, time = 0, at = 0, speed = 0, first = true, still = 0, odd = false, slow = 0, count = 0;
   const step = (now: number, force = false) => {
     if (!world) return;
-    const raw = last ? (now - last) / 1000 : 0.016;
+    const run_ = last, raw = last ? (now - last) / 1000 : 0.016;
     last = now;
     const dt = Math.min(raw, 0.05);
-    const scroll = state.p * span + top;
+    // The camera has weight: it is drawn after the scroll by a critically damped spring,
+    // so it always sets off from the speed it already has and never overshoots a stop.
+    const goal = state.p * span + top;
+    if (!run_ || Math.abs(goal - pos) > vh * 2.5) {
+      // Too far to fly past everything between: dissolve there instead.
+      if (run_ && !force) stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 560, easing: "cubic-bezier(.4,0,.2,1)" });
+      pos = goal;
+      vel = 0;
+    } else {
+      const k = Math.exp(-PULL * dt), x = pos - goal, j = (vel + PULL * x) * dt;
+      pos = goal + (x + j) * k;
+      vel = (vel - PULL * j) * k;
+    }
+    const scroll = pos;
     // Nothing to draw while an opaque section covers the whole stage.
-    if (!force && solids.some(([a, b]) => window.scrollY >= a && window.scrollY + vh <= b)) return;
+    if (!force && solids.some(([a, b]) => window.scrollY >= a && window.scrollY + vh <= b)) {
+      pos = goal;
+      vel = 0;
+      return;
+    }
     const next = to(scroll);
     const v = (next - at) / Math.max(dt, 0.001);
     if (first) speed = 0;
@@ -329,6 +443,13 @@ export function createWorld(o: {
     at = next;
     first = false;
     time += dt;
+    if (world.things) {
+      const was = near;
+      near = mx >= 0 ? under(mx, my) : null;
+      if (near !== was) root.style.cursor = near ? "pointer" : "";
+      for (const t of world.things) t.hover += ((t === near ? 1 : 0) - t.hover) * Math.min(1, dt * (t === near ? 7 : 1.6));
+      if (near) still = 0;
+    }
     px += (tx - px) * Math.min(1, dt * 2.4);
     py += (ty - py) * Math.min(1, dt * 2.4);
     // At rest the wind and the dust need no more than half the frames.
@@ -336,7 +457,8 @@ export function createWorld(o: {
     if (!force && still > 0.8 && odd) return;
     const mid = scroll + vh / 2;
     const beats = marks.map((m) => ({ name: m.name, el: m.el, side: m.side, at: 0, weight: 1 - smooth(vh * 0.32, vh * 0.72, Math.max(0, Math.abs(mid - m.mid) - Math.max(0, m.half - vh * 0.5))) }));
-    world.frame({ at, speed, dt, time, aspect: w / h, wide: spots.length > 0, px, py, beats });
+    world.frame({ at, speed, dt: snap ? 0.05 : dt, time, aspect: w / h, wide: spots.length > 0, px, py, beats });
+    snap = false;
     pin(beats);
     world.finish.render(world.scene, world.camera);
     // Slow frames in a row: draw fewer pixels rather than fewer frames.
@@ -402,7 +524,7 @@ export function createWorld(o: {
       await renderer.compileAsync(made.scene, made.camera);
       if (dead) return;
       ctx = gsap.context(() => {
-        gsap.fromTo(state, { p: 0 }, { p: 1, ease: "none", scrollTrigger: { trigger: root, start: "top top", end: "bottom bottom", scrub: 0.6 } });
+        gsap.fromTo(state, { p: 0 }, { p: 1, ease: "none", scrollTrigger: { trigger: root, start: "top top", end: "bottom bottom", scrub: true } });
       });
       ScrollTrigger.addEventListener("refresh", measure);
       off = () => ScrollTrigger.removeEventListener("refresh", measure);
@@ -440,6 +562,9 @@ export function createWorld(o: {
       io.disconnect();
       document.removeEventListener("visibilitychange", run);
       window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("pointermove", onOver);
+      root.removeEventListener("click", onTap);
+      root.style.cursor = "";
       if (world) {
         world.dispose?.();
         world.finish.dispose();

@@ -46,85 +46,135 @@
     margin-bottom: 1.5rem;
   }
 }
-.plate {
+.words,
+.kicker {
+  color: #f1eadd;
+}
+.kicker {
+  color: var(--brass);
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  line-height: 1;
+}
+.words {
   width: 100%;
-  max-width: 40rem;
-  padding: 1.5rem 1.25rem 1.6rem;
-  background: #171310;
-  color: #eee8dd;
-  box-shadow: inset 0 3px 0 var(--brass);
+}
+.huge {
+  font-family: var(--font-claim);
+  font-weight: 800;
+  font-size: clamp(3.1rem, 15vw, 6.4rem);
+  line-height: 0.88;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.words p,
+.words dl {
+  max-width: 27rem;
+  margin-top: 1.1rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.sign .huge {
+  font-size: clamp(2.7rem, 11.4vw, 5.4rem);
+}
+.sign dt {
+  color: var(--brass);
+}
+.sign dd {
+  font-weight: 500;
+}
+.words .scope {
+  max-width: none;
+  margin-top: 0;
+  font-family: var(--font-claim);
+  font-weight: 800;
+  font-size: clamp(2.3rem, 9.4vw, 4.6rem);
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.job .kicker {
+  margin-bottom: 1rem;
+}
+@media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
+  .gap {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    gap: 1.1rem;
+  }
 }
 @media (max-width: 63.99rem) and (max-height: 31rem) and (orientation: landscape) {
   .head {
     padding-top: 6rem;
   }
-  .plate {
-    width: 50%;
+  .huge,
+  .words .scope {
+    font-size: min(3rem, 13svh);
   }
 }
-.plate h2,
-.plate h3 {
-  font-family: var(--font-stencil);
-  font-weight: 800;
-  font-size: clamp(2.2rem, 9vw, 3.4rem);
-  line-height: 0.95;
-  text-transform: uppercase;
-  text-wrap: balance;
-}
-.plate p {
-  margin-top: 0.9rem;
-  font-size: 1.0625rem;
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-.plate .kicker {
-  margin-bottom: 0.9rem;
-  color: var(--brass);
-  font-family: var(--font-switzer);
-  font-weight: 500;
-  font-size: 0.9375rem;
-  line-height: 1.3;
-  text-transform: none;
-}
-.chalk h3,
-.white h3 {
-  font-family: var(--font-fraunces);
-  font-weight: 420;
-  line-height: 1.02;
-  text-transform: none;
-}
-.white {
-  background: #e9e4da;
-  color: #17130f;
-}
-.sign h2 {
-  font-family: var(--font-claim);
-}
-.sign dl {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  margin-top: 1.2rem;
-  font-weight: 500;
-}
-.sign dt {
-  color: var(--brass);
-}
-.screen {
-  background: #0c1614;
-}
-.plate .step {
-  margin: 0;
-  color: #e46a3f;
-  font-family: var(--font-stencil);
-  font-weight: 800;
-  font-size: 2.6rem;
-  line-height: 1;
-  text-transform: uppercase;
-}
-.plate .scope {
-  font-size: 1.25rem;
-  line-height: 1.35;
+/*
+ * Wide: one measure for the whole shop. Lettering starts on the page margin (or
+ * ends on it), its first line hangs from the same height at every stop, and the
+ * plain text sits under it on a narrow column.
+ */
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .words {
+    position: absolute;
+    top: 24svh;
+    left: var(--margin);
+    width: 48vw;
+  }
+  .right .words {
+    right: var(--margin);
+    left: auto;
+    width: 41vw;
+  }
+  .huge {
+    font-size: min(9.8vw, 17.6svh);
+    line-height: 0.84;
+    letter-spacing: -0.005em;
+  }
+  .words p,
+  .words dl {
+    margin-top: 3.4svh;
+    font-size: clamp(1.125rem, 1.45vw, 1.6rem);
+    line-height: 1.42;
+  }
+  .gap .kicker {
+    position: absolute;
+    top: 17.5svh;
+    left: var(--margin);
+  }
+  .gap .words {
+    top: 24svh;
+    width: calc(100% - 2 * var(--margin));
+  }
+  .gap .huge {
+    max-width: 18ch;
+    font-size: min(9.3vw, 16svh);
+  }
+  .sign .huge {
+    font-size: min(7.4vw, 13.2svh);
+  }
+  .sign p {
+    max-width: 30vw;
+  }
+  .sign dl {
+    display: flex;
+    gap: 1.2em;
+    margin-top: 2svh;
+  }
+  .words .scope {
+    margin-top: 0;
+    font-size: min(6.4vw, 11.5svh);
+    line-height: 0.94;
+  }
+  .job {
+    top: 17svh;
+    width: 44vw;
+  }
 }
 .yard > div {
   flex-direction: column;
@@ -133,8 +183,7 @@
   gap: 0.75rem;
 }
 .fascia {
-  padding: 1rem 1.25rem;
-  background: #171310;
+  padding: 1rem 0;
   color: #eee8dd;
   font-family: var(--font-claim);
   font-weight: 800;
@@ -188,122 +237,75 @@
   height: 70svh;
 }
 
-/* On the thing itself. */
-:global([data-wide]) .plate,
+/* On the frame itself. */
 :global([data-wide]) .bay {
   overflow: hidden;
+  padding: 24px 22px;
 }
 :global([data-wide]) .bays {
   display: contents;
-}
-:global([data-wide]) .plate {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 0 34px;
-}
-:global([data-wide]) .plate p {
-  font-size: 23px;
-  line-height: 1.38;
-}
-:global([data-wide]) .gap {
-  padding: 0 20px;
-  text-align: left;
-}
-:global([data-wide]) .gap .kicker {
-  margin-bottom: 14px;
-  font-size: 20px;
-}
-:global([data-wide]) .gap h3 {
-  font-size: 60px;
-  line-height: 0.9;
-  white-space: nowrap;
-}
-:global([data-wide]) .gap p {
-  max-width: 840px;
-}
-:global([data-wide]) .chalk,
-:global([data-wide]) .white {
-  padding: 0 48px;
-}
-:global([data-wide]) .chalk h3,
-:global([data-wide]) .white h3 {
-  font-size: 66px;
-}
-:global([data-wide]) .chalk p,
-:global([data-wide]) .white p {
-  margin-top: 20px;
-  font-size: 26px;
-}
-:global([data-wide]) .chalk {
-  color: #e9e4d6;
-}
-:global([data-wide]) .sign {
-  padding: 0 44px;
-}
-:global([data-wide]) .sign h2 {
-  font-size: 78px;
-  line-height: 0.9;
-}
-:global([data-wide]) .sign p {
-  max-width: 800px;
-  font-size: 27px;
-}
-:global([data-wide]) .sign dl {
-  font-size: 23px;
-}
-:global([data-wide]) .screen {
-  padding: 0 40px;
-}
-:global([data-wide]) .plate .step {
-  font-size: 104px;
-  line-height: 0.86;
-}
-:global([data-wide]) .plate .scope {
-  margin-top: 18px;
-  font-size: 30px;
-  line-height: 1.28;
 }
 :global([data-wide]) .fascia {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
-  font-size: 71px;
+  font-size: 72px;
   white-space: nowrap;
 }
-:global([data-wide]) .bay {
-  padding: 22px 20px;
-}
 :global([data-wide]) .bay h3 {
-  margin-top: 74px;
+  min-height: 1.9em;
+  margin-top: 78px;
   padding: 0;
-  font-size: 37px;
+  font-size: 40px;
   line-height: 0.95;
 }
 :global([data-wide]) .bay p {
-  margin-top: 12px;
-  font-size: 18px;
-  line-height: 1.38;
+  margin-top: 14px;
+  font-size: 19px;
+  line-height: 1.4;
 }
 :global([data-wide]) .no {
-  top: 22px;
+  top: 24px;
   right: auto;
-  left: 20px;
+  left: 22px;
   font-size: 66px;
 }
 
-/* A screen comes on line by line; a board is simply there. */
+/* The lettering is lit a line at a time, like lamps coming on. */
 @media (prefers-reduced-motion: no-preference) {
-  :global([data-wide]) .screen > * {
-    clip-path: inset(0 100% 0 0);
-    transition: clip-path 520ms steps(14);
+  :global([data-wide]) [data-set] > * {
+    opacity: 0.12;
+    transition: opacity 90ms steps(1);
   }
-  :global([data-wide]) .screen .scope {
-    transition-duration: 760ms;
-    transition-delay: 320ms;
+  :global([data-wide]) [data-set][data-on] > * {
+    opacity: 1;
+    animation: strike 520ms steps(1) both;
   }
-  :global([data-wide]) .screen[data-on] > * {
-    clip-path: inset(0);
+  :global([data-wide]) [data-set][data-on] > :nth-child(2) {
+    animation-delay: 160ms;
+  }
+  :global([data-wide]) [data-set][data-on] > :nth-child(3) {
+    animation-delay: 240ms;
+  }
+}
+@keyframes strike {
+  0% {
+    opacity: 0.12;
+  }
+  18% {
+    opacity: 0.85;
+  }
+  30% {
+    opacity: 0.25;
+  }
+  48% {
+    opacity: 0.95;
+  }
+  60% {
+    opacity: 0.55;
+  }
+  74% {
+    opacity: 1;
   }
 }

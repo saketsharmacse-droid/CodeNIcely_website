@@ -13,23 +13,10 @@ import { Cursor } from "@/components/motion/Cursor";
 import { Rattle } from "@/components/motion/Rattle";
 import { site } from "@/content/site";
 
-/* Three faces, each with one job (the roles are set out in globals.css,
-   "Typographic roles"): Big Shoulders for claims, Fraunces for statements,
-   Switzer for text and interface. All self-hosted, upright only (no italic
-   styles are loaded at all), preloaded, and each paired with a fallback
-   whose metrics next/font adjusts to the real face, so a late font changes
-   no line breaks and moves nothing. Fraunces (SIL OFL): its optical size
-   axis follows the font size. Switzer (Fontshare FFL). */
-const fraunces = localFont({
-  src: "../fonts/Fraunces-Variable-latin.woff2",
-  weight: "100 900",
-  style: "normal",
-  variable: "--font-fraunces",
-  display: "swap",
-  adjustFontFallback: "Times New Roman",
-  fallback: ["Iowan Old Style", "Georgia", "serif"],
-});
-
+/* Two faces: Big Shoulders for everything that is set to be seen (the footer
+   signature's own face; "Typographic roles" in globals.css) and Switzer for
+   paragraphs. Self-hosted, upright only, preloaded, each paired with a fallback
+   whose metrics next/font adjusts to the real face. Switzer: Fontshare FFL. */
 const switzer = localFont({
   src: "../fonts/Switzer-Variable.woff2",
   weight: "100 900",
@@ -39,9 +26,7 @@ const switzer = localFont({
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
-/* Big Shoulders (SIL OFL): the claim face. Condensed, heavy, upright, set in
-   capitals at very large sizes: the hero, chapter claims, figures and the
-   signature. Instanced to its display optical size and weights 600–900. */
+/* Big Shoulders (SIL OFL), instanced to its display optical size and weights 600–900. */
 const bigShoulders = localFont({
   src: "../fonts/BigShoulders-Variable-latin.woff2",
   weight: "600 900",
@@ -121,7 +106,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${switzer.variable} ${bigShoulders.variable}`}
+      className={`${switzer.variable} ${bigShoulders.variable}`}
       suppressHydrationWarning
     >
       <head>

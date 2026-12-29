@@ -33,7 +33,7 @@ export function WordFill({ text, as: Tag = "p", className }: { text: string; as?
             color: to,
             ease: "none",
             stagger: 0.08,
-            scrollTrigger: { trigger: el, start: "top 78%", end: "bottom 42%", scrub: 0.4 },
+            scrollTrigger: { trigger: el, start: "top 78%", end: "bottom 42%", scrub: 0.9 },
           },
         );
       }, el);

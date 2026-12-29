@@ -1,5 +1,6 @@
 "use client";
 
+import { SETTLE } from "@/lib/motion";
 import { readScrub, type Pattern } from "./index";
 
 /**
@@ -30,7 +31,7 @@ export const cascade: Pattern = (root, { gsap, SplitText, below, claim }) => {
       onSplit: (self) => {
         const head = self.lines.filter((l) => title?.contains(l));
         const tail = self.lines.filter((l) => !title?.contains(l));
-        const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: readScrub(row) });
+        const tl = gsap.timeline({ defaults: { ease: SETTLE }, scrollTrigger: readScrub(row) });
         if (head.length) tl.fromTo(head, { yPercent: 106 }, { yPercent: 0, stagger: 0.1, duration: 0.6 }, 0);
         if (tail.length) tl.fromTo(tail, { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, stagger: 0.06, duration: 0.5 }, head.length ? 0.28 : 0);
         return tl;

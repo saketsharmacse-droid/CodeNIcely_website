@@ -1,20 +1,45 @@
 /*
  * A stop in a world: a tall section with a screen-high hold inside it. On wide
- * screens the hold stays put while the section passes and the camera moves, and
- * whatever carries `data-place` lies on its surface in the scene (runtime.ts).
- * On small screens, in stills and without WebGL it is ordinary text at the foot
- * of the hold, under the picture; each page gives it a plate.
+ * screens the hold stays put while the section passes and the camera moves. Each
+ * page composes its words on the hold with its own styles; `data-set` then stands
+ * them in the scene exactly there (runtime.ts), and `data-place` lays a few on a
+ * surface. On small screens the words are at the foot of the hold, under the
+ * picture, on ground that rises out of the scene (`--ground`).
  */
 .stop {
   position: relative;
-  min-height: 135svh;
+  min-height: 108svh;
 }
 .hold {
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: 135svh;
-  padding: 0 var(--margin) max(5svh, 1.5rem);
+  min-height: 108svh;
+  padding: 54svh var(--margin) max(9svh, 1.5rem);
+}
+@media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
+  .hold > * {
+    position: relative;
+  }
+  .hold::before {
+    content: "";
+    position: absolute;
+    inset: 30svh 0 0;
+    background: linear-gradient(to bottom, transparent, var(--ground, #14110e) 36svh);
+  }
+}
+/* A phone on its side: the words keep the left, the picture the right. */
+@media (max-width: 63.99rem) and (max-height: 31rem) and (orientation: landscape) {
+  .hold {
+    padding-top: 24svh;
+  }
+  .hold > * {
+    max-width: 58%;
+  }
+  .hold::before {
+    inset: 0;
+    background: linear-gradient(to right, var(--ground, #14110e) 34%, transparent 76%);
+  }
 }
 @media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
   .stop {
@@ -29,8 +54,11 @@
     top: 0;
     height: 100svh;
     min-height: 0;
-    padding-bottom: 8svh;
+    padding-block: 0 8svh;
   }
+}
+.hold [data-set] {
+  transform-origin: 0 0;
 }
 :global([data-wide]) .hold [data-place] {
   position: absolute;

@@ -41,7 +41,7 @@ export function FoundersAperture() {
           {
             clipPath: "circle(75% at 50% 50%)",
             ease: "none",
-            scrollTrigger: { trigger: el, start: "top 92%", end: "center 55%", scrub: 0.5 },
+            scrollTrigger: { trigger: el, start: "top 92%", end: "center 55%", scrub: 0.9 },
           },
         );
       }, el);

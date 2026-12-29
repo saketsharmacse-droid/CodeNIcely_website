@@ -1,0 +1,17 @@
+/** The pages that are worlds, and how to fetch each one's code before it is asked for. */
+const worlds: Record<string, () => Promise<unknown>> = {
+  "/non-tech-founders": () => import("./worlds/forest"),
+  "/case-studies": () => import("./worlds/dive"),
+  "/industries/metal-fabrication": () => import("./worlds/fabrication"),
+};
+const warmed = new Set<string>();
+
+export function warmWorld(path: string) {
+  const load = worlds[path];
+  if (!load || warmed.has(path)) return;
+  // Not for people saving data, or without motion: they are shown stills.
+  const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (saving || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  warmed.add(path);
+  void Promise.all([import("./runtime"), load()]).catch(() => warmed.delete(path));
+}

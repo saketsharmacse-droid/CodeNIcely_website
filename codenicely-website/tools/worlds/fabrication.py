@@ -132,11 +132,10 @@ def stock_line(g, x0, x1, y, z0, z1, kind):
 
 def rack(x0, x1, zf, depth, gap):
     """Cantilever rack. The empty level is the page's first problem, and carries its words."""
-    levels = [(.32, "I"), (.98, "T" if gap else "C"), (None if gap else 1.55, "H"), (2.72, "C" if gap else "I"), (3.42, "T"), (4.0, "L")]; n = 4
+    levels = [(.32, "I"), (.98, "T"), (3.14, "C"), (3.62, "T"), (4.1, "L")] if gap else [(.32, "I"), (.98, "C"), (1.55, "H"), (2.72, "I"), (3.42, "T"), (4.0, "L")]; n = 4
     for i in range(n):
         x = x0 + i * (x1 - x0) / (n - 1); bar("props", "colm", (x, 2.35, zf - depth), 4.7, "I", .3, .2, .016, .012, rot(0, 0, math.pi / 2) @ rot(math.pi / 2)); box("props", "colm", (x, .08, zf - depth / 2), (.2, .16, depth + .3), .01)
-        for y in (.32, .98, 1.55, 2.72, 3.42, 4.0):
-            if gap and y == 1.55: continue
+        for y, _ in levels:
             box("props", "crane", (x, y - .06, zf - depth / 2 + .02), (.1, .11, depth), .008); box("props", "crane", (x, y + .02, zf + .0), (.1, .14, .03), .006)
     for y, k in levels:
         if y: stock_line("props", x0 - .9, x1 + .9, y, zf - depth + .2, zf - .35 if (gap and y == .98) else zf - .06, k)
@@ -144,7 +143,7 @@ def rack(x0, x1, zf, depth, gap):
 def props():
     g = "props"
     rack(2., 8.4, -2.9, 1.5, True); rack(2., 8.4, -6.4, 1.5, False)
-    place("gap", (5.2, 1.88, -2.98), 5.4, 1.36, 0, 0); box(g, "enamel", (5.2, 1.86, -4.2), (7.4, 1.5, .03), 0)
+    place("gap", (5.2, 1.88, -2.98), 5.4, 1.36, 0, 0); box(g, "enamel", (5.2, 2.1, -4.2), (7.4, 1.96, .03), 0)
     place("wall", (-2.6, 3.0, -4.35), 7.2, 4.6, .16, 0)
     for x in (3.2, 7.2): box(g, "galv", (x, .9, -1.5), (.12, .08, 2.6), .008); [box(g, "galv", (x, .44, z), (.08, .86, .08), .006) for z in (-2.4, -.5)]
     # rollers
@@ -163,17 +162,17 @@ def props():
     for i in range(46):
         L = R.uniform(.25, .85); y = .25 + .8 * (i / 46) + R.uniform(0, .1); p = (bx + R.uniform(-.85, .85), y, -3.4 + R.uniform(-.38, .38)); t = rot(R.uniform(-.5, .5) + (math.pi / 2 if R.random() < .4 else 0), R.uniform(-.5, .5) + R.choice([0, 0, 1.4]), R.uniform(-.3, .3))
         k = R.random(); bar(g, "raw", p, L, "I", R.choice([.2, .26, .31]), .14, .012, .009, t) if k < .55 else tube(g, "raw", p, L, .12, .12, .009, t) if k < .8 else bar(g, "raw", p, L, "L", .1, .1, .011, .01, t)
-    board("chalk", "chalk", (bx + .1, 2.25, -4.6), 3.3, 1.75, 0, "wood")
-    for s in (-1, 1): box(g, "wood", (bx + .1 + s * 1.5, 1.15, -4.66), (.08, 2.3, .06), .006); box(g, "wood", (bx + .1 + s * 1.5, .03, -4.6), (.09, .06, .9), .006)
     # the whiteboard nobody trusts, and a floor full of look-alike steel
-    board("white", "white", (17., 2.2, -4.4), 3.3, 1.75, -.12, "galv")
-    for s in (-1, 1): cyl(g, "galv", (17. + s * 1.4, 0, -4.45 + s * .17), (17. + s * 1.4, 3.1, -4.45 + s * .17), .025, 10); box(g, "galv", (17. + s * 1.4, .06, -4.4), (.06, .05, .9), .01)
+    wx = 15.5; box(g, "white", (wx, 1.95, -4.4), (2.3, 1.4, .05), .004)            # ruled into stages, and nothing up to date on it
+    for s in (-1, 1): box(g, "galv", (wx, 1.95 + s * .72, -4.39), (2.4, .05, .08), .008); box(g, "galv", (wx + s * 1.17, 1.95, -4.39), (.05, 1.4, .08), .008); cyl(g, "galv", (wx + s * 1.05, 0, -4.47), (wx + s * 1.05, 2.7, -4.47), .025, 10); box(g, "galv", (wx + s * 1.05, .06, -4.4), (.06, .05, .9), .01)
+    for i in range(5): box(g, "mach", (wx - .62 + i * .36, 1.95, -4.373), (.012, 1.3, .004), 0)
+    for j in range(7): box(g, "mach", (wx, 2.42 - j * .17, -4.373), (2.2, .008, .004), 0)
+    for i, j in ((0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (0, 2), (0, 3), (1, 3), (0, 5)): cyl(g, "crane" if (i + j) % 3 else "macp", (wx - .44 + i * .36, 2.335 - j * .17, -4.373), (wx - .44 + i * .36, 2.335 - j * .17, -4.35), .035, 16)
     for i in range(7): bar(g, "raw", (17.2 + R.uniform(-.2, .2), .28 + (i // 4) * .33, -2.5 + (i % 4) * .22 + (i // 4) * .1), 3.6, "I", .31, .165, .012, .009)
     for x in (15.9, 18.4): box(g, "wood", (x, .06, -2.15), (.1, .1, 1.1), .008); box(g, "wood", (x, .455, -2.15), (.1, .02, 1.1), 0)
-    # the sign that hangs over the line
-    r = -math.pi / 2; board("sign", "enamel", (25.6, 4.55, -2.2), 6.4, 2.5, r, "crane", .06)
-    for z in (-4.9, .5): [cyl(g, "galv", (25.6, 5.8, z), (25.6, 7.3, z), .014, 6)]
-    for x, z in ((12.1, -1.7), (16.9, -1.4)): cyl(g, "crane", (x, 4.66, z), (x, 4.9, z), .2, 20, .07); cyl(g, "mach", (x, 4.9, z), (x, 7.3, z), .01, 6); cyl(g, "bulb", (x, 4.645, z), (x, 4.66, z), .18, 20)
+    # pendant lamps over the two things that go wrong
+    r = -math.pi / 2
+    for x, z in ((12.1, -1.7), (15.7, -1.4)): cyl(g, "crane", (x, 4.66, z), (x, 4.9, z), .2, 20, .07); cyl(g, "mach", (x, 4.9, z), (x, 7.3, z), .01, 6); cyl(g, "bulb", (x, 4.645, z), (x, 4.66, z), .18, 20)
     # saw
     s = SAW; box(g, "mach", (s, .45, 0), (1.1, .9, 1.5), .03); box(g, "macp", (s, .5, .9), (1.3, .95, .5), .03); box(g, "macp", (s, .5, -.95), (1.3, .95, .5), .03)
     for z in (-1.02, 1.02): cyl(g, "galv", (s + .35, .9, z), (s + .35, 3.0, z), .075, 18); cyl(g, "galv", (s - .35, .9, z), (s - .35, 3.0, z), .05, 16); box(g, "mach", (s, 3.03, z), (1.1, .14, .3), .02)
@@ -187,11 +186,6 @@ def props():
     for x in (-.5, .5): cyl(g, "galv", (d + x, 2.6, -.9), (d + x, 2.6, .9), .035, 12)
     [cyl(g, "crane" if j == 1 else "mach", (d - .55 + j * .22, 2.3, 1.7), (d - .55 + j * .22, 2.3, 1.725), .035, 14) for j in range(4)]
     hose(g, "rub", [(d + .7, 3.1, -1.3), (d + 1., 3.9, -1.6), (d + .6, 4.4, -4.), (d + .4, 4.4, -8.4)], .04)
-    # machine screens
-    for n, x, y_ in (("cut", SAW - 3., .1), ("drill", DRILL + 2.85, -.1), ("weld", WELD - 2.65, .1), ("lift", LIFT + 3.2, -.1)):
-        c = (x, 2.05, -1.75); board(n, "screen", c, 2.9, 1.7, y_, "mach", .09); t = rot(0, y_)
-        for q in (-1, 1): box(g, "mach", np.array(c) + t @ np.array([q * 1.05, -1.42, -.08]), (.09, 1.2, .09), .01, t)
-        box(g, "mach", np.array(c) + t @ np.array([0, -2.03, -.05]), (2.4, .05, .6), .01, t); box(g, "crane", np.array(c) + t @ np.array([1.33, .9, .02]), (.1, .06, .1), .01, t); hose(g, "rub", [np.array(c) + t @ np.array(q) for q in ((-1.2, -.8, -.1), (-1.3, -1.6, -.2), (-1.5, -2., -.5), (-1.8, -2.03, -1.6))], .018)
     # weld bay
     w = WELD
     for x in (w - 1.9, w + 1.9): box(g, "mach", (x, .86, 0), (.16, .16, 1.1), .01); [box(g, "mach", (x, .42, z), (.1, .8, .1), .008) for z in (-.45, .45)]
@@ -239,7 +233,22 @@ def welder(x, z):
     cyl("props", "mach", P(.11, 1.17, .6), P(.03, 1.13, .78), .014, 10); cyl("props", "galv", P(.03, 1.13, .78), P(.0, 1.1, .84), .01, 10, .006); hose("props", "rub", [P(.13, 1.18, .55), P(.4, .9, .45), P(.7, .25, .1), P(1.5, .04, -.6), P(2.6, .05, -1.4)], .017)
 
 # ---------------------------------------------------------------- moving parts, each round its own origin
+def truck():
+    """A forklift, nose at +x, with a bundle on its forks. It goes up and down the far aisle."""
+    g = "truck"
+    box(g, "crane", (-.25, .52, 0), (1.75, .5, 1.02), .09); box(g, "crane", (-.98, .78, 0), (.5, .72, 1.0), .16); box(g, "mach", (-.2, .25, 0), (1.9, .16, .9), .03); box(g, "mach", (-.45, .86, 0), (.62, .14, .56), .06); box(g, "mach", (-.74, 1.16, 0), (.14, .52, .52), .06)
+    for x, r, w in ((.52, .33, .26), (-.86, .27, .2)):
+        for s in (-1, 1): cyl(g, "rub", (x, r, s * .52 - w / 2), (x, r, s * .52 + w / 2), r, 24); cyl(g, "macp", (x, r, s * (.525 + w / 2)), (x, r, s * (.53 + w / 2)), r * .5, 18)
+    for s in (-1, 1): cyl(g, "mach", (.42, .8, s * .46), (.12, 2.12, s * .42), .03, 10); cyl(g, "mach", (-1.02, 1.1, s * .44), (-.72, 2.12, s * .42), .03, 10)
+    box(g, "mach", (-.3, 2.14, 0), (.94, .05, .92), .015); [box(g, "mach", (-.3 + x, 2.18, 0), (.03, .04, .86), 0) for x in np.linspace(-.4, .4, 7)]
+    hose(g, "mach", [(.4, .8, 0), (.24, 1.06, 0), (.16, 1.12, 0)], .02); cyl(g, "rub", (.15, 1.1, 0), (.12, 1.15, 0), .17, 20)
+    for s in (-1, 1): box(g, "mach", (.92, 1.28, s * .3), (.12, 2.3, .09), .01); box(g, "galv", (1.02, 1.2, s * .3), (.06, 2.0, .06), .008); box(g, "mach", (1.62, .36, s * .26), (1.12, .045, .12), .008); box(g, "mach", (1.08, .72, s * .26), (.05, .76, .12), .008); cyl(g, "galv", (.94, .5, s * .13), (.94, 2.2, s * .13), .028, 10)
+    for y in (.5, 1.02, 2.4): box(g, "mach", (.98, y, 0), (.08, .1, .84), .01)
+    for i in range(4):
+        for j in range(3): tube(g, "raw", (1.6, .46 + j * .154, -.24 + i * .154), 1.7, .15, .15, .008, rot(0, math.pi / 2))
+    box(g, "crane", (-1.0, 1.2, 0), (.2, .06, .3), .02); cyl(g, "bulb", (-.62, 2.17, .3), (-.62, 2.27, .3), .05, 14)
 def movers():
+    truck()
     B = ("I", .31, .165, .0125, .009)
     bar("beam", "steel", (0, .155, 0), 6., *B); bar("drop", "steel", (0, .155, 0), .8, *B)
     for x in (-2.985, 2.985): box("cleat", "steel", (x, .155, 0), (.03, .42, .24), .004)
@@ -361,7 +370,7 @@ def light(layer):
         return o
     sky = {"night": ((.10, .19, .30), 1.), "lamps": ((0, 0, 0), 0), "arc": ((0, 0, 0), 0), "dawn": ((.75, .62, .5), 1.)}[layer]
     bg.inputs[0].default_value = (*sky[0], 1); bg.inputs[1].default_value = sky[1]
-    if layer == "night": lamp("SPOT", (12.1, 4.6, -1.7), 760, (1, .84, .62), .15, (12., 1.2, -3.9), spot_size=2.1, spot_blend=.9); lamp("SPOT", (16.9, 4.6, -1.4), 700, (.86, .93, 1), .15, (17., 1.4, -4.), spot_size=2.1, spot_blend=.9); lamp("SPOT", (.3, 1.5, -.9), 420, (1, .72, .42), .12, (5.5, 1.5, -3.6), spot_size=2.3, spot_blend=.6); lamp("SPOT", (-1.2, 5.6, -.5), 260, (1, .78, .5), .2, (-2.6, 2.6, -8.8), spot_size=1.9, spot_blend=.8)
+    if layer == "night": lamp("SPOT", (12.1, 4.6, -1.7), 760, (1, .84, .62), .15, (12., 1.2, -3.9), spot_size=2.1, spot_blend=.9); lamp("SPOT", (15.7, 4.6, -1.4), 700, (.86, .93, 1), .15, (15.7, 1.4, -4.), spot_size=2.1, spot_blend=.9); lamp("SPOT", (.3, 1.5, -.9), 420, (1, .72, .42), .12, (5.5, 1.5, -3.6), spot_size=2.3, spot_blend=.6); lamp("SPOT", (-1.2, 5.6, -.5), 260, (1, .78, .5), .2, (-2.6, 2.6, -8.8), spot_size=1.9, spot_blend=.8)
     if layer == "lamps":
         for i in range(13):
             for z in (-4.4, 4.4): lamp("SPOT", (X0 + 3 + i * (X1 - X0 - 6) / 12, 6.9, z), 520, (1, 1, 1), .25, (X0 + 3 + i * (X1 - X0 - 6) / 12, 0, z), spot_size=2.5, spot_blend=.7)
@@ -372,7 +381,7 @@ def bake():
     """bake <group> <layer>, from the environment, so several can run in turn."""
     bpy.ops.wm.open_mainfile(filepath=f"{OUT}/shop.blend"); s = gpu(); size = int(os.environ.get("SIZE", 2048)); s.cycles.samples = int(os.environ.get("SPP", 192)); s.cycles.max_bounces = 6; s.cycles.diffuse_bounces = 5; s.cycles.sample_clamp_indirect = 4; s.cycles.use_adaptive_sampling = False
     s.render.image_settings.file_format = "OPEN_EXR"
-    for n in ("beam", "drop", "cleat", "holes", "bow", "spindle", "bridge", "trolley", "hook", "cable", "door"): bpy.data.objects[n].hide_render = True
+    for n in ("beam", "drop", "cleat", "holes", "bow", "spindle", "bridge", "trolley", "hook", "cable", "door", "truck"): bpy.data.objects[n].hide_render = True
     for job in os.environ["JOBS"].split(","):
         grp, layer = job.split(":"); o = bpy.data.objects[grp]; img = bpy.data.images.new(job, size, size, float_buffer=True, alpha=False); light(layer)
         for m in o.data.materials:
@@ -384,7 +393,7 @@ def bake():
 def look():
     bpy.ops.wm.open_mainfile(filepath=f"{OUT}/shop.blend"); s = gpu(); s.cycles.samples = 24; s.cycles.use_denoising = True; s.render.resolution_x, s.render.resolution_y = 960, 560; s.view_settings.exposure = 1.5
     c = bpy.data.cameras.new("c"); c.lens = 24; co = bpy.data.objects.new("c", c); s.collection.objects.link(co); s.camera = co; from mathutils import Vector
-    for n in ("beam", "drop", "cleat", "holes", "bow", "spindle", "bridge", "trolley", "hook", "cable", "door"): bpy.data.objects[n].hide_render = n not in os.environ.get("SHOW", "")
+    for n in ("beam", "drop", "cleat", "holes", "bow", "spindle", "bridge", "trolley", "hook", "cable", "door", "truck"): bpy.data.objects[n].hide_render = n not in os.environ.get("SHOW", "")
     for i, (l, p, t) in enumerate((("night", (-1, 1.8, 4.2), (1.4, 2.0, -4)), ("lamps", (16, 2.3, 3), (26, 3, -1.5)), ("lamps", (21, 1.9, 4.6), (21.3, 1.5, 0)), ("arc", (36.7, 1.7, 3.6), (37.3, 1.4, -1)), ("dawn", (56.5, 3.4, 0), (FX, 3.7, 0)), ("lamps", (12, 1.9, 1.8), (12.4, 1.5, -4)))):
         if os.environ.get("ONLY") and str(i) not in os.environ["ONLY"]: continue
         light(l); co.location = (p[0], -p[2], p[1]); co.rotation_euler = (Vector((t[0], -t[2], t[1])) - co.location).to_track_quat("-Z", "Y").to_euler(); s.render.filepath = f"{OUT}/look_{i}.png"; bpy.ops.render.render(write_still=True); print("BAKE look", i, flush=True)

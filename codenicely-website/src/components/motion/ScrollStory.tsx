@@ -1,5 +1,6 @@
 "use client";
 
+import { DEPART, FADE, SCRUB, SETTLE } from "@/lib/motion";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { loadGsap } from "@/lib/gsap";
@@ -45,14 +46,14 @@ export function ScrollStory() {
         /** A heading's entrance in its voice (docs/TYPOGRAPHY_SYSTEM.md, §3). */
         const voice = (h: HTMLElement) => {
           const kind = h.dataset.voice ?? "";
-          const scrub = (start = "top 94%", end = "clamp(top 58%)") => ({ trigger: h, start, end, scrub: 0.8 });
+          const scrub = (start = "top 94%", end = "clamp(top 58%)") => ({ trigger: h, start, end, scrub: SCRUB });
 
           if (kind === "read") {
             // A statement that is read: each word turns from the secondary to
             // the primary ink as the reader reaches it. Inline spans, colour only.
             const words = wrapText(h, "st-read", "words");
             undo.push(() => unwrap(words));
-            gsap.fromTo(words, { "--fill": 0 }, { "--fill": 1, ease: "none", stagger: 0.1, scrollTrigger: scrub("top 86%", "clamp(bottom 58%)") });
+            gsap.fromTo(words, { "--fill": 0 }, { "--fill": 1, ease: FADE, stagger: 0.1, scrollTrigger: scrub("top 86%", "clamp(bottom 58%)") });
             return;
           }
 
@@ -60,7 +61,7 @@ export function ScrollStory() {
             // Outline to ink, word by word: inline spans, colour only.
             const words = wrapText(h, "st-ink", "words");
             undo.push(() => unwrap(words));
-            gsap.fromTo(words, { "--fill": 0 }, { "--fill": 1, ease: "none", stagger: 0.12, scrollTrigger: scrub("top 88%", "clamp(center 45%)") });
+            gsap.fromTo(words, { "--fill": 0 }, { "--fill": 1, ease: FADE, stagger: 0.12, scrollTrigger: scrub("top 88%", "clamp(center 45%)") });
             return;
           }
 
@@ -75,7 +76,7 @@ export function ScrollStory() {
                   return gsap.fromTo(
                     self.words,
                     { yPercent: 112, rotate: 4, transformOrigin: "0% 100%" },
-                    { yPercent: 0, rotate: 0, ease: "none", stagger: 0.1, scrollTrigger: scrub() },
+                    { yPercent: 0, rotate: 0, ease: SETTLE, stagger: 0.1, scrollTrigger: scrub() },
                   );
                 }
                 // Assemble: the words gather from a slight spread into the phrase.
@@ -84,7 +85,7 @@ export function ScrollStory() {
                 return gsap.fromTo(
                   self.words,
                   { x: (i: number) => (i - mid) * em * 0.32, yPercent: 30, opacity: 0.12 },
-                  { x: 0, yPercent: 0, opacity: 1, ease: "none", stagger: 0.03, scrollTrigger: scrub("top 96%", "clamp(top 45%)") },
+                  { x: 0, yPercent: 0, opacity: 1, ease: SETTLE, stagger: 0.03, scrollTrigger: scrub("top 96%", "clamp(top 45%)") },
                 );
               },
             });
@@ -103,21 +104,21 @@ export function ScrollStory() {
                 const chars = self.lines.flatMap((l) => wrapText(l as HTMLElement, "st-ch", "chars"));
                 return gsap
                   .timeline({ scrollTrigger: scrub() })
-                  .fromTo(self.lines, { yPercent: 108 }, { yPercent: 0, ease: "none", stagger: 0.12 }, 0)
-                  .fromTo(chars, { opacity: 0.08 }, { opacity: 1, ease: "none", duration: 0.3, stagger: { amount: 0.7 } }, 0.05);
+                  .fromTo(self.lines, { yPercent: 108 }, { yPercent: 0, ease: SETTLE, stagger: 0.12 }, 0)
+                  .fromTo(chars, { opacity: 0.08 }, { opacity: 1, ease: FADE, duration: 0.3, stagger: { amount: 0.7 } }, 0.05);
               }
               if (kind === "weight") {
-                // The type sets as it arrives: from a light, soft cut to the
+                // The type sets as it arrives: from a lighter cut to the
                 // size's own weight. Lines were split at the final weight, so
                 // the lighter start is always narrower.
                 const w = parseFloat(getComputedStyle(h).fontWeight) || 400;
                 return gsap.fromTo(
                   self.lines,
-                  { yPercent: 108, fontWeight: 240, "--soft": 55 },
-                  { yPercent: 0, fontWeight: w, "--soft": 30, ease: "none", stagger: 0.12, scrollTrigger: scrub("top 94%", "clamp(top 48%)") },
+                  { yPercent: 108, fontWeight: 500 },
+                  { yPercent: 0, fontWeight: w, ease: SETTLE, stagger: 0.12, scrollTrigger: scrub("top 94%", "clamp(top 48%)") },
                 );
               }
-              return gsap.fromTo(self.lines, { yPercent: 108 }, { yPercent: 0, ease: "none", stagger: 0.12, scrollTrigger: scrub() });
+              return gsap.fromTo(self.lines, { yPercent: 108 }, { yPercent: 0, ease: SETTLE, stagger: 0.12, scrollTrigger: scrub() });
             },
           });
         };
@@ -168,9 +169,9 @@ export function ScrollStory() {
                   {
                     yPercent: 0,
                     autoAlpha: 1,
-                    ease: "none",
+                    ease: SETTLE,
                     stagger: 0.08,
-                    scrollTrigger: { trigger: p, start: "top 96%", end: "clamp(top 70%)", scrub: 0.9 },
+                    scrollTrigger: { trigger: p, start: "top 96%", end: "clamp(top 66%)", scrub: SCRUB },
                   },
                 ),
             });
@@ -212,7 +213,7 @@ export function ScrollStory() {
             };
             undo.push(() => layer(false));
             const tl = gsap.timeline({
-              defaults: { ease: "none" },
+              defaults: { ease: DEPART }, // it sets off from rest: no jolt as the next section appears
               scrollTrigger: {
                 trigger: b,
                 start: "top bottom",
@@ -228,7 +229,7 @@ export function ScrollStory() {
               { opacity: 0.55 },
               0,
             );
-            if (!isPlate) tl.fromTo(b, { "--rise": 1 }, { "--rise": 0 }, 0);
+            if (!isPlate) tl.fromTo(b, { "--rise": 1 }, { "--rise": 0, ease: "none" }, 0);
           }
 
           // Information patterns (components/motion/patterns): each claims the
@@ -255,13 +256,13 @@ export function ScrollStory() {
             el.setAttribute("data-scrub", "");
             const delay = parseFloat(el.style.getPropertyValue("--reveal-delay")) || 0;
             const offset = Math.min(160, Math.round(delay * 0.6));
-            const st = { trigger: el, start: `top+=${offset} 97%`, end: `clamp(top+=${offset} 66%)`, scrub: 0.9 };
+            const st = { trigger: el, start: `top+=${offset} 97%`, end: `clamp(top+=${offset} 64%)`, scrub: SCRUB };
             if (el.dataset.reveal === "clip" || el.dataset.reveal === "media") {
-              gsap.fromTo(el, { "--cover": 1 }, { "--cover": 0, ease: "none", scrollTrigger: st });
+              gsap.fromTo(el, { "--cover": 1 }, { "--cover": 0, ease: FADE, scrollTrigger: st });
             } else if (el.dataset.reveal === "fade") {
-              gsap.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, ease: "none", scrollTrigger: st });
+              gsap.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, ease: FADE, scrollTrigger: st });
             } else {
-              gsap.fromTo(el, { autoAlpha: 0, y: 64 }, { autoAlpha: 1, y: 0, ease: "power1.out", scrollTrigger: st });
+              gsap.fromTo(el, { autoAlpha: 0, y: 64 }, { autoAlpha: 1, y: 0, ease: SETTLE, scrollTrigger: st });
             }
           }
 
@@ -289,8 +290,8 @@ export function ScrollStory() {
               { clipPath: "inset(72px 4% 0px 4% round 28px)" },
               {
                 clipPath: "inset(0px 0% 0px 0% round 0px)",
-                ease: "none",
-                scrollTrigger: { trigger: s, start: "top bottom", end: "clamp(top 30%)", scrub: 0.6 },
+                ease: "sine.out",
+                scrollTrigger: { trigger: s, start: "top bottom", end: "clamp(top 24%)", scrub: SCRUB },
               },
             );
           }
@@ -311,6 +312,11 @@ export function ScrollStory() {
     };
     const attempt = () => {
       if (cancelled) return;
+      // A page still sliding in under the transition is neither measured nor split.
+      if (document.documentElement.classList.contains("pt-moving")) {
+        t = window.setTimeout(attempt, 60);
+        return;
+      }
       if (ready() || ++tries > 40) void run();
       else t = window.setTimeout(attempt, 150);
     };

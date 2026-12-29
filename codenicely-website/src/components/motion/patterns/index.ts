@@ -3,6 +3,7 @@
 import type { Gsap } from "@/lib/gsap";
 import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 import type { SplitText as SplitTextType } from "gsap/SplitText";
+import { SCRUB } from "@/lib/motion";
 import { ledger } from "./ledger";
 import { focus } from "./focus";
 import { cascade } from "./cascade";
@@ -49,4 +50,4 @@ export function runPatterns(api: PatternApi) {
 }
 
 /** Shared scrub for text that is read: trails the scroll slightly, done by 60% of the screen. */
-export const readScrub = (trigger: Element, start = "top 92%", end = "clamp(top 60%)") => ({ trigger, start, end, scrub: 0.9 });
+export const readScrub = (trigger: Element, start = "top 92%", end = "clamp(top 60%)") => ({ trigger, start, end, scrub: SCRUB });
