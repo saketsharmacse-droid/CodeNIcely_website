@@ -399,7 +399,7 @@ export function createWorld(o: {
         const e = all.elements;
         // Scaled so the last term is one: browsers are happiest with that.
         const q = 1 / (e[15] || 1);
-        s.el.style.transform = `matrix3d(${e.map((v) => +(v * q).toPrecision(8)).join(",")})`;
+        const to3d = `matrix3d(${e.map((v) => +(v * q).toPrecision(8)).join(",")})`;
         // Walking up to words, they thin out before they loom: you never pass through them.
         // Nor do they hang far ahead as small print.
         const deep = e[3] * (s.el.offsetWidth / 2) + e[7] * (s.el.offsetHeight / 2) + e[15];
@@ -408,6 +408,9 @@ export function createWorld(o: {
         // Words are for reading: they are there while you face them, and gone before they turn edge-on.
         const n = s.to.elements;
         on *= smooth(0.8, 0.93, Math.abs(gaze.x * n[8] + gaze.y * n[9] + gaze.z * n[10]) / (Math.hypot(n[8], n[9], n[10]) || 1));
+        // What is not seen stays where the page put it: projected from behind the camera it would land
+        // anywhere, and make the page thousands of screens long.
+        if (on > 0) s.el.style.transform = to3d;
       }
       if (on === s.on) return;
       s.on = on;

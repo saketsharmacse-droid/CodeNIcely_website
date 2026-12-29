@@ -41,7 +41,7 @@
   margin-bottom: -0.16em;
 }
 .page {
-  overflow-x: clip;
+  overflow: clip;
   position: relative;
   z-index: 1;
 }

@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
       { source: "/team", destination: "/why-codenicely#leadership", permanent: true },
     ];
   },
+  // Models, maps and stills are large and change only with a release: keep them for a day, and refresh them quietly after that.
+  async headers() {
+    return [{ source: "/3d/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] }];
+  },
   turbopack: {
     rules: {
       "*.css": {
