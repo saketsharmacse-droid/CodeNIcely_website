@@ -37,7 +37,7 @@ const ART: Record<Key, { world: WorldName; look: string; tones: { head: Tone; po
   usa: { world: "highway", look: styles.usa, tones: { head: "carbon", points: "carbon", work: "carbon", end: "bone" }, points: ["right", "left", "right", "left"], work: ["left", "right", "left", "right"], set: 9, deep: 40 },
   uk: { world: "london", look: styles.uk, tones: { head: "carbon", points: "carbon", work: "carbon", end: "carbon" }, points: ["right", "left", "right", "left", "right", "left"], work: ["left", "right", "left", "right"], set: 6, deep: 6 },
   dubai: { world: "coast", look: styles.dubai, tones: { head: "bone", points: "bone", work: "bone", end: "carbon" }, points: ["right", "left", "right", "left"], work: ["left", "right", "left", "right"], set: 8, deep: 20 },
-  india: { world: "highway", look: styles.india, tones: { head: "bone", points: "bone", work: "bone", end: "bone" }, points: ["right", "left", "right", "left"], work: ["left", "right", "left", "right"], set: 7, deep: 14 },
+  india: { world: "bazaar", look: styles.india, tones: { head: "bone", points: "bone", work: "bone", end: "bone" }, points: ["right", "left", "right", "left"], work: ["left", "right", "left", "right"], set: 7, deep: 14 },
 };
 
 /** A market page: one journey through that place, with its own answers along the way. */

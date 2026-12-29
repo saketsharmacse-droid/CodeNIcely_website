@@ -997,7 +997,7 @@
     false
    ],
    [
-    "Building with us in India",
+    "Why India companies choose CodeNicely",
     false
    ],
    [
@@ -1033,15 +1033,11 @@
     false
    ],
    [
-    "Products we have built",
+    "Proven results",
     false
    ],
    [
-    "Results as published in each case study.",
-    false
-   ],
-   [
-    "GimBooks",
+    "See all case studies",
     false
    ],
    [
@@ -1049,15 +1045,55 @@
     false
    ],
    [
-    "What we built: Product development for their billing and accounting app",
+    "GimBooks",
     false
    ],
    [
-    "gimbooks.com (opens in a new tab)",
+    "Y Combinator-backed accounting platform — 5M+ downloads, 1Cr+ invoices for Indian SMBs.",
     false
    ],
    [
-    "Tirupati Structures",
+    "Read the case study",
+    false
+   ],
+   [
+    "App downloads",
+    false
+   ],
+   [
+    "50L+",
+    false
+   ],
+   [
+    "50L+50L+",
+    true
+   ],
+   [
+    "Invoices generated",
+    false
+   ],
+   [
+    "1Cr+",
+    false
+   ],
+   [
+    "E-way bills issued",
+    false
+   ],
+   [
+    "2L+",
+    false
+   ],
+   [
+    "2L+2L+",
+    true
+   ],
+   [
+    "Backed",
+    false
+   ],
+   [
+    "YC",
     false
    ],
    [
@@ -1065,7 +1101,11 @@
     false
    ],
    [
-    "What we built: Their steel trading ERP, the Karya platform and their website",
+    "Tirupati Structures",
+    false
+   ],
+   [
+    "What we builtTheir steel trading ERP, the Karya platform and their website",
     false
    ],
    [
@@ -1073,23 +1113,63 @@
     false
    ],
    [
-    "HealthPotli",
-    false
-   ],
-   [
     "Online medicine delivery",
     false
    ],
    [
-    "What we built: Their e-pharmacy platform, built end to end",
+    "HealthPotli",
     false
    ],
    [
-    "healthpotli.com (opens in a new tab)",
+    "#1 e-pharmacy in Chhattisgarh with 1M+ orders processed.",
     false
    ],
    [
-    "VNR Seeds",
+    "Read the case study",
+    false
+   ],
+   [
+    "Orders delivered",
+    false
+   ],
+   [
+    "10L+",
+    false
+   ],
+   [
+    "10L+10L+",
+    true
+   ],
+   [
+    "App downloads",
+    false
+   ],
+   [
+    "50K+",
+    false
+   ],
+   [
+    "50K+50K+",
+    true
+   ],
+   [
+    "Cities served",
+    false
+   ],
+   [
+    "10+",
+    false
+   ],
+   [
+    "10+10+",
+    true
+   ],
+   [
+    "Rated pharmacy app in Chhattisgarh",
+    false
+   ],
+   [
+    "#1",
     false
    ],
    [
@@ -1097,11 +1177,23 @@
     false
    ],
    [
-    "What we built: NexSeed, the platform running their warehouse operations",
+    "VNR Seeds",
+    false
+   ],
+   [
+    "What we builtNexSeed, the platform running their warehouse operations",
     false
    ],
    [
     "vnrseeds.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Companies we build for",
+    false
+   ],
+   [
+    "Every one is a real client with a website you can check. We list what we built, not adjectives.",
     false
    ],
    [
@@ -1449,15 +1541,27 @@
     false
    ],
    [
-    "Let’s modernize what matters.",
+    "Ready to build with a partner who ships?",
     false
    ],
    [
-    "No jargon. No fluff. Just a team that treats your business like its own — and knows how to ship software that moves the numbers.",
+    "Book a free strategy call. We respond within 48 hours and sign NDAs before any detailed discussion.",
     false
    ],
    [
-    "Book a Free Consultation (opens in a new tab)Tell Us What You Need",
+    "Book a Free Strategy Call (opens in a new tab)Tell Us What You Need",
+    false
+   ],
+   [
+    "48-hour response",
+    false
+   ],
+   [
+    "NDA-first, you own the IP",
+    false
+   ],
+   [
+    "50+ products launched",
     false
    ],
    [
@@ -1467,16 +1571,17 @@
   ],
   "heads": [
    "Top AI Product Studio in India for Founders and Enterprises",
-   "Building with us in India",
+   "Why India companies choose CodeNicely",
    "Which AI development company should Indian startups hire?",
    "Do you understand the India stack?",
    "Can you scale a product to millions of users?",
    "How do you work with non-technical founders?",
-   "Products we have built",
+   "Proven results",
    "GimBooks",
    "Tirupati Structures",
    "HealthPotli",
    "VNR Seeds",
+   "Companies we build for",
    "LensWorks",
    "BigMint",
    "Racketlon",
@@ -1496,14 +1601,15 @@
    "Orrish Finance",
    "Eblity",
    "Frequently asked questions",
-   "Let’s modernize what matters."
+   "Ready to build with a partner who ships?"
   ],
   "links": [
    "https://cal.com/codenicely/30min",
    "/contact",
-   "https://gimbooks.com/",
+   "/case-studies",
+   "/case-studies/gimbooks",
    "https://www.tirupati.one/",
-   "https://healthpotli.com/",
+   "/case-studies/healthpotli",
    "https://vnrseeds.com/",
    "https://lensworks.one/",
    "https://www.bigmint.co/",
