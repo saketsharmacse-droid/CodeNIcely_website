@@ -59,7 +59,7 @@ export async function coilhall(kit: WorldKit): Promise<World> {
     sun: { dir: [0.42, 0.86, -0.3], colour: 0xffe6c4, power: 3.2, reach: 26 },
     fill: { sky: 0x9fb0b8, ground: 0x6a5c48, power: 0.6 },
     lamps: 4,
-    mirror: { y: 0, scale: big ? 0.38 : 0.25 },
+    mirror: { y: 0, scale: big ? 0.33 : 0.25 },
     finish: { shafts: 0.016, bloom: 0.42, knee: 1.1 },
   });
   const { scene, air, look, sun, fill } = T, rnd = seeded(5);
@@ -72,8 +72,9 @@ export async function coilhall(kit: WorldKit): Promise<World> {
   const free = (x: number, z: number) => (x > 0 && x < 7 && z < -20.5 && z > -28.5) || (x > 0 && x < 5 && z < -45.5 && z > -52) || (x < 0 && x > -7.6 && z < -79.5 && z > -88) || (x < 0 && x > -7.6 && z < -110.6 && z > -120.6) || (x < 0 && x > -5 && ((z < -92 && z > -98) || (z < -132.5 && z > -140)));
   const spots: [number, number, number, number][] = [];
   for (const x of [4.2, 5.95, 8.9, 10.65, 13.3]) for (const s of [1, -1]) for (let i = 0; i < 74; i++) { const z = 7 - i * 1.98 - (s > 0 ? 0 : 0.7); if (z < END + 5 || free(x * s, z) || (rnd() > 0.95 && x > 5)) continue; spots.push([x * s + (rnd() - 0.5) * 0.08, 0, z, (rnd() - 0.5) * 0.03]); if (x > 5 && rnd() > 0.42 && !free(x * s, z - 1)) spots.push([x * s, 1.5, z - 0.99, 0]); }
-  const NEAR = big ? 46 : 26, reel = T.many("reel", NEAR), plain = T.many("reel_far", spots.length), M = new Matrix4(), Q = new Quaternion(), P = new Vector3(), K = new Vector3(), Y = new Vector3(0, 1, 0), X = new Vector3(1, 0, 0);
-  let from = 1e9; const swap = (z: number) => { if (Math.abs(z - from) < 0.9) return; from = z; const by = spots.map((q, i) => [Math.hypot(q[0] * 0.8, q[2] - z + 3.5), i]).sort((a, b) => a[0] - b[0]); by.forEach(([, i], n) => { const q = spots[i]; if (n < NEAR) reel.put(n, q[0], q[1], q[2], q[3]); plain.put(i, q[0], q[1], q[2], q[3], n < NEAR ? 1e-3 : 1); }); };
+  const NEAR = big ? 30 : 20, reel = T.many("reel", NEAR), plain = T.many("reel_far", spots.length), M = new Matrix4(), Q = new Quaternion(), P = new Vector3(), K = new Vector3(), Y = new Vector3(0, 1, 0), X = new Vector3(1, 0, 0);
+  let from = 1e9; const swap = (z: number) => { if (Math.abs(z - from) < 0.9) return; from = z; const by = spots.map((q, i) => [Math.hypot(q[0] * 0.8, q[2] - z + 3.5), i]).sort((a, b) => a[0] - b[0]); let c = 0; by.forEach(([, i], n) => { const q = spots[i]; if (n < NEAR) reel.put(n, q[0], q[1], q[2], q[3]); else if (q[2] < z + 1 && q[2] > z - 88) plain.put(c++, q[0], q[1], q[2], q[3]); }); plain.count(c); };
+  sun.shadow.autoUpdate = false; let turn = 0;
 
   // ---- the work ----
   T.place("desk", [[3.5, 0, -24.2, -0.55]]); T.place("boxes", [[1.5, 0, -48.8, 0.25], [2.9, 0, -49.7, -0.3], [3.7, 0, -47.6, 1.2], [4.0, 0, -125.6, 0.4]]); T.place("scale", [[-4.4, 0, -83.6]]); T.place("rails", [[0, 0, -98], [0, 0, -110]]); T.place("portal", [[0, 0, -100.6]]); T.place("rack", [[-4.9, 0, -115.6, Math.PI / 2], [-5.4, 0, -128, Math.PI / 2]]);
@@ -130,6 +131,7 @@ export async function coilhall(kit: WorldKit): Promise<World> {
       dust.mesh.position.set(0, 4, cz - 11); dust.gain.value = mix(0.25, 0.9, v);
       air.body.value.set(mix(0.014, 0.0042, v), 0, 0, 5); air.colour.value.setRGB(mix(0.040, 0.52, v), mix(0.050, 0.46, v), mix(0.066, 0.38, v)); air.glow.value.setRGB(mix(0.12, 0.95, v), mix(0.13, 0.76, v), mix(0.16, 0.52, v));
       look.exposure = mix(1.18, 0.98, v); look.contrast = 0.36; look.saturation = 1.08; look.vignette = 0.16 * (1 - pale); look.veilColour.setRGB(mix(0.0105, 0.83, pale), mix(0.0085, 0.765, pale), mix(0.0075, 0.65, pale));
+      sun.shadow.needsUpdate = f.probe || turn++ % 2 === 0;
       T.reflect();
     },
     dispose: T.dispose,

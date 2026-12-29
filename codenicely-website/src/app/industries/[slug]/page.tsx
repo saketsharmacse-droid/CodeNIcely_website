@@ -33,6 +33,15 @@ const staging: Record<string, Staging> = {
     dark: ["arrival", "gut", "landed", "certs", "plan"],
     set: 7,
   },
+  "logistics-trucking": {
+    world: "freight",
+    pains: [["phones", "left"], ["nostatus", "right"], ["paper", "left"]],
+    plan: ["plan", "left"],
+    scope: [["board", "right"], ["driver", "left"], ["live", "right"], ["delivered", "left"]],
+    how: ["how", "wide"],
+    dark: ["arrival", "phones", "nostatus", "paper", "plan", "board", "driver"],
+    set: 12,
+  },
 };
 
 export function generateStaticParams() {

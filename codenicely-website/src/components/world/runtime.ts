@@ -34,7 +34,7 @@ import { loadGsap } from "@/lib/gsap";
 import { releaseContext } from "@/lib/webgl";
 import type { Finish } from "./finish";
 
-export type WorldName = "forest" | "dive" | "fabrication" | "metropolis" | "spark" | "door" | "engine" | "highway" | "coast" | "london" | "bazaar" | "workshop" | "studio" | "cableway" | "years" | "origin" | "ledger" | "ghat" | "dispensary" | "files" | "isles" | "circuit" | "swarm" | "house" | "viaduct" | "planet" | "coilhall";
+export type WorldName = "forest" | "dive" | "fabrication" | "metropolis" | "spark" | "door" | "engine" | "highway" | "coast" | "london" | "bazaar" | "workshop" | "studio" | "cableway" | "years" | "origin" | "ledger" | "ghat" | "dispensary" | "files" | "isles" | "circuit" | "swarm" | "house" | "viaduct" | "planet" | "coilhall" | "freight";
 
 export type WorldKit = {
   tier: 1 | 2;
@@ -551,6 +551,7 @@ export function createWorld(o: {
     viaduct: () => import("./worlds/viaduct").then((m) => m.viaduct),
     planet: () => import("./worlds/planet").then((m) => m.planet),
     coilhall: () => import("./worlds/coilhall").then((m) => m.coilhall),
+    freight: () => import("./worlds/freight").then((m) => m.freight),
     london: () => import("./worlds/london").then((m) => m.london),
     highway: () => import("./worlds/highway").then((m) => m.highway),
     spark: () => import("./worlds/spark").then((m) => m.spark),

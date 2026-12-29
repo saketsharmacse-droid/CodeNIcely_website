@@ -22,6 +22,7 @@ const worlds: Record<string, () => Promise<unknown>> = {
   "/clients": () => import("./worlds/viaduct"),
   "/industries": () => import("./worlds/planet"),
   "/industries/metals-distribution": () => import("./worlds/coilhall"),
+  "/industries/logistics-trucking": () => import("./worlds/freight"),
   "/software-development-company-uk": () => import("./worlds/london"),
   "/software-development-company-dubai": () => import("./worlds/coast"),
   "/ai-development-company-usa": () => import("./worlds/highway"),

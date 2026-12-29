@@ -8025,11 +8025,11 @@
     false
    ],
    [
-    "Book a Free Consultation (opens in a new tab)Tell Us What You Need",
+    "Book a 20-minute call (opens in a new tab)Tell Us What You Need",
     false
    ],
    [
-    "Where the work gets stuck today",
+    "Sound familiar?",
     false
    ],
    [
@@ -8057,6 +8057,10 @@
     false
    ],
    [
+    "Your first project",
+    false
+   ],
+   [
     "A dispatch portal with live load tracking",
     false
    ],
@@ -8073,7 +8077,7 @@
     false
    ],
    [
-    "Scope",
+    "What we build",
     false
    ],
    [
@@ -8093,11 +8097,7 @@
     false
    ],
    [
-    "Fixed price, weekly demos, and you own it.",
-    false
-   ],
-   [
-    "01",
+    "How it works",
     false
    ],
    [
@@ -8109,19 +8109,11 @@
     false
    ],
    [
-    "02",
-    false
-   ],
-   [
     "Fixed quote",
     false
    ],
    [
     "You get a written scope, a timeline and a fixed price. No hourly billing.",
-    false
-   ],
-   [
-    "03",
     false
    ],
    [
@@ -8133,10 +8125,6 @@
     false
    ],
    [
-    "04",
-    false
-   ],
-   [
     "Handover or monthly team",
     false
    ],
@@ -8145,7 +8133,7 @@
     false
    ],
    [
-    "You own",
+    "What you own at the end",
     false
    ],
    [
@@ -8161,6 +8149,18 @@
     false
    ],
    [
+    "Fixed price, quoted after a free scoping call.",
+    false
+   ],
+   [
+    "What we have built",
+    false
+   ],
+   [
+    "Real clients you can look up. Most are outside the US. The operations problems are the same.",
+    false
+   ],
+   [
     "Vahak",
     false
    ],
@@ -8173,7 +8173,7 @@
     false
    ],
    [
-    "Case study",
+    "vahak.in (opens in a new tab)Case study",
     false
    ],
    [
@@ -8189,7 +8189,7 @@
     false
    ],
    [
-    "Site (opens in a new tab)",
+    "themedx.in (opens in a new tab)",
     false
    ],
    [
@@ -8205,15 +8205,31 @@
     false
    ],
    [
-    "Site (opens in a new tab)",
+    "thedhobiapp.com (opens in a new tab)",
     false
    ],
    [
-    "Questions",
+    "Works with what you run",
     false
    ],
    [
-    "Before you call",
+    "We can integrate with the tools you already use. We read from them first, and write back only where you want us to.",
+    false
+   ],
+   [
+    "QuickBooks",
+    false
+   ],
+   [
+    "Excel and Google Sheets",
+    false
+   ],
+   [
+    "Your existing TMS",
+    false
+   ],
+   [
+    "Questions owners ask us",
     false
    ],
    [
@@ -8293,15 +8309,31 @@
     false
    ],
    [
-    "Let’s modernize what matters.",
+    "Tell us one problem that costs your team time every week.",
     false
    ],
    [
-    "No jargon. No fluff. Just a team that treats your business like its own — and knows how to ship software that moves the numbers.",
+    "We will tell you whether a first project can fix it.",
     false
    ],
    [
-    "Book a Free Consultation (opens in a new tab)Tell Us What You Need",
+    "Book a 20-minute call (opens in a new tab)Tell Us What You Need",
+    false
+   ],
+   [
+    "20 minutes, no slide deck",
+    false
+   ],
+   [
+    "Fixed price, quoted after a free scoping call.",
+    false
+   ],
+   [
+    "First project in 4–8 weeks",
+    false
+   ],
+   [
+    "You own the code",
     false
    ],
    [
@@ -8311,22 +8343,23 @@
   ],
   "heads": [
    "Stop dispatching loads by phone and group text.",
-   "Where the work gets stuck today",
+   "Sound familiar?",
    "Loads matched by phone and text",
    "No live status without a call",
    "PODs and billing on paper",
    "A dispatch portal with live load tracking",
-   "Fixed price, weekly demos, and you own it.",
-   "Scoping call",
-   "Fixed quote",
-   "Weekly demos",
-   "Handover or monthly team",
-   "Before you call",
-   "Let’s modernize what matters."
+   "What we build",
+   "How it works",
+   "What you own at the end",
+   "What we have built",
+   "Works with what you run",
+   "Questions owners ask us",
+   "Tell us one problem that costs your team time every week."
   ],
   "links": [
    "https://cal.com/codenicely/30min",
    "/contact",
+   "https://www.vahak.in/",
    "/case-studies/vahak",
    "https://themedx.in/",
    "https://thedhobiapp.com/",
