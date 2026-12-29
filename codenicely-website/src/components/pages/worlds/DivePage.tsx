@@ -1,9 +1,9 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { CountText } from "@/components/motion/CountText";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { WorkMap } from "@/components/sections/WorkMap";
 import { ClosingCta } from "@/components/sections/ClosingCta";
-import { ButtonLink } from "@/components/ui/Button";
 import { World } from "@/components/world/World";
 import { caseStudies } from "@/content/caseStudies";
 import { caseStudiesPage } from "@/content/pagesCompany";
@@ -40,27 +40,27 @@ export function DivePage() {
         <ol>
           {caseStudies.map((c, i) => (
             <li key={c.slug} data-beat={`study-${i}`} data-side={i % 2 ? "right" : "left"} className={stage.stop}>
-              <div className={stage.hold}>
-              <article data-place={`study-${i}`} data-px="620" className={styles.text}>
-                <p className="t-label text-[var(--on-surface-2)]" data-say="surface">
-                  {c.sector} · {c.location}
-                </p>
-                <h3 className={cn("t-display", styles.name)} data-say="surface">
-                  <Link href={`/case-studies/${c.slug}`}>{c.client}</Link>
-                </h3>
-                <p className={cn("text-lead", styles.line)} data-say="surface">{c.headline}</p>
-                <dl className={styles.figures}>
-                  {c.metrics.map((m) => (
-                    <div key={m.label}>
-                      <dd className="t-display t-tabular"><CountText value={m.value} /></dd>
-                      <dt>{m.label}</dt>
-                    </div>
-                  ))}
-                </dl>
-                <ButtonLink href={`/case-studies/${c.slug}`} variant="quiet" className="mt-8" aria-label={`Read the ${c.client} case study`}>
-                  Read the case study
-                </ButtonLink>
-              </article>
+              <div data-hold className={cn(stage.hold, i % 2 ? styles.right : "")}>
+                {/* The whole study is one link, as it always was. */}
+                <Link href={`/case-studies/${c.slug}`} data-set="4.8" className={styles.study}>
+                  <span className={styles.name}>{c.client}</span>
+                  <span className={styles.where}>
+                    {c.sector} · {c.location}
+                  </span>
+                  <span className={styles.line}>{c.headline}</span>
+                  <dl className={styles.figures}>
+                    {c.metrics.map((m) => (
+                      <div key={m.label}>
+                        <dt>{m.label}</dt>
+                        <dd className="t-tabular"><CountText value={m.value} /></dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <span className={styles.go} aria-hidden>
+                    <ArrowRight strokeWidth={1.75} />
+                  </span>
+                  <span className="sr-only">Read the {c.client} case study</span>
+                </Link>
               </div>
             </li>
           ))}
@@ -70,7 +70,10 @@ export function DivePage() {
       <section data-surface="carbon">
         <div data-beat="seabed" className={styles.seabed} />
         <div data-beat="foundation" data-side="wide" className={cn("container-page", styles.foundation)}>
-          <h2 className={cn("t-display", styles.claim)} data-say="surface">Every product, and the stack beneath it.</h2>
+          <h2 className={styles.claim} data-say="surface">Every product, and the stack beneath it.</h2>
+          <p className={styles.how} data-say="surface">
+            Choose a client to pull its strings taut — click again to pluck them. Each string is a technology named in that case study.
+          </p>
           <div className="mt-14">
             <WorkMap />
           </div>

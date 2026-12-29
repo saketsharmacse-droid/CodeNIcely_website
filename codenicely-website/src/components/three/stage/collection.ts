@@ -29,8 +29,8 @@ function plate(text: string, w: number, h: number, face: string, ink: string) {
   if (g) {
     g.fillStyle = face;
     g.fillRect(0, 0, c.width, c.height);
-    const fam = getComputedStyle(document.body).getPropertyValue("--font-big-shoulders").trim();
-    g.font = `800 ${Math.round(c.height * 0.62)}px ${fam ? fam + "," : ""} "Arial Narrow", sans-serif`;
+    const fam = getComputedStyle(document.body).getPropertyValue("--font-antonio").trim();
+    g.font = `700 ${Math.round(c.height * 0.62)}px ${fam ? fam + "," : ""} "Arial Narrow", sans-serif`;
     g.fillStyle = ink;
     g.textAlign = "center";
     g.textBaseline = "middle";

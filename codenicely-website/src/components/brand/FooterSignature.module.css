@@ -11,6 +11,9 @@
      narrow screens it stacks as WE CODE / NICELY. and the longer first line
      fills the measure. */
   font-size: calc(var(--measure) / var(--ratio-stacked, 3.17));
+  font-family: var(--font-signature);
+  font-weight: 800;
+  letter-spacing: -0.004em;
   line-height: 0.9;
   color: var(--on-surface);
   padding-bottom: clamp(0.75rem, 1.6vw, 1.5rem);

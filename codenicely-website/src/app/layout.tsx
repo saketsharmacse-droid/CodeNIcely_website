@@ -13,10 +13,20 @@ import { Cursor } from "@/components/motion/Cursor";
 import { Rattle } from "@/components/motion/Rattle";
 import { site } from "@/content/site";
 
-/* Two faces: Big Shoulders for everything that is set to be seen (the footer
-   signature's own face; "Typographic roles" in globals.css) and Switzer for
-   paragraphs. Self-hosted, upright only, preloaded, each paired with a fallback
-   whose metrics next/font adjusts to the real face. Switzer: Fontshare FFL. */
+/* Antonio carries every heading, statement and figure, set as on the Spylt page
+   (bold capitals, tight). Switzer carries reading text and the interface:
+   navigation, buttons, forms. Big Shoulders is only the WE CODE NICELY.
+   signature. "Typographic roles" in globals.css. Self-hosted, upright only,
+   each with a fallback whose metrics next/font adjusts to the real face.
+   Switzer: Fontshare FFL. Antonio and Big Shoulders: SIL OFL. */
+const antonio = localFont({
+  src: "../fonts/Antonio-Variable-latin.woff2",
+  weight: "400 700",
+  style: "normal",
+  variable: "--font-antonio",
+  display: "swap",
+  fallback: ["Arial Narrow", "Roboto Condensed", "sans-serif"],
+});
 const switzer = localFont({
   src: "../fonts/Switzer-Variable.woff2",
   weight: "100 900",
@@ -106,7 +116,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${switzer.variable} ${bigShoulders.variable}`}
+      className={`${switzer.variable} ${bigShoulders.variable} ${antonio.variable}`}
       suppressHydrationWarning
     >
       <head>

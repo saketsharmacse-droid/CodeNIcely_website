@@ -81,8 +81,8 @@ export async function forest(kit: WorldKit): Promise<World> {
   air.colour.value.set(0xcfcdc0);
   air.glow.value.setRGB(1.3, 1.12, 0.87);
   air.focus.value = 6;
-  air.bankAt.value.set(1.3, 5, 1, 1);
-  air.bankColour.value.setRGB(0.99, 0.90, 0.745);
+  air.bankAt.value.set(0.4, 2.6, 1, 1);
+  air.bankEdge.value.set(0.38, 0.82);
 
   // ---- light ----
   const HIGH = air.sun.value.clone(), LOW = new Vector3(0.34, 0.235, -0.9).normalize();
@@ -516,7 +516,7 @@ export async function forest(kit: WorldKit): Promise<World> {
       let l = 0, r = 0, haze = 0, foot_ = 0;
       for (const b of f.beats) {
         if (b.side === "left" || (b.side === "wide" && !f.wide)) l = Math.max(l, b.weight);
-        if (b.side === "wide") haze = b.weight * (f.wide ? 0.74 : 0.5);
+        if (b.side === "wide") haze = b.weight * (f.wide ? 0.76 : 0.5);
         if (b.side === "right") r = Math.max(r, b.weight);
         // On small screens a stop brings its own ground (stage.module.css); the first and last do not.
         if (b.name === "trailhead" || b.name === "vision") foot_ = Math.max(foot_, b.weight);
@@ -547,7 +547,7 @@ export async function forest(kit: WorldKit): Promise<World> {
 
       // Mist: closed in at the trailhead, opening as you go, wide at the lookout.
       const deep = smooth(-4, 40, s);
-      air.body.value.set(mix(mix(0.034, 0.0165, deep), 0.0052, out), mix(0.11, 0.1, out), mix(foot.y, -13, out), mix(5, 10, out));
+      air.body.value.set(mix(mix(0.017, 0.0085, deep), 0.0046, out), mix(0.11, 0.1, out), mix(foot.y, -13, out), mix(5, 10, out));
       air.focus.value = mix(6, 11, out);
       air.colour.value.setRGB(mix(0.62, 0.55, out), mix(0.61, 0.56, out), mix(0.527, 0.54, out));
       air.glow.value.setRGB(mix(1.3, 1.75, out), mix(1.12, 1.22, out), mix(0.87, 0.74, out));
@@ -561,13 +561,17 @@ export async function forest(kit: WorldKit): Promise<World> {
       look.saturation = 1.1;
       look.contrast = 0.35;
       look.vignette = f.wide ? 0.07 : mix(0.26, 0.12, out);
-      // On wide screens the words stand in a bank of mist with real depth: what is nearer
-      // than they are is in front of it. Small screens have the words below the picture.
+      // On wide screens the words stand in the shade of the trees, which stay visible all
+      // through it (`banked` in air.ts), and in open light at the lookout. Small screens
+      // have the words below the picture.
+      const open = smooth(92, 97, s);
+      air.bankColour.value.setRGB(mix(0.0105, 0.93, open), mix(0.0165, 0.86, open), mix(0.0125, 0.74, open));
       if (f.wide) {
-        air.bank.value.set(veil.l * 0.95, veil.r * 0.95, 0, haze);
-        look.veil.set(veil.l * 0.4, veil.r * 0.4, 0, 0);
+        air.bank.value.set(veil.l * mix(0.88, 0.55, open), veil.r * 0.88, 0, haze);
+        look.veil.set(0, 0, 0, 0);
       } else {
         air.bank.value.set(0, 0, 0, 0);
+        look.veilColour.set(s < 50 ? 0x141a15 : 0xe9e1d2);
         look.veil.set(foot_ * (1 - portrait) * 0.93, 0, veil.b * 0.95, haze * 0.4);
       }
 

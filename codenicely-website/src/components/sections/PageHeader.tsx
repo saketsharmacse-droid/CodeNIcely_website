@@ -31,7 +31,7 @@ export function PageHeader({
   eyebrow?: string;
   title: ReactNode;
   intro?: ReactNode;
-  surface?: "bone" | "forge" | "carbon";
+  surface?: "bone" | "forge" | "carbon" | "patina";
   scene?: Variant;
   children?: ReactNode;
   className?: string;

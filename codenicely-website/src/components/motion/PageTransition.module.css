@@ -52,11 +52,11 @@
 .title {
   display: block;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   text-transform: uppercase;
   font-size: 1em;
   line-height: 1;
-  letter-spacing: -0.004em;
+  letter-spacing: var(--track-claim);
   color: var(--color-bone);
   text-wrap: balance;
 }

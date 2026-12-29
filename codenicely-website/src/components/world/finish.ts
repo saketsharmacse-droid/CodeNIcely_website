@@ -31,7 +31,7 @@ import {
   WebGLRenderTarget,
   Matrix4,
 } from "three";
-import { AIR_GLSL, airUniforms, type Air } from "./air";
+import { AIR_GLSL, airUniforms, type Air, BANK_GLSL } from "./air";
 
 export type Look = {
   exposure: number;
@@ -160,6 +160,7 @@ void main() {
 const JOIN = /* glsl */ `
 varying vec2 vUv;
 uniform sampler2D tScene, tShafts, tBloomA, tBloomB; uniform vec2 uHalf; uniform float uAspect, uTime;
+${BANK_GLSL}
 uniform float uExposure, uShafts, uBloom, uSaturation, uContrast, uVignette, uFade; uniform vec3 uShaftColour, uShade, uTint, uVeilColour; uniform vec4 uVeil;
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -172,12 +173,14 @@ vec3 film(vec3 x) { // ACES (Hill), as three.js has it
 }
 void main() {
   vec3 c = texture2D(tScene, vUv).rgb;
+  // light in the air and bloom stay out of the shade the words stand in
+  float open = 1.0 - bankShare(vUv) * (1.0 - smoothstep(0.1, 0.4, uBankColour.g)); open *= open;
   #ifdef SHAFTS
     float s = 0.0; for (int x = 0; x < 4; x++) for (int y = 0; y < 4; y++) s += texture2D(tShafts, vUv + (vec2(x, y) - 1.5) * uHalf).r;
-    c += uShaftColour * s / 16.0 * uShafts;
+    c += uShaftColour * s / 16.0 * uShafts * open;
   #endif
   #ifdef BLOOM
-    c += (texture2D(tBloomA, vUv).rgb * 0.6 + texture2D(tBloomB, vUv).rgb * 0.4) * uBloom;
+    c += (texture2D(tBloomA, vUv).rgb * 0.6 + texture2D(tBloomB, vUv).rgb * 0.4) * uBloom * mix(1.0, open, 0.7);
   #endif
   c = film(c * uExposure / 0.6);
   c = mix(c * 12.92, 1.055 * pow(max(c, 1e-5), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
@@ -244,7 +247,7 @@ export function createFinish(renderer: WebGLRenderer, air: Air, look: Look, o: F
   const blur = pass(BLUR, { tMap: { value: null }, uDir: { value: new Vector2() } });
   const u = {
     tScene: { value: null as unknown }, tShafts: { value: shafts?.texture ?? null }, tBloomA: { value: a1.texture }, tBloomB: { value: b1.texture },
-    uHalf: { value: new Vector2() }, uAspect: { value: 1 }, uTime: air.time,
+    uBank: air.bank, uBankAt: air.bankAt, uBankColour: air.bankColour, uBankEdge: air.bankEdge, uHalf: { value: new Vector2() }, uAspect: { value: 1 }, uTime: air.time,
     uExposure: { value: 1 }, uShafts: { value: 0 }, uBloom: { value: 0 }, uSaturation: { value: 1 }, uContrast: { value: 0 }, uVignette: { value: 0 }, uFade: { value: 0 },
     uShaftColour: { value: look.shaftColour }, uShade: { value: new Vector3() }, uTint: { value: new Vector3(1, 1, 1) }, uVeilColour: { value: new Vector3(1, 1, 1) }, uVeil: { value: look.veil },
   };

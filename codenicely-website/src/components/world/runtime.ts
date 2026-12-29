@@ -368,12 +368,13 @@ export function createWorld(o: {
   root.addEventListener("click", onTap);
 
   // ---- words on surfaces ----
-  const lens = new Matrix4(), page = new Matrix4(), all = new Matrix4();
+  const gaze = new Vector3(), lens = new Matrix4(), page = new Matrix4(), all = new Matrix4();
   const pin = (beats: Beat[]) => {
     if (!world || !spots.length) return;
     const cam = world.camera, cw = stage.clientWidth, ch = stage.clientHeight, s0 = stage.getBoundingClientRect();
     cam.updateMatrixWorld();
     lens.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+    cam.getWorldDirection(gaze);
     // Read every box first, then write, so the page is laid out at most once.
     const boxes = spots.map((s) => (beats.find((b) => b.name === s.mark)?.weight ?? 0) > 0.001 ? s.box.getBoundingClientRect() : null);
     spots.forEach((s, i) => {
@@ -387,6 +388,9 @@ export function createWorld(o: {
         const q = 1 / (e[15] || 1);
         s.el.style.transform = `matrix3d(${e.map((v) => +(v * q).toPrecision(8)).join(",")})`;
         if (e[15] <= 0) on = 0;
+        // Words are for reading: they are there while you face them, and gone before they turn edge-on.
+        const n = s.to.elements;
+        on *= smooth(0.8, 0.93, Math.abs(gaze.x * n[8] + gaze.y * n[9] + gaze.z * n[10]) / (Math.hypot(n[8], n[9], n[10]) || 1));
       }
       if (on === s.on) return;
       s.on = on;

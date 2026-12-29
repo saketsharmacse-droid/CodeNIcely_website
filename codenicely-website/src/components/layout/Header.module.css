@@ -10,6 +10,20 @@
     color var(--dur-base) linear,
     box-shadow var(--dur-base) linear;
 }
+/* Over a live scene the bar has no ground of its own, so it brings a soft one. */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -2.5rem;
+  z-index: -1;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--surface) 88%, transparent) 30%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) linear;
+}
+:global(html:has([data-world])) .header:not(.scrolled)::before {
+  opacity: 1;
+}
 .scrolled {
   background: color-mix(in srgb, var(--surface) 94%, transparent);
   box-shadow: inset 0 -1px 0 var(--rule);
@@ -62,11 +76,10 @@
   gap: 0.35rem;
   min-height: 44px;
   padding: 0 0.8rem;
-  font-family: var(--font-claim);
-  letter-spacing: 0.016em;
-  text-transform: uppercase;
-  font-size: 1.125rem;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  letter-spacing: -0.005em;
+  font-size: 1.0625rem;
+  font-weight: 550;
   color: var(--on-surface);
   white-space: nowrap;
 }
@@ -150,11 +163,10 @@
   border-radius: var(--radius-control);
   box-shadow: inset 0 1px 0 var(--rule);
   color: var(--color-bone);
-  font-family: var(--font-claim);
-  letter-spacing: 0.016em;
-  text-transform: uppercase;
-  font-size: 1.125rem;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  letter-spacing: -0.005em;
+  font-size: 1.0625rem;
+  font-weight: 550;
 }
 .more:hover,
 .more[aria-current="page"] {
@@ -174,11 +186,10 @@
   padding: 0.7rem 0.85rem;
   border-radius: var(--radius-control);
   color: var(--color-bone);
-  font-family: var(--font-claim);
-  letter-spacing: 0.016em;
-  text-transform: uppercase;
-  font-size: 1.125rem;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  letter-spacing: -0.005em;
+  font-size: 1.0625rem;
+  font-weight: 550;
 }
 .panelLink:hover,
 .panelLink[aria-current="page"] {
@@ -218,11 +229,10 @@
   justify-content: center;
   border-radius: var(--radius-control);
   color: var(--on-surface);
-  font-family: var(--font-claim);
-  letter-spacing: 0.016em;
-  text-transform: uppercase;
-  font-size: 1.125rem;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  letter-spacing: -0.005em;
+  font-size: 1.0625rem;
+  font-weight: 550;
 }
 .ask:hover {
   box-shadow: inset 0 0 0 1px var(--rule-strong);

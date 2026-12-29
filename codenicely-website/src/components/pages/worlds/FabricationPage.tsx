@@ -1,4 +1,3 @@
-import localFont from "next/font/local";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Bullets } from "@/components/pages/services/Bullets";
@@ -14,16 +13,6 @@ import { cn } from "@/lib/cn";
 import stage from "@/components/world/stage.module.css";
 import styles from "./fabrication.module.css";
 
-/** The stencil cut of the site's own claim face (SIL OFL), for this shop only. */
-const stencil = localFont({
-  src: "../../../fonts/BigShouldersStencil-Variable-latin.woff2",
-  weight: "600 900",
-  variable: "--font-stencil",
-  display: "swap",
-  preload: false,
-  fallback: ["Arial Narrow", "sans-serif"],
-});
-
 /** Which machine is at work while each part of the scope is read. */
 const beats = ["cut", "drill", "weld", "lift"];
 
@@ -37,7 +26,7 @@ export function FabricationPage({ ind }: { ind: Industry }) {
   const proof = ind.proof.map((name) => clientWork.find((c) => c.name === name) ?? { name, sector: "", built: "" });
   const [gap, offcuts, board] = ind.pains;
   return (
-    <World name="fabrication" stills={["mark", "offcuts", "plan", "weld", "frame"]} className={cn(stencil.variable, styles.shop)}>
+    <World name="fabrication" stills={["mark", "offcuts", "plan", "weld", "frame"]} className={cn(styles.shop)}>
       <div data-beat="mark" data-side="left">
         <PageHeader className={styles.head} surface="carbon" eyebrow={ind.badge} title={ind.heading} intro={ind.intro}>
           <ul className="t-note mb-8 flex flex-wrap gap-x-8 gap-y-2">

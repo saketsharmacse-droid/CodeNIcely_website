@@ -42,7 +42,8 @@
 .title {
   margin-top: 1.5rem;
   font-size: clamp(2.6rem, 1.1rem + 4.2vw, 5.5rem);
-  line-height: 0.98;
+  line-height: 1.04;
+  letter-spacing: var(--track-claim);
 }
 .lead {
   margin-top: 1.75rem;

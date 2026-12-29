@@ -27,6 +27,7 @@ export function ForestPage({ a }: { a: Audience }) {
     <World name="forest" stills={["trailhead", "pair-0", "proof-1", "vision"]} className={styles.world}>
       <div data-beat="trailhead" data-side="left">
         <PageHeader
+          surface="patina"
           className={styles.head}
           eyebrow={a.kicker}
           title={
@@ -40,7 +41,7 @@ export function ForestPage({ a }: { a: Audience }) {
         </PageHeader>
       </div>
 
-      <section data-surface="bone">
+      <section data-surface="patina">
         <div data-beat="simple" data-side="right" className={stage.stop}>
           <div data-hold className={cn(stage.hold, styles.right)}>
             <div data-set="4.6" className={styles.words}>
@@ -63,7 +64,7 @@ export function ForestPage({ a }: { a: Audience }) {
         </ol>
       </section>
 
-      <section data-surface="bone">
+      <section data-surface="patina">
         <div data-beat="results" data-side="left" className={stage.stop}>
           <div data-hold className={stage.hold}>
             <div data-set="4.6" className={styles.words}>
@@ -110,7 +111,7 @@ export function ForestPage({ a }: { a: Audience }) {
         </ul>
       </section>
 
-      <section data-surface="bone">
+      <section data-surface="patina">
         <div data-beat="plan" data-side="wide" className={cn(stage.stop, stage.long, styles.plan)}>
           <div data-hold className={cn(stage.hold, styles.steps)}>
             <div data-set="4.2" className={cn(styles.words, styles.lead)}>

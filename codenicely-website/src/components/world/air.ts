@@ -4,7 +4,7 @@
  * the material itself (never from the depth buffer), so the edges of leaves and
  * wires stay clean. A world tunes it; each material opts in with `inAir`.
  */
-import { Color, type Material, Vector3, Vector4, type WebGLProgramParametersWithUniforms } from "three";
+import { Color, type Material, Vector2, Vector3, Vector4, type WebGLProgramParametersWithUniforms } from "three";
 
 export type Air = {
   time: { value: number };
@@ -22,6 +22,8 @@ export type Air = {
   /** Where it begins and is complete, in metres from the eye; then the drawn size in pixels (set by the finish). */
   bankAt: { value: Vector4 };
   bankColour: { value: Color };
+  /** Where its edge runs, as shares of the width: full up to the first, gone at the second. */
+  bankEdge: { value: Vector2 };
   /** A world with its own medium (water) replaces the GLSL; `throughAir`, `airColour` and `uAirSun` must exist. */
   glsl?: string;
   extra?: Record<string, { value: unknown }>;
@@ -37,15 +39,25 @@ export const createAir = (): Air => ({
   bank: { value: new Vector4(0, 0, 0, 0) },
   bankAt: { value: new Vector4(4, 9, 1, 1) },
   bankColour: { value: new Color(1, 1, 1) },
+  bankEdge: { value: new Vector2(0.3, 0.74) },
 });
 
-/** `banked(colour, metres)`: anything far enough behind the words sinks into the bank; what is nearer stands in front of it. */
+/**
+ * `banked(colour, metres)`: anything far enough behind the words sinks into the
+ * bank; what is nearer stands in front of it. The bank is translucent, but how
+ * far anything seen through it may differ from its colour has a limit, so a dark
+ * trunk or a bright lamp behind a line of text can never cost it its contrast.
+ */
 export const BANK_GLSL = /* glsl */ `
-uniform vec4 uBank, uBankAt; uniform vec3 uBankColour;
+uniform vec4 uBank, uBankAt; uniform vec3 uBankColour; uniform vec2 uBankEdge;
+float bankShare(vec2 q) {
+  float r = 0.045 * sin(q.y * 7.0 + uTime * 0.11) + 0.03 * sin(q.y * 17.0 - uTime * 0.07 + q.x * 5.0), s = 0.05 * sin(q.x * 6.0 + uTime * 0.09) + 0.03 * sin(q.x * 15.0 - uTime * 0.06);
+  return max(max((1.0 - smoothstep(uBankEdge.x, uBankEdge.y, q.x + r)) * uBank.x, smoothstep(1.0 - uBankEdge.y, 1.0 - uBankEdge.x, q.x + r) * uBank.y), max((1.0 - smoothstep(0.40, 0.80, q.y + s)) * uBank.z, uBank.w));
+}
 vec3 banked(vec3 c, float d) {
-  vec2 q = gl_FragCoord.xy / uBankAt.zw; float r = 0.045 * sin(q.y * 7.0 + uTime * 0.11) + 0.03 * sin(q.y * 17.0 - uTime * 0.07 + q.x * 5.0), s = 0.05 * sin(q.x * 6.0 + uTime * 0.09) + 0.03 * sin(q.x * 15.0 - uTime * 0.06);
-  float k = max(max((1.0 - smoothstep(0.30, 0.74, q.x + r)) * uBank.x, smoothstep(0.26, 0.70, q.x + r) * uBank.y), max((1.0 - smoothstep(0.40, 0.80, q.y + s)) * uBank.z, uBank.w));
-  return mix(c, uBankColour, k * smoothstep(uBankAt.x, uBankAt.y, d));
+  float k = bankShare(gl_FragCoord.xy / uBankAt.zw) * smoothstep(uBankAt.x, uBankAt.y, d);
+  vec3 o = (c - uBankColour) * (1.0 - k);
+  return uBankColour + o / (1.0 + abs(o) * k * k * k / (0.011 + 0.12 * uBankColour.g));
 }
 `;
 
@@ -64,7 +76,7 @@ vec3 throughAir(vec3 c, vec3 wp) { return banked(mix(c, airColour(normalize(wp -
 `;
 
 export function airUniforms(air: Air) {
-  return { uAirBody: air.body, uAirColour: air.colour, uAirGlow: air.glow, uAirSun: air.sun, uAirFocus: air.focus, uTime: air.time, uBank: air.bank, uBankAt: air.bankAt, uBankColour: air.bankColour, ...air.extra };
+  return { uAirBody: air.body, uAirColour: air.colour, uAirGlow: air.glow, uAirSun: air.sun, uAirFocus: air.focus, uTime: air.time, uBank: air.bank, uBankAt: air.bankAt, uBankColour: air.bankColour, uBankEdge: air.bankEdge, ...air.extra };
 }
 
 export type Patch = {

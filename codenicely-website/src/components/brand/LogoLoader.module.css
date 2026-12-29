@@ -200,6 +200,9 @@
 .signature {
   display: flex;
   justify-content: center;
+  font-family: var(--font-signature);
+  font-weight: 800;
+  letter-spacing: -0.004em;
   line-height: 0.86;
   white-space: nowrap;
   transition:

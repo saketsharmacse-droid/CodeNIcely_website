@@ -19,8 +19,8 @@
 .when {
   margin-bottom: 0.9rem;
   font-size: clamp(2.5rem, 6.2vw, 5.25rem);
-  line-height: 0.95;
-  letter-spacing: -0.02em;
+  line-height: 1.02;
+  letter-spacing: var(--track-claim);
   color: var(--on-surface);
   font-variant-numeric: lining-nums;
   /* The longest ("2017–2019") must fit a 320px column. */

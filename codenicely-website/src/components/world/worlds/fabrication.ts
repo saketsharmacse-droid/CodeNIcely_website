@@ -317,21 +317,21 @@ export async function fabrication(kit: WorldKit): Promise<World> {
   const ink = document.createElement("canvas");
   ink.width = 512;
   ink.height = 96;
-  const face = getComputedStyle(document.querySelector("[data-world=fabrication]") ?? document.body).getPropertyValue("--font-stencil") || "sans-serif";
+  const face = getComputedStyle(document.querySelector("[data-world=fabrication]") ?? document.body).getPropertyValue("--font-antonio") || "sans-serif";
   const mark = new CanvasTexture(ink);
   mark.colorSpace = SRGBColorSpace;
   const stencil = () => {
     const c = ink.getContext("2d");
     if (!c) return;
     c.clearRect(0, 0, 512, 96);
-    c.font = `800 92px ${face}`;
+    c.font = `700 84px ${face}`;
     c.fillStyle = "#efe7da";
     c.textBaseline = "middle";
     c.fillText("W12x26", 6, 52);
     mark.needsUpdate = true;
   };
   stencil();
-  document.fonts?.load(`800 92px ${face}`).then(stencil, () => {});
+  document.fonts?.load(`700 84px ${face}`).then(stencil, () => {});
   const tag = new Mesh(new PlaneGeometry(1.28, 0.24), new MeshBasicMaterial({ map: mark, transparent: true, color: 0x8a8378, depthWrite: false }));
   tag.position.set(-1.55, 0.155, 0.0065);
   beam.add(tag);

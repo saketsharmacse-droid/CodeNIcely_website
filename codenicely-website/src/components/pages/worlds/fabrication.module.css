@@ -14,10 +14,10 @@
 .head h1 {
   max-width: 15ch;
   font-family: var(--font-claim);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(3.2rem, min(5.5vw, 9.6svh), 7rem);
-  line-height: 0.9;
-  letter-spacing: 0;
+  line-height: 1.03;
+  letter-spacing: var(--track-claim);
   text-transform: uppercase;
 }
 .head :global(.ph-intro) {
@@ -62,9 +62,9 @@
 }
 .huge {
   font-family: var(--font-claim);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(3.1rem, 15vw, 6.4rem);
-  line-height: 0.88;
+  line-height: 1.01;
   text-transform: uppercase;
   text-wrap: balance;
 }
@@ -89,9 +89,9 @@
   max-width: none;
   margin-top: 0;
   font-family: var(--font-claim);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(2.3rem, 9.4vw, 4.6rem);
-  line-height: 0.98;
+  line-height: 1.11;
   text-wrap: balance;
 }
 .job .kicker {
@@ -133,8 +133,8 @@
   }
   .huge {
     font-size: min(9.8vw, 17.6svh);
-    line-height: 0.84;
-    letter-spacing: -0.005em;
+    line-height: 0.97;
+    letter-spacing: var(--track-claim);
   }
   .words p,
   .words dl {
@@ -169,7 +169,7 @@
   .words .scope {
     margin-top: 0;
     font-size: min(6.4vw, 11.5svh);
-    line-height: 0.94;
+    line-height: 1.07;
   }
   .job {
     top: 17svh;
@@ -186,9 +186,9 @@
   padding: 1rem 0;
   color: #eee8dd;
   font-family: var(--font-claim);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(2rem, 8vw, 3rem);
-  line-height: 0.95;
+  line-height: 1.08;
   text-transform: uppercase;
 }
 .bays {
@@ -204,7 +204,7 @@
 .bay h3 {
   padding-right: 2.5rem;
   font-family: var(--font-claim);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1.75rem;
   line-height: 1;
   text-transform: uppercase;
@@ -218,8 +218,8 @@
   top: 1rem;
   right: 1.25rem;
   color: #a23b17;
-  font-family: var(--font-stencil);
-  font-weight: 800;
+  font-family: var(--font-claim);
+  font-weight: 700;
   font-size: 1.75rem;
   line-height: 1;
 }
@@ -228,9 +228,9 @@
 }
 .claim {
   font-family: var(--font-claim);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(2.6rem, 4.6vw, 4.75rem);
-  line-height: 0.92;
+  line-height: 1.05;
   text-transform: uppercase;
 }
 .rise {
@@ -258,7 +258,7 @@
   margin-top: 78px;
   padding: 0;
   font-size: 40px;
-  line-height: 0.95;
+  line-height: 1.08;
 }
 :global([data-wide]) .bay p {
   margin-top: 14px;
