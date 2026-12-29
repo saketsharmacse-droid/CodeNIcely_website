@@ -150,10 +150,6 @@
     width: 3vw;
     height: 3vw;
   }
-  :global([data-flat]) .right .study {
-    right: auto;
-    left: var(--margin);
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   :global([data-wide][data-live]) .study > * {

@@ -271,8 +271,4 @@
 }
 /* In stills the mist is always on the left, so the words are too. */
 @media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
-  :global([data-flat]) .right .words {
-    right: auto;
-    left: var(--margin);
-  }
 }
