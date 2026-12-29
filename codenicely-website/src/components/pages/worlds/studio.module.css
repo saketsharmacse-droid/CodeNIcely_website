@@ -1,0 +1,172 @@
+/* One room and one day: words come in from the window side and settle, like light moving over a wall. */
+.world {
+  --title: min(6.8vw, 12svh);
+  --title-w: 46vw;
+  --claim: min(6.2vw, 11svh);
+  --in-x: -1.1em;
+  --in-y: 0;
+  --in-t: 0.95s;
+}
+.night,
+.day {
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+.night {
+  --ground: #16110e;
+  --ink-2: #dccfbc;
+  --mark-ink: #f0a07c;
+}
+.day {
+  --ground: #ece2d1;
+  --ink-2: #3f372e;
+  --mark-ink: #7a2a0e;
+}
+.phase h4 {
+  margin-top: 1.3rem;
+  color: var(--mark-ink);
+  font-weight: 600;
+  font-size: 1rem;
+}
+.phase > .tags {
+  margin-top: 1rem;
+}
+.does {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+}
+.phase > .feel {
+  margin-top: 0.35rem;
+  font-weight: 500;
+}
+.three {
+  grid-template-columns: repeat(3, auto);
+}
+.support dl {
+  margin-top: 1.2rem;
+}
+.support dl > div {
+  padding: 0.8rem 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+}
+.support dt {
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+.support dd {
+  margin-top: 0.15rem;
+  line-height: 1.42;
+}
+.when {
+  color: var(--mark-ink);
+  font-weight: 500;
+}
+.time {
+  color: var(--mark-ink);
+  font-weight: 600;
+}
+.room h3 {
+  margin: 0.15rem 0 0.35rem;
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 7vw, 2.3rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.room li > p {
+  line-height: 1.42;
+}
+.hours {
+  position: relative;
+}
+.room {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2rem;
+  min-height: 108svh;
+  padding: 54svh var(--margin) max(9svh, 1.5rem);
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .hours {
+    height: 270svh;
+  }
+  .room {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 0;
+    padding: 0;
+  }
+  .room h3 {
+    font-size: min(2.1vw, 3.8svh);
+  }
+  .room li > p {
+    font-size: clamp(1rem, 1.08vw, 1.28rem);
+  }
+  .phase {
+    top: 13svh !important;
+  }
+  .phase h3 {
+    font-size: min(7.4vw, 13svh);
+  }
+  .phase > .lede {
+    margin-top: 1.4svh;
+  }
+  .phase > .tags {
+    margin-top: 1.8svh;
+    font-size: clamp(1rem, 1.1vw, 1.3rem);
+  }
+  .phase h4 {
+    margin-top: 2.2svh;
+    font-size: clamp(1rem, 1.05vw, 1.2rem);
+  }
+  .does {
+    margin-top: 0.5svh;
+    font-size: clamp(1rem, 1.12vw, 1.35rem);
+    line-height: 1.42;
+  }
+  .phase > .feel {
+    max-width: 34vw;
+    margin-top: 0.5svh;
+    font-size: clamp(1.0625rem, 1.25vw, 1.45rem);
+  }
+  .support {
+    top: 13svh !important;
+  }
+  .support h2 {
+    font-size: min(5.6vw, 10svh);
+  }
+  .support dl {
+    max-width: 38vw;
+    margin-top: 2svh;
+  }
+  .support dl > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 1.5vw;
+    padding: 1.35svh 0;
+  }
+  .support dt {
+    font-size: clamp(1.0625rem, 1.3vw, 1.5rem);
+  }
+  .support dd {
+    font-size: clamp(1rem, 1.1vw, 1.3rem);
+  }
+  .support dd:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
+  .room > * {
+    position: relative;
+  }
+  .room::before {
+    content: "";
+    position: absolute;
+    inset: 30svh 0 0;
+    background: linear-gradient(to bottom, transparent, var(--ground) 25svh);
+  }
+}

@@ -113,7 +113,7 @@ export const careers = {
 
 /* ------------------------------------------------------------------------ */
 
-export type Phase = { name: string; when: string; body: string; items: string[]; feel?: string };
+export type Phase = { name: string; when: string; body: string; items: string[]; feel?: string; tags?: string[] };
 /** `facts`: how this page itself tells the client's story; `time` stands beside the name. */
 export type AudienceProof = { slug: string; time?: string; facts?: { t: string; d: string | string[] }[]; quote?: { text: string; name: string; role: string } };
 export type Figure = { value: string; label: string; note?: string };
@@ -399,10 +399,10 @@ export const whatItsLike = {
     title: "Your 7-Week Journey",
     intro: "From idea to launch, here’s exactly what happens at each stage.",
     phases: [
-      { name: "Discovery", when: "Week 1", body: "Understanding your vision and market.", items: ["Founder onboarding call", "Market research and validation", "Technical architecture planning", "Team assignment and introductions"], feel: "You’ll feel heard and understood. Our team asks the right questions to really grasp your vision." },
-      { name: "Planning", when: "Week 2", body: "Smart scoping and milestone definition.", items: ["Feature prioritization with AI", "User journey mapping", "Technical stack selection", "Timeline and budget finalization"], feel: "You’ll have clarity. No more guessing timelines or wondering what comes next." },
-      { name: "Building", when: "Weeks 3–6", body: "AI-powered development with human oversight.", items: ["Daily development with AI acceleration", "Weekly founder check-ins", "Real-time progress tracking", "Continuous testing and refinement"], feel: "You’ll stay in the loop without micromanaging. Weekly demos show real progress." },
-      { name: "Launch", when: "Week 7", body: "Go-live preparation and deployment.", items: ["Final testing and QA", "Deployment setup", "Launch support and monitoring", "Post-launch optimization"], feel: "You’ll launch with confidence. We’re there for the critical first days." },
+      { name: "Discovery", when: "Week 1", body: "Understanding your vision and market.", items: ["Founder onboarding call", "Market research and validation", "Technical architecture planning", "Team assignment and introductions"], feel: "You’ll feel heard and understood. Our team asks the right questions to really grasp your vision.", tags: ["AI Scoping", "Market Analysis", "Technical Planning"] },
+      { name: "Planning", when: "Week 2", body: "Smart scoping and milestone definition.", items: ["Feature prioritization with AI", "User journey mapping", "Technical stack selection", "Timeline and budget finalization"], feel: "You’ll have clarity. No more guessing timelines or wondering what comes next.", tags: ["Structured discovery", "Milestone scoping", "Smart workflows"] },
+      { name: "Building", when: "Weeks 3–6", body: "AI-powered development with human oversight.", items: ["Daily development with AI acceleration", "Weekly founder check-ins", "Real-time progress tracking", "Continuous testing and refinement"], feel: "You’ll stay in the loop without micromanaging. Weekly demos show real progress.", tags: ["AI-accelerated build", "Founder dashboard", "Automated testing"] },
+      { name: "Launch", when: "Week 7", body: "Go-live preparation and deployment.", items: ["Final testing and QA", "Deployment setup", "Launch support and monitoring", "Post-launch optimization"], feel: "You’ll launch with confidence. We’re there for the critical first days.", tags: ["AI TestPilot", "Launch Support", "Analytics Setup"] },
     ] satisfies Phase[],
   },
   day: {
@@ -425,7 +425,27 @@ export const whatItsLike = {
       { title: "Expert Technical Reviews", body: "Senior architects review all critical decisions before implementation.", when: "At every milestone" },
     ],
   },
-  closing: { title: "Ready to Experience This Journey?" },
+  built: {
+    title: "Who we have built for",
+    intro: "Every company here is a real client with a website you can check. We list what we built for them, not adjectives.",
+    names: ["Community Management Associates", "Harlem Wizards", "Creekside PTSA", "Pygmalion", "LensWorks", "Furhour", "BigMint", "Eblity", "Advice Bazaar", "Kārya", "Chikoo Kids", "Vahak", "GimBooks"],
+  },
+  clear: {
+    title: "Complete Transparency",
+    intro: "You’ll know exactly where your project stands at every moment",
+    figures: [
+      { value: "100%", label: "Milestone Transparency" },
+      { value: "24/7", label: "Progress Tracking" },
+      { value: "Weekly", label: "Founder Check-ins" },
+    ],
+    action: "See Live Demo",
+  },
+  closing: {
+    title: "Ready to Experience This Journey?",
+    body: "Join hundreds of founders who’ve built successful products with CodeNicely. Your vision, our expertise, results you can see.",
+    primary: "Start Your Project",
+    secondary: "Talk to Current Founders",
+  },
 };
 
 /* ------------------------------------------------------------------------ */

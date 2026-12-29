@@ -13836,7 +13836,7 @@
     false
    ],
    [
-    "Schedule a Discovery Call (opens in a new tab)Tell Us What You Need",
+    "Start Your Journey (opens in a new tab)Talk to a Founder",
     false
    ],
    [
@@ -13846,14 +13846,6 @@
    [
     "From idea to launch, here’s exactly what happens at each stage.",
     false
-   ],
-   [
-    "Week 1Week 2Week 3Week 4Week 5Week 6Week 7",
-    true
-   ],
-   [
-    "DiscoveryPlanningBuildingLaunch",
-    true
    ],
    [
     "Week 1",
@@ -13868,7 +13860,19 @@
     false
    ],
    [
-    "What happens",
+    "AI Scoping",
+    false
+   ],
+   [
+    "Market Analysis",
+    false
+   ],
+   [
+    "Technical Planning",
+    false
+   ],
+   [
+    "What we do",
     false
    ],
    [
@@ -13888,6 +13892,10 @@
     false
    ],
    [
+    "Your experience",
+    false
+   ],
+   [
     "You’ll feel heard and understood. Our team asks the right questions to really grasp your vision.",
     false
    ],
@@ -13904,7 +13912,19 @@
     false
    ],
    [
-    "What happens",
+    "Structured discovery",
+    false
+   ],
+   [
+    "Milestone scoping",
+    false
+   ],
+   [
+    "Smart workflows",
+    false
+   ],
+   [
+    "What we do",
     false
    ],
    [
@@ -13924,6 +13944,10 @@
     false
    ],
    [
+    "Your experience",
+    false
+   ],
+   [
     "You’ll have clarity. No more guessing timelines or wondering what comes next.",
     false
    ],
@@ -13940,7 +13964,19 @@
     false
    ],
    [
-    "What happens",
+    "AI-accelerated build",
+    false
+   ],
+   [
+    "Founder dashboard",
+    false
+   ],
+   [
+    "Automated testing",
+    false
+   ],
+   [
+    "What we do",
     false
    ],
    [
@@ -13960,6 +13996,10 @@
     false
    ],
    [
+    "Your experience",
+    false
+   ],
+   [
     "You’ll stay in the loop without micromanaging. Weekly demos show real progress.",
     false
    ],
@@ -13976,7 +14016,19 @@
     false
    ],
    [
-    "What happens",
+    "AI TestPilot",
+    false
+   ],
+   [
+    "Launch Support",
+    false
+   ],
+   [
+    "Analytics Setup",
+    false
+   ],
+   [
+    "What we do",
     false
    ],
    [
@@ -13996,6 +14048,10 @@
     false
    ],
    [
+    "Your experience",
+    false
+   ],
+   [
     "You’ll launch with confidence. We’re there for the critical first days.",
     false
    ],
@@ -14006,26 +14062,6 @@
    [
     "What a typical day looks like when building with CodeNicely.",
     false
-   ],
-   [
-    "8am9am10am11am12pm1pm2pm3pm4pm5pm6pm7pm",
-    true
-   ],
-   [
-    "Morning Sync",
-    true
-   ],
-   [
-    "Development Sprint",
-    true
-   ],
-   [
-    "Real-time Updates",
-    true
-   ],
-   [
-    "Evening Review",
-    true
    ],
    [
     "9:00 AM",
@@ -14076,6 +14112,42 @@
     false
    ],
    [
+    "Complete Transparency",
+    false
+   ],
+   [
+    "You’ll know exactly where your project stands at every moment",
+    false
+   ],
+   [
+    "Milestone Transparency",
+    false
+   ],
+   [
+    "100%",
+    false
+   ],
+   [
+    "Progress Tracking",
+    false
+   ],
+   [
+    "24/7",
+    false
+   ],
+   [
+    "Founder Check-ins",
+    false
+   ],
+   [
+    "Weekly",
+    false
+   ],
+   [
+    "See Live Demo (opens in a new tab)",
+    false
+   ],
+   [
     "You’re Never Alone",
     false
    ],
@@ -14088,11 +14160,11 @@
     false
    ],
    [
-    "Your single point of contact who knows your project inside out.",
+    "Available daily",
     false
    ],
    [
-    "WhenAvailable daily",
+    "Your single point of contact who knows your project inside out.",
     false
    ],
    [
@@ -14100,11 +14172,11 @@
     false
    ],
    [
-    "Connect with other founders building with us — share challenges and wins.",
+    "Every Thursday",
     false
    ],
    [
-    "WhenEvery Thursday",
+    "Connect with other founders building with us — share challenges and wins.",
     false
    ],
    [
@@ -14112,11 +14184,11 @@
     false
    ],
    [
-    "Real-time dashboard showing exactly what’s being built and what’s next.",
+    "24/7 access",
     false
    ],
    [
-    "When24/7 access",
+    "Real-time dashboard showing exactly what’s being built and what’s next.",
     false
    ],
    [
@@ -14124,11 +14196,227 @@
     false
    ],
    [
+    "At every milestone",
+    false
+   ],
+   [
     "Senior architects review all critical decisions before implementation.",
     false
    ],
    [
-    "WhenAt every milestone",
+    "Who we have built for",
+    false
+   ],
+   [
+    "Every company here is a real client with a website you can check. We list what we built for them, not adjectives.",
+    false
+   ],
+   [
+    "Community Management Associates",
+    false
+   ],
+   [
+    "Community association management across six US states",
+    false
+   ],
+   [
+    "What we built: Internal tools for the teams running their communities",
+    false
+   ],
+   [
+    "cmacommunities.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Harlem Wizards",
+    false
+   ],
+   [
+    "Nationally touring US entertainment basketball organisation",
+    false
+   ],
+   [
+    "What we built: Product development for their WizFit Challenge platform",
+    false
+   ],
+   [
+    "harlemwizards.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Creekside PTSA",
+    false
+   ],
+   [
+    "School parent-teacher association, United States",
+    false
+   ],
+   [
+    "What we built: Their online fundraising website",
+    false
+   ],
+   [
+    "creeksideptsa.org (opens in a new tab)",
+    false
+   ],
+   [
+    "Pygmalion",
+    false
+   ],
+   [
+    "Club operations, Ireland",
+    false
+   ],
+   [
+    "What we built: An inventory management system for their club operations",
+    false
+   ],
+   [
+    "pyg.ie (opens in a new tab)",
+    false
+   ],
+   [
+    "LensWorks",
+    false
+   ],
+   [
+    "Eyewear brand",
+    false
+   ],
+   [
+    "What we built: Their platform, built end to end",
+    false
+   ],
+   [
+    "lensworks.one (opens in a new tab)",
+    false
+   ],
+   [
+    "Furhour",
+    false
+   ],
+   [
+    "On-demand pet services and social platform",
+    false
+   ],
+   [
+    "What we built: Product development for their pet services platform",
+    false
+   ],
+   [
+    "furhour.com (opens in a new tab)",
+    false
+   ],
+   [
+    "BigMint",
+    false
+   ],
+   [
+    "Commodity market intelligence",
+    false
+   ],
+   [
+    "What we built: Internal tools, in an ongoing partnership",
+    false
+   ],
+   [
+    "bigmint.co (opens in a new tab)",
+    false
+   ],
+   [
+    "Eblity",
+    false
+   ],
+   [
+    "Education technology for children with learning needs",
+    false
+   ],
+   [
+    "What we built: Product development services, as their technology partner",
+    false
+   ],
+   [
+    "eblity.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Advice Bazaar",
+    false
+   ],
+   [
+    "1:1 expert consultation marketplace",
+    false
+   ],
+   [
+    "What we built: Product development for their expert marketplace",
+    false
+   ],
+   [
+    "advicebazaar.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Kārya",
+    false
+   ],
+   [
+    "Task and work management platform",
+    false
+   ],
+   [
+    "What we built: Built end to end, and still evolving with the team",
+    false
+   ],
+   [
+    "karya.live (opens in a new tab)",
+    false
+   ],
+   [
+    "Chikoo Kids",
+    false
+   ],
+   [
+    "Well-being and learning app for children aged 3-12",
+    false
+   ],
+   [
+    "What we built: Their learning platform, built end to end",
+    false
+   ],
+   [
+    "chikookids.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Vahak",
+    false
+   ],
+   [
+    "India’s road transport and LCV booking marketplace",
+    false
+   ],
+   [
+    "What we built: Product development services across their marketplace",
+    false
+   ],
+   [
+    "vahak.in (opens in a new tab)",
+    false
+   ],
+   [
+    "GimBooks",
+    false
+   ],
+   [
+    "Y Combinator-backed billing and accounting SaaS",
+    false
+   ],
+   [
+    "What we built: Product development for their billing and accounting app",
+    false
+   ],
+   [
+    "gimbooks.com (opens in a new tab)",
     false
    ],
    [
@@ -14136,11 +14424,11 @@
     false
    ],
    [
-    "No jargon. No fluff. Just a team that treats your business like its own — and knows how to ship software that moves the numbers.",
+    "Join hundreds of founders who’ve built successful products with CodeNicely. Your vision, our expertise, results you can see.",
     false
    ],
    [
-    "Book a Free Consultation (opens in a new tab)Tell Us What You Need",
+    "Start Your Project (opens in a new tab)Talk to Current Founders",
     false
    ],
    [
@@ -14152,24 +14440,57 @@
    "What It’s Like to Build",
    "Your 7-Week Journey",
    "Discovery",
+   "What we do",
+   "Your experience",
    "Planning",
+   "What we do",
+   "Your experience",
    "Building",
+   "What we do",
+   "Your experience",
    "Launch",
+   "What we do",
+   "Your experience",
    "A Day in Your Founder Life",
    "Morning Sync",
    "Development Sprint",
    "Real-time Updates",
    "Evening Review",
+   "Complete Transparency",
    "You’re Never Alone",
-   "Dedicated Founder Success Manager",
-   "Weekly Founder Circle",
-   "AI-Powered Progress Tracking",
-   "Expert Technical Reviews",
+   "Who we have built for",
+   "Community Management Associates",
+   "Harlem Wizards",
+   "Creekside PTSA",
+   "Pygmalion",
+   "LensWorks",
+   "Furhour",
+   "BigMint",
+   "Eblity",
+   "Advice Bazaar",
+   "Kārya",
+   "Chikoo Kids",
+   "Vahak",
+   "GimBooks",
    "Ready to Experience This Journey?"
   ],
   "links": [
    "https://cal.com/codenicely/30min",
    "/contact",
+   "https://cal.com/codenicely/30min",
+   "https://www.cmacommunities.com/",
+   "https://harlemwizards.com/",
+   "https://creeksideptsa.org/",
+   "https://pyg.ie/",
+   "https://lensworks.one/",
+   "https://furhour.com/",
+   "https://www.bigmint.co/",
+   "https://eblity.com/",
+   "https://advicebazaar.com/",
+   "https://karya.live/",
+   "https://chikookids.com/",
+   "https://www.vahak.in/",
+   "https://gimbooks.com/",
    "https://cal.com/codenicely/30min",
    "/contact"
   ],
