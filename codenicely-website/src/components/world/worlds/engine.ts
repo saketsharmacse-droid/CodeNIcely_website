@@ -240,7 +240,7 @@ export async function engine({ tier, renderer, meshes }: WorldKit): Promise<Worl
     camera,
     finish,
     things: [headThing, wheelThing, pipeThing, ...rowThings],
-    keys: { arrival: 0, why: 1, "pair-0": [1.95, 2.05], "pair-1": [2.95, 3.05], "pair-2": [3.9, 4.1], "pair-3": [4.95, 5.05], pods: [5.97, 6.03], stories: 7, "story-0": 8, "story-1": 9, "story-2": 10, close: 11 },
+    keys: { arrival: 0, why: 1, "pair-0": [1.95, 2.05], "pair-1": [2.95, 3.05], "pair-2": [3.9, 4.1], "pair-3": [4.95, 5.05], results: [5.44, 5.54], pods: [5.97, 6.03], stories: 7, "story-0": 8, "story-1": 9, "story-2": 10, close: 11 },
     frame(f) {
       const s = clamp(f.at, 0, LAST), portrait = clamp((1.05 - f.aspect) / 0.3), dt = Math.min(f.dt, 0.05), time = f.time;
       air.time.value = time;

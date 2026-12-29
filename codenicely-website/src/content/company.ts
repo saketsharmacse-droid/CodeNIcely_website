@@ -5,6 +5,8 @@
  * names and titles also appear as lower thirds in the founders' video.
  */
 
+import { clients } from "./clients";
+
 export const founders = [
   {
     name: "Meghal Agrawal",
@@ -116,60 +118,8 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
-/** Client names as shown on the official home page ("Trusted by"). Shown as type, not logos. */
-export const clientNames = [
-  "GimBooks",
-  "Vahak",
-  "HealthPotli",
-  "KarroFin",
-  "Community Management Associates",
-  "BigMint",
-  "Tirupati Structures",
-  "The Dhobi App",
-  "MedX",
-  "Harlem Wizards",
-  "Pygmalion",
-  "LensWorks",
-  "Furhour",
-  "Creekside PTSA",
-  "Racketlon",
-  "Mind Power Education",
-  "BodSquad",
-  "Eblity",
-  "Advice Bazaar",
-  "Kārya",
-  "Chikoo Kids",
-  "Finavenue",
-  "Touchstone",
-  "Hira Group",
-  "EarthMet",
-  "Orrish Finance",
-  "VNR Seeds",
-];
-
-/** Clients with what was built for each (official /clients and industry pages). */
-export const clientWork = [
-  {
-    name: "Tirupati Structures",
-    sector: "Steel distribution, India",
-    built: "Their steel trading ERP, the Karya platform and their website.",
-    url: "https://www.tirupati.one/",
-  },
-  { name: "BigMint", sector: "Steel and commodities market intelligence, India", built: "Internal tools, in an ongoing partnership.", url: "https://www.bigmint.co/" },
-  { name: "Vahak", sector: "Road freight marketplace, India", built: "Product development services across their marketplace.", url: "https://www.vahak.in/", caseStudy: "/case-studies/vahak" },
-  { name: "MedX", sector: "Medicine delivery, India", built: "The software running their delivery operations.", url: "https://themedx.in/" },
-  { name: "The Dhobi App", sector: "Laundry pickup and delivery, India", built: "Their end-to-end platform, from booking to delivery.", url: "https://thedhobiapp.com/" },
-  {
-    name: "Community Management Associates",
-    sector: "Community association management, US",
-    built: "Internal tools for the teams running their communities.",
-    url: "https://www.cmacommunities.com/",
-  },
-  { name: "GimBooks", sector: "Bookkeeping & GST, India", built: "Their accounting platform, from the ground up.", caseStudy: "/case-studies/gimbooks" },
-  { name: "HealthPotli", sector: "E-pharmacy, India", built: "Their full-stack pharmacy platform.", caseStudy: "/case-studies/healthpotli" },
-  { name: "KarroFin", sector: "Digital lending, India", built: "Their loan origination and management systems.", caseStudy: "/case-studies/cashpo" },
-  { name: "SteelOS", sector: "Our own product, India", built: "Our steel trading and fabrication ERP, live at thesteelos.com.", url: "https://thesteelos.com" },
-];
+/** Client names as the official home page lists them. Shown as type, not logos. */
+export const clientNames = clients.map((c) => c.name);
 
 export const manifesto = {
   beliefs: [
@@ -363,10 +313,10 @@ export const enterprise = {
     },
   ],
   solutions: [
-    { title: "Internal tools", body: "Dashboards, CRMs, and workflow automation with AI capabilities.", example: "Admin dashboards" },
-    { title: "Enterprise applications", body: "Full-scale web and mobile applications with modern architecture.", example: "Customer portals" },
-    { title: "System modernization", body: "Legacy system upgrades with cloud migration.", example: "UI/UX redesign" },
-    { title: "Data solutions", body: "Business analytics with machine learning insights.", example: "BI dashboards" },
+    { title: "Internal tools", body: "Dashboards, CRMs, and workflow automation with AI capabilities.", example: ["Admin Dashboards", "CRM Systems", "Automated Workflow Tools", "Reporting Platforms"] },
+    { title: "Enterprise applications", body: "Full-scale web and mobile applications with modern architecture.", example: ["Customer Portals", "Mobile Apps", "Web Platforms", "API Integration"] },
+    { title: "System modernization", body: "Legacy system upgrades with cloud migration.", example: ["UI/UX Redesign", "Cloud Migration", "API Development", "Performance Optimization"] },
+    { title: "Data solutions", body: "Business analytics with machine learning insights.", example: ["BI Dashboards", "Data Visualization", "Predictive Analytics", "Actionable Insights"] },
   ],
   ai: [
     "Automate complex business processes with intelligent decision-making",
@@ -425,11 +375,4 @@ export const clientLogos: { name: string; src: string; w: number; h: number; dar
 ];
 
 /** Clients outside India, as the official site describes them. */
-export const internationalClients = [
-  { name: "Community Management Associates", place: "United States", what: "Internal tools for community association management across six US states" },
-  { name: "Harlem Wizards", place: "United States", what: "The WizFit Challenge platform" },
-  { name: "Creekside PTSA", place: "United States", what: "Their online fundraising website" },
-  { name: "Pygmalion", place: "Ireland", what: "An inventory system for club operations" },
-  { name: "Furhour", place: "United Arab Emirates", what: "A pet services platform" },
-  { name: "Eblity", place: "Singapore", what: "Technology partner for edtech serving children with learning needs" },
-] as const;
+export const internationalClients = clients.filter((c) => c.country !== "India").map((c) => ({ name: c.name, place: c.country, what: c.built }));

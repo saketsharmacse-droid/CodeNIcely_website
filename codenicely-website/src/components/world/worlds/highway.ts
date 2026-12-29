@@ -143,7 +143,8 @@ export async function highway(kit: WorldKit): Promise<World> {
     const k = mid > 0.5 ? (r < 0.3 ? 0 : r < 0.65 ? 1 : 2) : mid > 0.18 ? (r < 0.4 ? 1 : r < 0.7 ? 2 : 3) : 3;
     lots[k].push([x, -7.4, z, rnd() < 0.5 ? 0 : Math.PI / 2, 1, (0.55 + 0.75 * mid + rnd() * 0.3) * (k === 3 ? 0.7 + rnd() : 1)]);
   }
-  kinds.forEach((k, i) => T.place(k, lots[i], false));
+  // Nearest first, so what stands behind is not drawn twice.
+  kinds.forEach((k, i) => T.place(k, lots[i].sort((a, b) => b[2] - a[2]), false));
 
   // ---- the pickup, and the others out tonight ----
   const truck = T.one("pickup");
@@ -165,7 +166,7 @@ export async function highway(kit: WorldKit): Promise<World> {
     camera: T.camera,
     finish: T.finish,
     things: [signThing, fanThing, truckThing, cityThing],
-    keys: { arrival: 0, clock: [0.96, 1.04], points: 2, "point-0": [2.95, 3.05], "point-1": [3.95, 4.05], "point-2": [4.95, 5.05], "point-3": [5.95, 6.05], work: 7, "work-0": [7.95, 8.05], "work-1": [8.95, 9.05], "work-2": [9.95, 10.05], "work-3": [10.95, 11.05], questions: [11.8, 12.2], close: 13 },
+    keys: { arrival: 0, clock: [0.96, 1.04], points: 2, "point-0": [2.95, 3.05], "point-1": [3.95, 4.05], "point-2": [4.95, 5.05], "point-3": [5.95, 6.05], work: 7, "work-0": [7.95, 8.05], "work-1": [8.95, 9.05], "work-2": [9.95, 10.05], "work-3": [10.95, 11.05], clients: [11.4, 11.62], questions: [11.8, 12.2], close: 13 },
     frame(f) {
       const s0 = clamp(f.at, 0, T.last);
       now = s0;
@@ -224,7 +225,7 @@ export async function highway(kit: WorldKit): Promise<World> {
       T.lamp(5, 0, 12, -286, near * gas * 2.4 * night, near * gas * 1.2 * night, near * gas * 0.5 * night, 0.006);
       dust.gain.value = 0.5 * (1 - smooth(3, 5, s));
       if (f.probe) return;
-      if (s > 3.7) T.reflect();
+      if (s > 3.7 && s < 10.4) T.reflect();
     },
     dispose: T.dispose,
   };

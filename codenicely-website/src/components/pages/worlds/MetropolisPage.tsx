@@ -10,6 +10,7 @@ import { enterprise, teamPhoto } from "@/content/company";
 import { enterprisePage as ep } from "@/content/pagesServices";
 import { cn } from "@/lib/cn";
 import stage from "@/components/world/stage.module.css";
+import { Stop, Tally } from "./parts";
 import styles from "./metropolis.module.css";
 
 /**
@@ -20,7 +21,7 @@ import styles from "./metropolis.module.css";
  */
 export function MetropolisPage() {
   return (
-    <World name="metropolis" stills={["arrival", "power", "need-0", "need-1", "need-2", "need-3", "build", "models", "stories", "story-0", "story-1", "mind", "leave", "close"]} className={styles.world}>
+    <World name="metropolis" stills={["arrival", "numbers", "power", "need-0", "need-1", "need-2", "need-3", "build", "models", "stories", "story-0", "story-1", "mind", "leave", "close"]} className={styles.world}>
       <div data-beat="arrival" data-side="left">
         <PageHeader
           surface="carbon"
@@ -40,6 +41,13 @@ export function MetropolisPage() {
           </ul>
         </PageHeader>
       </div>
+
+      <section data-surface="carbon">
+        <Stop beat="numbers" side="left" set={14} words={styles.numbers}>
+          <h2 className="sr-only">In numbers</h2>
+          <Tally items={ep.figures} />
+        </Stop>
+      </section>
 
       <section data-surface="carbon">
         <div data-beat="power" data-side="left" className={stage.stop}>
@@ -80,7 +88,11 @@ export function MetropolisPage() {
                 <li key={s.title} data-set={14 + i * 1.5} style={{ "--i": i } as CSSProperties}>
                   <h3>{s.title}</h3>
                   <p>{s.body}</p>
-                  <p className="t-note">e.g. {s.example}</p>
+                  <ul className={styles.kinds}>
+                    {s.example.map((e) => (
+                      <li key={e}>{e}</li>
+                    ))}
+                  </ul>
                 </li>
               ))}
             </ul>
@@ -151,7 +163,7 @@ export function MetropolisPage() {
                       <dd>{s.solution}</dd>
                     </div>
                     <div>
-                      <dt>Delivered</dt>
+                      <dt>Enterprise Results</dt>
                       <dd>
                         <Bullets items={s.results} />
                       </dd>
@@ -182,6 +194,11 @@ export function MetropolisPage() {
                 <li key={c.capability} data-set={14 + i * 1.5} style={{ "--i": i } as CSSProperties}>
                   <h3>{c.capability}</h3>
                   <p>{c.description}</p>
+                  <ul className={styles.kinds}>
+                    {c.gains.map((g) => (
+                      <li key={g}>{g}</li>
+                    ))}
+                  </ul>
                 </li>
               ))}
             </ul>
@@ -192,6 +209,13 @@ export function MetropolisPage() {
       {/* Flat on purpose: the commitments and the people, read closely. */}
       <section data-solid data-surface="carbon" className="section-y">
         <div className="container-page">
+          <div className="mb-24 grid-page gap-y-6">
+            <h2 className="t-display col-span-full text-display-m lg:col-span-6">{ep.aiClosing.title}</h2>
+            <div className="col-span-full lg:col-span-5 lg:col-start-8">
+              <p className="mb-7 text-lead text-[var(--on-surface-2)]">{ep.aiClosing.body}</p>
+              <CtaPair />
+            </div>
+          </div>
           <SectionHeading voice="words" title={ep.securityTitle} intro={ep.securityIntro} size="m" />
           <ul className="mt-12 grid grid-cols-2 gap-px bg-[var(--rule)] lg:grid-cols-4" data-reveal>
             {ep.security.map((f) => (
@@ -216,7 +240,7 @@ export function MetropolisPage() {
       <div data-surface="carbon">
         <div data-beat="leave" className={styles.rise} />
         <div data-beat="close" data-side="left" className={styles.close}>
-          <ClosingCta title={ep.closingTitle} body={ep.closingBody} surface="carbon" />
+          <ClosingCta title={ep.closingTitle} body={ep.closingBody} badges={ep.closingBadges} primary="Schedule a Discovery Call" surface="carbon" />
         </div>
       </div>
     </World>

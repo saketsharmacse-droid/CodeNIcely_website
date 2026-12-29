@@ -257,3 +257,121 @@
     background: linear-gradient(to right, var(--ground) 40%, transparent 88%);
   }
 }
+
+/* A client's story in the page's own terms, and a few large figures. */
+.facts {
+  display: grid;
+  gap: 1rem 2rem;
+  margin-top: 1.4rem;
+}
+.facts dt {
+  color: var(--mark-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.facts dd {
+  margin-top: 0.15rem;
+  line-height: 1.42;
+}
+.tally {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 1.8rem;
+}
+.tally > div {
+  display: flex;
+  flex-direction: column;
+}
+.tally dd:nth-of-type(1) {
+  order: -1;
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 9vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.tally dt {
+  margin-top: 0.4rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.tally dd:nth-of-type(2) {
+  margin-top: 0.2rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .facts {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.2svh 2.4vw;
+    margin-top: 2.8svh;
+    font-size: clamp(1rem, 1.12vw, 1.35rem);
+  }
+  .facts dt {
+    font-size: clamp(0.9375rem, 0.95vw, 1.1rem);
+  }
+  .tally {
+    gap: 3svh 2.4vw;
+    margin-top: 3.4svh;
+  }
+  .tally dd:nth-of-type(1) {
+    font-size: min(5vw, 8.8svh);
+  }
+  .tally dt {
+    font-size: clamp(1.0625rem, 1.25vw, 1.45rem);
+  }
+  .tally dd:nth-of-type(2) {
+    font-size: clamp(0.9375rem, 1.05vw, 1.2rem);
+  }
+}
+
+/* Clients by name. */
+.roll {
+  display: grid;
+  gap: 1.6rem 2.4rem;
+  margin-top: 2rem;
+}
+.roll > li {
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 38%, transparent);
+}
+.roll h3 {
+  margin-bottom: 0.35rem;
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.roll p {
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+.roll p + p {
+  margin-top: 0.3rem;
+  color: inherit;
+  font-weight: 500;
+}
+.roll a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 500;
+}
+@media (min-width: 40rem) {
+  .roll {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* The line above the footer stands on the same ground as the words over it. */
+@media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
+  .close > section > div:last-child {
+    max-width: none;
+    margin-top: 0;
+    padding-top: 3rem;
+    background: var(--ground);
+  }
+}

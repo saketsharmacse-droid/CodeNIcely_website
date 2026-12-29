@@ -9,6 +9,8 @@ import { getCaseStudy } from "@/content/caseStudies";
 import type { Audience } from "@/content/pagesMore";
 import { cn } from "@/lib/cn";
 import stage from "@/components/world/stage.module.css";
+import { Faq } from "@/components/pages/more/blocks";
+import { words } from "./parts";
 import styles from "./forest.module.css";
 
 type Of<K> = Extract<Audience["sections"][number], { kind: K }>;
@@ -23,8 +25,10 @@ export function ForestPage({ a }: { a: Audience }) {
   const pairs = a.sections.find((s) => s.kind === "pairs") as Of<"pairs">;
   const proof = a.sections.find((s) => s.kind === "proof") as Of<"proof">;
   const plan = a.sections.find((s) => s.kind === "phases") as Of<"phases">;
+  const faq = a.sections.find((s) => s.kind === "faq") as Of<"faq">;
+  const note = a.sections.find((s) => s.kind === "note") as Of<"note">;
   return (
-    <World name="forest" stills={["trailhead", "simple", "pair-0", "pair-1", "pair-2", "pair-3", "results", "proof-0", "proof-1", "proof-2", "plan", "lookout", "vision"]} className={styles.world}>
+    <World name="forest" stills={["trailhead", "simple", "pair-0", "pair-1", "pair-2", "pair-3", "results", "proof-0", "proof-1", "proof-2", "plan", "questions", "lookout", "vision"]} className={styles.world}>
       <div data-beat="trailhead" data-side="left">
         <PageHeader
           surface="patina"
@@ -56,7 +60,9 @@ export function ForestPage({ a }: { a: Audience }) {
               <div data-hold className={cn(stage.hold, i % 2 ? styles.right : "")}>
                 <div data-set="4.6" className={styles.words}>
                   <h3 className={cn(styles.claim, it.title.length > 32 && styles.long)}>{it.title}</h3>
-                  <p>{it.body}</p>
+                  <p>
+                    <span className={styles.how}>How we help</span> {it.body}
+                  </p>
                 </div>
               </div>
             </li>
@@ -81,7 +87,7 @@ export function ForestPage({ a }: { a: Audience }) {
               <li key={it.slug} data-beat={`proof-${i}`} data-side={i % 2 ? "left" : "right"} className={cn(stage.stop, stage.long)}>
                 <div data-hold className={cn(stage.hold, styles.client, i % 2 === 0 && styles.right)}>
                   <div data-set="4.4" className={cn(styles.words, styles.who)}>
-                    <p className={styles.kicker}>{c.sector}</p>
+                    <p className={styles.kicker}>{it.time ?? c.sector}</p>
                     <h3 className={styles.claim}>{c.client}</h3>
                     <p>{c.summary}</p>
                     <dl className={styles.figures}>
@@ -133,10 +139,27 @@ export function ForestPage({ a }: { a: Audience }) {
         </div>
       </section>
 
+      {/* At the edge of the wood: what is still being made, and the questions everybody asks. */}
+      <section data-surface="patina" data-beat="questions" data-side="left" className={cn(words.flow, styles.ask)}>
+        <div>
+          <h2 className={styles.claim}>{faq.title}</h2>
+          <div className="mt-10">
+            <Faq items={faq.items} />
+          </div>
+          <h2 className={cn("mt-20", styles.claim)}>{note.title}</h2>
+          {note.intro && <p className="mt-5 text-lead">{note.intro}</p>}
+          <h3 className="mt-8 font-semibold">{note.heading}</h3>
+          <p className="mt-2">{note.body}</p>
+          <ButtonLink href="/resources" variant="quiet" className="mt-5">
+            Subscribe for Updates
+          </ButtonLink>
+        </div>
+      </section>
+
       <div data-surface="bone">
         <div data-beat="lookout" className={styles.lookout} />
         <div data-beat="vision" data-side="left">
-          <ClosingCta title={a.closing.title} body={a.closing.body} surface="bone" />
+          <ClosingCta title={a.closing.title} body={a.closing.body} primary={a.primary} surface="bone" />
         </div>
       </div>
     </World>

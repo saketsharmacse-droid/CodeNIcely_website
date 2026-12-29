@@ -385,7 +385,7 @@ export async function metropolis(kit: WorldKit): Promise<World> {
     camera,
     finish,
     things: [heliThing, ...trainThings, ...towers],
-    keys: { arrival: 0, power: [0.95, 1.05], "need-0": [1.95, 2.05], "need-1": [2.95, 3.05], "need-2": [3.95, 4.05], "need-3": [4.95, 5.05], build: [5.95, 6.05], models: [6.95, 7.05], stories: [7.42, 7.52], "story-0": [7.97, 8.04], "story-1": [8.97, 9.04], mind: [9.93, 10.07], leave: 11, close: 12 },
+    keys: { arrival: 0, numbers: [0.46, 0.54], power: [0.95, 1.05], "need-0": [1.95, 2.05], "need-1": [2.95, 3.05], "need-2": [3.95, 4.05], "need-3": [4.95, 5.05], build: [5.95, 6.05], models: [6.95, 7.05], stories: [7.42, 7.52], "story-0": [7.97, 8.04], "story-1": [8.97, 9.04], mind: [9.93, 10.07], leave: 11, close: 12 },
     frame(f) {
       const s = clamp(f.at, 0, LAST), portrait = clamp((1.05 - f.aspect) / 0.3), dt = Math.min(f.dt, 0.05);
       air.time.value = f.time;

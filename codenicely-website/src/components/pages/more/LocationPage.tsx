@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { Roll } from "@/components/pages/worlds/parts";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CtaPair } from "@/components/pages/services/CtaPair";
 import { locations, type Location } from "@/content/pagesMore";
-import { Faq, Pairs, Proof } from "./blocks";
+import { Faq, Pairs, } from "./blocks";
 import { TimeBridge } from "./TimeBridge";
 
 const ZONES: Partial<Record<keyof typeof locations, { tz: string; city: string }>> = {
@@ -66,7 +67,7 @@ export function LocationPage({ k }: { k: keyof typeof locations }) {
         <div className="container-page">
           <SectionHeading title="Products we have built" intro="Results as published in each case study." />
           <div className="mt-14">
-            <Proof items={l.work.map((slug) => ({ slug }))} />
+            <Roll names={[...l.work.map((w) => w.name), ...l.also]} />
           </div>
         </div>
       </section>

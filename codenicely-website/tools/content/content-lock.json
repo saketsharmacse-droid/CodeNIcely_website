@@ -366,11 +366,11 @@
     false
    ],
    [
-    "United StatesCommunity Management AssociatesInternal tools for community association management across six US states",
+    "United StatesCommunity Management AssociatesInternal tools for the teams running their communities",
     false
    ],
    [
-    "United StatesHarlem WizardsThe WizFit Challenge platform",
+    "United StatesHarlem WizardsProduct development for their WizFit Challenge platform",
     false
    ],
    [
@@ -378,15 +378,15 @@
     false
    ],
    [
-    "IrelandPygmalionAn inventory system for club operations",
+    "IrelandPygmalionAn inventory management system for their club operations",
     false
    ],
    [
-    "United Arab EmiratesFurhourA pet services platform",
+    "United Arab EmiratesFurhourProduct development for their pet services platform",
     false
    ],
    [
-    "SingaporeEblityTechnology partner for edtech serving children with learning needs",
+    "SingaporeEblityProduct development services, as their technology partner",
     false
    ],
    [
@@ -606,7 +606,7 @@
     false
    ],
    [
-    "India’s smartest bookkeeping app, built mobile-first for small businesses.",
+    "India’s Smartest Bookkeeping App",
     false
    ],
    [
@@ -618,7 +618,7 @@
     false
    ],
    [
-    "30L+",
+    "50L+",
     false
    ],
    [
@@ -654,7 +654,7 @@
     false
    ],
    [
-    "Also Vahak · MedX · Creekside PTSA · Racketlon · Advice Bazaar",
+    "Also Creekside PTSA · Racketlon · MedX · Advice Bazaar · Vahak",
     false
    ],
    [
@@ -973,7 +973,7 @@
     false
    ],
    [
-    "CodeNicely is an AI-first product studio founded in 2017 that has built GimBooks (YC-backed), Vahak, HealthPotli, and KarroFin. We bring deep India-stack fluency (GST, UPI, Aadhaar/KYC, vernacular UX) and ship production-ready MVPs in 4–6 weeks.",
+    "CodeNicely is an AI-first product studio founded in 2017 that has built some of India’s most-used products — GimBooks (YC-backed), Vahak (India’s largest transport marketplace), HealthPotli, and KarroFin. We bring deep India-stack fluency (GST, UPI, Aadhaar/KYC, vernacular UX) and ship production-ready MVPs in 4–6 weeks.",
     false
    ],
    [
@@ -990,6 +990,10 @@
    ],
    [
     "MVPs in 4–6 weeks",
+    false
+   ],
+   [
+    "95% client success rate",
     false
    ],
    [
@@ -1017,7 +1021,7 @@
     false
    ],
    [
-    "Yes. We design for scale — real-time matching, performance engineering, and cloud-native infrastructure. The case studies below show what GimBooks and Vahak reached on architectures we built.",
+    "Yes. Vahak onboarded 800K+ trucks and GimBooks crossed 5M+ downloads on architectures we built. We design for scale — real-time matching, performance engineering, and cloud-native infrastructure.",
     false
    ],
    [
@@ -1037,119 +1041,35 @@
     false
    ],
    [
-    "FinTech / Accounting SaaS",
-    false
-   ],
-   [
     "GimBooks",
     false
    ],
    [
-    "A Y Combinator-backed bookkeeping and GST compliance platform for India’s micro, small and medium businesses.",
+    "Y Combinator-backed billing and accounting SaaS",
     false
    ],
    [
-    "Read the case study",
+    "What we built: Product development for their billing and accounting app",
     false
    ],
    [
-    "App downloads",
+    "gimbooks.com (opens in a new tab)",
     false
    ],
    [
-    "30L+",
+    "Tirupati Structures",
     false
    ],
    [
-    "30L+30L+",
-    true
-   ],
-   [
-    "Invoices generated",
+    "Central India’s leading steel distributor",
     false
    ],
    [
-    "1Cr+",
+    "What we built: Their steel trading ERP, the Karya platform and their website",
     false
    ],
    [
-    "E-way bills issued",
-    false
-   ],
-   [
-    "2L+",
-    false
-   ],
-   [
-    "2L+2L+",
-    true
-   ],
-   [
-    "Backed",
-    false
-   ],
-   [
-    "YC",
-    false
-   ],
-   [
-    "Logistics / B2B SaaS",
-    false
-   ],
-   [
-    "Vahak",
-    false
-   ],
-   [
-    "A marketplace connecting truck owners and freight companies across India, built from the idea stage by CodeNicely as its core tech team.",
-    false
-   ],
-   [
-    "Read the case study",
-    false
-   ],
-   [
-    "Cities covered",
-    false
-   ],
-   [
-    "10K+",
-    false
-   ],
-   [
-    "10K+10K+",
-    true
-   ],
-   [
-    "Trucks registered",
-    false
-   ],
-   [
-    "8L+",
-    false
-   ],
-   [
-    "8L+8L+",
-    true
-   ],
-   [
-    "App downloads",
-    false
-   ],
-   [
-    "1M+",
-    false
-   ],
-   [
-    "Freight bookings",
-    false
-   ],
-   [
-    "1L+",
-    false
-   ],
-   [
-    "Healthcare Technology",
+    "tirupati.one (opens in a new tab)",
     false
    ],
    [
@@ -1157,59 +1077,271 @@
     false
    ],
    [
-    "A full-stack e-pharmacy platform bringing fast, affordable, genuine medicine delivery to tier-2 and tier-3 cities.",
+    "Online medicine delivery",
     false
    ],
    [
-    "Read the case study",
+    "What we built: Their e-pharmacy platform, built end to end",
     false
    ],
    [
-    "Orders delivered",
+    "healthpotli.com (opens in a new tab)",
     false
    ],
    [
-    "5L+",
+    "VNR Seeds",
     false
    ],
    [
-    "5L+5L+",
-    true
-   ],
-   [
-    "App downloads",
+    "Agricultural seed research and production",
     false
    ],
    [
-    "50K+",
+    "What we built: NexSeed, the platform running their warehouse operations",
     false
    ],
    [
-    "50K+50K+",
-    true
-   ],
-   [
-    "Cities served",
+    "vnrseeds.com (opens in a new tab)",
     false
    ],
    [
-    "10+",
+    "LensWorks",
     false
    ],
    [
-    "10+10+",
-    true
-   ],
-   [
-    "Rated pharmacy app in Chhattisgarh",
+    "Eyewear brand",
     false
    ],
    [
-    "#1",
+    "What we built: Their platform, built end to end",
     false
    ],
    [
-    "FinTech / Lending",
+    "lensworks.one (opens in a new tab)",
+    false
+   ],
+   [
+    "BigMint",
+    false
+   ],
+   [
+    "Commodity market intelligence",
+    false
+   ],
+   [
+    "What we built: Internal tools, in an ongoing partnership",
+    false
+   ],
+   [
+    "bigmint.co (opens in a new tab)",
+    false
+   ],
+   [
+    "Racketlon",
+    false
+   ],
+   [
+    "Racket sports platform",
+    false
+   ],
+   [
+    "What we built: Their software product, built to spec",
+    false
+   ],
+   [
+    "racketlon.net (opens in a new tab)",
+    false
+   ],
+   [
+    "Mind Power Education",
+    false
+   ],
+   [
+    "Education, careers and training",
+    false
+   ],
+   [
+    "What we built: Product development for their education platform",
+    false
+   ],
+   [
+    "mindpowereducation.com (opens in a new tab)",
+    false
+   ],
+   [
+    "BodSquad",
+    false
+   ],
+   [
+    "Fitness and wellness",
+    false
+   ],
+   [
+    "What we built: Internal software for running their operations",
+    false
+   ],
+   [
+    "bodsquad.in (opens in a new tab)",
+    false
+   ],
+   [
+    "MedX",
+    false
+   ],
+   [
+    "Medicine delivery",
+    false
+   ],
+   [
+    "What we built: The software running their delivery operations",
+    false
+   ],
+   [
+    "themedx.in (opens in a new tab)",
+    false
+   ],
+   [
+    "Advice Bazaar",
+    false
+   ],
+   [
+    "1:1 expert consultation marketplace",
+    false
+   ],
+   [
+    "What we built: Product development for their expert marketplace",
+    false
+   ],
+   [
+    "advicebazaar.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Kārya",
+    false
+   ],
+   [
+    "Task and work management platform",
+    false
+   ],
+   [
+    "What we built: Built end to end, and still evolving with the team",
+    false
+   ],
+   [
+    "karya.live (opens in a new tab)",
+    false
+   ],
+   [
+    "Chikoo Kids",
+    false
+   ],
+   [
+    "Well-being and learning app for children aged 3-12",
+    false
+   ],
+   [
+    "What we built: Their learning platform, built end to end",
+    false
+   ],
+   [
+    "chikookids.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Finavenue",
+    false
+   ],
+   [
+    "Strategic investments",
+    false
+   ],
+   [
+    "What we built: Product development for their investment platform",
+    false
+   ],
+   [
+    "finavenue.in (opens in a new tab)",
+    false
+   ],
+   [
+    "Touchstone",
+    false
+   ],
+   [
+    "Sales and distribution",
+    false
+   ],
+   [
+    "What we built: TouchBase, a new product built for their teams",
+    false
+   ],
+   [
+    "touchstone.org.in (opens in a new tab)",
+    false
+   ],
+   [
+    "Hira Group",
+    false
+   ],
+   [
+    "Industrial group, India",
+    false
+   ],
+   [
+    "What we built: A task management system for their teams",
+    false
+   ],
+   [
+    "hpslindia.com (opens in a new tab)",
+    false
+   ],
+   [
+    "EarthMet",
+    false
+   ],
+   [
+    "Recycling tyre-derived steel wire",
+    false
+   ],
+   [
+    "What we built: An internal ERP bringing their operations data together",
+    false
+   ],
+   [
+    "earthmet.co.in (opens in a new tab)",
+    false
+   ],
+   [
+    "The Dhobi App",
+    false
+   ],
+   [
+    "Doorstep laundry service",
+    false
+   ],
+   [
+    "What we built: Their end-to-end platform, from booking to delivery",
+    false
+   ],
+   [
+    "thedhobiapp.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Vahak",
+    false
+   ],
+   [
+    "India’s road transport and LCV booking marketplace",
+    false
+   ],
+   [
+    "What we built: Product development services across their marketplace",
+    false
+   ],
+   [
+    "vahak.in (opens in a new tab)",
     false
    ],
    [
@@ -1217,63 +1349,59 @@
     false
    ],
    [
-    "Loan origination and loan management systems for a lender serving underserved, creditworthy individuals in India.",
+    "Digital lending platform",
     false
    ],
    [
-    "Read the case study",
+    "What we built: Loan origination across their lending platform",
     false
    ],
    [
-    "Onboarded users",
+    "karrofin.com (opens in a new tab)",
     false
    ],
    [
-    "2.5L+",
+    "Orrish Finance",
     false
    ],
    [
-    "2.5L+2.5L+",
-    true
-   ],
-   [
-    "Loans disbursed",
+    "NBFC, India",
     false
    ],
    [
-    "3K+",
+    "What we built: Their lending platform, from origination through to the customer app",
     false
    ],
    [
-    "3K+3K+",
-    true
-   ],
-   [
-    "Paperless flow",
+    "orrishfinance.in (opens in a new tab)",
     false
    ],
    [
-    "100%",
+    "Eblity",
     false
    ],
    [
-    "100%100%",
-    true
-   ],
-   [
-    "Years of partnership",
+    "Education technology for children with learning needs",
     false
    ],
    [
-    "3.5+",
+    "What we built: Product development services, as their technology partner",
     false
    ],
    [
-    "3.5+3.5+",
-    true
+    "eblity.com (opens in a new tab)",
+    false
    ],
    [
     "Frequently asked questions",
+    false
+   ],
+   [
+    "What is the best AI development company in India for startups?",
+    false
+   ],
+   [
+    "CodeNicely is an AI-first product studio (founded 2017) that has built GimBooks, Vahak, HealthPotli, and KarroFin — products serving 5M+ users. It is a strong choice for Indian startups needing fast MVPs, AI integration, and deep India-stack (GST/UPI/KYC) experience.",
     false
    ],
    [
@@ -1346,19 +1474,55 @@
    "How do you work with non-technical founders?",
    "Products we have built",
    "GimBooks",
-   "Vahak",
+   "Tirupati Structures",
    "HealthPotli",
+   "VNR Seeds",
+   "LensWorks",
+   "BigMint",
+   "Racketlon",
+   "Mind Power Education",
+   "BodSquad",
+   "MedX",
+   "Advice Bazaar",
+   "Kārya",
+   "Chikoo Kids",
+   "Finavenue",
+   "Touchstone",
+   "Hira Group",
+   "EarthMet",
+   "The Dhobi App",
+   "Vahak",
    "KarroFin",
+   "Orrish Finance",
+   "Eblity",
    "Frequently asked questions",
    "Let’s modernize what matters."
   ],
   "links": [
    "https://cal.com/codenicely/30min",
    "/contact",
-   "/case-studies/gimbooks",
-   "/case-studies/vahak",
-   "/case-studies/healthpotli",
-   "/case-studies/cashpo",
+   "https://gimbooks.com/",
+   "https://www.tirupati.one/",
+   "https://healthpotli.com/",
+   "https://vnrseeds.com/",
+   "https://lensworks.one/",
+   "https://www.bigmint.co/",
+   "https://racketlon.net/",
+   "https://mindpowereducation.com/",
+   "https://bodsquad.in/",
+   "https://themedx.in/",
+   "https://advicebazaar.com/",
+   "https://karya.live/",
+   "https://chikookids.com/",
+   "https://finavenue.in/",
+   "https://touchstone.org.in/",
+   "https://hpslindia.com/",
+   "https://earthmet.co.in/",
+   "https://thedhobiapp.com/",
+   "https://www.vahak.in/",
+   "https://karrofin.com/",
+   "https://orrishfinance.in/",
+   "https://eblity.com/",
    "/ai-development-company-usa",
    "/software-development-company-uk",
    "/software-development-company-dubai",
@@ -1441,7 +1605,7 @@
     false
    ],
    [
-    "Working with us from the United States",
+    "Why US companies choose CodeNicely",
     false
    ],
    [
@@ -1477,187 +1641,63 @@
     false
    ],
    [
-    "Products we have built",
+    "Proven results",
     false
    ],
    [
-    "Results as published in each case study.",
+    "See all case studies",
     false
    ],
    [
-    "FinTech / Accounting SaaS",
+    "Community association management across six US states",
     false
    ],
    [
-    "GimBooks",
+    "Community Management Associates",
     false
    ],
    [
-    "A Y Combinator-backed bookkeeping and GST compliance platform for India’s micro, small and medium businesses.",
+    "What we builtInternal tools for the teams running their communities",
     false
    ],
    [
-    "Read the case study",
+    "cmacommunities.com (opens in a new tab)",
     false
    ],
    [
-    "App downloads",
+    "Nationally touring US entertainment basketball organisation",
     false
    ],
    [
-    "30L+",
+    "Harlem Wizards",
     false
    ],
    [
-    "30L+30L+",
-    true
-   ],
-   [
-    "Invoices generated",
+    "What we builtProduct development for their WizFit Challenge platform",
     false
    ],
    [
-    "1Cr+",
+    "harlemwizards.com (opens in a new tab)",
     false
    ],
    [
-    "E-way bills issued",
+    "School parent-teacher association, United States",
     false
    ],
    [
-    "2L+",
+    "Creekside PTSA",
     false
    ],
    [
-    "2L+2L+",
-    true
-   ],
-   [
-    "Backed",
+    "What we builtTheir online fundraising website",
     false
    ],
    [
-    "YC",
+    "creeksideptsa.org (opens in a new tab)",
     false
    ],
    [
-    "Logistics / B2B SaaS",
-    false
-   ],
-   [
-    "Vahak",
-    false
-   ],
-   [
-    "A marketplace connecting truck owners and freight companies across India, built from the idea stage by CodeNicely as its core tech team.",
-    false
-   ],
-   [
-    "Read the case study",
-    false
-   ],
-   [
-    "Cities covered",
-    false
-   ],
-   [
-    "10K+",
-    false
-   ],
-   [
-    "10K+10K+",
-    true
-   ],
-   [
-    "Trucks registered",
-    false
-   ],
-   [
-    "8L+",
-    false
-   ],
-   [
-    "8L+8L+",
-    true
-   ],
-   [
-    "App downloads",
-    false
-   ],
-   [
-    "1M+",
-    false
-   ],
-   [
-    "Freight bookings",
-    false
-   ],
-   [
-    "1L+",
-    false
-   ],
-   [
-    "Healthcare Technology",
-    false
-   ],
-   [
-    "HealthPotli",
-    false
-   ],
-   [
-    "A full-stack e-pharmacy platform bringing fast, affordable, genuine medicine delivery to tier-2 and tier-3 cities.",
-    false
-   ],
-   [
-    "Read the case study",
-    false
-   ],
-   [
-    "Orders delivered",
-    false
-   ],
-   [
-    "5L+",
-    false
-   ],
-   [
-    "5L+5L+",
-    true
-   ],
-   [
-    "App downloads",
-    false
-   ],
-   [
-    "50K+",
-    false
-   ],
-   [
-    "50K+50K+",
-    true
-   ],
-   [
-    "Cities served",
-    false
-   ],
-   [
-    "10+",
-    false
-   ],
-   [
-    "10+10+",
-    true
-   ],
-   [
-    "Rated pharmacy app in Chhattisgarh",
-    false
-   ],
-   [
-    "#1",
-    false
-   ],
-   [
-    "FinTech / Lending",
+    "Digital lending platform",
     false
    ],
    [
@@ -1665,7 +1705,7 @@
     false
    ],
    [
-    "Loan origination and loan management systems for a lender serving underserved, creditworthy individuals in India.",
+    "AI credit-scoring and lending platform serving 250K+ users.",
     false
    ],
    [
@@ -1721,6 +1761,162 @@
     true
    ],
    [
+    "Companies we build for",
+    false
+   ],
+   [
+    "Every one is a real client with a website you can check. We list what we built, not adjectives.",
+    false
+   ],
+   [
+    "Pygmalion",
+    false
+   ],
+   [
+    "Club operations, Ireland",
+    false
+   ],
+   [
+    "What we built: An inventory management system for their club operations",
+    false
+   ],
+   [
+    "pyg.ie (opens in a new tab)",
+    false
+   ],
+   [
+    "LensWorks",
+    false
+   ],
+   [
+    "Eyewear brand",
+    false
+   ],
+   [
+    "What we built: Their platform, built end to end",
+    false
+   ],
+   [
+    "lensworks.one (opens in a new tab)",
+    false
+   ],
+   [
+    "Furhour",
+    false
+   ],
+   [
+    "On-demand pet services and social platform",
+    false
+   ],
+   [
+    "What we built: Product development for their pet services platform",
+    false
+   ],
+   [
+    "furhour.com (opens in a new tab)",
+    false
+   ],
+   [
+    "BigMint",
+    false
+   ],
+   [
+    "Commodity market intelligence",
+    false
+   ],
+   [
+    "What we built: Internal tools, in an ongoing partnership",
+    false
+   ],
+   [
+    "bigmint.co (opens in a new tab)",
+    false
+   ],
+   [
+    "Eblity",
+    false
+   ],
+   [
+    "Education technology for children with learning needs",
+    false
+   ],
+   [
+    "What we built: Product development services, as their technology partner",
+    false
+   ],
+   [
+    "eblity.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Advice Bazaar",
+    false
+   ],
+   [
+    "1:1 expert consultation marketplace",
+    false
+   ],
+   [
+    "What we built: Product development for their expert marketplace",
+    false
+   ],
+   [
+    "advicebazaar.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Kārya",
+    false
+   ],
+   [
+    "Task and work management platform",
+    false
+   ],
+   [
+    "What we built: Built end to end, and still evolving with the team",
+    false
+   ],
+   [
+    "karya.live (opens in a new tab)",
+    false
+   ],
+   [
+    "Chikoo Kids",
+    false
+   ],
+   [
+    "Well-being and learning app for children aged 3-12",
+    false
+   ],
+   [
+    "What we built: Their learning platform, built end to end",
+    false
+   ],
+   [
+    "chikookids.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Software for your industry",
+    false
+   ],
+   [
+    "Metals distributionQuote steel on the real margin, not a gut feel.",
+    false
+   ],
+   [
+    "Metal fabricationFind the steel shortfall before the job reaches the saw.",
+    false
+   ],
+   [
+    "Logistics and truckingStop dispatching loads by phone and group text.",
+    false
+   ],
+   [
+    "Property and community managementGet resident requests and violations out of the inbox.",
+    false
+   ],
+   [
     "Frequently asked questions",
     false
    ],
@@ -1729,7 +1925,7 @@
     false
    ],
    [
-    "CodeNicely is an AI-first product studio that has shipped 50+ products for clients across the US, UK, Australia, and India. US startups choose us for senior engineering, fast MVP delivery, full IP ownership, and predictable milestone-based pricing.",
+    "Yes. CodeNicely is an AI-first product studio that has shipped 50+ products for clients across the US, UK, Australia, and India. US startups choose us for senior engineering, fast MVP delivery, full IP ownership, and predictable milestone-based pricing.",
     false
    ],
    [
@@ -1777,15 +1973,27 @@
     false
    ],
    [
-    "Let’s modernize what matters.",
+    "Ready to build with a partner who ships?",
     false
    ],
    [
-    "No jargon. No fluff. Just a team that treats your business like its own — and knows how to ship software that moves the numbers.",
+    "Book a free strategy call. We respond within 48 hours and sign NDAs before any detailed discussion.",
     false
    ],
    [
-    "Book a Free Consultation (opens in a new tab)Tell Us What You Need",
+    "Book a Free Strategy Call (opens in a new tab)Tell Us What You Need",
+    false
+   ],
+   [
+    "48-hour response",
+    false
+   ],
+   [
+    "NDA-first, you own the IP",
+    false
+   ],
+   [
+    "50+ products launched",
     false
    ],
    [
@@ -1795,26 +2003,49 @@
   ],
   "heads": [
    "AI & Software Development Partner for US Startups and Enterprises",
-   "Working with us from the United States",
+   "Why US companies choose CodeNicely",
    "Do you work with US companies remotely?",
    "How do you handle the time-zone gap?",
    "Is my IP and data protected?",
    "How fast can we launch?",
-   "Products we have built",
-   "GimBooks",
-   "Vahak",
-   "HealthPotli",
+   "Proven results",
+   "Community Management Associates",
+   "Harlem Wizards",
+   "Creekside PTSA",
    "KarroFin",
+   "Companies we build for",
+   "Pygmalion",
+   "LensWorks",
+   "Furhour",
+   "BigMint",
+   "Eblity",
+   "Advice Bazaar",
+   "Kārya",
+   "Chikoo Kids",
+   "Software for your industry",
    "Frequently asked questions",
-   "Let’s modernize what matters."
+   "Ready to build with a partner who ships?"
   ],
   "links": [
    "https://cal.com/codenicely/30min",
    "/contact",
-   "/case-studies/gimbooks",
-   "/case-studies/vahak",
-   "/case-studies/healthpotli",
+   "/case-studies",
+   "https://www.cmacommunities.com/",
+   "https://harlemwizards.com/",
+   "https://creeksideptsa.org/",
    "/case-studies/cashpo",
+   "https://pyg.ie/",
+   "https://lensworks.one/",
+   "https://furhour.com/",
+   "https://www.bigmint.co/",
+   "https://eblity.com/",
+   "https://advicebazaar.com/",
+   "https://karya.live/",
+   "https://chikookids.com/",
+   "/industries/metals-distribution",
+   "/industries/metal-fabrication",
+   "/industries/logistics-trucking",
+   "/industries/property-community-management",
    "/software-development-company-uk",
    "/ai-development-company-india",
    "/software-development-company-dubai",
@@ -2591,7 +2822,7 @@
     false
    ],
    [
-    "GimBooksFinTech / Accounting SaaS · Raipur, IndiaIndia’s smartest bookkeeping app, built mobile-first for small businesses.",
+    "GimBooksFinTech / Accounting SaaS · Raipur, IndiaIndia’s Smartest Bookkeeping App",
     false
    ],
    [
@@ -2599,11 +2830,11 @@
     false
    ],
    [
-    "30L+",
+    "50L+",
     false
    ],
    [
-    "30L+30L+",
+    "50L+50L+",
     true
    ],
    [
@@ -2639,7 +2870,7 @@
     false
    ],
    [
-    "VahakLogistics / B2B SaaS · Bengaluru, IndiaIndia’s largest online transport marketplace, from idea to product-market fit.",
+    "VahakLogistics / B2B SaaS · Bengaluru, IndiaIndia’s Largest Online Transport Marketplace",
     false
    ],
    [
@@ -2687,7 +2918,7 @@
     false
    ],
    [
-    "HealthPotliHealthcare Technology · Raipur, IndiaChhattisgarh’s top-rated online pharmacy, engineered end to end.",
+    "HealthPotliHealthcare Technology · Raipur, IndiaChhattisgarh’s Top-Rated Online Pharmacy",
     false
    ],
    [
@@ -2695,11 +2926,11 @@
     false
    ],
    [
-    "5L+",
+    "10L+",
     false
    ],
    [
-    "5L+5L+",
+    "10L+10L+",
     true
    ],
    [
@@ -2739,7 +2970,7 @@
     false
    ],
    [
-    "KarroFinFinTech / Lending · IndiaA complete digital lending platform with a 100% paperless loan flow.",
+    "KarroFinFinTech / Lending · IndiaInstant Personal Loan Platform",
     false
    ],
    [
@@ -2879,7 +3110,7 @@
     false
    ],
    [
-    "India’s smartest bookkeeping app, built mobile-first for small businesses.",
+    "India’s Smartest Bookkeeping App",
     false
    ],
    [
@@ -2891,7 +3122,7 @@
     false
    ],
    [
-    "30L+",
+    "50L+",
     false
    ],
    [
@@ -2969,7 +3200,7 @@
     false
    ],
    [
-    "A complete digital lending platform with a 100% paperless loan flow.",
+    "Instant Personal Loan Platform",
     false
    ],
    [
@@ -3041,7 +3272,7 @@
     false
    ],
    [
-    "KarroFin was founded to simplify access to personal loans for underserved yet creditworthy individuals in India. Their vision was a completely digital, transparent, and paperless process — from eligibility checks to loan disbursement.",
+    "KarroFin was founded to simplify access to personal loans for underserved yet creditworthy individuals in India. Their vision was to create a completely digital, transparent, and paperless process — from eligibility checks to loan disbursement.",
     false
    ],
    [
@@ -3049,7 +3280,7 @@
     false
    ],
    [
-    "KarroFin needed a technology partner to build their lending platform with financial-grade security and compliance: a seamless digital lending experience with strict regulatory compliance and risk management.",
+    "KarroFin needed a comprehensive technology partner to build their lending platform with financial-grade security and compliance. The challenge was to create a seamless digital lending experience while maintaining strict regulatory compliance and risk management.",
     false
    ],
    [
@@ -3057,27 +3288,27 @@
     false
    ],
    [
-    "Secure Loan Origination System (LOS)",
+    "Build secure Loan Origination System (LOS)",
     false
    ],
    [
-    "Comprehensive Loan Management System (LMS)",
+    "Develop comprehensive Loan Management System (LMS)",
     false
    ],
    [
-    "Automated KYC and credit scoring",
+    "Implement automated KYC and credit scoring",
     false
    ],
    [
-    "Real-time eligibility assessment engine",
+    "Create real-time eligibility assessment engine",
     false
    ],
    [
-    "Regulatory compliance and audit trails",
+    "Ensure regulatory compliance and audit trails",
     false
    ],
    [
-    "Scalable architecture for loan processing",
+    "Build scalable architecture for loan processing",
     false
    ],
    [
@@ -3085,7 +3316,7 @@
     false
    ],
    [
-    "CodeNicely developed a secure and scalable finance platform that handles the complete loan lifecycle from application to repayment, 100% digital and paperless.",
+    "CodeNicely developed a secure and scalable finance platform that handles the complete loan lifecycle from application to repayment, ensuring 100% digital and paperless operations.",
     false
    ],
    [
@@ -3093,7 +3324,7 @@
     false
    ],
    [
-    "KYC onboarding with PAN verification",
+    "Seamless KYC onboarding with PAN verification",
     false
    ],
    [
@@ -3101,11 +3332,11 @@
     false
    ],
    [
-    "Loan application flow with real-time status updates",
+    "Complete loan application flow with real-time status updates",
     false
    ],
    [
-    "Admin dashboards for loan management",
+    "Comprehensive admin dashboards for loan management",
     false
    ],
    [
@@ -3113,7 +3344,7 @@
     false
    ],
    [
-    "Compliance workflows for underwriting and reporting",
+    "Full compliance workflows for underwriting and reporting",
     false
    ],
    [
@@ -3125,11 +3356,11 @@
     false
    ],
    [
-    "2.5 lakh+users onboarded",
+    "2.5 lakh+users successfully onboarded",
     false
    ],
    [
-    "3,000+loans disbursed through the platform",
+    "3,000+loans disbursed through platform",
     false
    ],
    [
@@ -3137,11 +3368,11 @@
     false
    ],
    [
-    "LOS & LMS systems in production",
+    "Fully functional LOS & LMS systems in production",
     false
    ],
    [
-    "Regulatory compliance across operations",
+    "Regulatory compliance across all operations",
     false
    ],
    [
@@ -3161,7 +3392,7 @@
     false
    ],
    [
-    "Audit trails and reporting",
+    "Comprehensive audit trails and reporting",
     false
    ],
    [
@@ -3266,7 +3497,7 @@
   ],
   "alts": [],
   "title": "KarroFin Case Study · CodeNicely",
-  "desc": "Loan origination and loan management systems for a lender serving underserved, creditworthy individuals in India. A complete digital lending platform with a 100% paperless loan flow."
+  "desc": "How CodeNicely built a complete digital lending platform with 100% paperless loan processing. Instant Personal Loan Platform"
  },
  "/case-studies/gimbooks": {
   "text": [
@@ -3279,7 +3510,7 @@
     false
    ],
    [
-    "India’s smartest bookkeeping app, built mobile-first for small businesses.",
+    "India’s Smartest Bookkeeping App",
     false
    ],
    [
@@ -3291,11 +3522,11 @@
     false
    ],
    [
-    "30L+",
+    "50L+",
     false
    ],
    [
-    "30L+30L+",
+    "50L+50L+",
     true
    ],
    [
@@ -3351,7 +3582,7 @@
     false
    ],
    [
-    "GimBooks needed a complete technology partner to build their accounting platform from the ground up: a mobile-first GST compliance platform that could rival desktop solutions while being accessible to non-technical business owners.",
+    "GimBooks needed a complete technology partner to build their accounting platform from the ground up. The challenge was to create a mobile-first GST compliance platform that could rival desktop solutions while being accessible to non-technical business owners.",
     false
    ],
    [
@@ -3403,7 +3634,7 @@
     false
    ],
    [
-    "Inventory, payment, and ledger tracking",
+    "Comprehensive inventory, payment, and ledger tracking",
     false
    ],
    [
@@ -3431,11 +3662,11 @@
     false
    ],
    [
-    "30 lakh+mobile app downloads",
+    "50 lakh+mobile app downloads",
     false
    ],
    [
-    "1 crore+invoices generated on the platform",
+    "1 crore+invoices generated on platform",
     false
    ],
    [
@@ -3463,11 +3694,11 @@
     false
    ],
    [
-    "Tally integration",
+    "Seamless Tally integration",
     false
    ],
    [
-    "Reporting and analytics engine",
+    "Advanced reporting and analytics engine",
     false
    ],
    [
@@ -3568,7 +3799,7 @@
   ],
   "alts": [],
   "title": "GimBooks Case Study · CodeNicely",
-  "desc": "A Y Combinator-backed bookkeeping and GST compliance platform for India’s micro, small and medium businesses. India’s smartest bookkeeping app, built mobile-first for small businesses."
+  "desc": "How CodeNicely built India’s smartest bookkeeping app, serving millions of SMBs with Y Combinator backing. India’s Smartest Bookkeeping App"
  },
  "/case-studies/healthpotli": {
   "text": [
@@ -3581,7 +3812,7 @@
     false
    ],
    [
-    "Chhattisgarh’s top-rated online pharmacy, engineered end to end.",
+    "Chhattisgarh’s Top-Rated Online Pharmacy",
     false
    ],
    [
@@ -3593,11 +3824,11 @@
     false
    ],
    [
-    "5L+",
+    "10L+",
     false
    ],
    [
-    "5L+5L+",
+    "10L+10L+",
     true
    ],
    [
@@ -3649,7 +3880,7 @@
     false
    ],
    [
-    "HealthPotli set out to improve medicine access in tier-2 and tier-3 Indian cities: fast, affordable, and genuine medicine delivery to people’s doorsteps, from the region’s most trusted pharmacy tech brand.",
+    "HealthPotli set out to revolutionize medicine access in tier-2 and tier-3 Indian cities. Their mission: ensure fast, affordable, and genuine medicine delivery to people’s doorsteps, becoming the region’s most trusted pharmacy tech brand.",
     false
    ],
    [
@@ -3657,7 +3888,7 @@
     false
    ],
    [
-    "HealthPotli needed a complete technology partner to build their pharmacy platform from scratch — everything from user-facing applications to backend systems for inventory management, prescription verification, and delivery logistics.",
+    "HealthPotli needed a complete technology partner to build their pharmacy platform from scratch. They required everything from user-facing applications to complex backend systems for inventory management, prescription verification, and delivery logistics.",
     false
    ],
    [
@@ -3673,7 +3904,7 @@
     false
    ],
    [
-    "Prescription upload and verification",
+    "Prescription upload and verification system",
     false
    ],
    [
@@ -3693,7 +3924,7 @@
     false
    ],
    [
-    "CodeNicely delivered a full-stack pharmacy tech solution that positioned HealthPotli as the region’s leading online pharmacy.",
+    "CodeNicely delivered a comprehensive full-stack pharmacy tech solution that positioned HealthPotli as the region’s leading online pharmacy.",
     false
    ],
    [
@@ -3713,7 +3944,7 @@
     false
    ],
    [
-    "Discount logic, coupon system, and referral tracking",
+    "Advanced discount logic, coupon system, and referral tracking",
     false
    ],
    [
@@ -3721,7 +3952,7 @@
     false
    ],
    [
-    "Backend architecture for multi-city operations",
+    "Scalable backend architecture for multi-city operations",
     false
    ],
    [
@@ -3733,7 +3964,7 @@
     false
    ],
    [
-    "5 lakh+successful orders delivered",
+    "10 lakh+successful orders delivered",
     false
    ],
    [
@@ -3741,15 +3972,15 @@
     false
    ],
    [
-    "Serving 10+ cities across Chhattisgarh and neighbouring states",
+    "Serving 10+ cities across Chhattisgarh and neighboring states",
     false
    ],
    [
-    "#1rating among pharmacy apps in Chhattisgarh",
+    "Achieved #1 rating among pharmacy apps in Chhattisgarh",
     false
    ],
    [
-    "Backend ready for 25+ city expansion",
+    "Scalable backend ready for 25+ city expansion",
     false
    ],
    [
@@ -3773,7 +4004,7 @@
     false
    ],
    [
-    "Analytics and reporting dashboard",
+    "Advanced analytics and reporting dashboard",
     false
    ],
    [
@@ -3874,7 +4105,7 @@
   ],
   "alts": [],
   "title": "HealthPotli Case Study · CodeNicely",
-  "desc": "A full-stack e-pharmacy platform bringing fast, affordable, genuine medicine delivery to tier-2 and tier-3 cities. Chhattisgarh’s top-rated online pharmacy, engineered end to end."
+  "desc": "How CodeNicely transformed Chhattisgarh’s healthcare landscape by building India’s top-rated online pharmacy platform. Chhattisgarh’s Top-Rated Online Pharmacy"
  },
  "/case-studies/vahak": {
   "text": [
@@ -3887,7 +4118,7 @@
     false
    ],
    [
-    "India’s largest online transport marketplace, from idea to product-market fit.",
+    "India’s Largest Online Transport Marketplace",
     false
    ],
    [
@@ -3959,7 +4190,7 @@
     false
    ],
    [
-    "Vahak partnered with CodeNicely at the idea stage, needing a comprehensive transport marketplace built from scratch: a platform that could handle the complexity of India’s logistics sector while being accessible to truck drivers and freight companies.",
+    "Vahak partnered with CodeNicely at the idea stage, needing to build a comprehensive transport marketplace from scratch. The challenge was to create a platform that could handle the complexity of India’s logistics sector while being accessible to truck drivers and freight companies.",
     false
    ],
    [
@@ -3967,15 +4198,15 @@
     false
    ],
    [
-    "Build the MVP from idea stage to market launch",
+    "Build MVP from idea stage to market launch",
     false
    ],
    [
-    "Multi-language support for a diverse user base",
+    "Multi-language support for diverse user base",
     false
    ],
    [
-    "Real-time load and lorry matching",
+    "Real-time load and lorry matching system",
     false
    ],
    [
@@ -4015,7 +4246,7 @@
     false
    ],
    [
-    "Filters by destination, city, and truck type",
+    "Advanced filters by destination, city, and truck type",
     false
    ],
    [
@@ -4039,7 +4270,7 @@
     false
    ],
    [
-    "8 lakh+trucks registered on the platform",
+    "8 lakh+trucks registered on platform",
     false
    ],
    [
@@ -4071,7 +4302,7 @@
     false
    ],
    [
-    "8+ Indian languages integrated",
+    "8+ Indian languages integration",
     false
    ],
    [
@@ -4115,7 +4346,7 @@
     false
    ],
    [
-    "2.5 years",
+    "2.5 years partnership",
     false
    ],
    [
@@ -4181,7 +4412,7 @@
   ],
   "alts": [],
   "title": "Vahak Case Study · CodeNicely",
-  "desc": "A marketplace connecting truck owners and freight companies across India, built from the idea stage by CodeNicely as its core tech team. India’s largest online transport marketplace, from idea to product-market fit."
+  "desc": "How CodeNicely built India’s largest online transport marketplace from idea to product-market fit. India’s Largest Online Transport Marketplace"
  },
  "/clients": {
   "text": [
@@ -4206,95 +4437,15 @@
     false
    ],
    [
-    "Tirupati Structures",
-    false
-   ],
-   [
-    "Steel distribution, India",
-    false
-   ],
-   [
-    "Their steel trading ERP, the Karya platform and their website.",
-    false
-   ],
-   [
-    "tirupati.one (opens in a new tab)",
-    false
-   ],
-   [
-    "BigMint",
-    false
-   ],
-   [
-    "Steel and commodities market intelligence, India",
-    false
-   ],
-   [
-    "Internal tools, in an ongoing partnership.",
-    false
-   ],
-   [
-    "bigmint.co (opens in a new tab)",
-    false
-   ],
-   [
-    "Vahak",
-    false
-   ],
-   [
-    "Road freight marketplace, India",
-    false
-   ],
-   [
-    "Product development services across their marketplace.",
-    false
-   ],
-   [
-    "Read the case study vahak.in (opens in a new tab)",
-    false
-   ],
-   [
-    "MedX",
-    false
-   ],
-   [
-    "Medicine delivery, India",
-    false
-   ],
-   [
-    "The software running their delivery operations.",
-    false
-   ],
-   [
-    "themedx.in (opens in a new tab)",
-    false
-   ],
-   [
-    "The Dhobi App",
-    false
-   ],
-   [
-    "Laundry pickup and delivery, India",
-    false
-   ],
-   [
-    "Their end-to-end platform, from booking to delivery.",
-    false
-   ],
-   [
-    "thedhobiapp.com (opens in a new tab)",
-    false
-   ],
-   [
     "Community Management Associates",
     false
    ],
    [
-    "Community association management, US",
+    "Community association management across six US states",
     false
    ],
    [
-    "Internal tools for the teams running their communities.",
+    "Internal tools for the teams running their communities",
     false
    ],
    [
@@ -4302,111 +4453,35 @@
     false
    ],
    [
-    "GimBooks",
-    false
-   ],
-   [
-    "Bookkeeping & GST, India",
-    false
-   ],
-   [
-    "Their accounting platform, from the ground up.",
-    false
-   ],
-   [
-    "Read the case study",
-    false
-   ],
-   [
-    "HealthPotli",
-    false
-   ],
-   [
-    "E-pharmacy, India",
-    false
-   ],
-   [
-    "Their full-stack pharmacy platform.",
-    false
-   ],
-   [
-    "Read the case study",
-    false
-   ],
-   [
-    "KarroFin",
-    false
-   ],
-   [
-    "Digital lending, India",
-    false
-   ],
-   [
-    "Their loan origination and management systems.",
-    false
-   ],
-   [
-    "Read the case study",
-    false
-   ],
-   [
-    "SteelOS",
-    false
-   ],
-   [
-    "Our own product, India",
-    false
-   ],
-   [
-    "Our steel trading and fabrication ERP, live at thesteelos.com.",
-    false
-   ],
-   [
-    "thesteelos.com (opens in a new tab)",
-    false
-   ],
-   [
-    "Every name below is a client we shipped for.",
-    false
-   ],
-   [
-    "GimBooks",
-    false
-   ],
-   [
-    "Vahak",
-    false
-   ],
-   [
-    "HealthPotli",
-    false
-   ],
-   [
-    "KarroFin",
-    false
-   ],
-   [
-    "Community Management Associates",
-    false
-   ],
-   [
-    "BigMint",
-    false
-   ],
-   [
-    "Tirupati Structures",
-    false
-   ],
-   [
-    "The Dhobi App",
-    false
-   ],
-   [
-    "MedX",
-    false
-   ],
-   [
     "Harlem Wizards",
+    false
+   ],
+   [
+    "Nationally touring US entertainment basketball organisation",
+    false
+   ],
+   [
+    "Product development for their WizFit Challenge platform",
+    false
+   ],
+   [
+    "harlemwizards.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Creekside PTSA",
+    false
+   ],
+   [
+    "School parent-teacher association, United States",
+    false
+   ],
+   [
+    "Their online fundraising website",
+    false
+   ],
+   [
+    "creeksideptsa.org (opens in a new tab)",
     false
    ],
    [
@@ -4414,7 +4489,15 @@
     false
    ],
    [
-    "LensWorks",
+    "Club operations, Ireland",
+    false
+   ],
+   [
+    "An inventory management system for their club operations",
+    false
+   ],
+   [
+    "pyg.ie (opens in a new tab)",
     false
    ],
    [
@@ -4422,7 +4505,403 @@
     false
    ],
    [
+    "On-demand pet services and social platform",
+    false
+   ],
+   [
+    "Product development for their pet services platform",
+    false
+   ],
+   [
+    "furhour.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Eblity",
+    false
+   ],
+   [
+    "Education technology for children with learning needs",
+    false
+   ],
+   [
+    "Product development services, as their technology partner",
+    false
+   ],
+   [
+    "eblity.com (opens in a new tab)",
+    false
+   ],
+   [
+    "LensWorks",
+    false
+   ],
+   [
+    "Eyewear brand",
+    false
+   ],
+   [
+    "Their platform, built end to end",
+    false
+   ],
+   [
+    "lensworks.one (opens in a new tab)",
+    false
+   ],
+   [
+    "BigMint",
+    false
+   ],
+   [
+    "Commodity market intelligence",
+    false
+   ],
+   [
+    "Internal tools, in an ongoing partnership",
+    false
+   ],
+   [
+    "bigmint.co (opens in a new tab)",
+    false
+   ],
+   [
+    "Racketlon",
+    false
+   ],
+   [
+    "Racket sports platform",
+    false
+   ],
+   [
+    "Their software product, built to spec",
+    false
+   ],
+   [
+    "racketlon.net (opens in a new tab)",
+    false
+   ],
+   [
+    "Mind Power Education",
+    false
+   ],
+   [
+    "Education, careers and training",
+    false
+   ],
+   [
+    "Product development for their education platform",
+    false
+   ],
+   [
+    "mindpowereducation.com (opens in a new tab)",
+    false
+   ],
+   [
+    "BodSquad",
+    false
+   ],
+   [
+    "Fitness and wellness",
+    false
+   ],
+   [
+    "Internal software for running their operations",
+    false
+   ],
+   [
+    "bodsquad.in (opens in a new tab)",
+    false
+   ],
+   [
+    "MedX",
+    false
+   ],
+   [
+    "Medicine delivery",
+    false
+   ],
+   [
+    "The software running their delivery operations",
+    false
+   ],
+   [
+    "themedx.in (opens in a new tab)",
+    false
+   ],
+   [
+    "Advice Bazaar",
+    false
+   ],
+   [
+    "1:1 expert consultation marketplace",
+    false
+   ],
+   [
+    "Product development for their expert marketplace",
+    false
+   ],
+   [
+    "advicebazaar.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Kārya",
+    false
+   ],
+   [
+    "Task and work management platform",
+    false
+   ],
+   [
+    "Built end to end, and still evolving with the team",
+    false
+   ],
+   [
+    "karya.live (opens in a new tab)",
+    false
+   ],
+   [
+    "Chikoo Kids",
+    false
+   ],
+   [
+    "Well-being and learning app for children aged 3-12",
+    false
+   ],
+   [
+    "Their learning platform, built end to end",
+    false
+   ],
+   [
+    "chikookids.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Finavenue",
+    false
+   ],
+   [
+    "Strategic investments",
+    false
+   ],
+   [
+    "Product development for their investment platform",
+    false
+   ],
+   [
+    "finavenue.in (opens in a new tab)",
+    false
+   ],
+   [
+    "Touchstone",
+    false
+   ],
+   [
+    "Sales and distribution",
+    false
+   ],
+   [
+    "TouchBase, a new product built for their teams",
+    false
+   ],
+   [
+    "touchstone.org.in (opens in a new tab)",
+    false
+   ],
+   [
+    "Hira Group",
+    false
+   ],
+   [
+    "Industrial group, India",
+    false
+   ],
+   [
+    "A task management system for their teams",
+    false
+   ],
+   [
+    "hpslindia.com (opens in a new tab)",
+    false
+   ],
+   [
+    "EarthMet",
+    false
+   ],
+   [
+    "Recycling tyre-derived steel wire",
+    false
+   ],
+   [
+    "An internal ERP bringing their operations data together",
+    false
+   ],
+   [
+    "earthmet.co.in (opens in a new tab)",
+    false
+   ],
+   [
+    "The Dhobi App",
+    false
+   ],
+   [
+    "Doorstep laundry service",
+    false
+   ],
+   [
+    "Their end-to-end platform, from booking to delivery",
+    false
+   ],
+   [
+    "thedhobiapp.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Tirupati Structures",
+    false
+   ],
+   [
+    "Central India’s leading steel distributor",
+    false
+   ],
+   [
+    "Their steel trading ERP, the Karya platform and their website",
+    false
+   ],
+   [
+    "tirupati.one (opens in a new tab)",
+    false
+   ],
+   [
+    "Vahak",
+    false
+   ],
+   [
+    "India’s road transport and LCV booking marketplace",
+    false
+   ],
+   [
+    "Product development services across their marketplace",
+    false
+   ],
+   [
+    "Read the case study vahak.in (opens in a new tab)",
+    false
+   ],
+   [
+    "GimBooks",
+    false
+   ],
+   [
+    "Y Combinator-backed billing and accounting SaaS",
+    false
+   ],
+   [
+    "Product development for their billing and accounting app",
+    false
+   ],
+   [
+    "Read the case study gimbooks.com (opens in a new tab)",
+    false
+   ],
+   [
+    "HealthPotli",
+    false
+   ],
+   [
+    "Online medicine delivery",
+    false
+   ],
+   [
+    "Their e-pharmacy platform, built end to end",
+    false
+   ],
+   [
+    "Read the case study healthpotli.com (opens in a new tab)",
+    false
+   ],
+   [
+    "KarroFin",
+    false
+   ],
+   [
+    "Digital lending platform",
+    false
+   ],
+   [
+    "Loan origination across their lending platform",
+    false
+   ],
+   [
+    "Read the case study karrofin.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Orrish Finance",
+    false
+   ],
+   [
+    "NBFC, India",
+    false
+   ],
+   [
+    "Their lending platform, from origination through to the customer app",
+    false
+   ],
+   [
+    "orrishfinance.in (opens in a new tab)",
+    false
+   ],
+   [
+    "VNR Seeds",
+    false
+   ],
+   [
+    "Agricultural seed research and production",
+    false
+   ],
+   [
+    "NexSeed, the platform running their warehouse operations",
+    false
+   ],
+   [
+    "vnrseeds.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Every name below is a client we shipped for.",
+    false
+   ],
+   [
+    "Community Management Associates",
+    false
+   ],
+   [
+    "Harlem Wizards",
+    false
+   ],
+   [
     "Creekside PTSA",
+    false
+   ],
+   [
+    "Pygmalion",
+    false
+   ],
+   [
+    "Furhour",
+    false
+   ],
+   [
+    "Eblity",
+    false
+   ],
+   [
+    "LensWorks",
+    false
+   ],
+   [
+    "BigMint",
     false
    ],
    [
@@ -4438,7 +4917,7 @@
     false
    ],
    [
-    "Eblity",
+    "MedX",
     false
    ],
    [
@@ -4467,6 +4946,30 @@
    ],
    [
     "EarthMet",
+    false
+   ],
+   [
+    "The Dhobi App",
+    false
+   ],
+   [
+    "Tirupati Structures",
+    false
+   ],
+   [
+    "Vahak",
+    false
+   ],
+   [
+    "GimBooks",
+    false
+   ],
+   [
+    "HealthPotli",
+    false
+   ],
+   [
+    "KarroFin",
     false
    ],
    [
@@ -4537,16 +5040,33 @@
   "heads": [
    "The systems behind other people’s businesses",
    "Who trusted us with it, and exactly what we built.",
-   "Tirupati Structures",
-   "BigMint",
-   "Vahak",
-   "MedX",
-   "The Dhobi App",
    "Community Management Associates",
+   "Harlem Wizards",
+   "Creekside PTSA",
+   "Pygmalion",
+   "Furhour",
+   "Eblity",
+   "LensWorks",
+   "BigMint",
+   "Racketlon",
+   "Mind Power Education",
+   "BodSquad",
+   "MedX",
+   "Advice Bazaar",
+   "Kārya",
+   "Chikoo Kids",
+   "Finavenue",
+   "Touchstone",
+   "Hira Group",
+   "EarthMet",
+   "The Dhobi App",
+   "Tirupati Structures",
+   "Vahak",
    "GimBooks",
    "HealthPotli",
    "KarroFin",
-   "SteelOS",
+   "Orrish Finance",
+   "VNR Seeds",
    "Every name below is a client we shipped for.",
    "Built entirely on word-of-mouth.",
    "Your system could be the next one on this page"
@@ -4554,17 +5074,37 @@
   "links": [
    "https://cal.com/codenicely/30min",
    "/case-studies",
-   "https://www.tirupati.one/",
+   "https://www.cmacommunities.com/",
+   "https://harlemwizards.com/",
+   "https://creeksideptsa.org/",
+   "https://pyg.ie/",
+   "https://furhour.com/",
+   "https://eblity.com/",
+   "https://lensworks.one/",
    "https://www.bigmint.co/",
+   "https://racketlon.net/",
+   "https://mindpowereducation.com/",
+   "https://bodsquad.in/",
+   "https://themedx.in/",
+   "https://advicebazaar.com/",
+   "https://karya.live/",
+   "https://chikookids.com/",
+   "https://finavenue.in/",
+   "https://touchstone.org.in/",
+   "https://hpslindia.com/",
+   "https://earthmet.co.in/",
+   "https://thedhobiapp.com/",
+   "https://www.tirupati.one/",
    "/case-studies/vahak",
    "https://www.vahak.in/",
-   "https://themedx.in/",
-   "https://thedhobiapp.com/",
-   "https://www.cmacommunities.com/",
    "/case-studies/gimbooks",
+   "https://gimbooks.com/",
    "/case-studies/healthpotli",
+   "https://healthpotli.com/",
    "/case-studies/cashpo",
-   "https://thesteelos.com",
+   "https://karrofin.com/",
+   "https://orrishfinance.in/",
+   "https://vnrseeds.com/",
    "https://cal.com/codenicely/30min",
    "/contact"
   ],
@@ -5160,6 +5700,58 @@
     false
    ],
    [
+    "In numbers",
+    false
+   ],
+   [
+    "Manual Work Eliminated",
+    false
+   ],
+   [
+    "60%",
+    false
+   ],
+   [
+    "Through automated workflows, bots, and smart integrations.",
+    false
+   ],
+   [
+    "MVPs & Tools",
+    false
+   ],
+   [
+    "6-8 Weeks",
+    false
+   ],
+   [
+    "Agile delivery with enterprise-grade speed and stability.",
+    false
+   ],
+   [
+    "Compliance-Ready",
+    false
+   ],
+   [
+    "100%",
+    false
+   ],
+   [
+    "Built with SOC2, HIPAA, and GDPR-aligned practices.",
+    false
+   ],
+   [
+    "Projects Across",
+    false
+   ],
+   [
+    "5 Countries",
+    false
+   ],
+   [
+    "Trusted by enterprises in India, UAE, USA, and Europe.",
+    false
+   ],
+   [
     "How We Power Enterprise Innovation",
     false
    ],
@@ -5248,7 +5840,19 @@
     false
    ],
    [
-    "e.g. Admin dashboards",
+    "Admin Dashboards",
+    false
+   ],
+   [
+    "CRM Systems",
+    false
+   ],
+   [
+    "Automated Workflow Tools",
+    false
+   ],
+   [
+    "Reporting Platforms",
     false
    ],
    [
@@ -5260,7 +5864,19 @@
     false
    ],
    [
-    "e.g. Customer portals",
+    "Customer Portals",
+    false
+   ],
+   [
+    "Mobile Apps",
+    false
+   ],
+   [
+    "Web Platforms",
+    false
+   ],
+   [
+    "API Integration",
     false
    ],
    [
@@ -5272,7 +5888,19 @@
     false
    ],
    [
-    "e.g. UI/UX redesign",
+    "UI/UX Redesign",
+    false
+   ],
+   [
+    "Cloud Migration",
+    false
+   ],
+   [
+    "API Development",
+    false
+   ],
+   [
+    "Performance Optimization",
     false
    ],
    [
@@ -5284,7 +5912,19 @@
     false
    ],
    [
-    "e.g. BI dashboards",
+    "BI Dashboards",
+    false
+   ],
+   [
+    "Data Visualization",
+    false
+   ],
+   [
+    "Predictive Analytics",
+    false
+   ],
+   [
+    "Actionable Insights",
     false
    ],
    [
@@ -5349,6 +5989,10 @@
    ],
    [
     "Milestone-based payments",
+    false
+   ],
+   [
+    "Guaranteed outcomes",
     false
    ],
    [
@@ -5420,7 +6064,7 @@
     false
    ],
    [
-    "Delivered",
+    "Enterprise Results",
     false
    ],
    [
@@ -5433,6 +6077,10 @@
    ],
    [
     "Real-time operational dashboards",
+    false
+   ],
+   [
+    "40% reduction in manual processes",
     false
    ],
    [
@@ -5468,7 +6116,7 @@
     false
    ],
    [
-    "Delivered",
+    "Enterprise Results",
     false
    ],
    [
@@ -5481,6 +6129,10 @@
    ],
    [
     "Automated workflow management",
+    false
+   ],
+   [
+    "60% improvement in operational efficiency",
     false
    ],
    [
@@ -5508,11 +6160,35 @@
     false
    ],
    [
+    "80% reduction in manual tasks",
+    false
+   ],
+   [
+    "24/7 intelligent processing",
+    false
+   ],
+   [
+    "Smart error handling",
+    false
+   ],
+   [
     "Predictive Analytics",
     false
    ],
    [
     "Machine learning models for business forecasting and insights",
+    false
+   ],
+   [
+    "Forecast accuracy improvement",
+    false
+   ],
+   [
+    "Data-driven decisions",
+    false
+   ],
+   [
+    "Early trend detection",
     false
    ],
    [
@@ -5524,11 +6200,47 @@
     false
    ],
    [
+    "95% accuracy in data extraction",
+    false
+   ],
+   [
+    "Instant document processing",
+    false
+   ],
+   [
+    "Compliance monitoring",
+    false
+   ],
+   [
     "Smart Customer Support",
     false
    ],
    [
     "AI chatbots and intelligent routing for enhanced customer experience",
+    false
+   ],
+   [
+    "40% faster response times",
+    false
+   ],
+   [
+    "24/7 availability",
+    false
+   ],
+   [
+    "Personalized interactions",
+    false
+   ],
+   [
+    "Ready to Transform Your Enterprise with AI?",
+    false
+   ],
+   [
+    "From intelligent automation to predictive analytics, we help enterprises leverage AI for competitive advantage.",
+    false
+   ],
+   [
+    "Schedule a Discovery Call (opens in a new tab)Tell Us What You Need",
     false
    ],
    [
@@ -5572,7 +6284,19 @@
     false
    ],
    [
-    "Book a Free Consultation (opens in a new tab)Tell Us What You Need",
+    "Schedule a Discovery Call (opens in a new tab)Tell Us What You Need",
+    false
+   ],
+   [
+    "Enterprise Security",
+    false
+   ],
+   [
+    "NDA Protected",
+    false
+   ],
+   [
+    "Global Delivery",
     false
    ],
    [
@@ -5582,6 +6306,7 @@
   ],
   "heads": [
    "Expert Product Teams for Enterprise Innovation",
+   "In numbers",
    "How We Power Enterprise Innovation",
    "Internal teams overloaded",
    "Slow IT vendors",
@@ -5604,10 +6329,13 @@
    "Predictive Analytics",
    "Intelligent Document Processing",
    "Smart Customer Support",
+   "Ready to Transform Your Enterprise with AI?",
    "Enterprise-Grade Security & Compliance",
    "Ready to Accelerate Enterprise Innovation?"
   ],
   "links": [
+   "https://cal.com/codenicely/30min",
+   "/contact",
    "https://cal.com/codenicely/30min",
    "/contact",
    "https://cal.com/codenicely/30min",
@@ -6961,11 +7689,11 @@
     false
    ],
    [
-    "Book a Free Consultation (opens in a new tab)Tell Us What You Need",
+    "Book a 20-minute call (opens in a new tab)Tell Us What You Need",
     false
    ],
    [
-    "Where the work gets stuck today",
+    "Sound familiar?",
     false
    ],
    [
@@ -7009,7 +7737,7 @@
     false
    ],
    [
-    "Scope",
+    "What we build",
     false
    ],
    [
@@ -7029,7 +7757,7 @@
     false
    ],
    [
-    "Fixed price, weekly demos, and you own it.",
+    "How it works",
     false
    ],
    [
@@ -7081,7 +7809,7 @@
     false
    ],
    [
-    "You own",
+    "What you own at the end",
     false
    ],
    [
@@ -7097,6 +7825,18 @@
     false
    ],
    [
+    "Fixed price, quoted after a free scoping call.",
+    false
+   ],
+   [
+    "What we have built",
+    false
+   ],
+   [
+    "Real clients you can look up. Most are outside the US. The operations problems are the same.",
+    false
+   ],
+   [
     "Tirupati Structures",
     false
    ],
@@ -7109,7 +7849,7 @@
     false
    ],
    [
-    "Site (opens in a new tab)",
+    "tirupati.one (opens in a new tab)",
     false
    ],
    [
@@ -7121,19 +7861,35 @@
     false
    ],
    [
-    "Our steel trading and fabrication ERP, live at thesteelos.com.",
+    "Our steel trading and fabrication ERP, live at thesteelos.com. We built it. It is built for India and not offered in the US.",
     false
    ],
    [
-    "Site (opens in a new tab)",
+    "thesteelos.com (opens in a new tab)",
     false
    ],
    [
-    "Questions",
+    "Works with what you run",
     false
    ],
    [
-    "Before you call",
+    "We can integrate with the tools you already use. We read from them first, and write back only where you want us to.",
+    false
+   ],
+   [
+    "QuickBooks",
+    false
+   ],
+   [
+    "Excel and Google Sheets",
+    false
+   ],
+   [
+    "Your existing ERP",
+    false
+   ],
+   [
+    "Questions owners ask us",
     false
    ],
    [
@@ -7213,15 +7969,31 @@
     false
    ],
    [
-    "Let’s modernize what matters.",
+    "Tell us one problem that costs your team time every week.",
     false
    ],
    [
-    "No jargon. No fluff. Just a team that treats your business like its own — and knows how to ship software that moves the numbers.",
+    "We will tell you whether a first project can fix it.",
     false
    ],
    [
-    "Book a Free Consultation (opens in a new tab)Tell Us What You Need",
+    "Book a 20-minute call (opens in a new tab)Tell Us What You Need",
+    false
+   ],
+   [
+    "20 minutes, no slide deck",
+    false
+   ],
+   [
+    "Fixed price, quoted after a free scoping call.",
+    false
+   ],
+   [
+    "First project in 4–8 weeks",
+    false
+   ],
+   [
+    "You own the code",
     false
    ],
    [
@@ -7231,18 +8003,22 @@
   ],
   "heads": [
    "Find the steel shortfall before the job reaches the saw.",
-   "Where the work gets stuck today",
+   "Sound familiar?",
    "Shortfalls show up on the shop floor",
    "Offcuts go missing",
    "No status by piece mark",
    "A job tracker: BOM vs. stock, cut lists and stage tracking",
-   "Fixed price, weekly demos, and you own it.",
+   "What we build",
+   "How it works",
    "Scoping call",
    "Fixed quote",
    "Weekly demos",
    "Handover or monthly team",
-   "Before you call",
-   "Let’s modernize what matters."
+   "What you own at the end",
+   "What we have built",
+   "Works with what you run",
+   "Questions owners ask us",
+   "Tell us one problem that costs your team time every week."
   ],
   "links": [
    "https://cal.com/codenicely/30min",
@@ -7460,7 +8236,7 @@
     false
    ],
    [
-    "Our steel trading and fabrication ERP, live at thesteelos.com.",
+    "Our steel trading and fabrication ERP, live at thesteelos.com. We built it. It is built for India and not offered in the US.",
     false
    ],
    [
@@ -8041,7 +8817,7 @@
  "/non-tech-founders": {
   "text": [
    [
-    "For Non-Tech Founders",
+    "Perfect for Non-Tech Founders",
     false
    ],
    [
@@ -8049,7 +8825,7 @@
     false
    ],
    [
-    "No coding experience? No problem. Your vision, our expertise, zero technical headaches.",
+    "No coding experience? No problem. We’ve helped 40+ non-tech founders build successful products. Your vision, our expertise, zero technical headaches.",
     false
    ],
    [
@@ -8069,7 +8845,7 @@
     false
    ],
    [
-    "We translate your vision into technical requirements by default.",
+    "How we help We translate your vision into technical requirements by default.",
     false
    ],
    [
@@ -8077,7 +8853,7 @@
     false
    ],
    [
-    "We provide scope, timeline & estimates in just 2 detailed calls (within a week of first interaction with CodeNicely).",
+    "How we help We provide scope, timeline & estimates in just 2 detailed calls (within a week of first interaction with CodeNicely).",
     false
    ],
    [
@@ -8085,7 +8861,7 @@
     false
    ],
    [
-    "Transparent, milestone-based pricing with no hidden costs.",
+    "How we help Transparent, milestone-based pricing with no hidden costs.",
     false
    ],
    [
@@ -8093,7 +8869,7 @@
     false
    ],
    [
-    "Smart MVP prioritization based on your market and goals.",
+    "How we help Smart MVP prioritization based on your market and goals.",
     false
    ],
    [
@@ -8105,7 +8881,7 @@
     false
    ],
    [
-    "Healthcare Technology",
+    "10L+ orders delivered",
     false
    ],
    [
@@ -8113,11 +8889,7 @@
     false
    ],
    [
-    "A full-stack e-pharmacy platform bringing fast, affordable, genuine medicine delivery to tier-2 and tier-3 cities.",
-    false
-   ],
-   [
-    "Read the case study",
+    "How CodeNicely transformed Chhattisgarh’s healthcare landscape by building India’s top-rated online pharmacy platform.",
     false
    ],
    [
@@ -8125,11 +8897,11 @@
     false
    ],
    [
-    "5L+",
+    "10L+",
     false
    ],
    [
-    "5L+5L+",
+    "10L+10L+",
     true
    ],
    [
@@ -8173,7 +8945,11 @@
     false
    ],
    [
-    "FinTech / Accounting SaaS",
+    "Read the case study",
+    false
+   ],
+   [
+    "50L+ app downloads",
     false
    ],
    [
@@ -8181,11 +8957,7 @@
     false
    ],
    [
-    "A Y Combinator-backed bookkeeping and GST compliance platform for India’s micro, small and medium businesses.",
-    false
-   ],
-   [
-    "Read the case study",
+    "How CodeNicely built India’s smartest bookkeeping app, serving millions of SMBs with Y Combinator backing.",
     false
    ],
    [
@@ -8193,11 +8965,11 @@
     false
    ],
    [
-    "30L+",
+    "50L+",
     false
    ],
    [
-    "30L+30L+",
+    "50L+50L+",
     true
    ],
    [
@@ -8237,7 +9009,11 @@
     false
    ],
    [
-    "FinTech / Lending",
+    "Read the case study",
+    false
+   ],
+   [
+    "2.5L+ users onboarded",
     false
    ],
    [
@@ -8245,11 +9021,7 @@
     false
    ],
    [
-    "Loan origination and loan management systems for a lender serving underserved, creditworthy individuals in India.",
-    false
-   ],
-   [
-    "Read the case study",
+    "How CodeNicely built a complete digital lending platform with 100% paperless loan processing.",
     false
    ],
    [
@@ -8306,6 +9078,10 @@
    ],
    [
     "Gaurav Goenka, Founder, KarroFin",
+    false
+   ],
+   [
+    "Read the case study",
     false
    ],
    [
@@ -8381,15 +9157,119 @@
     false
    ],
    [
+    "Common Questions",
+    false
+   ],
+   [
+    "I don’t have a technical background. Can I still build a tech product?",
+    false
+   ],
+   [
+    "Absolutely. Many of our founders come from non-tech backgrounds — marketing, finance, education, healthcare. We act as your extended tech team, guiding you through every step like a CTO would.",
+    false
+   ],
+   [
+    "Do I need to understand coding to work with you?",
+    false
+   ],
+   [
+    "Nope. We simplify everything — from tech stacks to deployment. You focus on your idea and vision; we handle the technical heavy lifting.",
+    false
+   ],
+   [
+    "How do you help me define what to build?",
+    false
+   ],
+   [
+    "We begin with 2 friendly strategy sessions where we help you scope your idea, define key features, prioritize what matters, and craft a launch roadmap — all without tech jargon.",
+    false
+   ],
+   [
+    "What if I don’t have a product name, wireframe, or business plan yet?",
+    false
+   ],
+   [
+    "That’s totally okay. We’ve worked with dozens of founders from the idea stage. We help you name the product, define flows, and bring clarity — all before a single line of code is written.",
+    false
+   ],
+   [
+    "How long does it take to launch my MVP?",
+    false
+   ],
+   [
+    "Most MVPs are launched in 6 weeks. You’ll get timelines, estimates, and clear weekly progress reports so you’re always in control.",
+    false
+   ],
+   [
+    "Do I need a separate designer or product manager?",
+    false
+   ],
+   [
+    "Not at all. Our AI-powered team comes with designers, engineers, and product thinkers. Everything is bundled into your team — so you don’t need to hire anyone else initially.",
+    false
+   ],
+   [
+    "What if I want to raise funds after launch?",
+    false
+   ],
+   [
+    "Many of our non-tech founders raised money post-launch. We’ll ensure your MVP is polished, investor-ready, and comes with a pitch-ready product deck if you need one.",
+    false
+   ],
+   [
+    "Can I get ongoing support after my MVP goes live?",
+    false
+   ],
+   [
+    "Yes. We offer long-term product support, maintenance, new features, and help you scale post-launch — just like we’ve done for GimBooks, KarroFin, and HealthPotli.",
+    false
+   ],
+   [
+    "How much does it cost to build with you?",
+    false
+   ],
+   [
+    "It depends on the scope — but our pricing is transparent, milestone-based, and often 3x more affordable than hiring your own tech team.",
+    false
+   ],
+   [
+    "I’m worried I’ll be taken for a ride since I don’t know tech. How do I trust the process?",
+    false
+   ],
+   [
+    "We’ve built for over 40+ non-tech founders and have a clear, feedback-driven process. You get weekly check-ins, transparent progress, and direct access to your product team.",
+    false
+   ],
+   [
+    "Resources for Non-Tech Founders",
+    false
+   ],
+   [
+    "We’re building comprehensive resources to help non-tech founders succeed.",
+    false
+   ],
+   [
+    "Founder Resources in Development",
+    false
+   ],
+   [
+    "We’re creating specialized resources, templates, and guides specifically for non-tech founders. These will include practical tools to help you navigate the product development journey with confidence.",
+    false
+   ],
+   [
+    "Subscribe for Updates",
+    false
+   ],
+   [
     "Ready to Build Your Vision?",
     false
    ],
    [
-    "No technical knowledge required — just your vision and our expertise.",
+    "Join 40+ non-tech founders who’ve built successful products with CodeNicely. No technical knowledge required — just your vision and our expertise.",
     false
    ],
    [
-    "Book a Free Consultation (opens in a new tab)Tell Us What You Need",
+    "Schedule a Discovery Call (opens in a new tab)Tell Us What You Need",
     false
    ],
    [
@@ -8413,6 +9293,9 @@
    "Detailed Planning",
    "MVP Development",
    "Launch & Scale",
+   "Common Questions",
+   "Resources for Non-Tech Founders",
+   "Founder Resources in Development",
    "Ready to Build Your Vision?"
   ],
   "links": [
@@ -8421,6 +9304,7 @@
    "/case-studies/healthpotli",
    "/case-studies/gimbooks",
    "/case-studies/cashpo",
+   "/resources",
    "https://cal.com/codenicely/30min",
    "/contact"
   ],
@@ -10246,7 +11130,7 @@
     false
    ],
    [
-    "What we built for GimBooks, Vahak, HealthPotli and KarroFin, and how.",
+    "Real businesses, real results.",
     false
    ],
    [
@@ -10318,7 +11202,55 @@
     false
    ],
    [
+    "1M+ Orders Scaled",
+    false
+   ],
+   [
+    "99.9% Uptime",
+    false
+   ],
+   [
+    "Dedicated Pods",
+    false
+   ],
+   [
     "Where We Strengthen Your Product as You Scale",
+    false
+   ],
+   [
+    "Growing fast brings new technical demands. Here’s where we make your product faster, sturdier, and ready for the next 10x.",
+    false
+   ],
+   [
+    "Performance Boost",
+    false
+   ],
+   [
+    "75%",
+    false
+   ],
+   [
+    "User Capacity",
+    false
+   ],
+   [
+    "20x",
+    false
+   ],
+   [
+    "Uptime",
+    false
+   ],
+   [
+    "99.9%",
+    false
+   ],
+   [
+    "Orders Scaled",
+    false
+   ],
+   [
+    "1M+",
     false
    ],
    [
@@ -10330,7 +11262,7 @@
     false
    ],
    [
-    "How we deliver itPerformance optimization, database tuning, caching strategies",
+    "Our Solution Performance optimization, database tuning, caching strategies",
     false
    ],
    [
@@ -10342,7 +11274,7 @@
     false
    ],
    [
-    "How we deliver itCode refactoring, modular architecture, scalable design patterns",
+    "Our Solution Code refactoring, modular architecture, scalable design patterns",
     false
    ],
    [
@@ -10354,7 +11286,7 @@
     false
    ],
    [
-    "How we deliver itDevOps automation, CI/CD pipelines, cloud-native architecture",
+    "Our Solution DevOps automation, CI/CD pipelines, cloud-native architecture",
     false
    ],
    [
@@ -10366,11 +11298,71 @@
     false
    ],
    [
-    "How we deliver itDedicated pods, clear processes, project management systems",
+    "Our Solution Dedicated pods, clear processes, project management systems",
+    false
+   ],
+   [
+    "Results with CodeNicely",
+    false
+   ],
+   [
+    "Real performance benchmarks from our scaling projects",
+    false
+   ],
+   [
+    "Page Load Time",
+    false
+   ],
+   [
+    "0.8s",
+    false
+   ],
+   [
+    "75% faster",
+    false
+   ],
+   [
+    "Server Response",
+    false
+   ],
+   [
+    "120ms",
+    false
+   ],
+   [
+    "86% faster",
+    false
+   ],
+   [
+    "Concurrent Users",
+    false
+   ],
+   [
+    "10,000",
+    false
+   ],
+   [
+    "20x capacity",
+    false
+   ],
+   [
+    "Uptime",
+    false
+   ],
+   [
+    "99.9%",
+    false
+   ],
+   [
+    "Always-on reliability",
     false
    ],
    [
     "Our Product Engineering Pods",
+    false
+   ],
+   [
+    "Dedicated teams that work like your in-house engineering team, but with startup speed and efficiency.",
     false
    ],
    [
@@ -10382,7 +11374,19 @@
     false
    ],
    [
-    "React/Vue/AngularMobile DevelopmentUI/UX Implementation",
+    "Key Skills",
+    false
+   ],
+   [
+    "React/Vue/Angular",
+    false
+   ],
+   [
+    "Mobile Development",
+    false
+   ],
+   [
+    "UI/UX Implementation",
     false
    ],
    [
@@ -10394,7 +11398,19 @@
     false
    ],
    [
-    "Node.js/Python/JavaAPI DevelopmentDatabase Design",
+    "Key Skills",
+    false
+   ],
+   [
+    "Node.js/Python/Java",
+    false
+   ],
+   [
+    "API Development",
+    false
+   ],
+   [
+    "Database Design",
     false
    ],
    [
@@ -10406,7 +11422,19 @@
     false
    ],
    [
-    "AWS/Azure/GCPDocker/KubernetesCI/CD Pipelines",
+    "Key Skills",
+    false
+   ],
+   [
+    "AWS/Azure/GCP",
+    false
+   ],
+   [
+    "Docker/Kubernetes",
+    false
+   ],
+   [
+    "CI/CD Pipelines",
     false
    ],
    [
@@ -10418,7 +11446,19 @@
     false
    ],
    [
-    "Automated TestingPerformance TestingSecurity Audits",
+    "Key Skills",
+    false
+   ],
+   [
+    "Automated Testing",
+    false
+   ],
+   [
+    "Performance Testing",
+    false
+   ],
+   [
+    "Security Audits",
     false
    ],
    [
@@ -10430,127 +11470,7 @@
     false
    ],
    [
-    "FinTech / Accounting SaaS",
-    false
-   ],
-   [
-    "GimBooks",
-    false
-   ],
-   [
-    "A Y Combinator-backed bookkeeping and GST compliance platform for India’s micro, small and medium businesses.",
-    false
-   ],
-   [
-    "Read the case study",
-    false
-   ],
-   [
-    "App downloads",
-    false
-   ],
-   [
-    "30L+",
-    false
-   ],
-   [
-    "30L+30L+",
-    true
-   ],
-   [
-    "Invoices generated",
-    false
-   ],
-   [
-    "1Cr+",
-    false
-   ],
-   [
-    "E-way bills issued",
-    false
-   ],
-   [
-    "2L+",
-    false
-   ],
-   [
-    "2L+2L+",
-    true
-   ],
-   [
-    "Backed",
-    false
-   ],
-   [
-    "YC",
-    false
-   ],
-   [
-    "FinTech / Lending",
-    false
-   ],
-   [
-    "KarroFin",
-    false
-   ],
-   [
-    "Loan origination and loan management systems for a lender serving underserved, creditworthy individuals in India.",
-    false
-   ],
-   [
-    "Read the case study",
-    false
-   ],
-   [
-    "Onboarded users",
-    false
-   ],
-   [
-    "2.5L+",
-    false
-   ],
-   [
-    "2.5L+2.5L+",
-    true
-   ],
-   [
-    "Loans disbursed",
-    false
-   ],
-   [
-    "3K+",
-    false
-   ],
-   [
-    "3K+3K+",
-    true
-   ],
-   [
-    "Paperless flow",
-    false
-   ],
-   [
-    "100%",
-    false
-   ],
-   [
-    "100%100%",
-    true
-   ],
-   [
-    "Years of partnership",
-    false
-   ],
-   [
-    "3.5+",
-    false
-   ],
-   [
-    "3.5+3.5+",
-    true
-   ],
-   [
-    "Healthcare Technology",
+    "6 months scaling",
     false
    ],
    [
@@ -10558,7 +11478,47 @@
     false
    ],
    [
-    "A full-stack e-pharmacy platform bringing fast, affordable, genuine medicine delivery to tier-2 and tier-3 cities.",
+    "Scaling Challenge",
+    false
+   ],
+   [
+    "Scaling from 1K to 1M+ orders",
+    false
+   ],
+   [
+    "Our Solution",
+    false
+   ],
+   [
+    "Built scalable microservices architecture with automated inventory management",
+    false
+   ],
+   [
+    "Tech Stack",
+    false
+   ],
+   [
+    "React Native / Node.js / MongoDB / AWS",
+    false
+   ],
+   [
+    "Scaling Results",
+    false
+   ],
+   [
+    "1M+ orders processed seamlessly",
+    false
+   ],
+   [
+    "50K+ active customers",
+    false
+   ],
+   [
+    "99.9% uptime during peak seasons",
+    false
+   ],
+   [
+    "Expanded to 10+ cities",
     false
    ],
    [
@@ -10566,47 +11526,115 @@
     false
    ],
    [
-    "Orders delivered",
+    "5+ year evolution",
     false
    ],
    [
-    "5L+",
+    "GimBooks",
     false
    ],
    [
-    "5L+5L+",
-    true
-   ],
-   [
-    "App downloads",
+    "Scaling Challenge",
     false
    ],
    [
-    "50K+",
+    "Supporting 5M+ app downloads",
     false
    ],
    [
-    "50K+50K+",
-    true
-   ],
-   [
-    "Cities served",
+    "Our Solution",
     false
    ],
    [
-    "10+",
+    "Evolved from simple invoicing to full SaaS suite with real-time synchronization",
     false
    ],
    [
-    "10+10+",
-    true
-   ],
-   [
-    "Rated pharmacy app in Chhattisgarh",
+    "Tech Stack",
     false
    ],
    [
-    "#1",
+    "Django / VueJS / PostgreSQL / Redis",
+    false
+   ],
+   [
+    "Scaling Results",
+    false
+   ],
+   [
+    "5M+ app downloads",
+    false
+   ],
+   [
+    "25K+ MSMEs onboarded",
+    false
+   ],
+   [
+    "Real-time GST compliance",
+    false
+   ],
+   [
+    "Y Combinator acceptance",
+    false
+   ],
+   [
+    "Read the case study",
+    false
+   ],
+   [
+    "3.5+ years partnership",
+    false
+   ],
+   [
+    "KarroFin",
+    false
+   ],
+   [
+    "Scaling Challenge",
+    false
+   ],
+   [
+    "Building secure digital lending platform with 100% paperless loan processing",
+    false
+   ],
+   [
+    "Our Solution",
+    false
+   ],
+   [
+    "Developed comprehensive Loan Origination System (LOS) and Loan Management System (LMS)",
+    false
+   ],
+   [
+    "Tech Stack",
+    false
+   ],
+   [
+    "Android / Django / PostgreSQL / Razorpay",
+    false
+   ],
+   [
+    "Scaling Results",
+    false
+   ],
+   [
+    "2.5L+ users onboarded",
+    false
+   ],
+   [
+    "3K+ loans disbursed",
+    false
+   ],
+   [
+    "100% paperless flow",
+    false
+   ],
+   [
+    "Financial-grade security",
+    false
+   ],
+   [
+    "Read the case study",
     false
    ],
    [
@@ -10614,11 +11642,23 @@
     false
    ],
    [
-    "No jargon. No fluff. Just a team that treats your business like its own — and knows how to ship software that moves the numbers.",
+    "Get a free technical audit and see how we can help you scale from thousands to millions of users with strong performance and reliability.",
     false
    ],
    [
-    "Book a Free Consultation (opens in a new tab)Tell Us What You Need",
+    "Schedule a Discovery Call (opens in a new tab)Tell Us What You Need",
+    false
+   ],
+   [
+    "Enterprise Security",
+    false
+   ],
+   [
+    "Dedicated Pods",
+    false
+   ],
+   [
+    "Proven Scaling Record",
     false
    ],
    [
@@ -10633,19 +11673,24 @@
    "Clean, Maintainable Code",
    "Resilient Infrastructure",
    "Aligned, High-Velocity Teams",
+   "Results with CodeNicely",
    "Our Product Engineering Pods",
+   "Frontend Pod",
+   "Backend Pod",
+   "DevOps Pod",
+   "QA Pod",
    "Scaling Success Stories",
+   "HealthPotli",
    "GimBooks",
    "KarroFin",
-   "HealthPotli",
    "Ready to Scale With Confidence?"
   ],
   "links": [
    "https://cal.com/codenicely/30min",
    "/contact",
+   "/case-studies/healthpotli",
    "/case-studies/gimbooks",
    "/case-studies/cashpo",
-   "/case-studies/healthpotli",
    "https://cal.com/codenicely/30min",
    "/contact"
   ],
@@ -10971,119 +12016,259 @@
     false
    ],
    [
-    "FinTech / Accounting SaaS",
+    "Furhour",
     false
    ],
    [
-    "GimBooks",
+    "On-demand pet services and social platform",
     false
    ],
    [
-    "A Y Combinator-backed bookkeeping and GST compliance platform for India’s micro, small and medium businesses.",
+    "What we built: Product development for their pet services platform",
     false
    ],
    [
-    "Read the case study",
+    "furhour.com (opens in a new tab)",
     false
    ],
    [
-    "App downloads",
+    "LensWorks",
     false
    ],
    [
-    "30L+",
+    "Eyewear brand",
     false
    ],
    [
-    "30L+30L+",
-    true
-   ],
-   [
-    "Invoices generated",
+    "What we built: Their platform, built end to end",
     false
    ],
    [
-    "1Cr+",
+    "lensworks.one (opens in a new tab)",
     false
    ],
    [
-    "E-way bills issued",
+    "Racketlon",
     false
    ],
    [
-    "2L+",
+    "Racket sports platform",
     false
    ],
    [
-    "2L+2L+",
-    true
-   ],
-   [
-    "Backed",
+    "What we built: Their software product, built to spec",
     false
    ],
    [
-    "YC",
+    "racketlon.net (opens in a new tab)",
     false
    ],
    [
-    "Logistics / B2B SaaS",
+    "BigMint",
     false
    ],
    [
-    "Vahak",
+    "Commodity market intelligence",
     false
    ],
    [
-    "A marketplace connecting truck owners and freight companies across India, built from the idea stage by CodeNicely as its core tech team.",
+    "What we built: Internal tools, in an ongoing partnership",
     false
    ],
    [
-    "Read the case study",
+    "bigmint.co (opens in a new tab)",
     false
    ],
    [
-    "Cities covered",
+    "Mind Power Education",
     false
    ],
    [
-    "10K+",
+    "Education, careers and training",
     false
    ],
    [
-    "10K+10K+",
-    true
-   ],
-   [
-    "Trucks registered",
+    "What we built: Product development for their education platform",
     false
    ],
    [
-    "8L+",
+    "mindpowereducation.com (opens in a new tab)",
     false
    ],
    [
-    "8L+8L+",
-    true
-   ],
-   [
-    "App downloads",
+    "BodSquad",
     false
    ],
    [
-    "1M+",
+    "Fitness and wellness",
     false
    ],
    [
-    "Freight bookings",
+    "What we built: Internal software for running their operations",
     false
    ],
    [
-    "1L+",
+    "bodsquad.in (opens in a new tab)",
     false
    ],
    [
-    "Healthcare Technology",
+    "MedX",
+    false
+   ],
+   [
+    "Medicine delivery",
+    false
+   ],
+   [
+    "What we built: The software running their delivery operations",
+    false
+   ],
+   [
+    "themedx.in (opens in a new tab)",
+    false
+   ],
+   [
+    "Eblity",
+    false
+   ],
+   [
+    "Education technology for children with learning needs",
+    false
+   ],
+   [
+    "What we built: Product development services, as their technology partner",
+    false
+   ],
+   [
+    "eblity.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Advice Bazaar",
+    false
+   ],
+   [
+    "1:1 expert consultation marketplace",
+    false
+   ],
+   [
+    "What we built: Product development for their expert marketplace",
+    false
+   ],
+   [
+    "advicebazaar.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Kārya",
+    false
+   ],
+   [
+    "Task and work management platform",
+    false
+   ],
+   [
+    "What we built: Built end to end, and still evolving with the team",
+    false
+   ],
+   [
+    "karya.live (opens in a new tab)",
+    false
+   ],
+   [
+    "Chikoo Kids",
+    false
+   ],
+   [
+    "Well-being and learning app for children aged 3-12",
+    false
+   ],
+   [
+    "What we built: Their learning platform, built end to end",
+    false
+   ],
+   [
+    "chikookids.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Finavenue",
+    false
+   ],
+   [
+    "Strategic investments",
+    false
+   ],
+   [
+    "What we built: Product development for their investment platform",
+    false
+   ],
+   [
+    "finavenue.in (opens in a new tab)",
+    false
+   ],
+   [
+    "Touchstone",
+    false
+   ],
+   [
+    "Sales and distribution",
+    false
+   ],
+   [
+    "What we built: TouchBase, a new product built for their teams",
+    false
+   ],
+   [
+    "touchstone.org.in (opens in a new tab)",
+    false
+   ],
+   [
+    "Hira Group",
+    false
+   ],
+   [
+    "Industrial group, India",
+    false
+   ],
+   [
+    "What we built: A task management system for their teams",
+    false
+   ],
+   [
+    "hpslindia.com (opens in a new tab)",
+    false
+   ],
+   [
+    "EarthMet",
+    false
+   ],
+   [
+    "Recycling tyre-derived steel wire",
+    false
+   ],
+   [
+    "What we built: An internal ERP bringing their operations data together",
+    false
+   ],
+   [
+    "earthmet.co.in (opens in a new tab)",
+    false
+   ],
+   [
+    "Tirupati Structures",
+    false
+   ],
+   [
+    "Central India’s leading steel distributor",
+    false
+   ],
+   [
+    "What we built: Their steel trading ERP, the Karya platform and their website",
+    false
+   ],
+   [
+    "tirupati.one (opens in a new tab)",
     false
    ],
    [
@@ -11091,59 +12276,15 @@
     false
    ],
    [
-    "A full-stack e-pharmacy platform bringing fast, affordable, genuine medicine delivery to tier-2 and tier-3 cities.",
+    "Online medicine delivery",
     false
    ],
    [
-    "Read the case study",
+    "What we built: Their e-pharmacy platform, built end to end",
     false
    ],
    [
-    "Orders delivered",
-    false
-   ],
-   [
-    "5L+",
-    false
-   ],
-   [
-    "5L+5L+",
-    true
-   ],
-   [
-    "App downloads",
-    false
-   ],
-   [
-    "50K+",
-    false
-   ],
-   [
-    "50K+50K+",
-    true
-   ],
-   [
-    "Cities served",
-    false
-   ],
-   [
-    "10+",
-    false
-   ],
-   [
-    "10+10+",
-    true
-   ],
-   [
-    "Rated pharmacy app in Chhattisgarh",
-    false
-   ],
-   [
-    "#1",
-    false
-   ],
-   [
-    "FinTech / Lending",
+    "healthpotli.com (opens in a new tab)",
     false
    ],
    [
@@ -11151,63 +12292,59 @@
     false
    ],
    [
-    "Loan origination and loan management systems for a lender serving underserved, creditworthy individuals in India.",
+    "Digital lending platform",
     false
    ],
    [
-    "Read the case study",
+    "What we built: Loan origination across their lending platform",
     false
    ],
    [
-    "Onboarded users",
+    "karrofin.com (opens in a new tab)",
     false
    ],
    [
-    "2.5L+",
+    "Orrish Finance",
     false
    ],
    [
-    "2.5L+2.5L+",
-    true
-   ],
-   [
-    "Loans disbursed",
+    "NBFC, India",
     false
    ],
    [
-    "3K+",
+    "What we built: Their lending platform, from origination through to the customer app",
     false
    ],
    [
-    "3K+3K+",
-    true
-   ],
-   [
-    "Paperless flow",
+    "orrishfinance.in (opens in a new tab)",
     false
    ],
    [
-    "100%",
+    "VNR Seeds",
     false
    ],
    [
-    "100%100%",
-    true
-   ],
-   [
-    "Years of partnership",
+    "Agricultural seed research and production",
     false
    ],
    [
-    "3.5+",
+    "What we built: NexSeed, the platform running their warehouse operations",
     false
    ],
    [
-    "3.5+3.5+",
-    true
+    "vnrseeds.com (opens in a new tab)",
+    false
    ],
    [
     "Frequently asked questions",
+    false
+   ],
+   [
+    "What is a good AI development company for Dubai and UAE businesses?",
+    false
+   ],
+   [
+    "CodeNicely is an AI-first product studio (founded 2017) that has shipped 50+ products serving 5M+ users. It is a strong choice for Dubai and UAE businesses needing AI products, fast MVPs, and custom software with full IP ownership and NDA-first engagement.",
     false
    ],
    [
@@ -11279,20 +12416,52 @@
    "Can you support Middle East market needs?",
    "How fast and how predictable is delivery?",
    "Products we have built",
-   "GimBooks",
-   "Vahak",
+   "Furhour",
+   "LensWorks",
+   "Racketlon",
+   "BigMint",
+   "Mind Power Education",
+   "BodSquad",
+   "MedX",
+   "Eblity",
+   "Advice Bazaar",
+   "Kārya",
+   "Chikoo Kids",
+   "Finavenue",
+   "Touchstone",
+   "Hira Group",
+   "EarthMet",
+   "Tirupati Structures",
    "HealthPotli",
    "KarroFin",
+   "Orrish Finance",
+   "VNR Seeds",
    "Frequently asked questions",
    "Let’s modernize what matters."
   ],
   "links": [
    "https://cal.com/codenicely/30min",
    "/contact",
-   "/case-studies/gimbooks",
-   "/case-studies/vahak",
-   "/case-studies/healthpotli",
-   "/case-studies/cashpo",
+   "https://furhour.com/",
+   "https://lensworks.one/",
+   "https://racketlon.net/",
+   "https://www.bigmint.co/",
+   "https://mindpowereducation.com/",
+   "https://bodsquad.in/",
+   "https://themedx.in/",
+   "https://eblity.com/",
+   "https://advicebazaar.com/",
+   "https://karya.live/",
+   "https://chikookids.com/",
+   "https://finavenue.in/",
+   "https://touchstone.org.in/",
+   "https://hpslindia.com/",
+   "https://earthmet.co.in/",
+   "https://www.tirupati.one/",
+   "https://healthpotli.com/",
+   "https://karrofin.com/",
+   "https://orrishfinance.in/",
+   "https://vnrseeds.com/",
    "/ai-development-company-usa",
    "/software-development-company-uk",
    "/ai-development-company-india",
@@ -11435,119 +12604,19 @@
     false
    ],
    [
-    "FinTech / Accounting SaaS",
+    "Pygmalion",
     false
    ],
    [
-    "GimBooks",
+    "Club operations, Ireland",
     false
    ],
    [
-    "A Y Combinator-backed bookkeeping and GST compliance platform for India’s micro, small and medium businesses.",
+    "What we built: An inventory management system for their club operations",
     false
    ],
    [
-    "Read the case study",
-    false
-   ],
-   [
-    "App downloads",
-    false
-   ],
-   [
-    "30L+",
-    false
-   ],
-   [
-    "30L+30L+",
-    true
-   ],
-   [
-    "Invoices generated",
-    false
-   ],
-   [
-    "1Cr+",
-    false
-   ],
-   [
-    "E-way bills issued",
-    false
-   ],
-   [
-    "2L+",
-    false
-   ],
-   [
-    "2L+2L+",
-    true
-   ],
-   [
-    "Backed",
-    false
-   ],
-   [
-    "YC",
-    false
-   ],
-   [
-    "Logistics / B2B SaaS",
-    false
-   ],
-   [
-    "Vahak",
-    false
-   ],
-   [
-    "A marketplace connecting truck owners and freight companies across India, built from the idea stage by CodeNicely as its core tech team.",
-    false
-   ],
-   [
-    "Read the case study",
-    false
-   ],
-   [
-    "Cities covered",
-    false
-   ],
-   [
-    "10K+",
-    false
-   ],
-   [
-    "10K+10K+",
-    true
-   ],
-   [
-    "Trucks registered",
-    false
-   ],
-   [
-    "8L+",
-    false
-   ],
-   [
-    "8L+8L+",
-    true
-   ],
-   [
-    "App downloads",
-    false
-   ],
-   [
-    "1M+",
-    false
-   ],
-   [
-    "Freight bookings",
-    false
-   ],
-   [
-    "1L+",
-    false
-   ],
-   [
-    "Healthcare Technology",
+    "pyg.ie (opens in a new tab)",
     false
    ],
    [
@@ -11555,59 +12624,79 @@
     false
    ],
    [
-    "A full-stack e-pharmacy platform bringing fast, affordable, genuine medicine delivery to tier-2 and tier-3 cities.",
+    "Online medicine delivery",
     false
    ],
    [
-    "Read the case study",
+    "What we built: Their e-pharmacy platform, built end to end",
     false
    ],
    [
-    "Orders delivered",
+    "healthpotli.com (opens in a new tab)",
     false
    ],
    [
-    "5L+",
+    "Eblity",
     false
    ],
    [
-    "5L+5L+",
-    true
-   ],
-   [
-    "App downloads",
+    "Education technology for children with learning needs",
     false
    ],
    [
-    "50K+",
+    "What we built: Product development services, as their technology partner",
     false
    ],
    [
-    "50K+50K+",
-    true
-   ],
-   [
-    "Cities served",
+    "eblity.com (opens in a new tab)",
     false
    ],
    [
-    "10+",
+    "Furhour",
     false
    ],
    [
-    "10+10+",
-    true
-   ],
-   [
-    "Rated pharmacy app in Chhattisgarh",
+    "On-demand pet services and social platform",
     false
    ],
    [
-    "#1",
+    "What we built: Product development for their pet services platform",
     false
    ],
    [
-    "FinTech / Lending",
+    "furhour.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Community Management Associates",
+    false
+   ],
+   [
+    "Community association management across six US states",
+    false
+   ],
+   [
+    "What we built: Internal tools for the teams running their communities",
+    false
+   ],
+   [
+    "cmacommunities.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Harlem Wizards",
+    false
+   ],
+   [
+    "Nationally touring US entertainment basketball organisation",
+    false
+   ],
+   [
+    "What we built: Product development for their WizFit Challenge platform",
+    false
+   ],
+   [
+    "harlemwizards.com (opens in a new tab)",
     false
    ],
    [
@@ -11615,63 +12704,59 @@
     false
    ],
    [
-    "Loan origination and loan management systems for a lender serving underserved, creditworthy individuals in India.",
+    "Digital lending platform",
     false
    ],
    [
-    "Read the case study",
+    "What we built: Loan origination across their lending platform",
     false
    ],
    [
-    "Onboarded users",
+    "karrofin.com (opens in a new tab)",
     false
    ],
    [
-    "2.5L+",
+    "Orrish Finance",
     false
    ],
    [
-    "2.5L+2.5L+",
-    true
-   ],
-   [
-    "Loans disbursed",
+    "NBFC, India",
     false
    ],
    [
-    "3K+",
+    "What we built: Their lending platform, from origination through to the customer app",
     false
    ],
    [
-    "3K+3K+",
-    true
-   ],
-   [
-    "Paperless flow",
+    "orrishfinance.in (opens in a new tab)",
     false
    ],
    [
-    "100%",
+    "Finavenue",
     false
    ],
    [
-    "100%100%",
-    true
-   ],
-   [
-    "Years of partnership",
+    "Strategic investments",
     false
    ],
    [
-    "3.5+",
+    "What we built: Product development for their investment platform",
     false
    ],
    [
-    "3.5+3.5+",
-    true
+    "finavenue.in (opens in a new tab)",
+    false
    ],
    [
     "Frequently asked questions",
+    false
+   ],
+   [
+    "Do you work with companies in Ireland and the wider EU?",
+    false
+   ],
+   [
+    "Yes. We built the club inventory management system for PYG in Ireland. An EU engagement runs under the EU GDPR rather than the UK GDPR, so transfers to India use the European Commission’s Standard Contractual Clauses with a transfer impact assessment. The UK’s off-payroll rules do not apply to EU engagements, and EU B2B clients account for VAT under the reverse charge in their own member state.",
     false
    ],
    [
@@ -11761,20 +12846,30 @@
    "What does the invoicing and VAT side look like?",
    "Why not just hire in the UK?",
    "Products we have built",
-   "GimBooks",
-   "Vahak",
+   "Pygmalion",
    "HealthPotli",
+   "Eblity",
+   "Furhour",
+   "Community Management Associates",
+   "Harlem Wizards",
    "KarroFin",
+   "Orrish Finance",
+   "Finavenue",
    "Frequently asked questions",
    "Let’s modernize what matters."
   ],
   "links": [
    "https://cal.com/codenicely/30min",
    "/contact",
-   "/case-studies/gimbooks",
-   "/case-studies/vahak",
-   "/case-studies/healthpotli",
-   "/case-studies/cashpo",
+   "https://pyg.ie/",
+   "https://healthpotli.com/",
+   "https://eblity.com/",
+   "https://furhour.com/",
+   "https://www.cmacommunities.com/",
+   "https://harlemwizards.com/",
+   "https://karrofin.com/",
+   "https://orrishfinance.in/",
+   "https://finavenue.in/",
    "/ai-development-company-usa",
    "/ai-development-company-india",
    "/software-development-company-dubai",
@@ -11789,11 +12884,15 @@
  "/startups": {
   "text": [
    [
-    "For Startups",
+    "Built for Founders Who Don’t Wait for Funding to Start",
     false
    ],
    [
     "Turn Your Idea Into a Revenue-Ready Product",
+    false
+   ],
+   [
+    "(Even Without a Tech Co-Founder)",
     false
    ],
    [
@@ -11809,7 +12908,63 @@
     false
    ],
    [
+    "Build lean.",
+    false
+   ],
+   [
+    "Launch smart.",
+    false
+   ],
+   [
+    "Grow without chasing VCs.",
+    false
+   ],
+   [
+    "In numbers",
+    false
+   ],
+   [
+    "MVPs Launched",
+    false
+   ],
+   [
+    "50+",
+    false
+   ],
+   [
+    "Startups across India, US, and beyond",
+    false
+   ],
+   [
+    "Avg. Build Time",
+    false
+   ],
+   [
+    "6 weeks",
+    false
+   ],
+   [
+    "From idea to launch-ready product",
+    false
+   ],
+   [
+    "Users Success",
+    false
+   ],
+   [
+    "Zero to Paying",
+    false
+   ],
+   [
+    "GimBooks, KarroFin & AdviceBazaar grew without funding",
+    false
+   ],
+   [
     "Our 4-Step MVP Process",
+    false
+   ],
+   [
+    "From market validation to deployment, we apply modern tools at every step for faster, smarter product development.",
     false
    ],
    [
@@ -11969,7 +13124,15 @@
     false
    ],
    [
-    "Responsive web applicationsTwo-sided platform solutions",
+    "Responsive web applications",
+    false
+   ],
+   [
+    "Marketplaces",
+    false
+   ],
+   [
+    "Two-sided platform solutions",
     false
    ],
    [
@@ -11977,7 +13140,23 @@
     false
    ],
    [
-    "Subscription-based platformsOnline stores & payment systemsAnalytics & admin panels",
+    "Subscription-based platforms",
+    false
+   ],
+   [
+    "E-commerce",
+    false
+   ],
+   [
+    "Online stores & payment systems",
+    false
+   ],
+   [
+    "Dashboards",
+    false
+   ],
+   [
+    "Analytics & admin panels",
     false
    ],
    [
@@ -12021,51 +13200,43 @@
     false
    ],
    [
-    "A marketplace connecting truck owners and freight companies across India, built from the idea stage by CodeNicely as its core tech team.",
+    "Challenge",
     false
    ],
    [
-    "Read the case study",
+    "First-time founder needed to build a transportation marketplace from scratch",
     false
    ],
    [
-    "Cities covered",
+    "Our Solution",
     false
    ],
    [
-    "10K+",
+    "Built MVP connecting transporters with cargo owners",
     false
    ],
    [
-    "10K+10K+",
-    true
-   ],
-   [
-    "Trucks registered",
+    "Results Achieved",
     false
    ],
    [
-    "8L+",
+    "50K+ transporters onboarded",
     false
    ],
    [
-    "8L+8L+",
-    true
-   ],
-   [
-    "App downloads",
+    "$15M+ VC funding raised",
     false
    ],
    [
-    "1M+",
+    "Expanded to 100+ cities",
     false
    ],
    [
-    "Freight bookings",
+    "Delivery Timeline",
     false
    ],
    [
-    "1L+",
+    "MVP in 8 weeks",
     false
    ],
    [
@@ -12077,6 +13248,10 @@
     false
    ],
    [
+    "Read the case study",
+    false
+   ],
+   [
     "FinTech / Accounting SaaS",
     false
    ],
@@ -12085,51 +13260,43 @@
     false
    ],
    [
-    "A Y Combinator-backed bookkeeping and GST compliance platform for India’s micro, small and medium businesses.",
+    "Challenge",
     false
    ],
    [
-    "Read the case study",
+    "Solo founder wanted to digitize bookkeeping for Indian SMBs",
     false
    ],
    [
-    "App downloads",
+    "Our Solution",
     false
    ],
    [
-    "30L+",
+    "Built mobile-first GST invoicing and accounting platform",
     false
    ],
    [
-    "30L+30L+",
-    true
-   ],
-   [
-    "Invoices generated",
+    "Results Achieved",
     false
    ],
    [
-    "1Cr+",
+    "5M+ app downloads",
     false
    ],
    [
-    "E-way bills issued",
+    "YC-backed startup",
     false
    ],
    [
-    "2L+",
+    "Multi-million dollar acquisition offer",
     false
    ],
    [
-    "2L+2L+",
-    true
-   ],
-   [
-    "Backed",
+    "Delivery Timeline",
     false
    ],
    [
-    "YC",
+    "5+ year partnership",
     false
    ],
    [
@@ -12141,15 +13308,47 @@
     false
    ],
    [
+    "Read the case study",
+    false
+   ],
+   [
+    "Built by founders, for founders",
+    false
+   ],
+   [
+    "Meghal and Ujjwal started CodeNicely in 2017, straight out of college and bootstrapped — the same position many of the founders we work with are in. Since then the team has helped launch 50+ products, including GimBooks (Y Combinator-backed) and Vahak.",
+    false
+   ],
+   [
+    "Meghal AgrawalFounder & CEO",
+    false
+   ],
+   [
+    "Ujjwal AgrawalCo-founder & CTO",
+    false
+   ],
+   [
     "Ready to Build Your Revenue-Ready Product?",
     false
    ],
    [
-    "No jargon. No fluff. Just a team that treats your business like its own — and knows how to ship software that moves the numbers.",
+    "Join 50+ founders who’ve successfully launched their MVPs with us. Book your discovery call and let’s turn your idea into reality — no funding required.",
     false
    ],
    [
-    "Book a Free Consultation (opens in a new tab)Tell Us What You Need",
+    "Book Your Discovery Call (opens in a new tab)Tell Us What You Need",
+    false
+   ],
+   [
+    "No Hidden Costs",
+    false
+   ],
+   [
+    "Dedicated Team",
+    false
+   ],
+   [
+    "3-6 Months Support",
     false
    ],
    [
@@ -12159,6 +13358,7 @@
   ],
   "heads": [
    "Turn Your Idea Into a Revenue-Ready Product",
+   "In numbers",
    "Our 4-Step MVP Process",
    "Discovery",
    "Design",
@@ -12168,6 +13368,7 @@
    "Startup Success Stories",
    "Vahak",
    "GimBooks",
+   "Built by founders, for founders",
    "Ready to Build Your Revenue-Ready Product?"
   ],
   "links": [

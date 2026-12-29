@@ -2,6 +2,8 @@
    the foot of the view, one column to a tower (world/stage.module.css). */
 .world {
   --ground: #0c0f14;
+  --mark-ink: #f0946c;
+  --ink-2: #ddd2c2;
 }
 .head {
   min-height: 100svh;
@@ -281,5 +283,26 @@
 @media (max-width: 63.99rem) and (max-height: 31rem) and (orientation: landscape) {
   .close > section > div:first-child {
     background: linear-gradient(to right, var(--ground) 40%, transparent 88%);
+  }
+}
+
+.kinds {
+  margin-top: 0.8rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .kinds {
+    font-size: clamp(1rem, 1.08vw, 1.25rem);
+  }
+}
+
+/* The line above the footer stands on the same ground as the words over it. */
+@media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
+  .close > section > div:last-child {
+    max-width: none;
+    margin-top: 0;
+    padding-top: 3rem;
+    background: var(--ground);
   }
 }

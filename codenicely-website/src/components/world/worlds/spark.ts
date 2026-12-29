@@ -456,7 +456,7 @@ export async function spark({ tier, renderer, meshes, map }: WorldKit): Promise<
     camera,
     finish,
     things: [emberThing, sheetThing, shipThing, ...near],
-    keys: { arrival: 0, process: [0.96, 1.04], "phase-0": [1.95, 2.05], "phase-1": [2.94, 3.06], "phase-2": [3.92, 4.08], "phase-3": [4.95, 5.05], build: [6.95, 7.05], stories: [7.95, 8.05], "story-0": [8.95, 9.05], "story-1": [9.95, 10.05], leave: 11, close: 12 },
+    keys: { arrival: 0, numbers: [0.44, 0.52], process: [0.96, 1.04], "phase-0": [1.95, 2.05], "phase-1": [2.94, 3.06], "phase-2": [3.92, 4.08], "phase-3": [4.95, 5.05], build: [6.95, 7.05], stories: [7.95, 8.05], "story-0": [8.95, 9.05], "story-1": [9.95, 10.05], founders: [10.5, 10.6], leave: 11, close: 12 },
     frame(f) {
       const s = clamp(f.at, 0, LAST), portrait = clamp((1.05 - f.aspect) / 0.3), dt = Math.min(f.dt, 0.05), T = f.time;
       air.time.value = T;

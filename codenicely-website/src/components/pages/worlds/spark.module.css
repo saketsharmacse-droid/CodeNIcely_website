@@ -2,6 +2,8 @@
    the lists hang low in the dark of the valley, under the balloons. */
 .world {
   --ground: #100c0a;
+  --mark-ink: #f29a6c;
+  --ink-2: #e2d3bf;
 }
 .head {
   min-height: 100svh;
@@ -124,8 +126,20 @@
     align-items: center;
   }
   .head h1 {
-    max-width: 13ch;
-    font-size: min(6.5vw, 11.4svh);
+    max-width: 14ch;
+    font-size: min(5.6vw, 9.8svh);
+  }
+  .head {
+    padding-top: 9svh;
+  }
+  .before .claim {
+    font-size: min(5.6vw, 10svh);
+  }
+  .words.numbers {
+    width: 40vw;
+  }
+  .numbers dl > div:nth-child(3) {
+    grid-column: 1 / -1;
   }
   .words {
     position: absolute;
@@ -283,5 +297,39 @@
 @media (max-width: 63.99rem) and (max-height: 31rem) and (orientation: landscape) {
   .close > section > div:first-child {
     background: linear-gradient(to right, var(--ground) 40%, transparent 88%);
+  }
+}
+
+.strap {
+  margin-bottom: 1rem;
+  color: var(--mark-ink);
+  font-family: var(--font-claim);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  line-height: 1.2;
+}
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.6rem;
+  margin-top: 1.6rem;
+}
+.pair strong,
+.pair span {
+  display: block;
+}
+.pair strong {
+  font-family: var(--font-claim);
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+/* The line above the footer stands on the same ground as the words over it. */
+@media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
+  .close > section > div:last-child {
+    max-width: none;
+    margin-top: 0;
+    padding-top: 3rem;
+    background: var(--ground);
   }
 }

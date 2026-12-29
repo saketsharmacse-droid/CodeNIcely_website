@@ -11,9 +11,8 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { CtaPair } from "@/components/pages/services/CtaPair";
 import { FabricationPage } from "@/components/pages/worlds/FabricationPage";
 import { Bullets } from "@/components/pages/services/Bullets";
-import { getIndustry, industries, industryFaq } from "@/content/industries";
+import { getIndustry, industries, industryFaq, proofOf } from "@/content/industries";
 import { firstProject, youOwn } from "@/content/services";
-import { clientWork } from "@/content/company";
 
 /** Each industry page opens on a diorama of its own floor. */
 const sceneFor: Record<string, Variant> = {
@@ -56,7 +55,7 @@ async function IndustryBody({ params }: { params: PageProps<"/industries/[slug]"
   if (!ind) notFound();
   if (ind.slug === "metal-fabrication") return <FabricationPage ind={ind} />;
 
-  const proof = ind.proof.map((name) => clientWork.find((c) => c.name === name) ?? { name, sector: "", built: "" });
+  const proof = proofOf(ind);
   const faq = industryFaq(ind);
 
   return (
@@ -142,11 +141,11 @@ async function IndustryBody({ params }: { params: PageProps<"/industries/[slug]"
                 <p className="t-note col-span-full pt-1 text-[var(--on-surface-2)] lg:col-span-3">{c.sector}</p>
                 <p className="col-span-full lg:col-span-4">{c.built}</p>
                 <p className="col-span-full lg:col-span-1 lg:justify-self-end">
-                  {"caseStudy" in c && c.caseStudy ? (
-                    <Link href={c.caseStudy} className="link-u font-medium whitespace-nowrap">
+                  {c.study ? (
+                    <Link href={`/case-studies/${c.study}`} className="link-u font-medium whitespace-nowrap">
                       Case study
                     </Link>
-                  ) : "url" in c && c.url ? (
+                  ) : c.url ? (
                     <a href={c.url} target="_blank" rel="noopener noreferrer" className="link-u font-medium inline-flex items-center gap-1 whitespace-nowrap">
                       Site <ArrowUpRight size={14} aria-hidden />
                       <span className="sr-only"> (opens in a new tab)</span>

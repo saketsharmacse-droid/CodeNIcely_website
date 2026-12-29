@@ -52,3 +52,40 @@
     font-size: min(2vw, 3.6svh);
   }
 }
+
+.story > .built {
+  max-width: 34rem;
+  font-weight: 500;
+}
+.built > span {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--mark-ink);
+  font-weight: 400;
+  font-size: 0.9375rem;
+}
+.site {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.8rem;
+  font-weight: 500;
+}
+.ind {
+  display: grid;
+  gap: 0.15rem;
+}
+.ind strong {
+  font-family: var(--font-claim);
+  font-size: 1.5rem;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+.ind:hover strong {
+  color: var(--mark-ink);
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .story :global(h3).longname {
+    font-size: min(5.6vw, 9.8svh);
+  }
+}

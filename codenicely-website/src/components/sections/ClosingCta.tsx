@@ -16,6 +16,8 @@ export function ClosingCta({
   ),
   body = "No jargon. No fluff. Just a team that treats your business like its own — and knows how to ship software that moves the numbers.",
   actions,
+  primary = "Book a Free Consultation",
+  badges,
   rule = "Start a project",
   surface = "forge",
 }: {
@@ -23,6 +25,10 @@ export function ClosingCta({
   body?: string;
   /** Replaces the two default ways to start (used where the page is not about a project, e.g. careers). */
   actions?: ReactNode;
+  /** What the first button says; the official pages word it for their reader. */
+  primary?: string;
+  /** The short promises under the buttons. */
+  badges?: readonly string[];
   rule?: string;
   /** A page set in a world closes in that world's light. */
   surface?: "forge" | "bone" | "carbon";
@@ -40,13 +46,23 @@ export function ClosingCta({
           <div className="mt-10 flex flex-wrap gap-3" data-reveal>
             {actions ?? (
               <>
-                <ButtonLink href={site.booking}>Book a Free Consultation</ButtonLink>
+                <ButtonLink href={site.booking}>{primary}</ButtonLink>
                 <ButtonLink href="/contact" variant="secondary">
                   Tell Us What You Need
                 </ButtonLink>
               </>
             )}
           </div>
+          {badges && (
+            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 font-medium" data-reveal>
+              {badges.map((b) => (
+                <li key={b} className="flex items-center gap-2">
+                  <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-ember)]" />
+                  {b}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
       <div className="container-page mt-[clamp(3rem,8vw,6rem)] pb-4">

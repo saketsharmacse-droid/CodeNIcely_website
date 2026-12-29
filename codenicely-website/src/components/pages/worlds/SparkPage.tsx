@@ -4,12 +4,13 @@ import { PageHeader } from "@/components/sections/PageHeader";
 import { Bullets } from "@/components/pages/services/Bullets";
 import { CtaPair } from "@/components/pages/services/CtaPair";
 import { ButtonLink } from "@/components/ui/Button";
-import { CountText } from "@/components/motion/CountText";
 import { World } from "@/components/world/World";
 import { getCaseStudy } from "@/content/caseStudies";
-import { audiences, type Audience } from "@/content/pagesMore";
+import { audiences, type Audience, startupFounders } from "@/content/pagesMore";
 import { cn } from "@/lib/cn";
 import stage from "@/components/world/stage.module.css";
+import { founders } from "@/content/company";
+import { Facts, High, Stop, Tally } from "./parts";
 import styles from "./spark.module.css";
 
 const a = audiences.startups;
@@ -32,12 +33,12 @@ const weeks = (when: string) => {
 export function SparkPage() {
   const last = Math.max(...plan.phases.map((p) => weeks(p.when)[1]));
   return (
-    <World name="spark" stills={["arrival", "process", "phase-0", "phase-1", "phase-2", "phase-3", "build", "stories", "story-0", "story-1", "leave", "close"]} className={styles.world}>
+    <World name="spark" stills={["arrival", "numbers", "process", "phase-0", "phase-1", "phase-2", "phase-3", "build", "stories", "story-0", "story-1", "founders", "leave", "close"]} className={styles.world}>
       <div data-beat="arrival" data-side="left">
         <PageHeader
           surface="carbon"
           className={styles.head}
-          eyebrow={a.kicker}
+          eyebrow={a.lead ?? a.kicker}
           title={
             <>
               {a.title[0]} <span className="mark" data-draw>{a.title[1]}</span>
@@ -45,20 +46,32 @@ export function SparkPage() {
           }
           intro={
             <>
+              {a.strap && <p className={styles.strap}>{a.strap}</p>}
               <p>{a.intro}</p>
               {a.aside && <p className="mt-4 font-medium text-[var(--on-surface)]">{a.aside}</p>}
             </>
           }
         >
           <CtaPair primary={a.primary} />
+          {a.badges && <High items={a.badges} />}
         </PageHeader>
       </div>
+
+      {a.figures && (
+        <section data-surface="carbon">
+          <Stop beat="numbers" side="left" set={0.7} words={styles.numbers}>
+            <h2 className="sr-only">In numbers</h2>
+            <Tally items={a.figures} />
+          </Stop>
+        </section>
+      )}
 
       <section data-surface="carbon">
         <div data-beat="process" data-side="left" className={stage.stop}>
           <div data-hold className={stage.hold}>
             <div data-set="0.7" className={cn(styles.words, styles.title)}>
               <h2 className={styles.claim}>{plan.title}</h2>
+              {plan.intro && <p>{plan.intro}</p>}
               {/* The plan to scale: each phase takes the weeks it takes. */}
               <div className={styles.rule} style={{ "--weeks": last } as CSSProperties} aria-hidden>
                 <div>
@@ -138,20 +151,7 @@ export function SparkPage() {
                 <div data-set="36" className={cn(styles.words, styles.story)}>
                   <p className={styles.when}>{c.sector}</p>
                   <h3 className={styles.claim}>{c.client}</h3>
-                  <p>{c.summary}</p>
-                  <ButtonLink href={`/case-studies/${c.slug}`} variant="quiet" className="mt-4" aria-label={`Read the ${c.client} case study`}>
-                    Read the case study
-                  </ButtonLink>
-                  <dl className={styles.figures}>
-                    {c.metrics.map((m) => (
-                      <div key={m.label}>
-                        <dt>{m.label}</dt>
-                        <dd className="t-tabular">
-                          <CountText value={m.value} />
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
+                  {it.facts && <Facts items={[...it.facts, ...(it.time ? [{ t: "Delivery Timeline", d: it.time }] : [])]} />}
                   {it.quote && (
                     <figure className={styles.quote}>
                       <blockquote>&ldquo;{it.quote.text}&rdquo;</blockquote>
@@ -160,6 +160,9 @@ export function SparkPage() {
                       </figcaption>
                     </figure>
                   )}
+                  <ButtonLink href={`/case-studies/${c.slug}`} variant="quiet" className="mt-4" aria-label={`Read the ${c.client} case study`}>
+                    Read the case study
+                  </ButtonLink>
                 </div>
               </div>
             </article>
@@ -167,10 +170,26 @@ export function SparkPage() {
         })}
       </section>
 
+      {/* Two people started this the way its readers are starting: said plainly before the last climb. */}
+      <section data-surface="carbon">
+        <Stop beat="founders" side="left" set={40} words={cn(styles.title, styles.before)}>
+          <h2 className={styles.claim}>{startupFounders.title}</h2>
+          <p>{startupFounders.body}</p>
+          <ul className={styles.pair}>
+            {founders.map((f) => (
+              <li key={f.name}>
+                <strong>{f.name}</strong>
+                <span>{f.role}</span>
+              </li>
+            ))}
+          </ul>
+        </Stop>
+      </section>
+
       <div data-surface="carbon">
         <div data-beat="leave" className={styles.rise} />
         <div data-beat="close" data-side="left" className={styles.close}>
-          <ClosingCta title={a.closing.title} body={a.closing.body} surface="carbon" />
+          <ClosingCta title={a.closing.title} body={a.closing.body} badges={a.closing.badges} primary={a.primary} surface="carbon" />
         </div>
       </div>
     </World>

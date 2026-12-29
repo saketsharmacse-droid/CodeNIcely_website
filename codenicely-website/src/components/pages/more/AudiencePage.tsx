@@ -40,7 +40,7 @@ export function AudiencePage({ a, scene }: { a: Audience; scene?: Variant }) {
         return (
           <section key={s.title} data-surface={surface} data-handoff={surface === "carbon" ? "" : undefined} className="section-y">
             <div className="container-page">
-              <SectionHeading title={s.title} intro={s.intro} voice={i === a.sections.length - 1 ? "words" : undefined} />
+              <SectionHeading title={s.title} intro={"intro" in s ? s.intro : undefined} voice={i === a.sections.length - 1 ? "words" : undefined} />
               <div className="mt-14">
                 {s.kind === "phases" &&
                   (s.phases.every((p) => /^Weeks?\s/.test(p.when)) ? <WeekTrack phases={s.phases} /> : <StepRail phases={s.phases} />)}

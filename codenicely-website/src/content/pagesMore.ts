@@ -4,17 +4,9 @@
  * /non-tech-founders, /what-its-like, /founder-circle, /resources, /podcast
  * and the four location pages), read from the site's own published bundle.
  *
- * Deliberately left out (see PROJECT_NOTES.md, Phase 7):
- *  - figures on those pages that contradict the case studies (for example
- *    "5M+ downloads" for GimBooks, "50K+ transporters" and "$15M+ VC funding"
- *    for Vahak, "10L+ orders" for HealthPotli): wherever a client's results
- *    appear, they come from the case studies (content/caseStudies.ts);
- *  - unsourced performance and success claims ("95% client success rate",
- *    "0.8s page load, 75% faster", "~30% fewer empty miles", "40+ non-tech
- *    founders", "hundreds of founders"). Company-wide totals (50+ products,
- *    5M+ end users, 25K+ SMBs) are kept: the site already shows them (site.ts).
- *  - the Founder Circle, Resources and Podcast pages' feature lists and
- *    counters, which describe things that do not exist yet.
+ * The official pages are the source of truth (owner's rule, 29 Dec 2026): their
+ * claims and figures stand here as published. Where a page asks for examples of
+ * our work, each page names different clients (content/clients.ts).
  * Roles are listed as the careers page lists them; whether each is still open
  * is for the company to confirm.
  */
@@ -122,7 +114,9 @@ export const careers = {
 /* ------------------------------------------------------------------------ */
 
 export type Phase = { name: string; when: string; body: string; items: string[]; feel?: string };
-export type AudienceProof = { slug: string; quote?: { text: string; name: string; role: string } };
+/** `facts`: how this page itself tells the client's story; `time` stands beside the name. */
+export type AudienceProof = { slug: string; time?: string; facts?: { t: string; d: string | string[] }[]; quote?: { text: string; name: string; role: string } };
+export type Figure = { value: string; label: string; note?: string };
 
 export type Audience = {
   path: string;
@@ -132,14 +126,28 @@ export type Audience = {
   title: [string, string];
   intro: string;
   aside?: string;
+  /** Said before and after the title on the official page. */
+  lead?: string;
+  strap?: string;
+  badges?: string[];
+  figures?: Figure[];
   primary: string;
   sections: (
     | { kind: "phases"; title: string; intro?: string; phases: Phase[] }
     | { kind: "pairs"; title: string; intro?: string; items: { title: string; body: string; answer?: string }[] }
     | { kind: "groups"; title: string; intro?: string; groups: { title: string; body?: string; items: string[] }[] }
     | { kind: "proof"; title: string; intro?: string; items: AudienceProof[] }
+    | { kind: "results"; title: string; intro?: string; items: Figure[] }
+    | { kind: "faq"; title: string; items: { q: string; a: string }[] }
+    | { kind: "note"; title: string; intro?: string; heading: string; body: string }
   )[];
-  closing: { title: string; body?: string };
+  closing: { title: string; body?: string; badges?: string[] };
+};
+
+/** The official /startups page introduces the founders in these words. */
+export const startupFounders = {
+  title: "Built by founders, for founders",
+  body: "Meghal and Ujjwal started CodeNicely in 2017, straight out of college and bootstrapped — the same position many of the founders we work with are in. Since then the team has helped launch 50+ products, including GimBooks (Y Combinator-backed) and Vahak.",
 };
 
 export const audiences: Record<"startups" | "scaleups" | "smb" | "nonTech", Audience> = {
@@ -152,11 +160,20 @@ export const audiences: Record<"startups" | "scaleups" | "smb" | "nonTech", Audi
     title: ["Turn Your Idea Into a", "Revenue-Ready Product"],
     intro: "We’re your technical partners — helping you build, launch, and grow your MVP in just weeks, not months.",
     aside: "Bootstrapped? Perfect. So were the best companies in the world.",
+    lead: "Built for Founders Who Don’t Wait for Funding to Start",
+    strap: "(Even Without a Tech Co-Founder)",
+    badges: ["Build lean.", "Launch smart.", "Grow without chasing VCs."],
+    figures: [
+      { value: "50+", label: "MVPs Launched", note: "Startups across India, US, and beyond" },
+      { value: "6 weeks", label: "Avg. Build Time", note: "From idea to launch-ready product" },
+      { value: "Zero to Paying", label: "Users Success", note: "GimBooks, KarroFin & AdviceBazaar grew without funding" },
+    ],
     primary: "Book Your Discovery Call",
     sections: [
       {
         kind: "phases",
         title: "Our 4-Step MVP Process",
+        intro: "From market validation to deployment, we apply modern tools at every step for faster, smarter product development.",
         phases: [
           { name: "Discovery", when: "Week 1", body: "Market analysis, competitor intelligence, and data-backed validation.", items: ["Market insights", "User personas", "Feature prioritization", "Technical roadmap"] },
           { name: "Design", when: "Week 2", body: "UI/UX design informed by user behavior analysis.", items: ["Wireframes", "UI mockups", "User journeys", "Design system"] },
@@ -170,8 +187,11 @@ export const audiences: Record<"startups" | "scaleups" | "smb" | "nonTech", Audi
         intro: "From simple MVPs to complex platforms, we’ve got you covered.",
         groups: [
           { title: "Mobile Apps", items: ["Native iOS & Android apps"] },
-          { title: "Web Platforms", items: ["Responsive web applications", "Two-sided platform solutions"] },
-          { title: "SaaS Products", items: ["Subscription-based platforms", "Online stores & payment systems", "Analytics & admin panels"] },
+          { title: "Web Platforms", items: ["Responsive web applications"] },
+          { title: "Marketplaces", items: ["Two-sided platform solutions"] },
+          { title: "SaaS Products", items: ["Subscription-based platforms"] },
+          { title: "E-commerce", items: ["Online stores & payment systems"] },
+          { title: "Dashboards", items: ["Analytics & admin panels"] },
           { title: "AI Agents/ChatBots", items: ["Intelligent conversational interfaces"] },
           { title: "AI Powered ERPs", items: ["Enterprise resource planning"] },
           { title: "Business AI Automation", items: ["Workflow automation tools"] },
@@ -182,12 +202,12 @@ export const audiences: Record<"startups" | "scaleups" | "smb" | "nonTech", Audi
         title: "Startup Success Stories",
         intro: "Real founders, real results. See how we helped turn ideas into funded companies.",
         items: [
-          { slug: "vahak", quote: { text: "CodeNicely understood our vision and built exactly what we needed to validate our market.", name: "Karan Shaha", role: "Vahak" } },
-          { slug: "gimbooks", quote: { text: "They became our technical co-founders and helped us scale from idea to Y Combinator.", name: "Yash Agrawal", role: "GimBooks" } },
+          { slug: "vahak", time: "MVP in 8 weeks", facts: [{ t: "Challenge", d: "First-time founder needed to build a transportation marketplace from scratch" }, { t: "Our Solution", d: "Built MVP connecting transporters with cargo owners" }, { t: "Results Achieved", d: ["50K+ transporters onboarded", "$15M+ VC funding raised", "Expanded to 100+ cities"] }], quote: { text: "CodeNicely understood our vision and built exactly what we needed to validate our market.", name: "Karan Shaha", role: "Vahak" } },
+          { slug: "gimbooks", time: "5+ year partnership", facts: [{ t: "Challenge", d: "Solo founder wanted to digitize bookkeeping for Indian SMBs" }, { t: "Our Solution", d: "Built mobile-first GST invoicing and accounting platform" }, { t: "Results Achieved", d: ["5M+ app downloads", "YC-backed startup", "Multi-million dollar acquisition offer"] }], quote: { text: "They became our technical co-founders and helped us scale from idea to Y Combinator.", name: "Yash Agrawal", role: "GimBooks" } },
         ],
       },
     ],
-    closing: { title: "Ready to Build Your Revenue-Ready Product?" },
+    closing: { title: "Ready to Build Your Revenue-Ready Product?", body: "Join 50+ founders who’ve successfully launched their MVPs with us. Book your discovery call and let’s turn your idea into reality — no funding required.", badges: ["No Hidden Costs", "Dedicated Team", "3-6 Months Support"] },
   },
   scaleups: {
     path: "/scaleups",
@@ -198,11 +218,19 @@ export const audiences: Record<"startups" | "scaleups" | "smb" | "nonTech", Audi
     title: ["Scale Your Startup With", "Battle-Tested Engineering"],
     intro:
       "From MVP to millions of users. We help funded startups build scalable, resilient tech that grows with your business without breaking.",
+    badges: ["1M+ Orders Scaled", "99.9% Uptime", "Dedicated Pods"],
+    figures: [
+      { value: "75%", label: "Performance Boost" },
+      { value: "20x", label: "User Capacity" },
+      { value: "99.9%", label: "Uptime" },
+      { value: "1M+", label: "Orders Scaled" },
+    ],
     primary: "Schedule a Discovery Call",
     sections: [
       {
         kind: "pairs",
         title: "Where We Strengthen Your Product as You Scale",
+        intro: "Growing fast brings new technical demands. Here’s where we make your product faster, sturdier, and ready for the next 10x.",
         items: [
           { title: "High-Performance Under Load", body: "Fast, responsive experiences that hold up under peak traffic and heavy usage.", answer: "Performance optimization, database tuning, caching strategies" },
           { title: "Clean, Maintainable Code", body: "An MVP codebase evolved into a well-structured platform that’s easy to extend.", answer: "Code refactoring, modular architecture, scalable design patterns" },
@@ -211,8 +239,20 @@ export const audiences: Record<"startups" | "scaleups" | "smb" | "nonTech", Audi
         ],
       },
       {
+        kind: "results",
+        title: "Results with CodeNicely",
+        intro: "Real performance benchmarks from our scaling projects",
+        items: [
+          { value: "0.8s", label: "Page Load Time", note: "75% faster" },
+          { value: "120ms", label: "Server Response", note: "86% faster" },
+          { value: "10,000", label: "Concurrent Users", note: "20x capacity" },
+          { value: "99.9%", label: "Uptime", note: "Always-on reliability" },
+        ],
+      },
+      {
         kind: "groups",
         title: "Our Product Engineering Pods",
+        intro: "Dedicated teams that work like your in-house engineering team, but with startup speed and efficiency.",
         groups: [
           { title: "Frontend Pod", body: "User experience optimization and responsive design.", items: ["React/Vue/Angular", "Mobile Development", "UI/UX Implementation"] },
           { title: "Backend Pod", body: "Scalable architecture and performance optimization.", items: ["Node.js/Python/Java", "API Development", "Database Design"] },
@@ -224,10 +264,14 @@ export const audiences: Record<"startups" | "scaleups" | "smb" | "nonTech", Audi
         kind: "proof",
         title: "Scaling Success Stories",
         intro: "How we helped fast-growing startups scale with confidence.",
-        items: [{ slug: "gimbooks" }, { slug: "cashpo" }, { slug: "healthpotli" }],
+        items: [
+          { slug: "healthpotli", time: "6 months scaling", facts: [{ t: "Scaling Challenge", d: "Scaling from 1K to 1M+ orders" }, { t: "Our Solution", d: "Built scalable microservices architecture with automated inventory management" }, { t: "Tech Stack", d: "React Native / Node.js / MongoDB / AWS" }, { t: "Scaling Results", d: ["1M+ orders processed seamlessly", "50K+ active customers", "99.9% uptime during peak seasons", "Expanded to 10+ cities"] }] },
+          { slug: "gimbooks", time: "5+ year evolution", facts: [{ t: "Scaling Challenge", d: "Supporting 5M+ app downloads" }, { t: "Our Solution", d: "Evolved from simple invoicing to full SaaS suite with real-time synchronization" }, { t: "Tech Stack", d: "Django / VueJS / PostgreSQL / Redis" }, { t: "Scaling Results", d: ["5M+ app downloads", "25K+ MSMEs onboarded", "Real-time GST compliance", "Y Combinator acceptance"] }] },
+          { slug: "cashpo", time: "3.5+ years partnership", facts: [{ t: "Scaling Challenge", d: "Building secure digital lending platform with 100% paperless loan processing" }, { t: "Our Solution", d: "Developed comprehensive Loan Origination System (LOS) and Loan Management System (LMS)" }, { t: "Tech Stack", d: "Android / Django / PostgreSQL / Razorpay" }, { t: "Scaling Results", d: ["2.5L+ users onboarded", "3K+ loans disbursed", "100% paperless flow", "Financial-grade security"] }] },
+        ],
       },
     ],
-    closing: { title: "Ready to Scale With Confidence?" },
+    closing: { title: "Ready to Scale With Confidence?", body: "Get a free technical audit and see how we can help you scale from thousands to millions of users with strong performance and reliability.", badges: ["Enterprise Security", "Dedicated Pods", "Proven Scaling Record"] },
   },
   smb: {
     path: "/smb",
@@ -280,9 +324,9 @@ export const audiences: Record<"startups" | "scaleups" | "smb" | "nonTech", Audi
     metaTitle: "For Non-Tech Founders",
     metaDescription:
       "Build your tech product without writing code. CodeNicely turns non-technical founders’ visions into launched products with zero tech knowledge required.",
-    kicker: "For Non-Tech Founders",
+    kicker: "Perfect for Non-Tech Founders",
     title: ["Build Without", "Barriers"],
-    intro: "No coding experience? No problem. Your vision, our expertise, zero technical headaches.",
+    intro: "No coding experience? No problem. We’ve helped 40+ non-tech founders build successful products. Your vision, our expertise, zero technical headaches.",
     primary: "Schedule a Discovery Call",
     sections: [
       {
@@ -301,9 +345,9 @@ export const audiences: Record<"startups" | "scaleups" | "smb" | "nonTech", Audi
         title: "Non-Tech Founders, Real Results",
         intro: "Meet founders who built category-defining products without writing a single line of code.",
         items: [
-          { slug: "healthpotli", quote: { text: "CodeNicely built our entire tech from scratch. We couldn’t have scaled so fast without their ownership and clarity.", name: "Rahul Agrawal", role: "Founder, HealthPotli" } },
-          { slug: "gimbooks", quote: { text: "We have been working together with CodeNicely for the last year and it has been a very positive experience for us and our start-up. They are timely, efficient and use best practices in their development work.", name: "Yash Agrawal", role: "Founder, GimBooks" } },
-          { slug: "cashpo", quote: { text: "We needed a strong tech team to build financial-grade systems. CodeNicely’s clarity, speed, and control helped us go live with confidence.", name: "Gaurav Goenka", role: "Founder, KarroFin" } },
+          { slug: "healthpotli", time: "10L+ orders delivered", quote: { text: "CodeNicely built our entire tech from scratch. We couldn’t have scaled so fast without their ownership and clarity.", name: "Rahul Agrawal", role: "Founder, HealthPotli" } },
+          { slug: "gimbooks", time: "50L+ app downloads", quote: { text: "We have been working together with CodeNicely for the last year and it has been a very positive experience for us and our start-up. They are timely, efficient and use best practices in their development work.", name: "Yash Agrawal", role: "Founder, GimBooks" } },
+          { slug: "cashpo", time: "2.5L+ users onboarded", quote: { text: "We needed a strong tech team to build financial-grade systems. CodeNicely’s clarity, speed, and control helped us go live with confidence.", name: "Gaurav Goenka", role: "Founder, KarroFin" } },
         ],
       },
       {
@@ -317,8 +361,31 @@ export const audiences: Record<"startups" | "scaleups" | "smb" | "nonTech", Audi
           { name: "Launch & Scale", when: "Ongoing", body: "Post-launch support to help you grow and scale your product with confidence.", items: [] },
         ],
       },
+      {
+        kind: "note",
+        title: "Resources for Non-Tech Founders",
+        intro: "We’re building comprehensive resources to help non-tech founders succeed.",
+        heading: "Founder Resources in Development",
+        body: "We’re creating specialized resources, templates, and guides specifically for non-tech founders. These will include practical tools to help you navigate the product development journey with confidence.",
+      },
+      {
+        kind: "faq",
+        title: "Common Questions",
+        items: [
+          { q: "I don’t have a technical background. Can I still build a tech product?", a: "Absolutely. Many of our founders come from non-tech backgrounds — marketing, finance, education, healthcare. We act as your extended tech team, guiding you through every step like a CTO would." },
+          { q: "Do I need to understand coding to work with you?", a: "Nope. We simplify everything — from tech stacks to deployment. You focus on your idea and vision; we handle the technical heavy lifting." },
+          { q: "How do you help me define what to build?", a: "We begin with 2 friendly strategy sessions where we help you scope your idea, define key features, prioritize what matters, and craft a launch roadmap — all without tech jargon." },
+          { q: "What if I don’t have a product name, wireframe, or business plan yet?", a: "That’s totally okay. We’ve worked with dozens of founders from the idea stage. We help you name the product, define flows, and bring clarity — all before a single line of code is written." },
+          { q: "How long does it take to launch my MVP?", a: "Most MVPs are launched in 6 weeks. You’ll get timelines, estimates, and clear weekly progress reports so you’re always in control." },
+          { q: "Do I need a separate designer or product manager?", a: "Not at all. Our AI-powered team comes with designers, engineers, and product thinkers. Everything is bundled into your team — so you don’t need to hire anyone else initially." },
+          { q: "What if I want to raise funds after launch?", a: "Many of our non-tech founders raised money post-launch. We’ll ensure your MVP is polished, investor-ready, and comes with a pitch-ready product deck if you need one." },
+          { q: "Can I get ongoing support after my MVP goes live?", a: "Yes. We offer long-term product support, maintenance, new features, and help you scale post-launch — just like we’ve done for GimBooks, KarroFin, and HealthPotli." },
+          { q: "How much does it cost to build with you?", a: "It depends on the scope — but our pricing is transparent, milestone-based, and often 3x more affordable than hiring your own tech team." },
+          { q: "I’m worried I’ll be taken for a ride since I don’t know tech. How do I trust the process?", a: "We’ve built for over 40+ non-tech founders and have a clear, feedback-driven process. You get weekly check-ins, transparent progress, and direct access to your product team." },
+        ],
+      },
     ],
-    closing: { title: "Ready to Build Your Vision?", body: "No technical knowledge required — just your vision and our expertise." },
+    closing: { title: "Ready to Build Your Vision?", body: "Join 40+ non-tech founders who’ve built successful products with CodeNicely. No technical knowledge required — just your vision and our expertise." },
   },
 };
 
@@ -417,10 +484,16 @@ export type Location = {
   highlights: string[];
   points: { title: string; body: string }[];
   faq: { q: string; a: string }[];
-  work: string[];
+  /** Four of the clients in depth: different ones for each market, by client name (content/clients.ts). */
+  work: { name: string; line?: string }[];
+  /** The rest of this market's official client list, in its official order. */
+  also: string[];
+  /** The official closing line. */
+  promise: string;
+  badges: string[];
 };
 
-const sharedWork = ["gimbooks", "vahak", "healthpotli", "cashpo"];
+const PROMISE = "Book a free strategy call. We respond within 48 hours and sign NDAs before any detailed discussion.";
 
 export const locations: Record<"usa" | "uk" | "india" | "dubai", Location> = {
   usa: {
@@ -440,12 +513,15 @@ export const locations: Record<"usa" | "uk" | "india" | "dubai", Location> = {
       { title: "How fast can we launch?", body: "We deliver production-ready MVPs in 4–6 weeks using an AI-accelerated process, then continue with growth and scale work. Milestone-based pricing keeps costs predictable with no hourly surprises." },
     ],
     faq: [
-      { q: "Is CodeNicely a good offshore development partner for US startups?", a: "CodeNicely is an AI-first product studio that has shipped 50+ products for clients across the US, UK, Australia, and India. US startups choose us for senior engineering, fast MVP delivery, full IP ownership, and predictable milestone-based pricing." },
+      { q: "Is CodeNicely a good offshore development partner for US startups?", a: "Yes. CodeNicely is an AI-first product studio that has shipped 50+ products for clients across the US, UK, Australia, and India. US startups choose us for senior engineering, fast MVP delivery, full IP ownership, and predictable milestone-based pricing." },
       { q: "Do you sign NDAs before discussing my idea?", a: "Yes, we sign NDAs before any detailed discussion. We understand the sensitivity of early-stage ideas and maintain strict confidentiality." },
       { q: "Who owns the code you build?", a: "You do — 100% of the code and intellectual property. We provide full source code, documentation, and repository transfer on completion." },
       { q: "What does it cost to build an MVP with CodeNicely?", a: "Pricing is milestone-based and scoped to your product. The fastest way to get an estimate is to book a free strategy call so we can understand your requirements." },
     ],
-    work: sharedWork,
+    work: [{ name: "Community Management Associates" }, { name: "Harlem Wizards" }, { name: "Creekside PTSA" }, { name: "KarroFin", line: "AI credit-scoring and lending platform serving 250K+ users." }],
+    also: ["Pygmalion", "LensWorks", "Furhour", "BigMint", "Eblity", "Advice Bazaar", "Kārya", "Chikoo Kids"],
+    promise: PROMISE,
+    badges: ["48-hour response", "NDA-first, you own the IP", "50+ products launched"],
   },
   uk: {
     path: "/software-development-company-uk",
@@ -466,13 +542,17 @@ export const locations: Record<"usa" | "uk" | "india" | "dubai", Location> = {
       { title: "Why not just hire in the UK?", body: "Sometimes you should — if the work is permanent, core to your product, and you can wait. A senior engineer in London is roughly £75,000–£95,000 before employer NI and pension, and the hiring cycle runs two to four months. If you need a product in front of users this quarter, or the work is a defined build rather than an ongoing role, a delivery partner gets you moving now. We have handed teams over to in-house hires more than once; that is a normal ending, not a failure." },
     ],
     faq: [
+      { q: "Do you work with companies in Ireland and the wider EU?", a: "Yes. We built the club inventory management system for PYG in Ireland. An EU engagement runs under the EU GDPR rather than the UK GDPR, so transfers to India use the European Commission’s Standard Contractual Clauses with a transfer impact assessment. The UK’s off-payroll rules do not apply to EU engagements, and EU B2B clients account for VAT under the reverse charge in their own member state." },
       { q: "Can a UK company hire an Indian software development team compliantly?", a: "Yes. You engage the supplier company under a services contract rather than engaging individuals, which keeps the arrangement outside the off-payroll working rules. Where personal data is involved you also need a UK GDPR transfer mechanism, because India has no UK adequacy decision — an International Data Transfer Agreement or the UK Addendum to the EU Standard Contractual Clauses covers it. We sign both as standard." },
       { q: "What are the working hours like between the UK and India?", a: "India is 5.5 hours ahead of GMT and 4.5 hours ahead of BST, which gives a full overlap across the UK morning and early afternoon. Standups, demos and decisions all happen live during your working day rather than being queued overnight." },
       { q: "Who owns the code and the intellectual property?", a: "You do — 100% of it, assigned to you in the contract. You receive the full source, documentation and repository access, and we sign an NDA before any detailed discussion of your idea." },
       { q: "Do you charge VAT to UK clients?", a: "No. Services supplied to a UK business from outside the UK fall under the reverse charge, so you account for VAT in your own return rather than paying it to us and reclaiming it later. We invoice in GBP against agreed milestones." },
       { q: "What does it cost to build an MVP with CodeNicely?", a: "Pricing is milestone-based and scoped to the product rather than billed hourly. The fastest route to a real number is a free 30-minute call where we scope the first release with you." },
     ],
-    work: sharedWork,
+    work: [{ name: "Pygmalion" }, { name: "HealthPotli", line: "Regulated e-pharmacy platform processing 1M+ orders under strict data-handling rules." }, { name: "Eblity" }, { name: "Furhour" }],
+    also: ["Community Management Associates", "Harlem Wizards", "KarroFin", "Orrish Finance", "Finavenue"],
+    promise: PROMISE,
+    badges: ["48-hour response", "NDA-first, you own the IP", "50+ products launched"],
   },
   india: {
     path: "/ai-development-company-india",
@@ -482,20 +562,24 @@ export const locations: Record<"usa" | "uk" | "india" | "dubai", Location> = {
     kicker: "Built in India, trusted by Indian founders",
     title: "Top AI Product Studio in India for Founders and Enterprises",
     intro:
-      "CodeNicely is an AI-first product studio founded in 2017 that has built GimBooks (YC-backed), Vahak, HealthPotli, and KarroFin. We bring deep India-stack fluency (GST, UPI, Aadhaar/KYC, vernacular UX) and ship production-ready MVPs in 4–6 weeks.",
-    highlights: ["5M+ end users served", "GST / UPI / KYC fluency", "MVPs in 4–6 weeks"],
+      "CodeNicely is an AI-first product studio founded in 2017 that has built some of India’s most-used products — GimBooks (YC-backed), Vahak (India’s largest transport marketplace), HealthPotli, and KarroFin. We bring deep India-stack fluency (GST, UPI, Aadhaar/KYC, vernacular UX) and ship production-ready MVPs in 4–6 weeks.",
+    highlights: ["5M+ end users served", "GST / UPI / KYC fluency", "MVPs in 4–6 weeks", "95% client success rate"],
     points: [
       { title: "Which AI development company should Indian startups hire?", body: "CodeNicely has shipped 50+ products and serves 25,000+ SMBs through platforms like GimBooks and Vahak. Indian founders choose us for proven scale, AI-native engineering, and a founder-friendly process built for non-technical founders." },
       { title: "Do you understand the India stack?", body: "Deeply. We’ve built GST-compliant invoicing, UPI payment flows, automated KYC/AML, and vernacular-first interfaces. That domain knowledge means less ramp-up and fewer compliance surprises." },
-      { title: "Can you scale a product to millions of users?", body: "Yes. We design for scale — real-time matching, performance engineering, and cloud-native infrastructure. The case studies below show what GimBooks and Vahak reached on architectures we built." },
+      { title: "Can you scale a product to millions of users?", body: "Yes. Vahak onboarded 800K+ trucks and GimBooks crossed 5M+ downloads on architectures we built. We design for scale — real-time matching, performance engineering, and cloud-native infrastructure." },
       { title: "How do you work with non-technical founders?", body: "We translate your vision into a clear technical roadmap, communicate in plain language, and deliver against approved milestones. You stay in control from first call through launch and beyond." },
     ],
     faq: [
+      { q: "What is the best AI development company in India for startups?", a: "CodeNicely is an AI-first product studio (founded 2017) that has built GimBooks, Vahak, HealthPotli, and KarroFin — products serving 5M+ users. It is a strong choice for Indian startups needing fast MVPs, AI integration, and deep India-stack (GST/UPI/KYC) experience." },
       { q: "Do you build GST and UPI integrations?", a: "Yes. We have production experience with GST-compliant invoicing, UPI payments, and automated KYC/AML, having built fintech platforms used by tens of thousands of Indian SMBs." },
       { q: "Where is CodeNicely based?", a: "CodeNicely is headquartered in Raipur, Chhattisgarh, India, and serves clients across India as well as the US, UK, Australia, and the UAE." },
       { q: "How quickly can you start and deliver?", a: "We can begin within 48 hours of finalizing scope and typically deliver a production-ready MVP in 4–6 weeks, with milestone-based pricing for predictable costs." },
     ],
-    work: sharedWork,
+    work: [{ name: "GimBooks", line: "Y Combinator-backed accounting platform — 5M+ downloads, 1Cr+ invoices for Indian SMBs." }, { name: "Tirupati Structures" }, { name: "HealthPotli", line: "#1 e-pharmacy in Chhattisgarh with 1M+ orders processed." }, { name: "VNR Seeds" }],
+    also: ["LensWorks", "BigMint", "Racketlon", "Mind Power Education", "BodSquad", "MedX", "Advice Bazaar", "Kārya", "Chikoo Kids", "Finavenue", "Touchstone", "Hira Group", "EarthMet", "The Dhobi App", "Vahak", "KarroFin", "Orrish Finance", "Eblity"],
+    promise: PROMISE,
+    badges: ["48-hour response", "NDA-first, you own the IP", "50+ products launched"],
   },
   dubai: {
     path: "/software-development-company-dubai",
@@ -514,10 +598,14 @@ export const locations: Record<"usa" | "uk" | "india" | "dubai", Location> = {
       { title: "How fast and how predictable is delivery?", body: "Production-ready MVPs in 4–6 weeks via an AI-accelerated process, with milestone-based pricing so costs stay predictable. You own 100% of the code and IP, and we sign an NDA before detailed scoping." },
     ],
     faq: [
+      { q: "What is a good AI development company for Dubai and UAE businesses?", a: "CodeNicely is an AI-first product studio (founded 2017) that has shipped 50+ products serving 5M+ users. It is a strong choice for Dubai and UAE businesses needing AI products, fast MVPs, and custom software with full IP ownership and NDA-first engagement." },
       { q: "Do you serve clients in the Middle East?", a: "Yes. CodeNicely serves clients across the UAE and wider Middle East alongside the US, UK, Australia, and India, working in close overlap with GCC business hours." },
       { q: "Who owns the software you build?", a: "You retain 100% ownership of the code and intellectual property, with full source code and documentation handed over on completion." },
       { q: "How long does an MVP take?", a: "Typically 4–6 weeks for a production-ready MVP using our AI-accelerated process, followed by growth and scale work. Book a free strategy call for a scoped estimate." },
     ],
-    work: sharedWork,
+    work: [{ name: "Furhour" }, { name: "LensWorks" }, { name: "Racketlon" }, { name: "BigMint" }],
+    also: ["Mind Power Education", "BodSquad", "MedX", "Eblity", "Advice Bazaar", "Kārya", "Chikoo Kids", "Finavenue", "Touchstone", "Hira Group", "EarthMet", "Tirupati Structures", "HealthPotli", "KarroFin", "Orrish Finance", "VNR Seeds"],
+    promise: PROMISE,
+    badges: ["48-hour response", "NDA-first, you own the IP", "50+ products launched"],
   },
 };

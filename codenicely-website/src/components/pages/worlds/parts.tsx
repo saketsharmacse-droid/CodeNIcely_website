@@ -1,4 +1,5 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
+import { clientsNamed, host } from "@/content/clients";
 import { cn } from "@/lib/cn";
 import stage from "@/components/world/stage.module.css";
 import styles from "./words.module.css";
@@ -20,6 +21,62 @@ export function Stop({ beat, side = "left", set = 6, long, brief, as: As = "div"
     </As>
   );
 }
+
+/** A client's story as the page tells it: what was needed, what was built, what came of it. */
+export const Facts = ({ items }: { items: { t: string; d: string | string[] }[] }) => (
+  <dl className={styles.facts}>
+    {items.map((f) => (
+      <div key={f.t}>
+        <dt>{f.t}</dt>
+        {(Array.isArray(f.d) ? f.d : [f.d]).map((d) => (
+          <dd key={d}>{d}</dd>
+        ))}
+      </div>
+    ))}
+  </dl>
+);
+/** Clients by name, each with what was built for it and where to look it up. */
+export const Roll = ({ names, className }: { names: readonly string[]; className?: string }) => (
+  <ul className={cn(styles.roll, className)}>
+    {clientsNamed(names).map((c) => (
+      <li key={c.name}>
+        <h3>{c.name}</h3>
+        <p>{c.sector}</p>
+        <p>
+          <span className="sr-only">What we built: </span>
+          {c.built}
+        </p>
+        <a href={c.url} target="_blank" rel="noopener noreferrer" className="link-u">
+          {host(c.url)}
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+);
+/** Short promises in a row. */
+export const High = ({ items, className }: { items: readonly string[]; className?: string }) => (
+  <ul className={cn(styles.high, className)}>
+    {items.map((h) => (
+      <li key={h} className="flex items-center gap-2">
+        <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-ember)]" />
+        {h}
+      </li>
+    ))}
+  </ul>
+);
+/** A few large figures with what each one means. */
+export const Tally = ({ items, className }: { items: readonly { value: string; label: string; note?: string }[]; className?: string }) => (
+  <dl className={cn(styles.tally, className)}>
+    {items.map((f, i) => (
+      <div key={f.label} style={{ "--i": i } as CSSProperties}>
+        <dt>{f.label}</dt>
+        <dd className="t-tabular">{f.value}</dd>
+        {f.note && <dd>{f.note}</dd>}
+      </div>
+    ))}
+  </dl>
+);
 
 /** Hyphenated words stay in one piece. */
 export const whole = (t: string) =>

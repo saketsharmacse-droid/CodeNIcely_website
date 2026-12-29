@@ -9,9 +9,11 @@ import { ButtonLink } from "@/components/ui/Button";
 import { World } from "@/components/world/World";
 import type { WorldName } from "@/components/world/runtime";
 import { getCaseStudy } from "@/content/caseStudies";
+import { client, host } from "@/content/clients";
+import { industries } from "@/content/industries";
 import { type Location, locations } from "@/content/pagesMore";
 import { cn } from "@/lib/cn";
-import { Stop, words } from "./parts";
+import { High, Roll, Stop, words } from "./parts";
 import styles from "./place.module.css";
 
 type Key = keyof typeof locations;
@@ -25,10 +27,10 @@ const ZONES: Partial<Record<Key, { tz: string; city: string }>> = {
 };
 const NAMES: Record<Key, string> = { usa: "United States", uk: "UK & Europe", dubai: "Dubai & UAE", india: "India" };
 const HEADINGS: Record<Key, string> = {
-  usa: "Working with us from the United States",
-  uk: "Working with us from the UK and Europe",
-  dubai: "Working with us from Dubai and the UAE",
-  india: "Building with us in India",
+  usa: "Why US companies choose CodeNicely",
+  uk: "Why UK companies choose CodeNicely",
+  dubai: "Why Dubai companies choose CodeNicely",
+  india: "Why India companies choose CodeNicely",
 };
 /** Four places, four worlds: which one, how its light falls on each part, and where the words stand. */
 const ART: Record<Key, { world: WorldName; look: string; tones: { head: Tone; points: Tone; work: Tone; end: Tone }; points: Side[]; work: Side[]; set: number; deep: number }> = {
@@ -41,20 +43,13 @@ const ART: Record<Key, { world: WorldName; look: string; tones: { head: Tone; po
 /** A market page: one journey through that place, with its own answers along the way. */
 export function PlacePage({ k }: { k: Key }) {
   const l: Location = locations[k], zone = ZONES[k], art = ART[k], tone = (t: Tone) => (t === "bone" ? styles.bone : styles.carbon);
-  const stills = ["arrival", ...(zone ? ["clock"] : []), "points", ...l.points.map((_, i) => `point-${i}`), "work", ...l.work.map((_, i) => `work-${i}`), "questions", "close"];
+  const stills = ["arrival", ...(zone ? ["clock"] : []), "points", ...l.points.map((_, i) => `point-${i}`), "work", ...l.work.map((_, i) => `work-${i}`), "clients", "questions", "close"];
   return (
     <World name={art.world} stills={stills} className={cn(words.page, art.look)}>
       <div data-beat="arrival" data-side="left" className={tone(art.tones.head)}>
         <PageHeader className={words.head} surface={art.tones.head} eyebrow={l.kicker} title={l.title} intro={l.intro}>
           <CtaPair primary="Book a Free Strategy Call" />
-          <ul className={words.high}>
-            {l.highlights.map((h) => (
-              <li key={h} className="flex items-center gap-2">
-                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[var(--color-ember)]" />
-                {h}
-              </li>
-            ))}
-          </ul>
+          <High items={l.highlights} />
         </PageHeader>
       </div>
 
@@ -80,33 +75,72 @@ export function PlacePage({ k }: { k: Key }) {
 
       <section data-surface={art.tones.work} className={tone(art.tones.work)}>
         <Stop beat="work" side="left" set={art.deep} brief words={styles.title}>
-          <h2 className={words.claim}>Products we have built</h2>
-          <p>Results as published in each case study.</p>
+          <h2 className={words.claim}>Proven results</h2>
+          <ButtonLink href="/case-studies" variant="quiet" className="mt-5">
+            See all case studies
+          </ButtonLink>
         </Stop>
-        {l.work.map((slug, i) => {
-          const c = getCaseStudy(slug);
-          if (!c) return null;
+        {l.work.map((w, i) => {
+          const c = client(w.name), study = c.study ? getCaseStudy(c.study) : undefined;
           return (
-            <Stop key={slug} as="article" beat={`work-${i}`} side={art.work[i]} set={art.deep} words={styles.story}>
+            <Stop key={w.name} as="article" beat={`work-${i}`} side={art.work[i]} set={art.deep} words={styles.story}>
               <p className={words.tag}>{c.sector}</p>
-              <h3 className={words.claim}>{c.client}</h3>
-              <p>{c.summary}</p>
-              <ButtonLink href={`/case-studies/${c.slug}`} variant="quiet" className="mt-4" aria-label={`Read the ${c.client} case study`}>
-                Read the case study
-              </ButtonLink>
-              <dl className={words.figures}>
-                {c.metrics.map((m) => (
-                  <div key={m.label}>
-                    <dt>{m.label}</dt>
-                    <dd className="t-tabular">
-                      <CountText value={m.value} />
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <h3 className={cn(words.claim, c.name.length > 14 && styles.longname)}>{c.name}</h3>
+              {w.line && <p>{w.line}</p>}
+              {study ? (
+                <>
+                  <ButtonLink href={`/case-studies/${study.slug}`} variant="quiet" className="mt-4" aria-label={`Read the ${c.name} case study`}>
+                    Read the case study
+                  </ButtonLink>
+                  <dl className={words.figures}>
+                    {study.metrics.map((m) => (
+                      <div key={m.label}>
+                        <dt>{m.label}</dt>
+                        <dd className="t-tabular">
+                          <CountText value={m.value} />
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </>
+              ) : (
+                <>
+                  <p className={styles.built}>
+                    <span>What we built</span>
+                    {c.built}
+                  </p>
+                  <a href={c.url} target="_blank" rel="noopener noreferrer" className={cn("link-u", styles.site)}>
+                    {host(c.url)}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </>
+              )}
             </Stop>
           );
         })}
+      </section>
+
+      <section data-surface={art.tones.end} data-beat="clients" data-side="left" className={cn(words.flow, tone(art.tones.end))}>
+        <div>
+          <h2 className={words.claim}>Companies we build for</h2>
+          <p className="mt-5 text-lead">Every one is a real client with a website you can check. We list what we built, not adjectives.</p>
+          <Roll names={l.also} />
+          {k === "usa" && (
+            <>
+              <h2 className={cn(words.claim, "mt-20")}>Software for your industry</h2>
+              <ul className={cn(words.list, "mt-8")}>
+                {industries.map((ind) => (
+                  <li key={ind.slug}>
+                    <Link href={`/industries/${ind.slug}`} className={styles.ind}>
+                      <strong>{ind.market}</strong>
+                      <span>{ind.heading}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
       </section>
 
       <section data-surface={art.tones.end} data-beat="questions" data-side="left" className={cn(words.flow, tone(art.tones.end))}>
@@ -139,7 +173,7 @@ export function PlacePage({ k }: { k: Key }) {
 
       <div data-surface={art.tones.end} className={tone(art.tones.end)}>
         <div data-beat="close" data-side="left" className={words.close}>
-          <ClosingCta surface={art.tones.end} />
+          <ClosingCta surface={art.tones.end} title="Ready to build with a partner who ships?" body={l.promise} badges={l.badges} primary="Book a Free Strategy Call" />
         </div>
       </div>
     </World>

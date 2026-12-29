@@ -1,6 +1,8 @@
 /* A bright hall: ink on tile and daylight. The four pods stand on the floor, each under its own engine. */
 .world {
   --ground: #e9e0cf;
+  --mark-ink: #7a2a0e;
+  --ink-2: #433b31;
   --on-surface-2: #433b31;
 }
 .head {
@@ -159,8 +161,26 @@
     font-size: min(5.5vw, 11svh);
   }
   .words.lead {
-    top: 54svh;
+    top: 53svh;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 4vw;
     width: calc(100% - 2 * var(--margin));
+  }
+  .words.lead > p {
+    max-width: 36vw;
+    margin: 0 0 0.5svh;
+  }
+  .why .claim {
+    font-size: min(4.9vw, 8.8svh);
+  }
+  .words.why {
+    top: 16svh;
+  }
+  .tally {
+    gap: 2.4svh 2.4vw;
+    margin-top: 2.6svh;
   }
   .lead .claim {
     font-size: min(4.6vw, 8svh);
@@ -272,5 +292,24 @@
   }
   .close > section > div:first-child {
     background: linear-gradient(to right, var(--ground) 40%, transparent 88%);
+  }
+}
+
+.four .skills {
+  margin-top: 0.7rem;
+  color: #7a2a0e;
+  font-size: 0.9375rem;
+}
+.four .skills + ul {
+  margin-top: 0.1rem;
+}
+
+/* The line above the footer stands on the same ground as the words over it. */
+@media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
+  .close > section > div:last-child {
+    max-width: none;
+    margin-top: 0;
+    padding-top: 3rem;
+    background: var(--ground);
   }
 }

@@ -16,7 +16,7 @@ export default function Page() {
       p={p}
       meanwhile={[
         { label: "FAQ", href: "/faq", body: "Answers on process, pricing, ownership and timelines." },
-        { label: "Case Studies", href: "/case-studies", body: "What we built for GimBooks, Vahak, HealthPotli and KarroFin, and how." },
+        { label: "Case Studies", href: "/case-studies", body: "Real businesses, real results." },
         { label: "AI Studio", href: "/ai-studio", body: "Applied AI, explained without the jargon." },
       ]}
     />

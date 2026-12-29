@@ -1034,3 +1034,21 @@ Three pages rebuilt as places: `/non-tech-founders` (forest), `/case-studies` (d
 
 
 **Shared world tools added while finishing the pilots:** `world/mirror.ts` (planar reflection, blurred by roughness), `world/sky.ts` (Rayleigh and Mie sky from the sun's position), `tools/worlds/stills.py` (wide and upright stills for each world; needs the dev server). On small screens a stop belongs to the moment its plate is in view (`runtime.ts`, `measure`). Every stop is drawn once before the reveal. The whiteboard object left `/non-tech-founders`: one live scene per page.
+
+## 29 Dec 2026: the official text is the source of truth
+
+The owner asked for the original site's content to stand as published, and for more variety than GimBooks and
+Vahak on every page. All 38 official pages were compared with ours sentence by sentence. This replaces the
+"Left out on purpose" list in Phase 7.
+
+- Restored: the audience pages' headline figures, benchmarks, client stories, questions and closing lines; the
+  enterprise solution lists, results and AI gains; the industry pages' own headings, "Works with what you run"
+  and closing invitation; the market pages' headings, client lists, extra questions, closing promise and (USA)
+  "Software for your industry"; case-study wording.
+- `src/content/clients.ts` holds all 27 official clients with what was built. Market pages show different ones:
+  USA: Community Management Associates, Harlem Wizards, Creekside PTSA, KarroFin. UK: Pygmalion, HealthPotli,
+  Eblity, Furhour. Dubai: Furhour, LensWorks, Racketlon, BigMint. India: GimBooks, Tirupati Structures,
+  HealthPotli, VNR Seeds.
+- Two figures on which the official site disagrees with itself were settled by the owner on 29 Dec: GimBooks
+  50L+ downloads, HealthPotli 10L+ (orders delivered, as the official pages label it).
+- Not yet compared line by line: pages still to be rebuilt; each is compared when its world is built.

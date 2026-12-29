@@ -5,6 +5,8 @@
  */
 .world {
   --ground: #141a15;
+  --mark-ink: #f0946c;
+  --ink-2: #ddd8c8;
 }
 .head {
   min-height: 100svh;
@@ -269,6 +271,16 @@
     transition-delay: calc(0.12s + var(--i) * 0.11s);
   }
 }
-/* In stills the mist is always on the left, so the words are too. */
-@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+
+.how {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: #f0946c;
+  font-size: 0.9375rem;
+}
+.ask {
+  color: #f1eadd;
+}
+.ask .claim {
+  font-size: clamp(2.6rem, 6vw, 6rem);
 }

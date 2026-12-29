@@ -502,7 +502,7 @@ export async function forest(kit: WorldKit): Promise<World> {
     camera,
     finish,
     things: [stagThing, ...birdThings, ...lampThings, ...ropeThings],
-    keys: { trailhead: -3.5, simple: [2.7, 3.3], "pair-0": [11.1, 11.9], "pair-1": [19.8, 20.6], "pair-2": [28.6, 29.4], "pair-3": [37.4, 38.2], results: [45.3, 45.9], "proof-0": [54.0, 54.8], "proof-1": [66.2, 67], "proof-2": [78.4, 79.2], plan: [87.3, 88.3], lookout: 97.5, vision: 99 },
+    keys: { trailhead: -3.5, simple: [2.7, 3.3], "pair-0": [11.1, 11.9], "pair-1": [19.8, 20.6], "pair-2": [28.6, 29.4], "pair-3": [37.4, 38.2], results: [45.3, 45.9], "proof-0": [54.0, 54.8], "proof-1": [66.2, 67], "proof-2": [78.4, 79.2], plan: [87.3, 88.3], questions: [90.4, 91.6], lookout: 97.5, vision: 99 },
     frame(f) {
       const s = clamp(f.at, -5, 101);
       const out = smooth(88, 100, s); // how far into the open

@@ -6,7 +6,8 @@ import { ClientVoices } from "@/components/sections/ClientVoices";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
-import { clientNames, clientWork, testimonials } from "@/content/company";
+import { clientNames, testimonials } from "@/content/company";
+import { clients as clientWork, host } from "@/content/clients";
 import { clientsPage } from "@/content/pagesCompany";
 import { site } from "@/content/site";
 
@@ -56,19 +57,19 @@ export default function ClientsPage() {
                 </div>
                 <p className="col-span-full md:col-span-8 lg:col-span-4 lg:col-start-6">{w.built}</p>
                 <div className="col-span-full flex flex-wrap gap-x-6 md:col-span-8 lg:col-span-3 lg:col-start-10 lg:flex-col lg:items-end">
-                  {"caseStudy" in w && w.caseStudy && (
-                    <Link href={w.caseStudy} className="link-u font-medium inline-flex min-h-11 items-center gap-1.5">
+                  {w.study && (
+                    <Link href={`/case-studies/${w.study}`} className="link-u font-medium inline-flex min-h-11 items-center gap-1.5">
                       Read the case study <ArrowRight size={14} strokeWidth={1.5} aria-hidden />
                     </Link>
                   )}
-                  {"url" in w && w.url && (
+                  {(
                     <a
                       href={w.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="link-u font-medium inline-flex min-h-11 items-center gap-1.5"
                     >
-                      {new URL(w.url).hostname.replace(/^www\./, "")}
+                      {host(w.url)}
                       <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden />
                       <span className="sr-only"> (opens in a new tab)</span>
                     </a>

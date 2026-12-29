@@ -4,10 +4,9 @@ import { Bullets } from "@/components/pages/services/Bullets";
 import { CtaPair } from "@/components/pages/services/CtaPair";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { PageHeader } from "@/components/sections/PageHeader";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { World } from "@/components/world/World";
-import { clientWork } from "@/content/company";
-import { type Industry, industryFaq } from "@/content/industries";
+import { host } from "@/content/clients";
+import { type Industry, industryCopy as copy, industryFaq, proofIntro, proofOf } from "@/content/industries";
 import { firstProject, youOwn } from "@/content/services";
 import { cn } from "@/lib/cn";
 import stage from "@/components/world/stage.module.css";
@@ -23,7 +22,7 @@ const beats = ["cut", "drill", "weld", "lift"];
  * (`data-set`); the terms are on the finished frame. World: world/worlds/fabrication.ts.
  */
 export function FabricationPage({ ind }: { ind: Industry }) {
-  const proof = ind.proof.map((name) => clientWork.find((c) => c.name === name) ?? { name, sector: "", built: "" });
+  const proof = proofOf(ind);
   const [gap, offcuts, board] = ind.pains;
   return (
     <World name="fabrication" stills={["mark", "gap", "offcuts", "board", "plan", "cut", "drill", "weld", "lift", "frame", "close"]} className={cn(styles.shop)}>
@@ -34,14 +33,14 @@ export function FabricationPage({ ind }: { ind: Industry }) {
               <li key={h}>{h}</li>
             ))}
           </ul>
-          <CtaPair primary="Book a Free Consultation" />
+          <CtaPair primary={copy.cta} />
         </PageHeader>
       </div>
 
       <section data-surface="carbon" aria-labelledby="stuck">
         <div data-beat="gap" data-side="left" className={stage.stop}>
           <div data-hold className={cn(stage.hold, styles.gap)}>
-            <h2 id="stuck" data-set="5.3" className={styles.kicker}>Where the work gets stuck today</h2>
+            <h2 id="stuck" data-set="5.3" className={styles.kicker}>{copy.pains}</h2>
             <div data-set="5.3" className={styles.words}>
               <h3 className={styles.huge}>{gap.title}</h3>
               <p>{gap.body}</p>
@@ -84,7 +83,7 @@ export function FabricationPage({ ind }: { ind: Industry }) {
             <li key={s} data-beat={beats[i]} data-side={i % 2 ? "right" : "left"} className={cn(stage.stop, stage.long)}>
               <div data-hold className={cn(stage.hold, i % 2 ? styles.right : "")}>
                 <div data-set="6.5" className={cn(styles.words, styles.job)}>
-                  {i === 0 && <h3 className={styles.kicker}>Scope</h3>}
+                  {i === 0 && <h3 className={styles.kicker}>{copy.scope}</h3>}
                   <p className={styles.scope}>{s}</p>
                 </div>
               </div>
@@ -97,7 +96,7 @@ export function FabricationPage({ ind }: { ind: Industry }) {
         <div data-beat="frame" className={cn(stage.stop, stage.long, styles.yard)}>
           <div className={stage.hold}>
             <h2 id="terms" data-place="fascia" data-px="1240" className={styles.fascia}>
-              Fixed price, weekly demos, and you own it.
+              {copy.how}
             </h2>
             <ol className={styles.bays}>
               {firstProject.map((s, i) => (
@@ -116,33 +115,38 @@ export function FabricationPage({ ind }: { ind: Industry }) {
       <section data-solid data-surface="bone" className={styles.sheet}>
         <div className="container-page">
           <div className="grid-page gap-y-6">
-            <h2 className={cn("col-span-full lg:col-span-4", styles.claim)}>You own</h2>
-            <Bullets className="col-span-full lg:col-span-8" items={youOwn} small={false} />
+            <h2 className={cn("col-span-full lg:col-span-4", styles.claim)}>{copy.own}</h2>
+            <div className="col-span-full lg:col-span-8">
+              <Bullets items={youOwn} small={false} />
+              <p className="mt-6 font-medium">{copy.price}</p>
+            </div>
           </div>
-          <ul className="mt-20 border-t border-[var(--rule-strong)]">
+          <h2 className={cn("mt-24", styles.claim)}>{copy.built}</h2>
+          <p className="mt-4 text-lead text-[var(--on-surface-2)]">{proofIntro(ind)}</p>
+          <ul className="mt-10 border-t border-[var(--rule-strong)]">
             {proof.map((c) => (
               <li key={c.name} className="grid-page gap-y-2 border-b border-[var(--rule)] py-6">
                 <p className="t-display col-span-full text-display-s lg:col-span-4">{c.name}</p>
                 <p className="t-note col-span-full pt-1 text-[var(--on-surface-2)] lg:col-span-3">{c.sector}</p>
-                <p className="col-span-full lg:col-span-4">{c.built}</p>
-                <p className="col-span-full lg:col-span-1 lg:justify-self-end">
-                  {"caseStudy" in c && c.caseStudy ? (
-                    <Link href={c.caseStudy} className="link-u font-medium whitespace-nowrap">Case study</Link>
-                  ) : "url" in c && c.url ? (
-                    <a href={c.url} target="_blank" rel="noopener noreferrer" className="link-u inline-flex items-center gap-1 font-medium whitespace-nowrap">
-                      Site <ArrowUpRight size={14} aria-hidden />
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  ) : null}
+                <p className="col-span-full lg:col-span-3">{c.built}</p>
+                <p className="col-span-full lg:col-span-2 lg:justify-self-end">
+                  <a href={c.url} target="_blank" rel="noopener noreferrer" className="link-u inline-flex items-center gap-1 font-medium whitespace-nowrap">
+                    {host(c.url)} <ArrowUpRight size={14} aria-hidden />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
                 </p>
               </li>
             ))}
           </ul>
-          <div className="grid-page mt-24 gap-y-10">
-            <div className="col-span-full lg:col-span-4">
-              <Eyebrow>Questions</Eyebrow>
-              <h2 className={cn("mt-6", styles.claim)}>Before you call</h2>
+          <div className="grid-page mt-24 gap-y-6">
+            <h2 className={cn("col-span-full lg:col-span-4", styles.claim)}>{copy.tools}</h2>
+            <div className="col-span-full lg:col-span-8">
+              <p className="measure text-lead">{copy.toolsBody}</p>
+              <Bullets className="mt-6" items={copy.toolsList(ind)} small={false} />
             </div>
+          </div>
+          <div className="grid-page mt-24 gap-y-10">
+            <h2 className={cn("col-span-full lg:col-span-4", styles.claim)}>{copy.questions}</h2>
             <div className="col-span-full lg:col-span-8">
               {industryFaq(ind).map((f) => (
                 <details key={f.q} className="group border-b border-[var(--rule-strong)] first:border-t">
@@ -164,7 +168,7 @@ export function FabricationPage({ ind }: { ind: Industry }) {
       <div data-surface="bone">
         <div className={styles.rise} />
         <div data-beat="close" data-side="left" className={styles.close}>
-          <ClosingCta surface="bone" />
+          <ClosingCta surface="bone" title={copy.closing.title} body={copy.closing.body} badges={copy.closing.badges} primary={copy.cta} />
         </div>
       </div>
     </World>
