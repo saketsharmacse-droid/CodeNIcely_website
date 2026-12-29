@@ -137,3 +137,69 @@ def opening(k, x, y, z, w, h, side, arch_=False, shutters=True):
     if shutters:
         for i in range(max(2, round(h / .13))): k.box((x + side * .085, y, z + .06 + i * .13), (.05, w, .06), "wood", (0, side * .6, 0), bev=.005)
     if arch_: k.grid([[(x + side * .1, y + math.cos(a) * (w / 2 + .14) * q, z + h + .1 + math.sin(a) * (w / 2 + .1) * q) for a in [pi * i / 12 for i in range(13)]] for q in ((1, .72) if side > 0 else (.72, 1))], [[(i * .1, q) for i in range(13)] for q in (1, .72)], "stone"); k.box((x + side * .02, y, z + h + .3), (.1, w * .8, .42), "dark", bev=0)
+def pine(name, h, r, tiers, seed):
+    rnd = random.Random(seed); k = Kit(); k.tube([(0, 0, -.3), (0, 0, h * .96)], lambda t: .2 * (1 - .92 * t), "bark", 7)
+    for i in range(tiers):
+        t = i / (tiers - 1); z = h * (.16 + .78 * t); q = r * (1 - t) ** .85 + .25; m = max(5, int(11 * (1 - t * .55)))
+        for j in range(m):
+            a = 2 * pi * (j + rnd.random() * .6) / m; l = q * rnd.uniform(.78, 1.12); w = .34 * l + .1; c, s = math.cos(a), math.sin(a); dz = -l * rnd.uniform(.28, .46)
+            k.grid([[(c * l * u - s * w * v * (1 - .75 * u), s * l * u + c * w * v * (1 - .75 * u), z + dz * u + .12 * l * u * (1 - u) - abs(v) * w * .32) for v in (-1, 0, 1)] for u in (0, .4, .75, 1)], [[(v, u) for v in (0, .5, 1)] for u in (0, .4, .75, 1)], "pine")
+    return k.done(name, 6, 1.4)
+def rock(name="rock", seed=9):
+    R = random.Random(seed); k = Kit(); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1); o = bpy.context.object; me = o.data
+    for v in me.vertices: q = v.co; f = .8 + .25 * math.sin(q.x * 3 + 1) * math.cos(q.y * 2.7) + R.uniform(-.09, .09); v.co = (q.x * f * 1.3, q.y * f, max(-.4, q.z * f * .8))
+    mp = {v.index: k.b.verts.new(v.co) for v in me.vertices}; [k.face([mp[i] for i in p.vertices], [(me.vertices[i].co.x, me.vertices[i].co.z) for i in p.vertices], "rock") for p in me.polygons]; return k.done(name, 6, .8)
+
+def slab(k, x, y, z, w, d, h, m, bev=.01, rot=(0, 0, 0)):
+    """A box by its foot."""
+    k.box((x, y, z + h / 2), (w, d, h), m, rot, bev)
+def rod(k, p, q, r, m, seg=6): k.tube([p, q], r, m, seg)
+def coil(k, at, r=.7, w=1.3, m="coil", ax=0, seg=26, band="dark"):
+    """A steel coil on its side, its eye along x (or y with ax=1), with its straps."""
+    q = (0, pi / 2, 0) if ax == 0 else (pi / 2, 0, 0); a = r * .42; e = .02 * r
+    k.lathe([(a, -w / 2), (r * .97, -w / 2), (r, -w / 2 + e), (r, w / 2 - e), (r * .97, w / 2), (a, w / 2), (a, -w / 2)], m, at, seg, q)
+    if band: [k.lathe([(r * 1.006, z - .02), (r * 1.012, z - .02), (r * 1.012, z + .02), (r * 1.006, z + .02)], band, at, seg, q) for z in (-w * .28, w * .28)]
+def container(name="container", L=6.06, m="box"):
+    """A shipping container, its long side along x."""
+    k = Kit(); w, h = 2.44, 2.59; n = int(L / .28); P = []
+    for i in range(n): x = -L / 2 + .1 + (L - .2) * i / n; d = (L - .2) / n; P += [(x, 0), (x + d * .35, 0), (x + d * .5, .045), (x + d * .85, .045)]
+    for s in (-1, 1):
+        Q = [(x, s * (w / 2 - .02 - i), z) for z in (.14, h - .1) for x, i in P]; g = [Q[:len(P)], Q[len(P):]]; u = [[(x, z) for x, _ in P] for z in (0, h)]
+        k.grid([r if s < 0 else r[::-1] for r in g], u, m)
+    slab(k, 0, 0, h - .1, L - .1, w - .1, .07, m, .01); slab(k, -L / 2 + .06, 0, .1, .06, w - .1, h - .2, m, .01)
+    for y in (-.58, .58): slab(k, L / 2 - .05, y, .12, .06, 1.12, h - .24, m, .01); [rod(k, (L / 2, y + e, .16), (L / 2, y + e, h - .16), .022, "chrome", 5) for e in (-.28, .28)]
+    for s in (-1, 1): [k.box((0, s * (w / 2 - .05), z), (L, .1, .14), m, (0, 0, 0), .01) for z in (.09, h - .07)]; [k.box((e * (L / 2 - .07), s * (w / 2 - .07), h / 2), (.14, .14, h), m, (0, 0, 0), .01) for e in (-1, 1)]
+    return k.done(name, 6, .6)
+def pane(k, x, y, z, w, h, side="y", trim="trim", glass="pane", s=-1, bars=1):
+    """A window on a wall: its frame, its glass and its bars. `side` is the axis it looks along, `s` which way."""
+    B = lambda a, b, c, da, dc, t, m: k.box((a, y + s * t, c) if side == "y" else (x + s * t, a, c), (da, .05, dc) if side == "y" else (.05, da, dc), m, (0, 0, 0), .006)
+    c = x if side == "y" else y; B(c, 0, z + h / 2, w, h, .0, glass)
+    for e in (-1, 1): B(c + e * w / 2, 0, z + h / 2, .09, h + .14, .03, trim); B(c, 0, z + h / 2 + e * h / 2, w + .1, .09, .03, trim)
+    for i in range(bars): B(c + w * ((i + 1) / (bars + 1) - .5), 0, z + h / 2, .04, h, .02, trim)
+    B(c, 0, z + h * .55, w, .04, .02, trim)
+def gable(k, x, y, z, w, d, rise, m="roof", wall="wall", over=.4, along="x", t=.14):
+    """A pitched roof over a w by d plan, its ridge along x or y, with the wall that fills its ends."""
+    L, W = (w, d) if along == "x" else (d, w); a = math.atan2(rise, W / 2); s = math.hypot(rise, W / 2) + over
+    P = lambda u, v, c: (x + u, y + v, c) if along == "x" else (x - v, y + u, c)
+    for e in (-1, 1):
+        v = e * (W / 4 + over / 2 * math.cos(a)); c = z + rise / 2 - over / 2 * math.sin(a) + t * .6
+        k.box(P(0, v, c), (L + over * 2, s, t) if along == "x" else (s, L + over * 2, t), m, (-e * a, 0, 0) if along == "x" else (0, -e * a, 0), .015)
+        V = [k.b.verts.new(P(e * (L / 2 - .02), q, h)) for q, h in ((-W / 2, z), (W / 2, z), (0, z + rise))]; V = V if e > 0 else V[::-1]; k.face(V, [(p.co.y + p.co.x, p.co.z) for p in V], wall)
+def house(name, w=8, d=7, floors=1, rise=2.4, garage=1, porch=1, wing=0, seed=1):
+    """A family house facing -y: walls, pitched roofs, porch, garage, chimney, windows all round."""
+    k = Kit(); f = 2.8; h = f * floors + .3; slab(k, 0, 0, -.6, w + .2, d + .2, .75, "stone", .03); wallbox(k, -w / 2, w / 2, -d / 2, d / 2, .1, h); gable(k, 0, 0, h, w, d, rise)
+    for i in range(floors):
+        z = .9 + f * i + .15
+        for x in ((-w * .3, w * .3) if i == 0 and porch else (-w * .32, 0, w * .32)): pane(k, x, -d / 2 - .02, z, 1.25, 1.35)
+        for x in (-w * .28, w * .28): pane(k, x, d / 2 + .02, z, 1.25, 1.3, s=1)
+        for s in (-1, 1): [pane(k, s * (w / 2 + .02), y, z, 1.0, 1.25, "x", s=s) for y in (-d * .22, d * .22)]
+    k.box((0, -d / 2 - .03, 1.2), (.98, .07, 2.1), "door", (0, 0, 0), .01); [k.box((s * .56, -d / 2 - .05, 1.24), (.12, .1, 2.24), "trim", (0, 0, 0), .01) for s in (-1, 1)]; k.box((0, -d / 2 - .05, 2.36), (1.3, .12, .14), "trim", (0, 0, 0), .01)
+    [k.box((sx * w / 2, sy * d / 2, .1 + h / 2), (.16, .16, h - .1), "trim", (0, 0, 0), .01) for sx in (-1, 1) for sy in (-1, 1)]
+    if porch:
+        q = w * .8; slab(k, 0, -d / 2 - .95, -.3, q, 1.9, .42, "stone", .02); slab(k, 0, -d / 2 - 2.1, -.3, 1.6, .5, .22, "stone", .02); [slab(k, x, -d / 2 - 1.75, .12, .15, .15, 2.45, "trim", .01) for x in (-q / 2 + .1, -.8, .8, q / 2 - .1)]; k.box((0, -d / 2 - .95, 2.78), (q + .5, 2.35, .12), "roof", (.16, 0, 0), .01); k.box((0, -d / 2 - 1.76, 2.58), (q, .12, .18), "trim", (0, 0, 0), .01); k.box((.9, -d / 2 - .12, 2.1), (.12, .14, .2), "lamp", (0, 0, 0), .01)
+        for a, c in ((-q / 2 + .1, -.8), (.8, q / 2 - .1)): k.box(((a + c) / 2, -d / 2 - 1.75, .98), (c - a, .06, .07), "trim", (0, 0, 0), .005); [k.box((a + (c - a) * (i + .5) / 9, -d / 2 - 1.75, .54), (.04, .04, .84), "trim", (0, 0, 0), 0) for i in range(9)]
+    if garage:
+        x = garage * (w / 2 + 1.9); wallbox(k, x - 1.9, x + 1.9, -d / 2 + .6, d / 2 - .8, .0, 2.7); gable(k, x, -.1, 2.7, 3.8, d - 1.4, 1.3, along="y"); k.box((x, -d / 2 + .56, 1.2), (2.7, .07, 2.3), "trim", (0, 0, 0), .01); [k.box((x, -d / 2 + .52, .5 + .52 * i), (2.6, .04, .03), "wall", (0, 0, 0), 0) for i in range(4)]
+    if wing: x = -wing * w * .28; ww = w * .42; wallbox(k, x - ww / 2, x + ww / 2, -d / 2 - 1.6, -d / 2, .1, h); gable(k, x, -d / 2 - .4, h, ww, 2.6, rise * .8, along="y"); [pane(k, x, -d / 2 - 1.62, .9 + f * i, 1.7, 1.4, bars=2) for i in range(floors)]
+    x = w * .3; slab(k, x, d * .16, h, .8, .7, rise + .7, "brick", .02); slab(k, x, d * .16, h + rise + .7, .95, .85, .12, "stone", .02)
+    return k.done(name, 6, 1.4)

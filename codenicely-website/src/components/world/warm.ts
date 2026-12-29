@@ -20,6 +20,7 @@ const worlds: Record<string, () => Promise<unknown>> = {
   "/ai-studio": () => import("./worlds/swarm"),
   "/careers": () => import("./worlds/house"),
   "/clients": () => import("./worlds/viaduct"),
+  "/industries": () => import("./worlds/planet"),
   "/software-development-company-uk": () => import("./worlds/london"),
   "/software-development-company-dubai": () => import("./worlds/coast"),
   "/ai-development-company-usa": () => import("./worlds/highway"),

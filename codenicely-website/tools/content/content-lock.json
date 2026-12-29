@@ -7782,19 +7782,115 @@
     false
    ],
    [
-    "Metals distributionSteel service centers, metal distributors and stockholders.Quote steel on the real margin, not a gut feel.Works on top of your current ERP · First project in 4–8 weeks · You own the codeSee the first project",
+    "Metals distribution",
     false
    ],
    [
-    "Metal fabricationStructural and miscellaneous metals fabricators, and PEB builders.Find the steel shortfall before the job reaches the saw.Works with your current tools · First project in 4–8 weeks · You own the codeSee the first project",
+    "Steel service centers, metal distributors and stockholders.",
     false
    ],
    [
-    "Logistics and truckingRegional carriers, freight brokers and last-mile fleets.Stop dispatching loads by phone and group text.Works with your current systems · First project in 4–8 weeks · You own the codeSee the first project",
+    "Quote steel on the real margin, not a gut feel.",
     false
    ],
    [
-    "Property and community managementHOA and community association managers, and property managers.Get resident requests and violations out of the inbox.Works with your current software · First project in 4–8 weeks · You own the codeSee the first project",
+    "Works on top of your current ERP",
+    false
+   ],
+   [
+    "First project in 4–8 weeks",
+    false
+   ],
+   [
+    "You own the code",
+    false
+   ],
+   [
+    "See the first project: Metals distribution",
+    false
+   ],
+   [
+    "Metal fabrication",
+    false
+   ],
+   [
+    "Structural and miscellaneous metals fabricators, and PEB builders.",
+    false
+   ],
+   [
+    "Find the steel shortfall before the job reaches the saw.",
+    false
+   ],
+   [
+    "Works with your current tools",
+    false
+   ],
+   [
+    "First project in 4–8 weeks",
+    false
+   ],
+   [
+    "You own the code",
+    false
+   ],
+   [
+    "See the first project: Metal fabrication",
+    false
+   ],
+   [
+    "Logistics and trucking",
+    false
+   ],
+   [
+    "Regional carriers, freight brokers and last-mile fleets.",
+    false
+   ],
+   [
+    "Stop dispatching loads by phone and group text.",
+    false
+   ],
+   [
+    "Works with your current systems",
+    false
+   ],
+   [
+    "First project in 4–8 weeks",
+    false
+   ],
+   [
+    "You own the code",
+    false
+   ],
+   [
+    "See the first project: Logistics and trucking",
+    false
+   ],
+   [
+    "Property and community management",
+    false
+   ],
+   [
+    "HOA and community association managers, and property managers.",
+    false
+   ],
+   [
+    "Get resident requests and violations out of the inbox.",
+    false
+   ],
+   [
+    "Works with your current software",
+    false
+   ],
+   [
+    "First project in 4–8 weeks",
+    false
+   ],
+   [
+    "You own the code",
+    false
+   ],
+   [
+    "See the first project: Property and community management",
     false
    ],
    [
@@ -7802,7 +7898,7 @@
     false
    ],
    [
-    "Tell us how the work runs today.",
+    "Tell us how the work runs today. Fixed price, quoted after a free scoping call.",
     false
    ],
    [
@@ -7814,19 +7910,11 @@
     false
    ],
    [
-    "01",
-    false
-   ],
-   [
     "Scoping call",
     false
    ],
    [
     "We learn how the work runs today. Then we pick one problem worth solving first.",
-    false
-   ],
-   [
-    "02",
     false
    ],
    [
@@ -7838,19 +7926,11 @@
     false
    ],
    [
-    "03",
-    false
-   ],
-   [
     "Weekly demos",
     false
    ],
    [
     "You see working software every week. You steer while it is still cheap to change.",
-    false
-   ],
-   [
-    "04",
     false
    ],
    [
@@ -7896,11 +7976,13 @@
   ],
   "heads": [
    "Operations software for industries we have shipped in",
+   "Metals distribution",
+   "Metal fabrication",
+   "Logistics and trucking",
+   "Property and community management",
+   "Not on the list?",
    "How a first project runs",
-   "Scoping call",
-   "Fixed quote",
-   "Weekly demos",
-   "Handover or monthly team",
+   "You own",
    "Let’s modernize what matters."
   ],
   "links": [
@@ -7912,12 +7994,7 @@
    "https://cal.com/codenicely/30min",
    "/contact"
   ],
-  "alts": [
-   "Rows of rolled steel coils in a dim warehouse.",
-   "A steel beam being ground, sparks flying.",
-   "Two cargo trucks on a wet mountain road.",
-   "An aerial view of a suburban neighbourhood of houses and curving streets."
-  ],
+  "alts": [],
   "title": "Operations Software for US Industries · CodeNicely",
   "desc": "Custom ops software for US metal distributors, fabricators, carriers and community managers. Fixed-price first project in 4–8 weeks."
  },

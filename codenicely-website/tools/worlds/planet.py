@@ -1,0 +1,68 @@
+"""A small planet with four kinds of work on it, for the Industries page: a steel depot, a fabrication shop, a truck terminal and a
+street of houses, and what stands about between them. Every front looks along -y; x runs along the road; metres."""
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from parts import *
+MATS[:] = ["clad", "roof", "concrete", "steel", "coil", "oxide", "dark", "chrome", "glass", "pane", "lamp", "fire", "paint", "canvas", "tyre", "head", "tail", "box", "wall", "trim", "door", "stone", "brick", "leaf", "pine", "bark", "rock", "hazard", "water", "iron", "board", "hedge"]
+R = random.Random(4); b = slab
+def ibeam(k, p, q, s=.3, m="oxide"):
+    p, q = Vector(p), Vector(q); d = q - p; L = d.length; e = d.to_track_quat("Z", "Y").to_euler(); c = (p + q) / 2; r = e.to_matrix()
+    k.box(c, (s * .1, s, L), m, tuple(e), 0); [k.box(c + r @ Vector((0, o * s / 2, 0)), (s * .9, s * .12, L), m, tuple(e), 0) for o in (-1, 1)]
+def lattice(k, p, q, w, n, m, r=.05):
+    p, q = Vector(p), Vector(q); d = (q - p).normalized(); u = d.cross(Vector((.3, 1, .2))).normalized(); v = d.cross(u); C = [(u * a + v * c) * w / 2 for a, c in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; [rod(k, p + c, q + c, r, m, 4) for c in C]
+    for i in range(n): a = p.lerp(q, i / n); c = p.lerp(q, (i + 1) / n); [rod(k, a + C[j], c + C[(j + 1) % 4], r * .6, m, 4) for j in range(4)]
+def depot():
+    A = []; k = Kit(); w, d, h = 25, 11, 6.4; b(k, 0, 0, -1.4, w + 1, d + 1, 1.5, "concrete", .03) # an open-fronted coil store
+    b(k, 0, d / 2, .1, w, .22, h, "clad", 0); [b(k, s * w / 2, 0, .1, .22, d, h, "clad", 0) for s in (-1, 1)]; gable(k, 0, 0, h + .1, w, d, 1.9, "roof", "clad", .5)
+    [k.box((x, e * 2.75, h + 1.24), (1.1, 4.4, .05), "pane", (-e * .333, 0, 0), 0) for x in (-9, -3, 3, 9) for e in (-1, 1)]; [k.lathe([(.34, 0), (.34, .35), (.52, .4), (.5, .6), (0, .82)], "chrome", (x, 0, h + 1.95), 12) for x in (-6, 0, 6)]
+    for i in range(6): x = -w / 2 + .2 + (w - .4) * i / 5; ibeam(k, (x, -d / 2, .1), (x, -d / 2, h), .36, "steel"); ibeam(k, (x, -d / 2, h - .1), (x, d / 2, h - .1), .3, "steel"); b(k, x, -d / 2, .1, .62, .62, .9, "hazard", .03)
+    k.box((0, -d / 2 - .05, h - .32), (w, .2, .66), "oxide", (0, 0, 0), .02); [rod(k, (-w / 2 + .3, y, h - .95), (w / 2 - .3, y, h - .95), .13, "hazard", 6) for y in (-4.4, 4.2)]
+    b(k, 3.4, 0, h - .9, .7, 8.8, .6, "hazard", .03); b(k, 3.4, -1.5, h - 1.2, 1.3, 1.2, .5, "dark", .03); rod(k, (3.4, -1.5, h - 1.2), (3.4, -1.5, 3.4), .05, "dark", 5); k.tube([(3.0, -1.5, 2.2), (2.6, -1.5, 2.2), (2.6, -1.5, 3.3), (3.4, -1.5, 3.4), (4.2, -1.5, 3.3), (4.2, -1.5, 2.2), (3.8, -1.5, 2.2)], .08, "hazard", 6); coil(k, (3.4, -1.5, 2.2), .8, 1.3)
+    for y in (-3.4, -.6, 2.4):
+        for i in range(11):
+            x = -11 + 2.05 * i
+            if abs(x - 3.4) < 1.6 and y == -.6: continue
+            coil(k, (x, y, .92), .8, 1.4, R.choice(("coil", "coil", "steel"))); [b(k, x, y + s * .6, .1, 1.5, .24, .22, "bark", 0) for s in (-1, 1)]
+            if y == 2.4 and i % 2: coil(k, (x + 1.0, y, 2.25), .78, 1.4)
+    b(k, 14.6, .8, -1.4, 5.0, 6.4, 1.5, "concrete", .03); wallbox(k, 12.7, 16.5, -2, 3.6, .1, 3.7, "wall"); b(k, 14.6, .8, 3.7, 4.3, 6.1, .24, "trim", .03); [pane(k, x, -2.02, 1.0, 1.35, 1.4, bars=1) for x in (13.6, 15.5)]; [pane(k, 16.52, y, 1.0, 1.4, 1.4, "x", s=1) for y in (-.6, 1.6)]
+    A.append(k.done("depot", 6, 1.8)); k = Kit(); coil(k, (0, 0, .8), .8, 1.4); [b(k, 0, s * .6, 0, 1.5, .24, .22, "bark", 0) for s in (-1, 1)]; A.append(k.done("coil", 6, .6)); k = Kit() # a coil by itself, plate and bar in stacks, the crane of the yard
+    [b(k, R.uniform(-.06, .06), R.uniform(-.05, .05), .12 + .075 * i, 3.6, 1.7, .055, R.choice(("steel", "coil", "oxide")), 0) for i in range(13)]; [b(k, x, 0, 0, .16, 1.8, .13, "bark", 0) for x in (-1.3, 0, 1.3)]; A.append(k.done("plate", 6, .4)); k = Kit(); g = 7.2
+    for s in (-1, 1):
+        for y in (-1.7, 1.7): ibeam(k, (s * 6.4, y, .4), (s * 6.0, y * .3, g), .34, "hazard"); [k.lathe([(0, -.1), (.3, -.1), (.3, .1), (0, .1)], "dark", (s * 6.4 + e, y, .3), 12, (pi / 2, 0, 0)) for e in (-.3, .3)]
+        b(k, s * 6.4, 0, .4, .5, 4.4, .4, "hazard", .02); ibeam(k, (s * 6.25, -1.1, 3), (s * 6.25, 1.1, 3), .2, "hazard"); b(k, s * 6.4, 0, -.6, .8, 9, .66, "concrete", .02)
+    [b(k, 0, y, g, 15, .34, .72, "hazard", .02) for y in (-.62, .62)]; b(k, -5.2, 0, g - 1.7, 1.2, 1.2, 1.4, "pane", .03); A.append(k.done("gantry", 6, .8)); k = Kit(); b(k, 0, 0, .72, 1.7, 1.7, .5, "dark", .03); rod(k, (0, 0, .7), (0, 0, -2.6), .045, "dark", 5); k.tube([(-.45, 0, -3.95), (-.86, 0, -3.95), (-.86, 0, -2.8), (0, 0, -2.6), (.86, 0, -2.8), (.86, 0, -3.95), (.45, 0, -3.95)], .08, "hazard", 6); coil(k, (0, 0, -3.95), .8, 1.4); A.append(k.done("trolley", 0)); return A
+def fab():
+    A = []; k = Kit(); w, d, h = 17, 11, 7; b(k, 0, 0, -1.4, w + 1, d + 1, 1.5, "concrete", .03); b(k, 0, d / 2, .1, w, .22, h, "clad", 0); [b(k, s * w / 2, 0, .1, .22, d, h, "clad", 0) for s in (-1, 1)] # the shop: a north-light roof, one tall door open on the work
+    b(k, -5.6, -d / 2, .1, 5.8, .22, h, "clad", 0); b(k, 5.6, -d / 2, .1, 5.8, .22, h, "clad", 0); b(k, 0, -d / 2, 5.6, 5.4, .22, h - 5.5, "clad", 0); [b(k, s * 2.75, -d / 2 - .05, .1, .3, .34, 5.6, "hazard", .02) for s in (-1, 1)]
+    for i in range(4):
+        x = -w / 2 + w / 4 * i; q = w / 4; a = math.atan2(2.0, q); k.box((x + q / 2, 0, h + 1.08), (math.hypot(q, 2.0) + .1, d + .7, .14), "roof", (0, a, 0), .01); k.box((x + .06, 0, h + 1.1), (.08, d, 1.85), "pane", (0, 0, 0), 0); [k.box((x + .02, -d / 2 + d * j / 6, h + 1.1), (.12, .1, 1.95), "trim", (0, 0, 0), 0) for j in range(7)]
+        for s in (-1, 1): V = [k.b.verts.new((xx, s * d / 2, z)) for xx, z in ((x + .05, h), (x + q, h), (x + .05, h + 2.0))]; V = V if s < 0 else V[::-1]; k.face(V, [(p.co.x, p.co.z) for p in V], "clad")
+    [pane(k, x, -d / 2 - .12, 3.6, 2.0, 1.5, bars=3) for x in (-6.9, -4.3, 4.3, 6.9)]; k.box((0, 1.5, 2.9), (5.2, .1, 5.4), "fire", (0, 0, 0), 0); [ibeam(k, (-2.2, y, .9), (2.2, y, .9), .4, "oxide") for y in (-4, -2.6)]; [b(k, x, y, .1, .14, .6, .6, "dark", 0) for x in (-1.6, 1.6) for y in (-4, -2.6)]
+    [k.lathe([(.3, 0), (.3, 1.9), (.46, 1.95), (.46, 2.2), (0, 2.4)], "chrome", (x, 2.4, h + .8), 12) for x in (-4.4, 4.0)]; A.append(k.done("fabshop", 6, 1.8)); k = Kit(); X, Y, Z = (-6, -2, 2, 6), (-3.4, 3.4), (0, 3.6, 7.2, 10.6) # a frame going up, its last bay still open
+    for i, x in enumerate(X):
+        for y in Y: ibeam(k, (x, y, -1.2), (x, y, Z[3 if i < 3 else 2]), .34); b(k, x, y, -1.3, 1.1, 1.1, 1.36, "concrete", .03)
+        for j in (1, 2, 3):
+            if i < 3 or j < 3: ibeam(k, (x, -3.4, Z[j]), (x, 3.4, Z[j]), .3)
+    for j in (1, 2, 3):
+        for i in range(3):
+            if j < 3 or i < 2: [ibeam(k, (X[i], y, Z[j]), (X[i + 1], y, Z[j]), .3) for y in Y]; [ibeam(k, (X[i] + 4 * f, -3.4, Z[j]), (X[i] + 4 * f, 3.4, Z[j]), .18) for f in (.33, .67)] if j < 3 else None
+    for i in (0, 1): [b(k, X[i] + 2, 0, Z[j] + .14, 4.0, 6.8, .1, "steel", 0) for j in (1,)]
+    [rod(k, (X[0], y, 0), (X[1], y, Z[1]), .05, "oxide", 5) for y in Y]; [rod(k, (X[1], y, 0), (X[0], y, Z[1]), .05, "oxide", 5) for y in Y]; [rod(k, (X[0], -3.4, Z[2]), (X[1], -3.4, Z[3]), .05, "oxide", 5)]; A.append(k.done("frame", 4, 1)); k = Kit(); lattice(k, (0, 0, -1), (0, 0, 17), 1.2, 17, "hazard"); b(k, 0, 0, -1.5, 3.4, 3.4, 1.4, "concrete", .04); b(k, 0, 0, 17, 1.7, 1.7, .5, "dark", .03); A.append(k.done("mast", 0)); k = Kit()
+    lattice(k, (-5.4, 0, .9), (14, 0, .9), .9, 20, "hazard", .045); rod(k, (0, 0, .5), (0, 0, 4), .12, "hazard", 6); [rod(k, (0, 0, 4), (x, 0, 1.3), .03, "dark", 4) for x in (-5, 6, 12.4)]; b(k, -4.7, 0, -.4, 1.7, 1.1, 1.2, "concrete", .03); b(k, .9, -.9, -.7, 1.1, 1.0, 1.3, "pane", .03); b(k, 9.4, 0, .1, .9, .8, .3, "dark", .02); [rod(k, (9.4 + s * .1, 0, .1), (9.4 + s * .1, 0, -5.6), .02, "dark", 4) for s in (-1, 1)]; [rod(k, (9.4, 0, -5.6), (9.4 + s * 1.4, 0, -6.6), .02, "dark", 4) for s in (-1, 1)]; ibeam(k, (7.2, 0, -6.8), (11.6, 0, -6.8), .36); A.append(k.done("jib", 0)); k = Kit()
+    [ibeam(k, (-2.6, -1 + .42 * i, .3 + .4 * j), (2.6 - R.random() * .5, -1 + .42 * i, .3 + .4 * j), .34) for j in range(3) for i in range(6 - j)]; [b(k, x, 0, 0, .2, 2.6, .12, "bark", 0) for x in (-1.8, 1.8)]; A.append(k.done("beams", 6, .5)); return A
+def port():
+    A = []; k = Kit(); w, d, h = 29, 8, 5; b(k, 0, 0, -1.4, w + .6, d + .6, 1.5, "concrete", .03); b(k, 0, 0, .1, w, d, h, "clad", 0); b(k, 0, 0, h + .1, w + .4, d + .4, .3, "trim", .03); b(k, 0, 0, h + .38, w - .4, d - .4, .1, "roof", 0) # the terminal: doors in a row, each with its light
+    for i in range(7): x = -12 + 4 * i; k.box((x, -d / 2 - .04, 2.5), (2.9, .1, 3.0), "door" if i % 3 else "fire", (0, 0, 0), .01); [k.box((x + s * 1.55, -d / 2 - .14, 2.5), (.3, .34, 3.2), "dark", (0, 0, 0), .03) for s in (-1, 1)]; k.box((x, -d / 2 - .14, 4.2), (3.4, .34, .3), "dark", (0, 0, 0), .03); k.box((x, -d / 2 - .2, .8), (2.6, .3, .3), "hazard", (0, 0, 0), .02); k.box((x + 1.95, -d / 2 - .12, 3.2), (.16, .14, .3), "lamp", (0, 0, 0), .01)
+    k.box((0, -d / 2 - 1.1, 4.85), (w, 2.2, .12), "trim", (-.05, 0, 0), .01); wallbox(k, -14.4, -6, -3.4, 3.4, h + .4, h + 3.8, "clad"); b(k, -10.2, 0, h + 3.8, 9, 7.4, .24, "trim", .03); [pane(k, -13.2 + 2 * i, -3.42, h + 1.3, 1.7, 1.5, bars=0) for i in range(4)]; [b(k, x, .8, h + .45, 1.9, 1.5, 1.0, "chrome", .03) for x in (0, 5, 10)]; A.append(k.done("terminal", 6, 1.6)); A.append(container()); k = Kit()
+    for s in (-1, 1): ibeam(k, (0, s * 5, -.5), (0, s * 5, 6.4), .42, "steel"); b(k, 0, s * 5, -.6, 1, 1, .9, "concrete", .03) # the gantry the road runs under
+    lattice(k, (0, -5.2, 6.4), (0, 5.2, 6.4), .8, 12, "steel", .05); [k.box((-.55, y, 6.3), (.1, 3.6, 1.9), "board", (0, 0, 0), .02) for y in (-2.3, 2.3)]; [k.box((-.95, y, 7.4), (.5, .22, .12), "lamp", (0, 0, 0), .02) for y in (-3.2, -1.4, 1.4, 3.2)]; A.append(k.done("signs", 4, .8)); k = Kit(); k.lathe([(1.3, -.6), (1.3, 0), (.85, .3), (.7, 9), (1.6, 10), (1.75, 10.1)], "concrete", (0, 0, 0), 20); k.lathe([(1.7, 0), (2.15, 1.7)], "pane", (0, 0, 10.1), 10); k.lathe([(2.5, 1.7), (2.5, 1.95), (0, 2.3)], "trim", (0, 0, 10.1), 10); [rod(k, (math.cos(a) * 1.72, math.sin(a) * 1.72, 10.1), (math.cos(a) * 2.17, math.sin(a) * 2.17, 11.8), .06, "trim", 4) for a in [pi / 5 * i for i in range(10)]]; rod(k, (0, 0, 12.3), (0, 0, 15), .05, "chrome", 5); k.lathe([(0, 0), (.12, .06), (0, .2)], "tail", (0, 0, 15), 8); A.append(k.done("tower", 6, 1)); k = Kit()
+    for x in (-3, 3): ibeam(k, (x, 0, 0), (x, 0, 4.6), .4, "steel"); b(k, x, 0, .05, 1.6, .9, .2, "concrete", .03); b(k, x + .0, -.0, .25, .7, .5, 1.5, "oxide", .04); b(k, x, 0, 1.75, .8, .6, .3, "trim", .03) # fuel
+    b(k, 0, 0, 4.6, 10, 6, .7, "trim", .05); b(k, 0, -3.02, 4.75, 10, .05, .4, "oxide", 0); [k.box((x, y, 4.58), (.9, .5, .05), "lamp", (0, 0, 0), 0) for x in (-3.4, 0, 3.4) for y in (-1.6, 1.6)]; A.append(k.done("fuel", 6, 1.2)); return A
+def street():
+    A = [house("house_a", 7.4, 6.2, 1, 2.5, 1, 1, 0, 1), house("house_b", 7, 6.4, 2, 2.2, -1, 0, 1, 2), house("house_c", 8.6, 6, 1, 2.8, 0, 1, 1, 3)]; k = Kit(); w = 13; b(k, 0, 0, -1.4, w + 5, 12, 1.5, "stone", .03) # the clubhouse and its pool
+    wallbox(k, -w / 2, w / 2, 0, 5.4, .1, 3.9); gable(k, 0, 2.7, 3.9, w, 5.4, 2.0); [pane(k, -4.8 + 2.4 * i, -.02, .5, 1.5, 2.5, bars=1) for i in range(5)]; [k.lathe([(.24, 0), (.24, .12), (.17, .2), (.15, 3.3), (.24, 3.45), (.24, 3.6)], "trim", (-6 + 2.4 * i, -1.9, .1), 14) for i in range(6)]; b(k, 0, -1.0, 3.7, w + .4, 2.3, .26, "trim", .03); b(k, 0, 2.7, 5.6, 1.5, 1.5, 1.5, "wall", .02); k.lathe([(1.25, 0), (.1, 1.7), (.03, 2.4), (0, 2.4)], "roof", (0, 2.7, 7.1), 4, (0, 0, pi / 4))
+    k.sheet((0, -4.3, .16), (9, 3), "water", n=(8, 4)); [b(k, 0, -4.3 + s * 1.65, .1, 9.6, .3, .1, "trim", .02) for s in (-1, 1)]; [b(k, s * 4.65, -4.3, .1, .3, 3, .1, "trim", .02) for s in (-1, 1)]; A.append(k.done("club", 6, 1.4)); k = Kit(); [k.box((-1.9 + .2 * i, 0, .5), (.1, .03, .9 + .05 * (i % 2)), "trim", (0, 0, 0), 0) for i in range(20)]; [k.box((0, .03, z), (4, .04, .08), "trim", (0, 0, 0), 0) for z in (.3, .76)]; A.append(k.done("fence", 0)); k = Kit()
+    leafy = [(-1.4 + .2 * i, R.uniform(-.1, .1), .45) for i in range(15)]; [leafball(k, c, .5, 26, .26, "hedge", R, .9) for c in leafy[::2]]; A.append(k.done("hedge", 6, .6)); k = Kit(); [ibeam(k, (x, .3, -.4), (x, .3, 3.2), .22, "steel") for x in (-2.6, 2.6)]; k.box((0, 0, 4.1), (7.6, .16, 3.4), "board", (0, 0, 0), .03); [k.box((0, 0, 4.1 + s * 1.74), (7.9, .26, .14), "trim", (0, 0, 0), .02) for s in (-1, 1)]; [k.box((s * 3.86, 0, 4.1), (.14, .26, 3.5), "trim", (0, 0, 0), .02) for s in (-1, 1)]; [k.tube([(x, 0, 5.9), (x, -.7, 6.2), (x, -1.05, 6.05)], .03, "dark", 5) for x in (-2.4, 0, 2.4)]; [k.box((x, -1.1, 6.0), (.5, .2, .12), "lamp", (.5, 0, 0), .02) for x in (-2.4, 0, 2.4)]; A.append(k.done("billboard", 6, .8)); k = Kit()
+    for x in (0, 2.4): k.lathe([(1.05, -.5), (1.05, 5.4), (.8, 6.1), (.2, 6.5), (0, 6.55)], "chrome", (x, 0, 0), 20); [k.lathe([(1.06, z), (1.08, z + .02), (1.06, z + .04)], "dark", (x, 0, 0), 20) for z in (1, 2, 3, 4)]
+    wallbox(k, -8, -2, -2.4, 2.4, 0, 3); gable(k, -5, 0, 3, 6, 4.8, 2.2); k.box((-5, -2.45, 1.4), (2.2, .08, 2.6), "door", (0, 0, 0), .01); A.append(k.done("farm", 6, 1.2)); return A
+clear(); A = [*depot(), *fab(), *port(), *street(), lorry("lorry", 8.0), saloon(), lamppost("lamp", 5.6, 1.7, "iron", "lamp"), tree("tree", 5.4, 1.9, 420, .5, seed=4), tree("tree_b", 4.2, 1.6, 330, .46, seed=8), pine("pine", 7, 1.7, 9, 5), rock()]; print("TOTAL", sum(tris(o) for o in A))
+if STEP == "kit": export(A, "planet.glb")

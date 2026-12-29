@@ -42,17 +42,5 @@ def works():
     k.lathe([(0, 0), (.13, 0), (.13, .3), (0, .3)], "lantern", (1.9, -2.2, 3.06), 8); k.lathe([(.16, .3), (.05, .42), (0, .42)], "iron", (1.9, -2.2, 3.06), 8); A.append(k.done("stakes", 0)); k = Kit()
     b(k, 0, 0, .55, 2.0, 1.15, .1, "timber", .01); [b(k, 0, s * .56, .65, 2.0, .05, .3, "timber", .005) for s in (-1, 1)]; [k.lathe([(.38, -.05), (.46, -.05), (.46, .05), (.38, .05), (.38, -.05)], "iron", (x, s * .68, .46), 20, (pi / 2, 0, 0)) for x in (-.55, .55) for s in (-1, 1)]; [k.tube([(x + math.cos(a) * .4, s * .68, .46 + math.sin(a) * .4), (x, s * .68, .46)], .025, "timber", 5) for x in (-.55, .55) for s in (-1, 1) for a in [i * pi / 4 for i in range(8)]]; [b(k, -.6 + .6 * i, R.uniform(-.1, .1), .65, .5, .8, .4, "stone", .04) for i in range(3)]; [rod(k, (1, s * .4, .6), (2.4, s * .4, .5), .035, "timber", 5) for s in (-1, 1)]; A.append(k.done("cart", 8, .4)); k = Kit()
     [b(k, 0, -.75 + .36 * i, .1 + .3 * j, 4.4, .3, .26, "timber", .01, (0, 0, R.uniform(-.02, .02))) for j in range(4) for i in range(5 - j)]; [b(k, x, 0, 0, .2, 2.0, .1, "timber", 0) for x in (-1.4, 1.4)]; A.append(k.done("beams", 6, .4)); return A
-def pine(name, h, r, tiers, seed):
-    rnd = random.Random(seed); k = Kit(); k.tube([(0, 0, -.3), (0, 0, h * .96)], lambda t: .2 * (1 - .92 * t), "bark", 7)
-    for i in range(tiers):
-        t = i / (tiers - 1); z = h * (.16 + .78 * t); q = r * (1 - t) ** .85 + .25; m = max(5, int(11 * (1 - t * .55)))
-        for j in range(m):
-            a = 2 * pi * (j + rnd.random() * .6) / m; l = q * rnd.uniform(.78, 1.12); w = .34 * l + .1; c, s = math.cos(a), math.sin(a); dz = -l * rnd.uniform(.28, .46)
-            k.grid([[(c * l * u - s * w * v * (1 - .75 * u), s * l * u + c * w * v * (1 - .75 * u), z + dz * u + .12 * l * u * (1 - u) - abs(v) * w * .32) for v in (-1, 0, 1)] for u in (0, .4, .75, 1)], [[(v, u) for v in (0, .5, 1)] for u in (0, .4, .75, 1)], "pine")
-    return k.done(name, 6, 1.4)
-def rock():
-    k = Kit(); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1); o = bpy.context.object; me = o.data
-    for v in me.vertices: q = v.co; f = .8 + .25 * math.sin(q.x * 3 + 1) * math.cos(q.y * 2.7) + R.uniform(-.09, .09); v.co = (q.x * f * 1.3, q.y * f, max(-.4, q.z * f * .8))
-    mp = {v.index: k.b.verts.new(v.co) for v in me.vertices}; [k.face([mp[i] for i in p.vertices], [(me.vertices[i].co.x, me.vertices[i].co.z) for i in p.vertices], "rock") for p in me.polygons]; return [k.done("rock", 6, .8)]
-clear(); A = [*masonry(), *works(), pine("pine_a", 13, 2.7, 13, 1), pine("pine_b", 9, 2.2, 10, 2), pine("pine_far", 11, 2.6, 5, 3), *rock()]; print("TOTAL", sum(tris(o) for o in A))
+clear(); A = [*masonry(), *works(), pine("pine_a", 13, 2.7, 13, 1), pine("pine_b", 9, 2.2, 10, 2), pine("pine_far", 11, 2.6, 5, 3), rock()]; print("TOTAL", sum(tris(o) for o in A))
 if STEP == "kit": export(A, "viaduct.glb")
