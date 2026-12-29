@@ -87,6 +87,13 @@ export function World({ name, stills, className, children }: { name: WorldName; 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [name]);
 
+  // A page opened on a link to one of its sections was placed before the stops existed: put it where its stop is.
+  useEffect(() => {
+    if (!live || !window.location.hash) return;
+    const el = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    if (el && root.current?.contains(el) && Math.abs(el.getBoundingClientRect().top) < window.innerHeight * 0.2) el.scrollIntoView({ behavior: "smooth" });
+  }, [live]);
+
   return (
     <div ref={root} data-world={name} data-live={live ? "" : undefined} data-flat={flat ? "" : undefined} data-no-curtain className={cn(styles.world, className)}>
       <div ref={stage} className={styles.stage} aria-hidden>

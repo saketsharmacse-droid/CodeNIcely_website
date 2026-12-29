@@ -11,6 +11,10 @@
   overflow: hidden;
   pointer-events: none;
 }
+/* A page that opens in the dark is dark before its first picture has arrived, so its pale words can be read at once. */
+.world:has([data-beat="arrival"][data-surface="carbon"], [data-beat="arrival"] [data-surface="carbon"]) .stage {
+  background-color: #16110e;
+}
 .stage img {
   position: absolute;
   inset: 0;

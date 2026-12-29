@@ -203,7 +203,7 @@ export type FaqGroup = { group: string; items: { q: string; a: string }[] };
 
 export const faq: FaqGroup[] = [
   {
-    group: "Getting started",
+    group: "Getting Started",
     items: [
       {
         q: "How quickly can you start my project?",
@@ -220,7 +220,7 @@ export const faq: FaqGroup[] = [
     ],
   },
   {
-    group: "Pricing & process",
+    group: "Pricing & Process",
     items: [
       {
         q: "How does milestone-based pricing work?",
@@ -254,7 +254,7 @@ export const faq: FaqGroup[] = [
     ],
   },
   {
-    group: "Ongoing support",
+    group: "Ongoing Support",
     items: [
       {
         q: "What happens after launch?",
@@ -271,7 +271,7 @@ export const faq: FaqGroup[] = [
     ],
   },
   {
-    group: "For non-tech founders",
+    group: "For Non-Tech Founders",
     items: [
       {
         q: "I have an idea but no technical specifications. Can you help?",

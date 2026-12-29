@@ -60,6 +60,11 @@
     padding-block: 0 8svh;
   }
 }
+/* A link to a section arrives where its stop does: the camera is there and the words are in place. */
+:global([data-wide]) [id]:has(> .stop),
+:global([data-wide]) .stop[id] {
+  scroll-margin-top: -30svh;
+}
 .hold [data-set] {
   transform-origin: 0 0;
 }

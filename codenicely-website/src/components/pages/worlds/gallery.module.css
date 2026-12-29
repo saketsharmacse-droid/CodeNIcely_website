@@ -1,0 +1,84 @@
+.world {
+  --claim: min(4.4vw, 7.8svh);
+  --claim-w: 39vw;
+  --title: min(6.2vw, 11svh);
+  --title-w: 42vw;
+  --in-x: 0;
+  --in-y: 0;
+  --in-t: 0.7s;
+  --ground: #16110e;
+  --ink-2: #ddd2c2;
+  --mark-ink: #f0a07c;
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.topics a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--ground) 72%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent);
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+}
+.topics a:hover {
+  background: var(--on-surface);
+  color: var(--ground);
+}
+.asks {
+  margin-top: 2.4svh;
+}
+.asks details {
+  border-top: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+}
+.asks details:last-child {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+}
+.asks summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 2.75rem;
+  padding: 0.95rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: clamp(1.125rem, 1.35vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.asks summary::-webkit-details-marker {
+  display: none;
+}
+.asks summary svg {
+  flex: none;
+  margin-top: 0.2em;
+  color: var(--mark-ink);
+  transition: transform 0.3s;
+}
+.asks details[open] summary svg {
+  transform: rotate(45deg);
+}
+.asks summary:hover {
+  color: var(--mark-ink);
+}
+.asks p {
+  max-width: 60ch;
+  margin: 0;
+  padding: 0 2.5rem 1.15rem 0;
+  color: var(--ink-2);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .topics {
+    max-width: 36vw;
+  }
+}
