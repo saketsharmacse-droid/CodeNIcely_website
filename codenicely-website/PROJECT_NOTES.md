@@ -1032,3 +1032,5 @@ Three pages rebuilt as places: `/non-tech-founders` (forest), `/case-studies` (d
 - **Assets:** `tools/worlds/*.py` run headless in Blender 5.3; `pack.mjs` and `pack_tex.py` compress into `public/3d/worlds`.
 - **Traps:** glTF flips V on every UV set, so a value stored in uv.y is read as `1.0 - uv.y`. Blender's `PLACEHOLDER` material export drops names; bare `~name` materials keep them. three r188 shadow maps are hardware-compare depth textures.
 
+
+**Shared world tools added while finishing the pilots:** `world/mirror.ts` (planar reflection, blurred by roughness), `world/sky.ts` (Rayleigh and Mie sky from the sun's position), `tools/worlds/stills.py` (wide and upright stills for each world; needs the dev server). On small screens a stop belongs to the moment its plate is in view (`runtime.ts`, `measure`). Every stop is drawn once before the reveal. The whiteboard object left `/non-tech-founders`: one live scene per page.
