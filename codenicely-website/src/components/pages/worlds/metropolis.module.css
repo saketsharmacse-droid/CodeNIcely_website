@@ -272,3 +272,14 @@
     transition-delay: 0.18s;
   }
 }
+/* Small screens: the last words stand on ground of their own, not on the sky. */
+@media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
+  .close > section > div:first-child {
+    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--ground) 82%, transparent) 30%, var(--ground) 62%);
+  }
+}
+@media (max-width: 63.99rem) and (max-height: 31rem) and (orientation: landscape) {
+  .close > section > div:first-child {
+    background: linear-gradient(to right, var(--ground) 40%, transparent 88%);
+  }
+}

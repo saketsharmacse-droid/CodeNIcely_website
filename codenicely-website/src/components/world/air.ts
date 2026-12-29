@@ -57,7 +57,7 @@ float bankShare(vec2 q) {
 vec3 banked(vec3 c, float d) {
   float k = bankShare(gl_FragCoord.xy / uBankAt.zw) * smoothstep(uBankAt.x, uBankAt.y, d);
   vec3 o = (c - uBankColour) * (1.0 - k);
-  return uBankColour + o / (1.0 + abs(o) * k * k * k / (0.011 + 0.12 * uBankColour.g));
+  return uBankColour + o / (1.0 + max(abs(o.r), max(abs(o.g), abs(o.b))) * k * k * k / (0.011 + 0.12 * uBankColour.g));
 }
 `;
 

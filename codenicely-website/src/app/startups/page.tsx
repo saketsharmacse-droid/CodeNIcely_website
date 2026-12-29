@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AudiencePage } from "@/components/pages/more/AudiencePage";
+import { SparkPage } from "@/components/pages/worlds/SparkPage";
 import { audiences } from "@/content/pagesMore";
 
 const a = audiences.startups;
@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <AudiencePage a={a} />;
+  return <SparkPage />;
 }

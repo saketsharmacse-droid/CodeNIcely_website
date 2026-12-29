@@ -18,6 +18,9 @@
   padding: 54svh var(--margin) max(9svh, 1.5rem);
 }
 @media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
+  .hold {
+    align-items: flex-start;
+  }
   .hold > * {
     position: relative;
   }
