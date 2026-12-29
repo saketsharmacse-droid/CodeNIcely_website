@@ -649,7 +649,7 @@ export async function forest(kit: WorldKit): Promise<World> {
           const d = g.at - s;
           g.mesh.visible = d > -ROW * 1.1 && d < Math.min(far, g.reach + out * 400) && (!g.lod || (g.lod === "near") === d < g.swap);
         }
-      else shadowed = true;
+      else if (!f.probe) shadowed = true; // only a drawn frame fills the shadow map
       beyond.visible = s > 70;
       moteMat.uniforms.tShadow.value = sun.shadow.map?.depthTexture ?? null;
       dust.visible = !!moteMat.uniforms.tShadow.value && out < 0.75;
