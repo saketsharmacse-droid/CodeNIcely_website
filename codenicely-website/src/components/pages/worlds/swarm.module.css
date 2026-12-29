@@ -1,0 +1,37 @@
+.world {
+  --claim: min(5vw, 9svh);
+  --claim-w: 40vw;
+  --title: min(9vw, 17svh);
+  --title-w: 44vw;
+  --in-x: 0;
+  --in-y: 0.4em;
+  --in-t: 0.9s;
+}
+.night {
+  --ground: #11110f;
+  --ink-2: #dcd5c7;
+  --mark-ink: #f0a07c;
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+.gap {
+  margin-top: 1.4rem;
+}
+.product .line,
+.line {
+  font-weight: 600;
+}
+.team {
+  max-width: 22em;
+  font-size: clamp(1.4rem, 2.3vw, 2.3rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.8rem;
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.5;
+}

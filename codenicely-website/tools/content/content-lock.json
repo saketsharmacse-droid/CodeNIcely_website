@@ -2440,6 +2440,10 @@
     false
    ],
    [
+    "AI capabilities",
+    false
+   ],
+   [
     "AI-Powered Automation",
     false
    ],
@@ -2516,7 +2520,7 @@
     false
    ],
    [
-    "For fast-moving startups, agencies, and enterprise innovation labs",
+    "Ideal for fast-moving startups, agencies, and enterprise innovation labs",
     false
    ],
    [
@@ -2556,6 +2560,14 @@
     false
    ],
    [
+    "Built for Real People, Real Problems",
+    false
+   ],
+   [
+    "We don’t just build products for clients – we create solutions that we’re proud to use ourselves. Each product is crafted with the same attention to detail and user experience that we bring to custom development.",
+    false
+   ],
+   [
     "AI-powered products",
     false
    ],
@@ -2577,6 +2589,10 @@
    ],
    [
     "Transform your hiring process with intelligent candidate matching, automated screening, and seamless workflow management.",
+    false
+   ],
+   [
+    "500+ users, Rated 4.8",
     false
    ],
    [
@@ -2644,7 +2660,23 @@
     false
    ],
    [
-    "AI / MLOpenAI / Claude / Langchain / Pinecone / Weaviate",
+    "AI / ML",
+    false
+   ],
+   [
+    "OpenAI",
+    false
+   ],
+   [
+    "Claude",
+    false
+   ],
+   [
+    "Langchain",
+    false
+   ],
+   [
+    "Pinecone / Weaviate",
     false
    ],
    [
@@ -2712,7 +2744,7 @@
     false
    ],
    [
-    "No jargon. No fluff. Just a team that treats your business like its own — and knows how to ship software that moves the numbers.",
+    "Join hundreds of companies already using our products to streamline their operations.",
     false
    ],
    [
@@ -2727,18 +2759,16 @@
   "heads": [
    "AI Studio",
    "AI Integration & Automation",
-   "AI-Powered Automation",
-   "Predictive Analytics",
-   "Intelligent Document Processing",
-   "Smart Customer Support",
+   "AI capabilities",
    "AI offerings",
    "AI-Powered Product Development",
    "AI Team on Retainer",
    "AI for Business Automation",
-   "AI-powered products",
+   "Built for Real People, Real Problems",
    "RecruitNicely",
    "OutPilot by Banyan",
    "AI amplifies human brilliance",
+   "AI / ML",
    "AI Tools We Use",
    "Ready to Transform Your Business?"
   ],

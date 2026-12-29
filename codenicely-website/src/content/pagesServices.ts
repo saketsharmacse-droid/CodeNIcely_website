@@ -105,6 +105,7 @@ export const productsPage = {
   eyebrow: "AI Studio — Our Products",
   title: "Our Products",
   closingTitle: "Ready to Transform Your Business?",
+  closingBody: "Join hundreds of companies already using our products to streamline their operations.",
 };
 
 export const enterprisePage = {
