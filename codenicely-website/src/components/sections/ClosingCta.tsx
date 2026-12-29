@@ -28,7 +28,7 @@ export function ClosingCta({
     <section data-surface="forge" className="relative overflow-hidden">
       <div className="container-page relative grid-page gap-y-10 pt-[var(--section-y)]">
         <div className="col-span-full lg:col-span-10">
-          <h2 className="t-display text-display-l" data-reveal>
+          <h2 className="t-display text-display-l" data-reveal data-voice="assemble">
             {title}
           </h2>
           <p className="mt-6 text-lead text-[var(--on-surface-2)] measure-lead" data-reveal>

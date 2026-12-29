@@ -38,9 +38,9 @@ export function AudiencePage({ a, scene }: { a: Audience; scene?: Variant }) {
       {a.sections.map((s, i) => {
         const surface = SURFACES[i % SURFACES.length];
         return (
-          <section key={s.title} data-surface={surface} className="section-y">
+          <section key={s.title} data-surface={surface} data-handoff={surface === "carbon" ? "" : undefined} className="section-y">
             <div className="container-page">
-              <SectionHeading title={s.title} intro={s.intro} />
+              <SectionHeading title={s.title} intro={s.intro} voice={i === a.sections.length - 1 ? "words" : undefined} />
               <div className="mt-14">
                 {s.kind === "phases" &&
                   (s.phases.every((p) => /^Weeks?\s/.test(p.when)) ? <WeekTrack phases={s.phases} /> : <StepRail phases={s.phases} />)}

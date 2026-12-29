@@ -56,7 +56,7 @@ export default function ManifestoPage() {
       </section>
 
       {/* 02 Promise: the site's one patina ground */}
-      <section data-surface="patina" className="section-y">
+      <section data-handoff data-surface="patina" className="section-y">
         <div className="container-page grid-page gap-y-8">
           <h2 className="col-span-full lg:col-span-3" data-reveal>
             <span className="t-label text-[var(--on-surface-2)]">Our promise</span>
@@ -83,7 +83,7 @@ export default function ManifestoPage() {
             <span className="t-label text-[var(--on-surface-2)]">Our mission</span>
           </p>
           <div className="col-span-full lg:col-span-9">
-            <h2 className="t-display text-display-xl" data-reveal data-rattle>
+            <h2 data-voice="weight" className="t-display text-display-xl" data-reveal data-rattle>
               {manifesto.mission}
             </h2>
             <p className="t-label mt-8 text-[var(--on-surface-2)]" data-reveal>

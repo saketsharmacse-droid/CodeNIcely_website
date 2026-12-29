@@ -107,7 +107,7 @@ export default function ContactPage() {
         <div className="container-page grid-page gap-y-10">
           <div className="col-span-full lg:col-span-4">
             <p className="t-label">Not sure what to ask for?</p>
-            <h2 id="ask-title" className="t-display text-display-m mt-4">
+            <h2 data-voice="words" id="ask-title" className="t-display text-display-m mt-4">
               Ask first, then decide.
             </h2>
             <p className="mt-4 text-[var(--on-surface-2)]">

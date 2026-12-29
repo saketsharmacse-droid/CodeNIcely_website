@@ -62,7 +62,7 @@ export function LocationPage({ k }: { k: keyof typeof locations }) {
         </div>
       </section>
 
-      <section data-surface="carbon" className="section-y">
+      <section data-handoff data-surface="carbon" className="section-y">
         <div className="container-page">
           <SectionHeading title="Products we have built" intro="Results as published in each case study." />
           <div className="mt-14">
@@ -74,7 +74,7 @@ export function LocationPage({ k }: { k: keyof typeof locations }) {
       <section data-surface="bone" className="section-y">
         <div className="container-page grid-page gap-y-10">
           <div className="col-span-full lg:col-span-4">
-            <h2 className="t-display text-display-m" data-reveal>
+            <h2 data-voice="chars" className="t-display text-display-m" data-reveal>
               Frequently asked questions
             </h2>
           </div>

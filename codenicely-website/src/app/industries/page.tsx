@@ -96,7 +96,7 @@ export default function IndustriesPage() {
       </section>
 
       {/* 02 — How a first project runs */}
-      <section data-surface="carbon" className="section-y">
+      <section data-handoff data-surface="carbon" className="section-y">
         <div className="container-page">
           <SectionHeading title="How a first project runs" size="m" />
           <ol data-steps className="mt-14 grid gap-x-[var(--gutter)] gap-y-10 sm:grid-cols-2 lg:grid-cols-4">

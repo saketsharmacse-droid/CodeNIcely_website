@@ -20,10 +20,10 @@ export function FoundingStory() {
               <FounderReel reel={founderReels.tieRaipur} caption="Meghal Agrawal, Founder & CEO, on CodeNicely." />
             </div>
           </div>
-          <ol className="col-span-full md:col-span-5 lg:col-span-7 lg:col-start-6">
+          <ol data-motion="thread" className="col-span-full md:col-span-5 lg:col-span-7 lg:col-start-6">
             {history.chapters.map((c) => (
               <li key={c.when} className={styles.chapter} data-reveal>
-                <p className={`t-display ${styles.when}`}>{c.when}</p>
+                <p data-when className={`t-display ${styles.when}`}>{c.when}</p>
                 <h3 className="t-display text-display-s">{c.title}</h3>
                 <p className="mt-3 text-[var(--on-surface-2)] measure">{c.body}</p>
               </li>

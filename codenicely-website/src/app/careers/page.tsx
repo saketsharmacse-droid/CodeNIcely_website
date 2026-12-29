@@ -117,11 +117,11 @@ export default function CareersPage() {
       </section>
 
       {/* 03 — Values, set large */}
-      <section data-surface="carbon" className="section-y">
+      <section data-handoff data-surface="carbon" className="section-y">
         <div className="container-page">
           <div className="grid-page items-end gap-y-10">
             <div className="col-span-full lg:col-span-7">
-              <SectionHeading title={careers.values.title} intro={careers.values.intro} />
+              <SectionHeading voice="chars" title={careers.values.title} intro={careers.values.intro} />
             </div>
             <div className="col-span-full sm:col-span-6 lg:col-span-4 lg:col-start-9" data-reveal>
               <TeamMoment caption="The team, a few seconds at a time." />
@@ -143,7 +143,7 @@ export default function CareersPage() {
         <div className="container-page">
           <div className="grid-page items-end gap-y-8">
             <div className="col-span-full lg:col-span-6">
-              <SectionHeading title={careers.roles.title} intro={careers.roles.intro} />
+              <SectionHeading voice="words" title={careers.roles.title} intro={careers.roles.intro} />
               <p className="t-note mt-6 text-[var(--on-surface-2)]">
                 {careers.roles.note} Applications go to{" "}
                 <a className="link-u" href={resumeHref}>

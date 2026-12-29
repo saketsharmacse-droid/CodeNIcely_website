@@ -148,7 +148,7 @@ export default function HomePage() {
       {/* Client voices */}
       <section data-surface="bone" className="section-y">
         <div className="container-page">
-          <SectionHeading title="Built entirely on word-of-mouth." size="m" />
+          <SectionHeading voice="words" title="Built entirely on word-of-mouth." size="m" />
           <div className="mt-14">
             <ClientVoices items={testimonials} />
           </div>

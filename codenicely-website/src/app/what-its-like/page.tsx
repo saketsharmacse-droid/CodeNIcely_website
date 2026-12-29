@@ -39,7 +39,7 @@ export default function WhatItsLikePage() {
         </div>
       </section>
 
-      <section data-surface="carbon" className="section-y">
+      <section data-handoff data-surface="carbon" className="section-y">
         <div className="container-page">
           <SectionHeading title={w.day.title} intro={w.day.intro} />
           <div className="mt-14">
@@ -50,7 +50,7 @@ export default function WhatItsLikePage() {
 
       <section data-surface="bone-2" className="section-y">
         <div className="container-page">
-          <SectionHeading title={w.support.title} intro={w.support.intro} />
+          <SectionHeading voice="chars" title={w.support.title} intro={w.support.intro} />
           <div className="mt-14">
             <Pairs items={w.support.items.map((s) => ({ title: s.title, body: s.body, answer: s.when }))} answerLabel="When" />
           </div>

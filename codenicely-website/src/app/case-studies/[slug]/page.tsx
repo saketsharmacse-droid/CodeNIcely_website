@@ -37,15 +37,48 @@ export async function generateMetadata({ params }: PageProps<"/case-studies/[slu
   };
 }
 
-function Bullets({ items }: { items: string[] }) {
+function Bullets({ items, small = false }: { items: string[]; small?: boolean }) {
   return (
-    <ul className="divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
+    <ul className={`divide-y divide-[var(--rule)] border-y border-[var(--rule)] ${small ? "text-small text-[var(--on-surface-2)]" : ""}`}>
       {items.map((t) => (
         <li key={t} className="flex gap-4 py-3">
           <span aria-hidden className="mt-[0.75em] h-px w-4 shrink-0 bg-[var(--rule-strong)]" />
           <span>{t}</span>
         </li>
       ))}
+    </ul>
+  );
+}
+
+/** A leading published figure ("8 lakh+", "1M+", "#1", "100%") and the words after it. */
+const FIGURE = /^(#?\d[\d,.]*(?:\s?(?:lakh|crore))?[MK]?\+?%?)\s+(.+)$/i;
+
+/**
+ * Business impact as a ledger: each published figure set in the display face
+ * on a shared column, its caption beside it. Lines with no leading figure
+ * ("VC backing from…") run across both columns. Wording is unchanged.
+ */
+function Ledger({ items }: { items: string[] }) {
+  return (
+    <ul data-motion="ledger" className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 border-t border-[var(--rule-strong)] sm:gap-x-10">
+      {items.map((t) => {
+        const m = FIGURE.exec(t);
+        return (
+          <li key={t} className="relative col-span-2 grid grid-cols-subgrid items-baseline py-4 lg:py-5">
+            <span data-rule aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-[var(--rule)]" />
+            {m ? (
+              <>
+                <span className="ledger-fig-mask">
+                  <span data-fig className="t-display t-tabular text-display-m leading-none whitespace-nowrap">{m[1]}</span>
+                </span>
+                <span data-cap>{m[2]}</span>
+              </>
+            ) : (
+              <span data-cap className="col-span-2 font-medium">{t}</span>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -136,7 +169,7 @@ async function CaseStudy({ params }: { params: PageProps<"/case-studies/[slug]">
             <h2 className="t-label col-span-full text-[var(--on-surface-2)] lg:col-span-3" data-reveal>
               Context
             </h2>
-            <p className="t-display col-span-full text-display-s lg:col-span-8 lg:col-start-4" data-reveal>
+            <p data-voice="read" className="t-display col-span-full text-display-s lg:col-span-8 lg:col-start-4" data-reveal>
               {c.context}
             </p>
           </div>
@@ -145,42 +178,42 @@ async function CaseStudy({ params }: { params: PageProps<"/case-studies/[slug]">
 
       {/* 02 Challenge */}
       <section data-surface="bone-2" className="section-y">
-        <div className="container-page">
-          <SectionHeading title="The Challenge" intro={c.challenge} size="m" />
-          <div className="grid-page mt-12">
-            <div className="col-span-full lg:col-span-8 lg:col-start-4" data-reveal>
-              <h3 className="t-note mb-4 text-[var(--on-surface-2)]">Requirements</h3>
-              <Bullets items={c.requirements} />
-            </div>
+        <div className="container-page grid-page gap-y-12">
+          <div className="col-span-full lg:col-span-5">
+            <SectionHeading voice="words" title="The Challenge" intro={c.challenge} size="m" className="lg:[&>div]:col-span-full" />
+          </div>
+          <div className="col-span-full lg:col-span-6 lg:col-start-7 lg:pt-4" data-reveal>
+            <h3 className="t-note mb-4 text-[var(--on-surface-2)]">Requirements</h3>
+            <Bullets items={c.requirements} />
           </div>
         </div>
       </section>
 
       {/* 03 Solution */}
       <section data-surface="bone" className="section-y">
-        <div className="container-page">
-          <SectionHeading title="Our Solution" intro={c.solutionIntro} size="m" />
-          <div className="grid-page mt-12">
-            <div className="col-span-full lg:col-span-8 lg:col-start-4" data-reveal>
-              <h3 className="t-note mb-4 text-[var(--on-surface-2)]">Core platform features</h3>
-              <Bullets items={c.features} />
-            </div>
+        <div className="container-page grid-page gap-y-12">
+          <div className="col-span-full lg:col-span-5">
+            <SectionHeading title="Our Solution" intro={c.solutionIntro} size="m" className="lg:[&>div]:col-span-full" />
+          </div>
+          <div className="col-span-full lg:col-span-6 lg:col-start-7 lg:pt-4" data-reveal>
+            <h3 className="t-note mb-4 text-[var(--on-surface-2)]">Core platform features</h3>
+            <Bullets items={c.features} />
           </div>
         </div>
       </section>
 
       {/* 04 Engineering + impact */}
-      <section data-surface="carbon" className="section-y">
+      <section data-handoff data-surface="carbon" className="section-y">
         <div className="container-page">
-          <SectionHeading title="What it took, and what it did." size="m" />
-          <div className="grid-page mt-12 gap-y-12">
-            <div className="col-span-full md:col-span-4 lg:col-span-4 lg:col-start-4" data-reveal>
-              <h3 className="t-note mb-4 text-[var(--on-surface-2)]">Technical achievement</h3>
-              <Bullets items={c.engineering} />
+          <SectionHeading voice="weight" title="What it took, and what it did." size="m" />
+          <div className="grid-page mt-12 gap-y-14">
+            <div className="col-span-full md:col-span-8 lg:col-span-6 lg:col-start-7 lg:row-start-1">
+              <h3 className="t-note mb-4 text-[var(--on-surface-2)]" data-reveal>Business impact</h3>
+              <Ledger items={c.impact} />
             </div>
-            <div className="col-span-full md:col-span-4 lg:col-span-4 lg:col-start-9" data-reveal style={{ ["--reveal-delay" as string]: 100 }}>
-              <h3 className="t-note mb-4 text-[var(--on-surface-2)]">Business impact</h3>
-              <Bullets items={c.impact} />
+            <div className="col-span-full md:col-span-8 lg:col-span-4 lg:row-start-1" data-reveal>
+              <h3 className="t-note mb-4 text-[var(--on-surface-2)]">Technical achievement</h3>
+              <Bullets items={c.engineering} small />
             </div>
           </div>
         </div>
@@ -189,7 +222,7 @@ async function CaseStudy({ params }: { params: PageProps<"/case-studies/[slug]">
       {/* 05 Stack + team */}
       <section data-surface="bone-2" className="section-y">
         <div className="container-page">
-          <SectionHeading title="Built with" size="m" />
+          <SectionHeading voice="chars" title="Built with" size="m" />
           <div className="grid-page mt-12 gap-y-12">
             <div className="col-span-full lg:col-span-6 lg:col-start-4" data-reveal>
               <StackDiagram client={c.client} stack={c.stack} />

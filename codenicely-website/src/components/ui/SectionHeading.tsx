@@ -20,13 +20,15 @@ type Props = {
   id?: string;
   /** One of the few headings that shiver when touched (components/motion/Rattle). */
   rattle?: boolean;
+  /** How the heading arrives below the first screen (docs/TYPOGRAPHY_SYSTEM.md, §3). Default: line masks. */
+  voice?: "words" | "chars" | "weight" | "ink" | "read";
 };
 
 /**
  * A section heading: the title carries the hierarchy on its own, with an
  * optional introduction. No label column, no numbering, no ornament.
  */
-export function SectionHeading({ title, intro, kicker, as: Tag = "h2", size = "l", reveal = true, cast = false, className, id, rattle = false }: Props) {
+export function SectionHeading({ title, intro, kicker, as: Tag = "h2", size = "l", reveal = true, cast = false, className, id, rattle = false, voice }: Props) {
   const r = reveal ? "" : undefined;
   return (
     <header className={cn("grid-page gap-y-6", className)}>
@@ -36,7 +38,7 @@ export function SectionHeading({ title, intro, kicker, as: Tag = "h2", size = "l
             <Eyebrow>{kicker}</Eyebrow>
           </div>
         )}
-        <Tag id={id} data-rattle={rattle ? "" : undefined} className={cn("t-display", size === "l" ? "text-display-l" : "text-display-m")} data-reveal={cast ? undefined : r}>
+        <Tag id={id} data-rattle={rattle ? "" : undefined} data-voice={voice} className={cn("t-display", size === "l" ? "text-display-l" : "text-display-m")} data-reveal={cast ? undefined : r}>
           {cast ? <CastType>{title}</CastType> : typeof title === "string" ? keepTail(title) : title}
         </Tag>
         {intro && (

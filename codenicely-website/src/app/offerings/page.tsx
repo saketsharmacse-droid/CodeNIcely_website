@@ -49,7 +49,7 @@ export default function OfferingsPage() {
             title={offeringsPage.offeringsTitle}
             intro={offeringsPage.offeringsIntro}
           />
-          <ol data-rules className="mt-14 border-t border-[var(--rule-strong)]">
+          <ol data-rules data-motion="focus" className="mt-14 border-t border-[var(--rule-strong)]">
             {offerings.map((o) => (
               <li
                 key={o.code}
@@ -58,7 +58,7 @@ export default function OfferingsPage() {
                 data-reveal
               >
                 <div className="col-span-full md:col-span-8 lg:col-span-6">
-                  <h3 className="t-display text-display-m">
+                  <h3 data-focus-title className="t-display text-display-m">
                     {o.title}
                   </h3>
                   <p className="mt-3 text-lead text-[var(--on-surface-2)]">{o.description}</p>
@@ -89,7 +89,7 @@ export default function OfferingsPage() {
       </section>
 
       {/* 02 — Process */}
-      <section data-surface="carbon" className="section-y">
+      <section data-handoff data-surface="carbon" className="section-y">
         <div className="container-page">
           <ProcessTrack heading={<SectionHeading title={offeringsPage.processTitle} size="m" cast />} steps={buildProcess} />
         </div>
@@ -112,7 +112,7 @@ export default function OfferingsPage() {
             <h3 className="t-note col-span-full text-[var(--on-surface-2)] lg:col-span-3" data-reveal>
               {offeringsPage.aiToolsTitle}
             </h3>
-            <ul className="col-span-full flex flex-wrap gap-2 lg:col-span-9" data-reveal>
+            <ul data-motion="run" className="col-span-full flex flex-wrap gap-2 lg:col-span-9" data-reveal>
               {offeringsPage.aiTools.map((t) => (
                 <li key={t} className="t-note rounded-[var(--radius-control)] px-3 py-2 shadow-[inset_0_0_0_1px_var(--rule-strong)]">
                   {t}
@@ -130,10 +130,10 @@ export default function OfferingsPage() {
             <div data-reveal>
               <Eyebrow>Who</Eyebrow>
             </div>
-            <h2 className="t-display mt-6 text-display-m" data-reveal>
+            <h2 data-voice="chars" className="t-display mt-6 text-display-m" data-reveal>
               {offeringsPage.whoTitle}
             </h2>
-            <ul className="mt-8 border-t border-[var(--rule-strong)]">
+            <ul data-motion="run" className="mt-8 border-t border-[var(--rule-strong)]">
               {whoWeBuildFor.map((w) => (
                 <li key={w} className="t-display border-b border-[var(--rule)] py-4 text-display-s" data-reveal>
                   {w}

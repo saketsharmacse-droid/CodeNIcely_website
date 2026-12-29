@@ -11,7 +11,7 @@ import styles from "./home.module.css";
  */
 export function PeopleChapter() {
   return (
-    <section data-surface="bone-2" className={styles.people} aria-labelledby="people-title">
+    <section data-handoff data-surface="bone-2" className={styles.people} aria-labelledby="people-title">
       <div className="container-page pt-[var(--section-y)]">
         <h2 id="people-title" data-rattle className={`t-display text-display-xl ${styles.bigLine}`}>
           <span className="block">Built by people</span>

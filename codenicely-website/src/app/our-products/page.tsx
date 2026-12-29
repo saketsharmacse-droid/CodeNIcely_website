@@ -43,7 +43,7 @@ export default function OurProductsPage() {
       {/* 01 — Map */}
       <section data-surface="carbon" className="section-y">
         <div className="container-page">
-          <SectionHeading
+          <SectionHeading voice="words"
             title="What each product covers"
             intro="Choose a product to pull its strings taut — click again to pluck them. Each capability comes from the product’s own feature list."
             size="m"

@@ -982,3 +982,42 @@ One heading (Founder Experience, 1440 px) failed the earlier rattle test. We che
   worst frames are ~470 ms on `/`, ~220 ms on /offerings and ~320 ms on
   /our-space; what remains is the per-scene environment prefilter (PMREM) and
   first-visit shader compile on Windows/D3D. Not measured on physical phones.
+
+## Typography and motion upgrade (27 Dec 2026)
+
+See `docs/CREATIVE_DIRECTION.md` (page-by-page blueprint), `docs/TYPOGRAPHY_SYSTEM.md`, `docs/MOTION_LANGUAGE.md` and `docs/REFERENCE_ANALYSIS.md`.
+
+**Where the code is:**
+- `components/motion/ScrollStory.tsx`: heading voices, lead lines, handoffs.
+- `globals.css`: "Heading voices, handoffs", "Drawn lists", "Answering rows", `.link-u`.
+
+**Font facts (measured in Edge):**
+- Fraunces SOFT 100 widens a line by 1.8%, so it is never animated on text that can wrap.
+- WONK is width-neutral.
+- SplitText `chars` (inline-blocks) loses kerning: −3.1% width. Character effects therefore use inline spans.
+
+**Behaviour:**
+- Voices never apply to a heading that is on screen at load (the existing ScrollStory rule).
+- Handoffs are one per page at most. They are transforms and opacity only: no pin, no sticky.
+
+## Static art-direction review (27 Dec 2026)
+
+Full report: docs/VISUAL_AUDIT.md (34 routes, three weakest areas each, priorities, before/after images in docs/visual-audit/).
+
+- Case studies: Challenge and Solution as a cols 1–5 / 7–12 split; business impact as a figure-led `Ledger` (leading published figure in display-m on a subgrid column; wording parsed, not edited); technical achievement as a quieter list.
+- `Pairs`: one-line answer lists (careers, non-tech-founders, podcast) set at text-lead in the main ink on the title baseline. Long-answer lists unchanged.
+- Proposed, not implemented: page-specific variant of the repeated "Products we have built" block (7 routes); primary/secondary split for offerings and our-products lists. Mobile footer length documented only.
+
+## Information storytelling (27 Dec 2026)
+
+Brief: "Awwwards-Level Motion, Typography & Interactive Storytelling". The audit, proposal, implemented status, deviations and verification are in `docs/STORYTELLING_PROPOSAL.md`. The pattern reference is in `docs/MOTION_LANGUAGE.md` §3.4, and before/after sheets are in `docs/storytelling/`.
+
+- New modular pattern system in `src/components/motion/patterns/`: `ledger`, `focus`, `cascade`, `thread`, `figures`, `run`, `decode`, plus a new heading voice `read`. Markup opts in with `data-motion="…"`. It runs inside ScrollStory's existing `gsap.context`, so there is no new owner or dependency. Patterns claim their elements (`data-scrub`), so the generic block rise skips them, and anything on screen at load is left alone.
+- Applied to the information sections of 22 routes. The approved scenes, loader, transitions, rattle headings, sticky process and stack, WordFill, CastType and the counters are unchanged, and so are our-space, clients, contact, faq, legal and coming-soon.
+- Rule found while measuring: never transition `font-variation-settings` on scroll-driven states. It forces text layout every frame (/offerings jank went from 9.5 to 30). The focus pattern dropped the WONK lean for this reason, and the WONK stays on hover only.
+- Thread rows: don't use `onToggle` with `end: "max"`, because it reads inactive at progress 1 (the very bottom of the page). Set the state per callback instead.
+- `cacheComponents` keeps visited routes mounted but hidden inside the same `<main>`, so DOM checks must filter to rendered elements (`getClientRects().length`).
+
+## Cinematic rebuild, Phase 1 (29 Dec 2026)
+
+The owner authorised a full creative rebuild of every page ("34 worlds"; the site really has 39 pages). `docs/CINEMATIC_DIRECTION.md` is the draft direction: a concept for every page, measured cost of the requested graphics techniques, assets, architecture, budgets and order of work. **No site code has changed.** The direction is not locked until the owner's schemas and reference sites arrive. The brief allows pinned sequences, which replaces the earlier rule against them.

@@ -80,7 +80,7 @@ async function IndustryBody({ params }: { params: PageProps<"/industries/[slug]"
       <section data-surface="bone-2" className="section-y">
         <div className="container-page">
           <SectionHeading title="Where the work gets stuck today" size="m" />
-          <ol className="mt-14 grid gap-x-[var(--gutter)] gap-y-10 md:grid-cols-3">
+          <ol data-motion="cascade" className="mt-14 grid gap-x-[var(--gutter)] gap-y-10 md:grid-cols-3">
             {ind.pains.map((p, i) => (
               <li key={p.title} className="border-t border-[var(--rule-strong)] pt-5" data-reveal style={{ ["--reveal-delay" as string]: i * 80 }}>
                 <h3 className="t-display text-display-s">{p.title}</h3>
@@ -92,7 +92,7 @@ async function IndustryBody({ params }: { params: PageProps<"/industries/[slug]"
       </section>
 
       {/* 02 — The first project */}
-      <section data-surface="carbon" className="section-y">
+      <section data-handoff data-surface="carbon" className="section-y">
         <div className="container-page">
           <SectionHeading title={ind.firstProject.title} intro={ind.firstProject.summary} />
           <div className="mt-14 grid-page gap-y-10">
@@ -165,7 +165,7 @@ async function IndustryBody({ params }: { params: PageProps<"/industries/[slug]"
             <div data-reveal>
               <Eyebrow>Questions</Eyebrow>
             </div>
-            <h2 className="t-display mt-6 text-display-m" data-reveal>
+            <h2 data-voice="words" className="t-display mt-6 text-display-m" data-reveal>
               Before you call
             </h2>
           </div>

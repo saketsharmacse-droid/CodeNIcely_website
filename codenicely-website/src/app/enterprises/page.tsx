@@ -38,7 +38,7 @@ export default function EnterprisesPage() {
       <section data-surface="bone-2" className="section-y">
         <div className="container-page">
           <SectionHeading title={ep.challengesTitle} intro={ep.challengesIntro} />
-          <ol data-rules className="mt-14 border-t border-[var(--rule-strong)]">
+          <ol data-rules data-motion="cascade" className="mt-14 border-t border-[var(--rule-strong)]">
             {enterprise.challenges.map((c, i) => (
               <li key={c.problem} className="grid-page gap-y-4 border-b border-[var(--rule)] py-8" data-reveal style={{ ["--reveal-delay" as string]: i * 50 }}>
                 <div className="col-span-full md:col-span-8 lg:col-span-6">
@@ -72,7 +72,7 @@ export default function EnterprisesPage() {
       </section>
 
       {/* 03 — Engagement models */}
-      <section data-surface="carbon" className="section-y">
+      <section data-handoff data-surface="carbon" className="section-y">
         <div className="container-page">
           <SectionHeading title={ep.modelsTitle} intro={ep.modelsIntro} />
           <ul className="mt-14 grid gap-px bg-[var(--rule)] md:grid-cols-3" data-reveal>
@@ -167,7 +167,7 @@ export default function EnterprisesPage() {
       {/* 06 — Security and the team */}
       <section data-surface="carbon" className="section-y">
         <div className="container-page">
-          <SectionHeading title={ep.securityTitle} intro={ep.securityIntro} size="m" />
+          <SectionHeading voice="words" title={ep.securityTitle} intro={ep.securityIntro} size="m" />
           <ul className="mt-12 grid grid-cols-2 gap-px bg-[var(--rule)] lg:grid-cols-4" data-reveal>
             {ep.security.map((f) => (
               <li key={f} className="bg-[var(--color-carbon)] px-4 py-5 font-medium">

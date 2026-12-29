@@ -35,7 +35,7 @@ export default function DigitalTransformationPage() {
       <section data-surface="bone" className="section-y">
         <div className="container-page">
           <SectionHeading title={dtPage.pillarsTitle} intro={dtPage.pillarsIntro} />
-          <ol data-rules className="mt-14 border-t border-[var(--rule-strong)]">
+          <ol data-rules data-motion="focus" className="mt-14 border-t border-[var(--rule-strong)]">
             {pillars.map((p, i) => (
               <li
                 key={p.code}
@@ -44,7 +44,7 @@ export default function DigitalTransformationPage() {
                 data-reveal
                 style={{ ["--reveal-delay" as string]: i * 40 }}
               >
-                <h3 className="t-display col-span-full text-display-m md:col-span-8 lg:col-span-5">{p.title}</h3>
+                <h3 data-focus-title className="t-display col-span-full text-display-m md:col-span-8 lg:col-span-5">{p.title}</h3>
                 <p className="col-span-full text-[var(--on-surface-2)] md:col-span-8 lg:col-span-4 lg:col-start-6">
                   {p.description}
                 </p>
@@ -59,7 +59,7 @@ export default function DigitalTransformationPage() {
       </section>
 
       {/* 02 — How we transform */}
-      <section data-surface="carbon" className="section-y">
+      <section data-handoff data-surface="carbon" className="section-y">
         <div className="container-page">
           <SectionHeading title={dtPage.stepsTitle} intro={dtPage.stepsIntro} />
           <ol data-steps className="mt-16 grid gap-x-[var(--gutter)] gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -82,7 +82,7 @@ export default function DigitalTransformationPage() {
       {/* 03 — Proof */}
       <section data-surface="bone-2" className="section-y">
         <div className="container-page">
-          <SectionHeading
+          <SectionHeading voice="weight"
             title={dtPage.proofTitle}
             intro="50+ products delivered across the US, UK, Australia, India, and the Middle East — digitizing operations for SMBs and enterprises alike."
           />

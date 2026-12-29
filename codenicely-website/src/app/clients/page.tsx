@@ -81,9 +81,9 @@ export default function ClientsPage() {
       </section>
 
       {/* 02 Every client, typeset */}
-      <section data-surface="carbon" className="section-y">
+      <section data-handoff data-surface="carbon" className="section-y">
         <div className="container-page">
-          <SectionHeading title="Every name below is a client we shipped for." size="m" />
+          <SectionHeading voice="words" title="Every name below is a client we shipped for." size="m" />
           <ul data-sweep className="mt-14 grid grid-cols-1 border-t border-[var(--rule-strong)] sm:grid-cols-2 lg:grid-cols-3" aria-label="Clients">
             {clientNames.map((n) => (
               <li key={n} className="t-display border-b border-[var(--rule)] py-4 pr-4 text-display-s" data-reveal>

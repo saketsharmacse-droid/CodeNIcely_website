@@ -69,9 +69,9 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* The same four studies, tied to what they run on. */}
-      <section data-surface="bone-2" className="section-y">
+      <section data-handoff data-surface="bone-2" className="section-y">
         <div className="container-page">
-          <SectionHeading
+          <SectionHeading voice="weight"
             title="Every product, and the stack beneath it."
             intro="Choose a client to pull its strings taut — click again to pluck them. Each string is a technology named in that case study."
           />

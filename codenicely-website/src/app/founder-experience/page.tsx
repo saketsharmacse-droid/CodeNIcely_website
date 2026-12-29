@@ -72,9 +72,9 @@ export default function FounderExperiencePage() {
       </section>
 
       {/* 02 The framework */}
-      <section data-surface="carbon" className="section-y">
+      <section data-handoff data-surface="carbon" className="section-y">
         <div className="container-page">
-          <SectionHeading title={fxPage.framework.title} />
+          <SectionHeading voice="weight" title={fxPage.framework.title} />
           <div className="grid-page mt-10 gap-y-6">
             <div className="col-span-full space-y-4 text-lead text-[var(--on-surface-2)] lg:col-span-7 lg:col-start-4" data-reveal>
               {fxPage.framework.body.map((p) => (
@@ -103,10 +103,10 @@ export default function FounderExperiencePage() {
       <section data-surface="bone" className="section-y">
         <div className="container-page">
           <SectionHeading title={fxPage.pillarsTitle} />
-          <ol data-rules className="mt-14 border-t border-[var(--rule-strong)]">
+          <ol data-rules data-motion="focus" className="mt-14 border-t border-[var(--rule-strong)]">
             {pillars.map((p, i) => (
               <li key={p.title} className="grid-page gap-y-3 border-b border-[var(--rule)] py-7" data-reveal style={{ ["--reveal-delay" as string]: i * 50 }}>
-                <h3 className="t-display col-span-full text-display-s md:col-span-8 lg:col-span-5">{p.title}</h3>
+                <h3 data-focus-title className="t-display col-span-full text-display-s md:col-span-8 lg:col-span-5">{p.title}</h3>
                 <p className="col-span-full text-[var(--on-surface-2)] md:col-span-8 lg:col-span-6 lg:col-start-7">{p.body}</p>
               </li>
             ))}

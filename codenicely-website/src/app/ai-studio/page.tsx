@@ -51,10 +51,10 @@ export default function AiStudioPage() {
               <p className="t-note mb-3 text-[var(--on-surface-2)]">Outcomes</p>
               <Bullets items={aiPillar.outcomes} />
             </div>
-            <ul className="col-span-full grid gap-px bg-[var(--rule)] sm:grid-cols-2 lg:col-span-9" data-reveal>
+            <ul data-motion="decode" className="col-span-full grid gap-px bg-[var(--rule)] sm:grid-cols-2 lg:col-span-9" data-reveal>
               {enterprisePage.aiCapabilities.map((c) => (
                 <li key={c.capability} className="bg-[var(--color-bone)] py-6 sm:px-6 sm:odd:pl-0">
-                  <h3 className="t-display text-display-s">{c.capability}</h3>
+                  <h3 data-decode className="t-display text-display-s">{c.capability}</h3>
                   <p className="mt-2 text-small text-[var(--on-surface-2)]">{c.description}</p>
                 </li>
               ))}
@@ -66,11 +66,11 @@ export default function AiStudioPage() {
       {/* 02 — Ways to work with us */}
       <section data-surface="bone-2" className="section-y">
         <div className="container-page">
-          <SectionHeading title="AI offerings" size="m" />
-          <ul className="mt-14 grid gap-x-[var(--gutter)] gap-y-12 lg:grid-cols-3">
+          <SectionHeading voice="chars" title="AI offerings" size="m" />
+          <ul data-motion="decode" className="mt-14 grid gap-x-[var(--gutter)] gap-y-12 lg:grid-cols-3">
             {aiOfferings.map((o, i) => (
               <li key={o.code} className="flex flex-col border-t border-[var(--rule-strong)] pt-6" data-reveal style={{ ["--reveal-delay" as string]: i * 80 }}>
-                <h3 className="t-display text-display-s">{o.title}</h3>
+                <h3 data-decode className="t-display text-display-s">{o.title}</h3>
                 <p className="mt-2 text-[var(--on-surface-2)]">{o.description}</p>
                 <Bullets className="mt-5" items={o.features} />
                 <Link href={`/offerings#offering-${o.code.toLowerCase()}`} className="link-u mt-6 inline-flex items-center gap-2 font-medium">
@@ -83,7 +83,7 @@ export default function AiStudioPage() {
       </section>
 
       {/* 03 — AI in our own products */}
-      <section data-surface="carbon" className="section-y">
+      <section data-handoff data-surface="carbon" className="section-y">
         <div className="container-page">
           <SectionHeading
             title="AI-powered products"
@@ -115,7 +115,7 @@ export default function AiStudioPage() {
       {/* 04 — Belief and tools */}
       <section data-surface="bone" className="section-y">
         <div className="container-page">
-          <SectionHeading title={belief.title} size="m" />
+          <SectionHeading voice="weight" title={belief.title} size="m" />
           <div className="grid-page mt-10">
             <WordFill className="t-display col-span-full text-display-m lg:col-span-9 lg:col-start-4" text={belief.body} />
           </div>
@@ -132,7 +132,7 @@ export default function AiStudioPage() {
                 </p>
               )}
               <h3 className="t-label mt-10 text-[var(--on-surface-2)]">{offeringsPage.aiToolsTitle}</h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
+              <ul data-motion="run" className="mt-4 flex flex-wrap gap-2">
                 {offeringsPage.aiTools.map((t) => (
                   <li key={t} className="t-note rounded-[var(--radius-control)] px-3 py-2 shadow-[inset_0_0_0_1px_var(--rule-strong)]">
                     {t}

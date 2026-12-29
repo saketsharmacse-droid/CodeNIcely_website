@@ -83,7 +83,7 @@ export default function AboutPage() {
       <FoundingStory />
 
       {/* 04 Team */}
-      <section data-surface="bone" className="section-y">
+      <section data-handoff data-surface="bone" className="section-y">
         <div className="container-page">
           <SectionHeading title={aboutPage.team.title} intro={aboutPage.team.body} />
           <figure className="mt-14">
@@ -127,7 +127,7 @@ export default function AboutPage() {
       {/* 05 Philosophy */}
       <section data-surface="bone-2" className="section-y">
         <div className="container-page">
-          <SectionHeading title={aboutPage.philosophy.title} intro={aboutPage.philosophy.subtitle} />
+          <SectionHeading voice="chars" title={aboutPage.philosophy.title} intro={aboutPage.philosophy.subtitle} />
           <ol className="mt-14 grid gap-px border-y border-[var(--rule)] bg-[var(--rule)] md:grid-cols-3">
             {aboutPage.philosophy.items.map((it, i) => (
               <li key={it.title} className="flex flex-col gap-4 bg-[var(--color-bone-2)] py-8 md:px-6 md:first:pl-0" data-reveal style={{ ["--reveal-delay" as string]: i * 80 }}>

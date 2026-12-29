@@ -89,16 +89,19 @@ export function StepRail({ phases }: { phases: Phase[] }) {
 
 /** A statement and, where the page gives one, the answer to it: ruled rows, not cards. */
 export function Pairs({ items, answerLabel = "How we deliver it" }: { items: { title: string; body: string; answer?: string }[]; answerLabel?: string }) {
+  /* One-line answers read as statements, not footnotes: set them a tier up, in
+     the main ink, on the title's baseline. Long answers keep the reading size. */
+  const short = items.every((it) => !it.answer && it.body.length <= 120);
   return (
-    <ul className="border-t border-[var(--rule-strong)]">
+    <ul data-rules data-motion="cascade" className="border-t border-[var(--rule-strong)]">
       {items.map((it, i) => (
-        <li key={it.title} className="grid-page gap-y-3 border-b border-[var(--rule)] py-8 lg:py-10" data-reveal style={delay(i)}>
-          <h3 className="t-display col-span-full text-display-s md:col-span-8 lg:col-span-4">{it.title}</h3>
-          <p className={cn("col-span-full text-[var(--on-surface-2)] md:col-span-8", it.answer ? "lg:col-span-4 lg:col-start-5" : "lg:col-span-6 lg:col-start-6")}>
+        <li key={it.title} className={cn("grid-page gap-y-3 border-b border-[var(--rule)] py-8 lg:py-10", short && "lg:items-baseline")} data-reveal style={delay(i)}>
+          <h3 data-title className="t-display col-span-full text-display-s md:col-span-8 lg:col-span-4">{it.title}</h3>
+          <p data-body className={cn("col-span-full md:col-span-8", short ? "text-lead text-pretty lg:col-span-7 lg:col-start-6" : "text-[var(--on-surface-2)]", it.answer ? "lg:col-span-4 lg:col-start-5" : !short && "lg:col-span-6 lg:col-start-6")}>
             {it.body}
           </p>
           {it.answer && (
-            <p className="col-span-full md:col-span-8 lg:col-span-3 lg:col-start-10">
+            <p data-body className="col-span-full md:col-span-8 lg:col-span-3 lg:col-start-10">
               <span className="t-note mb-2 block text-[var(--on-surface-2)]">{answerLabel}</span>
               <span className="font-medium">{it.answer}</span>
             </p>
@@ -112,15 +115,15 @@ export function Pairs({ items, answerLabel = "How we deliver it" }: { items: { t
 /** What gets built: an index, one group per row, the examples set as a run of text. */
 export function Groups({ groups }: { groups: { title: string; body?: string; items: string[] }[] }) {
   return (
-    <dl className="border-t border-[var(--rule-strong)]">
+    <dl data-motion="cascade" className="border-t border-[var(--rule-strong)]">
       {groups.map((g, i) => (
         <div key={g.title} className="grid-page gap-y-2 border-b border-[var(--rule)] py-6" data-reveal style={delay(i, 50)}>
-          <dt className="col-span-full font-medium md:col-span-3 lg:col-span-4">
+          <dt data-title className="col-span-full font-medium md:col-span-3 lg:col-span-4">
             <span className="t-display text-display-s">{g.title}</span>
           </dt>
           <dd className="col-span-full md:col-span-5 lg:col-span-8">
-            {g.body && <p className="text-[var(--on-surface-2)]">{g.body}</p>}
-            <p className={cn(styles.run, g.body && "mt-2")}>
+            {g.body && <p data-body className="text-[var(--on-surface-2)]">{g.body}</p>}
+            <p data-body className={cn(styles.run, g.body && "mt-2")}>
               {g.items.map((it) => (
                 <span key={it}>{it}</span>
               ))}

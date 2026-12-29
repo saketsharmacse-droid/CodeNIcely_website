@@ -22,11 +22,11 @@ export function BuildChapter() {
       </div>
 
       <div className="container-page pb-[var(--section-y)]">
-        <ol className="mt-14 border-t border-[var(--rule-strong)] lg:mt-16">
+        <ol data-motion="focus" className="mt-14 border-t border-[var(--rule-strong)] lg:mt-16">
           {pillars.map((p, i) => (
             <li key={p.code} data-reveal style={{ ["--reveal-delay" as string]: i * 50 }}>
               <Link href={`/digital-transformation#pillar-${p.code}`} className={`group grid-page gap-y-3 py-7 lg:py-8 ${styles.pillar}`}>
-                <span className="t-display col-span-full text-display-s md:col-span-8 lg:col-span-5">{p.title}</span>
+                <span data-focus-title className="t-display col-span-full text-display-s md:col-span-8 lg:col-span-5">{p.title}</span>
                 <span className="col-span-full text-[var(--on-surface-2)] md:col-span-8 lg:col-span-5 lg:col-start-7">
                   {p.description}
                   <span className="t-note mt-3 block text-[var(--on-surface)]">{p.outcomes.join(" · ")}</span>

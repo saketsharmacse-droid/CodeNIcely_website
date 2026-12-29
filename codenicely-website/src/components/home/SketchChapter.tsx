@@ -11,7 +11,7 @@ export function SketchChapter() {
   return (
     <section data-surface="carbon" className={styles.sketch} aria-labelledby="sketch-title">
       <div className="container-page section-y">
-        <h2 id="sketch-title" data-rattle className={`t-display text-display-xl ${styles.bigLine}`}>
+        <h2 data-voice="ink" id="sketch-title" data-rattle className={`t-display text-display-xl ${styles.bigLine}`}>
           <span className="block">Every system</span>
           <span className={`block ${styles.indent}`}>
             starts as a <span className="mark" data-draw>sketch</span>.

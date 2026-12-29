@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 /** The published figures, as the company counts them. */
 export function Figures({ className }: { className?: string }) {
   return (
-    <dl className={cn("grid grid-cols-2 border-t border-[var(--rule-strong)] lg:grid-cols-4", className)}>
+    <dl data-motion="figures" className={cn("grid grid-cols-2 border-t border-[var(--rule-strong)] lg:grid-cols-4", className)}>
       {figures.map((f, i) => (
         <div
           key={f.label}

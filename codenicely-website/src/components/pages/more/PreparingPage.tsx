@@ -46,7 +46,7 @@ export function PreparingPage({ p, meanwhile }: { p: Preparing; meanwhile: { lab
 
       <section data-surface="carbon" className="section-y">
         <div className="container-page">
-          <SectionHeading title="Already here" intro="While this is being prepared, these pages cover the same ground." size="m" />
+          <SectionHeading voice="words" title="Already here" intro="While this is being prepared, these pages cover the same ground." size="m" />
           <ul className="mt-12 border-t border-[var(--rule-strong)]">
             {meanwhile.map((m, i) => (
               <li key={m.href} className="grid-page items-baseline gap-y-3 border-b border-[var(--rule)] py-6" data-reveal style={{ ["--reveal-delay" as string]: i * 60 }}>

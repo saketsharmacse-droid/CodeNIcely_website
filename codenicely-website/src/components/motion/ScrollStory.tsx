@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { loadGsap } from "@/lib/gsap";
 import { hydrated } from "@/lib/hydrated";
 import styles from "./ScrollStory.module.css";
+import { wrapText, unwrap } from "./patterns/text";
+import { runPatterns } from "./patterns";
 
 type Ctx = { revert: () => void };
 
@@ -33,6 +35,92 @@ export function ScrollStory() {
         ctx.current?.revert();
         const fold = window.innerHeight * 0.92;
         const below = (el: Element) => el.getBoundingClientRect().top > fold && !el.hasAttribute("data-in");
+        // A carbon or forge plate that opens from an inset card (below).
+        const plateOf = (s: Element) =>
+          s.matches("main section[data-surface='carbon'], main section[data-surface='forge']") &&
+          s.getBoundingClientRect().top > fold &&
+          !s.closest("[data-no-curtain]");
+        const undo: (() => void)[] = [];
+
+        /** A heading's entrance in its voice (docs/TYPOGRAPHY_SYSTEM.md, §3). */
+        const voice = (h: HTMLElement) => {
+          const kind = h.dataset.voice ?? "";
+          const scrub = (start = "top 94%", end = "clamp(top 58%)") => ({ trigger: h, start, end, scrub: 0.8 });
+
+          if (kind === "read") {
+            // A statement that is read: each word turns from the secondary to
+            // the primary ink as the reader reaches it. Inline spans, colour only.
+            const words = wrapText(h, "st-read", "words");
+            undo.push(() => unwrap(words));
+            gsap.fromTo(words, { "--fill": 0 }, { "--fill": 1, ease: "none", stagger: 0.1, scrollTrigger: scrub("top 86%", "clamp(bottom 58%)") });
+            return;
+          }
+
+          if (kind === "ink") {
+            // Outline to ink, word by word: inline spans, colour only.
+            const words = wrapText(h, "st-ink", "words");
+            undo.push(() => unwrap(words));
+            gsap.fromTo(words, { "--fill": 0 }, { "--fill": 1, ease: "none", stagger: 0.12, scrollTrigger: scrub("top 88%", "clamp(center 45%)") });
+            return;
+          }
+
+          if (kind === "words" || kind === "assemble") {
+            SplitText.create(h, {
+              type: "words",
+              mask: kind === "words" ? "words" : undefined,
+              wordsClass: "st-word",
+              autoSplit: true,
+              onSplit: (self) => {
+                if (kind === "words") {
+                  return gsap.fromTo(
+                    self.words,
+                    { yPercent: 112, rotate: 4, transformOrigin: "0% 100%" },
+                    { yPercent: 0, rotate: 0, ease: "none", stagger: 0.1, scrollTrigger: scrub() },
+                  );
+                }
+                // Assemble: the words gather from a slight spread into the phrase.
+                const em = parseFloat(getComputedStyle(h).fontSize) || 48;
+                const mid = (self.words.length - 1) / 2;
+                return gsap.fromTo(
+                  self.words,
+                  { x: (i: number) => (i - mid) * em * 0.32, yPercent: 30, opacity: 0.12 },
+                  { x: 0, yPercent: 0, opacity: 1, ease: "none", stagger: 0.03, scrollTrigger: scrub("top 96%", "clamp(top 45%)") },
+                );
+              },
+            });
+            return;
+          }
+
+          SplitText.create(h, {
+            type: "lines",
+            mask: "lines",
+            linesClass: "st-line",
+            autoSplit: true,
+            onSplit: (self) => {
+              if (kind === "chars") {
+                // The lines rise and, within them, the characters print left
+                // to right. Inline spans, so the face's kerning is kept.
+                const chars = self.lines.flatMap((l) => wrapText(l as HTMLElement, "st-ch", "chars"));
+                return gsap
+                  .timeline({ scrollTrigger: scrub() })
+                  .fromTo(self.lines, { yPercent: 108 }, { yPercent: 0, ease: "none", stagger: 0.12 }, 0)
+                  .fromTo(chars, { opacity: 0.08 }, { opacity: 1, ease: "none", duration: 0.3, stagger: { amount: 0.7 } }, 0.05);
+              }
+              if (kind === "weight") {
+                // The type sets as it arrives: from a light, soft cut to the
+                // size's own weight. Lines were split at the final weight, so
+                // the lighter start is always narrower.
+                const w = parseFloat(getComputedStyle(h).fontWeight) || 400;
+                return gsap.fromTo(
+                  self.lines,
+                  { yPercent: 108, fontWeight: 240, "--soft": 55 },
+                  { yPercent: 0, fontWeight: w, "--soft": 30, ease: "none", stagger: 0.12, scrollTrigger: scrub("top 94%", "clamp(top 48%)") },
+                );
+              }
+              return gsap.fromTo(self.lines, { yPercent: 108 }, { yPercent: 0, ease: "none", stagger: 0.12, scrollTrigger: scrub() });
+            },
+          });
+        };
 
         ctx.current = gsap.context(() => {
           // Progress along the page.
@@ -45,32 +133,119 @@ export function ScrollStory() {
             });
           }
 
-          // Display headings: line masks.
-          const heads = Array.from(document.querySelectorAll<HTMLElement>("main h2.t-display[data-reveal], main p.t-display[data-reveal]")).filter(
+          // Display headings, each in its voice (docs/TYPOGRAPHY_SYSTEM.md, §3).
+          // With no voice: the approved line masks.
+          const heads = Array.from(
+            new Set(document.querySelectorAll<HTMLElement>("main h2.t-display[data-reveal], main p.t-display[data-reveal], main [data-voice]")),
+          ).filter(
             // Never split a heading React has not hydrated yet.
             (el) => below(el) && hydrated(el),
           );
           for (const h of heads) {
             h.setAttribute("data-scrub", "");
-            gsap.set(h, { autoAlpha: 1, y: 0 });
-            SplitText.create(h, {
+            if (h.hasAttribute("data-reveal")) gsap.set(h, { autoAlpha: 1, y: 0 });
+            voice(h);
+          }
+
+          // Leads: an intro paragraph rises line by line just behind its
+          // heading, so the two read as one statement. Plain paragraphs only
+          // (an intro holding blocks keeps the block rise).
+          const leads = Array.from(document.querySelectorAll<HTMLElement>("main .text-lead[data-reveal]")).filter(
+            (el) => !el.hasAttribute("data-scrub") && below(el) && hydrated(el) && !el.querySelector("p, div, ul, ol, dl, figure"),
+          );
+          for (const p of leads) {
+            p.setAttribute("data-scrub", "");
+            gsap.set(p, { autoAlpha: 1, y: 0 });
+            SplitText.create(p, {
               type: "lines",
               mask: "lines",
-              linesClass: "st-line",
+              linesClass: "st-lead",
               autoSplit: true,
               onSplit: (self) =>
                 gsap.fromTo(
                   self.lines,
-                  { yPercent: 108 },
+                  { yPercent: 100, autoAlpha: 0 },
                   {
                     yPercent: 0,
+                    autoAlpha: 1,
                     ease: "none",
-                    stagger: 0.12,
-                    scrollTrigger: { trigger: h, start: "top 94%", end: "clamp(top 58%)", scrub: 0.8 },
+                    stagger: 0.08,
+                    scrollTrigger: { trigger: p, start: "top 96%", end: "clamp(top 70%)", scrub: 0.9 },
                   },
                 ),
             });
           }
+
+          // Handoffs: a section marked data-handoff rises over the one before
+          // it, which sinks a little (it lags the scroll, never stops), shrinks
+          // and dims beneath it. Only transforms and opacity; the scroll
+          // distance and layout are unchanged, and nothing is pinned.
+          const narrow = window.innerWidth < 768;
+          for (const b of Array.from(document.querySelectorAll<HTMLElement>("main [data-handoff]"))) {
+            const a = b.previousElementSibling;
+            if (!(a instanceof HTMLElement)) continue;
+            a.setAttribute("data-receding", "");
+            b.setAttribute("data-rising", "");
+            undo.push(() => {
+              a.removeAttribute("data-receding");
+              b.removeAttribute("data-rising");
+            });
+            const isPlate = plateOf(b);
+            const vh = () => window.innerHeight;
+            // A section shorter than the screen only shrinks and dims: sinking
+            // it would open a gap above it.
+            const sink = () => (a.offsetHeight >= vh() * 0.9 ? Math.min(vh() * (narrow ? 0.3 : 0.45), b.offsetHeight * 0.8) : 0);
+            const origin = () => `50% ${Math.max(0, a.offsetHeight - vh() / 2)}px`;
+            // One shade over the receding section dims it (a single composited
+            // layer, rather than every child repainting).
+            const shade = document.createElement("div");
+            shade.className = "handoff-shade";
+            shade.setAttribute("aria-hidden", "true");
+            a.appendChild(shade);
+            undo.push(() => shade.remove());
+            // The section and its shade get their own layers only while the
+            // handoff plays, so a tall section is never repainted per frame
+            // and no large layer is kept the rest of the time.
+            const layer = (on: boolean) => {
+              a.style.willChange = on ? "transform" : "";
+              shade.style.willChange = on ? "opacity" : "";
+            };
+            undo.push(() => layer(false));
+            const tl = gsap.timeline({
+              defaults: { ease: "none" },
+              scrollTrigger: {
+                trigger: b,
+                start: "top bottom",
+                end: "top top",
+                scrub: true,
+                invalidateOnRefresh: true,
+                onToggle: (self) => layer(self.isActive),
+              },
+            });
+            tl.fromTo(a, { y: 0, scale: 1, transformOrigin: origin }, { y: sink, scale: narrow ? 0.975 : 0.94, transformOrigin: origin }, 0).fromTo(
+              shade,
+              { opacity: 0 },
+              { opacity: 0.55 },
+              0,
+            );
+            if (!isPlate) tl.fromTo(b, { "--rise": 1 }, { "--rise": 0 }, 0);
+          }
+
+          // Information patterns (components/motion/patterns): each claims the
+          // elements it animates before the generic block rise below.
+          runPatterns({
+            gsap,
+            ScrollTrigger,
+            SplitText,
+            narrow,
+            wide: window.innerWidth >= 1024,
+            below,
+            claim: (el) => {
+              el.setAttribute("data-scrub", "");
+              if (el.hasAttribute("data-reveal")) gsap.set(el, { autoAlpha: 1, y: 0 });
+            },
+            undo: (f) => undo.push(f),
+          });
 
           // Blocks: rise and settle with the scroll.
           const blocks = Array.from(document.querySelectorAll<HTMLElement>("main [data-reveal]")).filter(
@@ -107,9 +282,7 @@ export function ScrollStory() {
           });
 
           // Dark plates open from an inset card to full bleed.
-          const plates = Array.from(
-            document.querySelectorAll<HTMLElement>("main section[data-surface='carbon'], main section[data-surface='forge']"),
-          ).filter((s) => s.getBoundingClientRect().top > fold && !s.closest("[data-no-curtain]"));
+          const plates = Array.from(document.querySelectorAll<HTMLElement>("main section")).filter(plateOf);
           for (const s of plates) {
             gsap.fromTo(
               s,
@@ -121,6 +294,7 @@ export function ScrollStory() {
               },
             );
           }
+          return () => undo.splice(0).forEach((f) => f());
         });
         ScrollTrigger.refresh();
       });
