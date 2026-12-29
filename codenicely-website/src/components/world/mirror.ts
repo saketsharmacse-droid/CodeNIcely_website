@@ -22,6 +22,8 @@ export function createMirror(renderer: WebGLRenderer, o: { y: number; scale: num
   if (!o.all) eye.layers.set(MIRRORED);
   return {
     uniforms: { tMirror: { value: target.texture }, uMirror: { value: matrix } },
+    /** Moves the surface: a river first, a wet street later. */
+    level: (y: number) => { o.y = y; },
     /** Call once the camera is final. `hide` must include the surface itself. */
     render(scene: Scene, camera: PerspectiveCamera, hide: Object3D[]) {
       camera.updateMatrixWorld();

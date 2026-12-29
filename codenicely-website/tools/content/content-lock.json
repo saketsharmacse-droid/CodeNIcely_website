@@ -12566,7 +12566,7 @@
     false
    ],
    [
-    "Working with us from the UK and Europe",
+    "Why UK companies choose CodeNicely",
     false
    ],
    [
@@ -12618,15 +12618,11 @@
     false
    ],
    [
-    "Products we have built",
+    "Proven results",
     false
    ],
    [
-    "Results as published in each case study.",
-    false
-   ],
-   [
-    "Pygmalion",
+    "See all case studies",
     false
    ],
    [
@@ -12634,7 +12630,11 @@
     false
    ],
    [
-    "What we built: An inventory management system for their club operations",
+    "Pygmalion",
+    false
+   ],
+   [
+    "What we builtAn inventory management system for their club operations",
     false
    ],
    [
@@ -12642,23 +12642,63 @@
     false
    ],
    [
-    "HealthPotli",
-    false
-   ],
-   [
     "Online medicine delivery",
     false
    ],
    [
-    "What we built: Their e-pharmacy platform, built end to end",
+    "HealthPotli",
     false
    ],
    [
-    "healthpotli.com (opens in a new tab)",
+    "Regulated e-pharmacy platform processing 1M+ orders under strict data-handling rules.",
     false
    ],
    [
-    "Eblity",
+    "Read the case study",
+    false
+   ],
+   [
+    "Orders delivered",
+    false
+   ],
+   [
+    "10L+",
+    false
+   ],
+   [
+    "10L+10L+",
+    true
+   ],
+   [
+    "App downloads",
+    false
+   ],
+   [
+    "50K+",
+    false
+   ],
+   [
+    "50K+50K+",
+    true
+   ],
+   [
+    "Cities served",
+    false
+   ],
+   [
+    "10+",
+    false
+   ],
+   [
+    "10+10+",
+    true
+   ],
+   [
+    "Rated pharmacy app in Chhattisgarh",
+    false
+   ],
+   [
+    "#1",
     false
    ],
    [
@@ -12666,7 +12706,11 @@
     false
    ],
    [
-    "What we built: Product development services, as their technology partner",
+    "Eblity",
+    false
+   ],
+   [
+    "What we builtProduct development services, as their technology partner",
     false
    ],
    [
@@ -12674,19 +12718,27 @@
     false
    ],
    [
-    "Furhour",
-    false
-   ],
-   [
     "On-demand pet services and social platform",
     false
    ],
    [
-    "What we built: Product development for their pet services platform",
+    "Furhour",
+    false
+   ],
+   [
+    "What we builtProduct development for their pet services platform",
     false
    ],
    [
     "furhour.com (opens in a new tab)",
+    false
+   ],
+   [
+    "Companies we build for",
+    false
+   ],
+   [
+    "Every one is a real client with a website you can check. We list what we built, not adjectives.",
     false
    ],
    [
@@ -12842,15 +12894,27 @@
     false
    ],
    [
-    "Let’s modernize what matters.",
+    "Ready to build with a partner who ships?",
     false
    ],
    [
-    "No jargon. No fluff. Just a team that treats your business like its own — and knows how to ship software that moves the numbers.",
+    "Book a free strategy call. We respond within 48 hours and sign NDAs before any detailed discussion.",
     false
    ],
    [
-    "Book a Free Consultation (opens in a new tab)Tell Us What You Need",
+    "Book a Free Strategy Call (opens in a new tab)Tell Us What You Need",
+    false
+   ],
+   [
+    "48-hour response",
+    false
+   ],
+   [
+    "NDA-first, you own the IP",
+    false
+   ],
+   [
+    "50+ products launched",
     false
    ],
    [
@@ -12860,31 +12924,33 @@
   ],
   "heads": [
    "Software & AI Development Partner for UK and European Companies",
-   "Working with us from the UK and Europe",
+   "Why UK companies choose CodeNicely",
    "How much of your day actually overlaps with ours?",
    "Does engaging you create an off-payroll (IR35) problem?",
    "How do you handle UK GDPR when the team is outside the UK?",
    "Do you work with companies in the EU, not just the UK?",
    "What does the invoicing and VAT side look like?",
    "Why not just hire in the UK?",
-   "Products we have built",
+   "Proven results",
    "Pygmalion",
    "HealthPotli",
    "Eblity",
    "Furhour",
+   "Companies we build for",
    "Community Management Associates",
    "Harlem Wizards",
    "KarroFin",
    "Orrish Finance",
    "Finavenue",
    "Frequently asked questions",
-   "Let’s modernize what matters."
+   "Ready to build with a partner who ships?"
   ],
   "links": [
    "https://cal.com/codenicely/30min",
    "/contact",
+   "/case-studies",
    "https://pyg.ie/",
-   "https://healthpotli.com/",
+   "/case-studies/healthpotli",
    "https://eblity.com/",
    "https://furhour.com/",
    "https://www.cmacommunities.com/",

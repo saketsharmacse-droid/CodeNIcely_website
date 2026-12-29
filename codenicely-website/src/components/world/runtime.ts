@@ -34,7 +34,7 @@ import { loadGsap } from "@/lib/gsap";
 import { releaseContext } from "@/lib/webgl";
 import type { Finish } from "./finish";
 
-export type WorldName = "forest" | "dive" | "fabrication" | "metropolis" | "spark" | "door" | "engine" | "highway" | "coast";
+export type WorldName = "forest" | "dive" | "fabrication" | "metropolis" | "spark" | "door" | "engine" | "highway" | "coast" | "london";
 
 export type WorldKit = {
   tier: 1 | 2;
@@ -109,7 +109,8 @@ function createKit(name: WorldName, renderer: WebGLRenderer, tier: 1 | 2, textur
       const out = new Map<string, { geometry: BufferGeometry; material: string }[]>();
       g.scene.traverse((o: Object3D) => {
         if (!(o instanceof Mesh)) return;
-        const geo = o.geometry as BufferGeometry;
+        // Packing stores identical geometry once; every part needs its own copy to be moved in place.
+        const geo = (o.geometry as BufferGeometry).clone();
         // Meshes arrive quantised; back to floats so shaders can use real metres.
         for (const k of Object.keys(geo.attributes)) {
           const a = geo.attributes[k];
@@ -533,6 +534,7 @@ export function createWorld(o: {
     door: () => import("./worlds/door").then((m) => m.door),
     engine: () => import("./worlds/engine").then((m) => m.engine),
     coast: () => import("./worlds/coast").then((m) => m.coast),
+    london: () => import("./worlds/london").then((m) => m.london),
     highway: () => import("./worlds/highway").then((m) => m.highway),
     spark: () => import("./worlds/spark").then((m) => m.spark),
     dive: () => import("./worlds/dive").then((m) => m.dive),

@@ -89,6 +89,8 @@ export type Dress = {
   thin?: number;
   /** A level surface that reflects the scene: strength and blur. */
   mirror?: [number, number];
+  /** GLSL, 0..1: how wet it is here. */
+  wet?: string;
   glass?: number;
 };
 
@@ -159,7 +161,7 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
       move: `vAo = ${d.flat ? "max(1.0 - shade.y, 0.86)" : "(1.0 - shade.y)"}; vMetre = uv; vOwn = toWorld[3].xyz; ${d.move ?? ""}`,
       frag: `${VARY} ${GLSL} ${d.mirror ? MIRROR_GLSL : ""}`,
       colour: `${d.grain ?? ""} diffuseColor.rgb *= mix(0.5, 1.0, vAo);`,
-      light: `{ vec3 wn = inverseTransformDirection(normal, viewMatrix), v = normalize(vWorld - cameraPosition), d = reflect(v, wn); float f = pow(1.0 - max(dot(-v, wn), 0.0), 5.0), wet = 1.0;
+      light: `{ vec3 wn = inverseTransformDirection(normal, viewMatrix), v = normalize(vWorld - cameraPosition), d = reflect(v, wn); float f = pow(1.0 - max(dot(-v, wn), 0.0), 5.0), wet = ${d.wet ?? "1.0"};
         reflectedLight.indirectDiffuse *= vAo;
         reflectedLight.indirectDiffuse += diffuseColor.rgb * lamplight(vWorld, wn) * vAo;
         ${d.thin ? `reflectedLight.indirectDiffuse += diffuseColor.rgb * ${d.thin.toFixed(2)} * vAo * (0.4 + 0.6 * max(dot(-wn, uToSun), 0.0));` : ""}
@@ -169,6 +171,8 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
       uniforms: { ...shared, ...(d.mirror && mirror ? mirror.uniforms : {}) },
     });
   };
+  /** What reflects is left out of its own reflection. */
+  const flows: Mesh[] = [];
   const made = new Map<string, Material>();
   const skin = (k: string) => {
     if (!made.has(k)) made.set(k, dress(k, o.dresses[k] ?? { colour: 0xff00ff }));
@@ -222,6 +226,7 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
     m.castShadow = cast;
     m.receiveShadow = true;
     into.add(m);
+    if (o.dresses[key]?.mirror) flows.push(m);
     return m;
   };
   /** Level ground, or ground with a shape: `h(x, z)` in metres. */
@@ -251,7 +256,6 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
   scene.add(dome);
 
   /** Open water, or a river: it reflects what stands on it and shows the sky's own colour in its slopes. */
-  const flows: Mesh[] = [];
   const water = (w: number, d: number, x: number, z: number, c: { deep: V3; chop?: number; size?: number; flow?: [number, number]; gain?: number }) => {
     const chop = c.chop ?? 1, size = c.size ?? 1, flow = c.flow ?? [0.35, 0.2];
     const m = new Mesh(new PlaneGeometry(w, d, 1, 1).rotateX(-Math.PI / 2), new ShaderMaterial({

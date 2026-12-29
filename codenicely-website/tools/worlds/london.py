@@ -153,6 +153,12 @@ def dog():
         k.lathe([(0, .012), (.009, .008), (.011, 0)], "dark", (s * .035, .1, .53), 8, (-1.1, 0, 0)); V = [(s * .035, .0, .565), (s * .085, .0, .545), (s * .075, .045, .605)]; [k.face([k.b.verts.new(v) for v in (V if q else V[::-1])], [(0, 0), (1, 0), (0, 1)], "fur") for q in (0, 1)]
         blob([(s * .055, .05, .0, .026, .034, 1, .1), (s * .055, .045, .03, .024, .026, 1, .1), (s * .055, .03, .18, .027, .03, 1, .1), (s * .06, .01, .3, .035, .045, 1, .1)]); blob([(s * .1, .04, .0, .03, .07, 1, .1), (s * .1, .03, .03, .032, .07, 1, .1), (s * .1, -.05, .1, .05, .08, 1, .2), (s * .085, -.08, .18, .035, .05, 1, .2)])
     k.tube([(0, .03, .4), (.062, .03, .405), (0, .1, .41)], .01, "red", 6); k.tube([(0, -.22, .05), (.05, -.3, .06), (.03, -.34, .14)], lambda t: .026 * (1 - .6 * t), "fur", 7); return k.done("dog", 16, .15)
+def railing():
+    """Three metres of iron railing along y."""
+    k = Kit(); k.box((0, 1.5, .12), (.26, 3.0, .24), "stone", bev=.03)
+    for i in range(20): y = .075 + i * .15; k.tube([(0, y, .2), (0, y, 1.35)], .011, "black", 5); k.lathe([(0, .11), (.02, .04), (0, 0)], "black", (0, y, 1.34), 5)
+    for z in (.36, 1.2): k.box((0, 1.5, z), (.03, 3.0, .035), "black", bev=0)
+    k.tube([(0, 0, .2), (0, 0, 1.45)], .03, "black", 6); k.lathe([(math.sin(pi * j / 6) * .05, .05 - math.cos(pi * j / 6) * .05) for j in range(7)], "black", (0, 0, 1.44), 8); return k.done("railing", 10, .3)
 def skyline():
     """Across the river, at full size."""
     A = []; k = Kit(); w = 5.5 # a clock tower
@@ -173,5 +179,5 @@ def skyline():
     P = [[(x, 2.5 + 23 * i / n, 1.0 + 6.2 * math.sin(pi * i / n)) for x in (-5.6, 5.6)] for i in range(n + 1)]; k.grid(P, [[(p[0], p[1]) for p in r] for r in P], "stone"); k.box((0, 14, 9.3), (11.2, 28, .3), "dark", bev=0)
     for s in (-1, 1): k.box((s * 5.6, 14, 9.9), (.5, 28, 1.1), "stone", bev=.05); k.box((s * 5.6, 14, 10.5), (.7, 28, .16), "stone", bev=.04); k.box((s * 5.8, 0, 3.4), (1.8, 4.2, 13), "stone", bev=.3); k.lathe([(.14, 0), (.08, .5), (.06, 3.4), (.1, 3.5)], "black", (s * 5.6, 0, 10.4), 10); k.lathe([(.1, 0), (.28, .2), (.26, .5), (.05, .7)], "lamp", (s * 5.6, 0, 13.9), 12)
     A.append(k.done("bridge_arch", 10, 2)); return A
-clear(); A = [house("house_a", (1, 3, 9), 1), house("house_b", (0, 5, 6, 10), 2, "black"), house("house_c", (2, 4, 8), 3, "red"), pub(), *street(), bus(), cab(), *arcade(), *goods(), dog(), *skyline(), tree("plane", 12, 4.2, 1500, .55, seed=6, trunk=.32, balls=8, lean=.1), tree("bush", 1.5, .8, 420, .2, seed=3, trunk=.03, balls=4)]
+clear(); A = [house("house_a", (1, 3, 9), 1), house("house_b", (0, 5, 6, 10), 2, "black"), house("house_c", (2, 4, 8), 3, "red"), pub(), *street(), bus(), cab(), *arcade(), *goods(), dog(), railing(), lamppost("post", 4.8, 0), *skyline(), tree("plane", 12, 4.2, 1500, .55, seed=6, trunk=.32, balls=8, lean=.1), tree("bush", 1.5, .8, 420, .2, seed=3, trunk=.03, balls=4)]
 if STEP == "kit": export(A, "london.glb")
