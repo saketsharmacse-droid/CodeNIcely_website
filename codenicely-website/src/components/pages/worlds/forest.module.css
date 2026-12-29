@@ -118,3 +118,17 @@
   font-size: 23px;
   line-height: 1.4;
 }
+/* A phone on its side: words on the left half, the scene on the right. */
+@media (max-width: 63.99rem) and (max-height: 31rem) and (orientation: landscape) {
+  .head {
+    padding-block: 5.5rem 1.5rem;
+  }
+  .head h1 {
+    max-width: 9ch;
+    font-size: min(3.4rem, 15svh);
+  }
+}
+/* In stills the mist is always on the left, so the words are too. */
+:global([data-flat]) .right {
+  justify-content: flex-start;
+}

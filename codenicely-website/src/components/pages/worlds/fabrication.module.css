@@ -23,6 +23,28 @@
   max-width: 31rem;
   margin-top: 1.5rem;
 }
+@media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
+  .head {
+    display: flex;
+    align-items: flex-end;
+    padding-block: 24svh 4svh;
+  }
+  .head > div {
+    width: 100%;
+  }
+  .head h1 {
+    font-size: clamp(2.5rem, min(13.4vw, 15svh), 6.5rem);
+  }
+  .head :global(.ph-kicker) {
+    margin-bottom: 1rem;
+  }
+  .head :global(.ph-more) {
+    margin-top: 1.5rem;
+  }
+  .head ul {
+    margin-bottom: 1.5rem;
+  }
+}
 .plate {
   width: 100%;
   max-width: 40rem;
@@ -30,6 +52,14 @@
   background: #171310;
   color: #eee8dd;
   box-shadow: inset 0 3px 0 var(--brass);
+}
+@media (max-width: 63.99rem) and (max-height: 31rem) and (orientation: landscape) {
+  .head {
+    padding-top: 6rem;
+  }
+  .plate {
+    width: 50%;
+  }
 }
 .plate h2,
 .plate h3 {

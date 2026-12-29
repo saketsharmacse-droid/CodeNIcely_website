@@ -72,18 +72,18 @@ const WIDE: Stop[] = [
   [10, 57.2, 1.7, 5.6, 69, 6.1, -12.4],
 ];
 const TALL: Stop[] = [
-  [0, 0.4, 1.6, 4.4, 3.4, 1.9, -4],
+  [0, 0.4, 1.7, 4.8, 3.4, 0.3, -4],
   [1, 4.6, 1.95, 2.2, 5.0, 1.75, -3],
-  [2, 11.6, 2.2, 0.8, 11.9, 1.2, -3.6],
-  [3, 16.6, 2.2, 0.7, 17.1, 1.5, -4],
+  [2, 11.5, 2.2, 1.7, 11.95, 1.35, -3.8],
+  [3, 16.4, 2.0, 2.6, 17.0, 1.7, -4.4],
   [4, 15.6, 2.4, 1.6, 26, 3.2, -0.6],
-  [5, 20.1, 2.1, 3.7, 22.1, 1.5, 0],
-  [6, 32.4, 2.0, 2.9, 29.3, 1.5, -0.1],
+  [5, 18.6, 2.15, 3.9, 21.3, 1.25, 0],
+  [6, 33.6, 2.1, 3.3, 30.6, 1.25, -0.2],
   [7, 37.5, 1.75, 3.1, 38.1, 1.35, -0.6],
   [8, 43.4, 1.9, 4.4, 46.4, 2.9, -0.4],
   [8.5, 50.2, 2.5, 1.2, 60, 3.6, 0],
   [9, 55, 3.0, -1.5, 69, 5.2, 1.6],
-  [10, 58, 1.7, 3.2, 69, 6.6, 0.6],
+  [10, 55.5, 2.2, 3.4, 69, 3.2, 0.4],
 ];
 const path = (s: Stop[]) => [1, 2, 3, 4, 5, 6].map((k) => curve(s.map((q) => [q[0] * 100, q[k]])));
 
@@ -359,6 +359,7 @@ export async function fabrication(kit: WorldKit): Promise<World> {
   // ---- finish ----
   const look = createLook();
   look.shade = new Color(0.006, 0.009, 0.011);
+  // Phones only: the foot of the picture sinks into the dark, or the morning mist, where the words are.
   look.veil.set(0, 0, 0, 0);
   const finish = createFinish(renderer, air, look, {
     steps: tier === 2 ? 14 : 8,
@@ -463,7 +464,7 @@ export async function fabrication(kit: WorldKit): Promise<World> {
       cable.scale.y = inside ? Math.max(0.1, 7.9 - hook.position.y - 1.1) : 40;
       gate.position.set(DOOR_X - 0.12, gate_ * 6.45, 0);
       gate.visible = gate_ < 0.995;
-      own.screen && ((own.screen as ShaderMaterial).uniforms.uAt.value = s > 4.3 ? beam.position.x : -99);
+      (own.screen as ShaderMaterial).uniforms.uAt.value = s > 4.3 ? beam.position.x : -99;
 
       // ---- sparks: from the saw's cut, then from the arc ----
       const weldOn = lit.value.y > 0.2 ? strike : 0;
@@ -477,7 +478,8 @@ export async function fabrication(kit: WorldKit): Promise<World> {
       // ---- camera ----
       eye.set(c[0](u), c[1](u), c[2](u));
       aim.set(c[3](u), c[4](u), c[5](u));
-      const fov = portrait ? 58 : 40;
+      // Narrower windows see as much from side to side as a 16:10 one does.
+      const fov = portrait ? 58 : (360 / Math.PI) * Math.atan(Math.tan(Math.PI / 9) * Math.max(1, 1.6 / f.aspect));
       if (!portrait) {
         // Stand as far from the frame as its four panels need, whatever the window's shape.
         const fit = (13.3 / 2 / Math.tan((fov * Math.PI) / 360) / f.aspect) * 1.02, k = smooth(8.6, 8.97, s) * (1 - smooth(9.05, 9.6, s));
@@ -485,14 +487,21 @@ export async function fabrication(kit: WorldKit): Promise<World> {
       }
       camera.position.copy(eye);
       camera.lookAt(aim);
+      // On its side a phone has its words on the left, so the work moves right; the last headline needs the same room.
+      if (!portrait) camera.rotateY(f.wide ? smooth(9.3, 10, s) * clamp(1.6 - f.aspect) * 0.4 : 0.3 * (1 - smooth(8.5, 8.9, s)) + 0.12 * smooth(9.3, 10, s));
       camera.rotateY(-f.px * 0.022);
       camera.rotateX(-f.py * 0.014 - (portrait ? 0.2 : 0));
-      if (camera.fov !== fov) {
+      if (Math.abs(camera.fov - fov) > 1e-3) {
         camera.fov = fov;
         camera.updateProjectionMatrix();
       }
 
       // ---- picture ----
+      const words = !f.wide ? f.beats.reduce((m, b) => (b.name === "mark" || b.name === "close" ? Math.max(m, b.weight) : m), 0) : 0;
+      look.veil.z = portrait ? words * 0.96 : 0;
+      look.veil.x = portrait ? 0 : words * 0.9;
+      look.veil.w = portrait && s > 9.4 ? words * 0.62 : 0;
+      look.veilColour.set(s < 5 ? 0x100f0e : 0xe6ddd0);
       look.exposure = mix(mix(3.4, 2.75, on), 0.98, out);
       look.shafts = mix(0.16, 0.14, smooth(7.6, 7.9, s));
       look.shaftColour.setRGB(mix(0.45, 1, smooth(7.5, 7.9, s)), mix(0.62, 0.66, smooth(7.5, 7.9, s)), mix(0.9, 0.4, smooth(7.5, 7.9, s)));

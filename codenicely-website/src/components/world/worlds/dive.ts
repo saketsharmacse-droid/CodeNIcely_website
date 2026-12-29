@@ -432,7 +432,7 @@ export async function dive(kit: WorldKit): Promise<World> {
     places,
     keys: { surface: 0, plunge: 1, "study-0": [1.92, 2.08], "study-1": [2.92, 3.08], "study-2": [3.92, 4.08], "study-3": [4.92, 5.06], seabed: 5.8, foundation: [5.9, 6.05], ascent: 7 },
     frame(f) {
-      const s = clamp(f.at, 0, 7), portrait = clamp((1.05 - f.aspect) / 0.5), dt = f.dt > 0.04 ? 1 : Math.min(1, f.dt * 2.5);
+      const s = clamp(f.at, 0, 7), portrait = clamp((1.05 - f.aspect) / 0.3), dt = f.dt > 0.04 ? 1 : Math.min(1, f.dt * 2.5);
       air.time.value = f.time;
       if (Math.abs(laid - f.aspect) > 0.004) lay(f.aspect);
       const y = -depth(s * 100), a = orbit(s * 100), under = smooth(0.5, 1, s), last = smooth(6.1, 7, s);
@@ -454,7 +454,7 @@ export async function dive(kit: WorldKit): Promise<World> {
       aim.set(0, y - mix(0.55, 0.9, under), 0);
       camera.up.copy(up);
       camera.lookAt(aim);
-      camera.rotateY(turn * (mix(0.12, 0.3, under) + last * 0.2) - f.px * 0.04);
+      camera.rotateY(turn * (mix(f.wide ? 0.12 : 0.3, 0.3, under) + last * 0.2) - f.px * 0.04);
       camera.rotateX(mix(0.04, 0.0, under) - f.py * 0.03 + last * 0.62 - portrait * mix(0.0, 0.16, under) * (1 - last) - smooth(5.1, 5.75, s) * (1 - last) * 0.17);
       camera.rotateZ(Math.sin(f.time * 0.31) * 0.006 * under);
       const fov = mix(mix(46, 52, under), mix(60, 64, under), portrait);

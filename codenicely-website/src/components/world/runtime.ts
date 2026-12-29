@@ -190,17 +190,31 @@ export function createWorld(o: {
     span = Math.max(1, r.height - window.innerHeight);
     const pts: [number, number][] = [];
     marks = [];
+    const wide = window.matchMedia("(min-width: 64rem) and (min-aspect-ratio: 1/1)").matches;
+    // Below 64rem every page sets its words on the left, whatever side they take on wide screens.
+    const narrow = window.matchMedia("(max-width: 63.99rem)").matches;
+    const sideOf = (el: HTMLElement) => (narrow && el.dataset.side === "right" ? "left" : (el.dataset.side ?? ""));
     root.querySelectorAll<HTMLElement>("[data-beat]").forEach((el) => {
       const b = el.getBoundingClientRect(), y = b.top + y0, name = el.dataset.beat ?? "";
       const k = world!.keys[name];
       if (k === undefined) return;
+      const plates = wide ? [] : Array.from(el.querySelectorAll<HTMLElement>("[data-place]"));
+      if (plates.length) {
+        // In the flow the words sit under the picture, so the stop is where the plate has
+        // just come fully into view, and it holds until the plate has been read.
+        const a = plates[0].getBoundingClientRect().top + y0, z = plates[plates.length - 1].getBoundingClientRect().bottom + y0;
+        const rest = Math.max(0, Math.min(z - vh * 0.95, a - vh * 0.42)), leave = Math.max(rest + 1, a - vh * 0.22);
+        const [k0, k1] = typeof k === "number" ? [k, k] : k;
+        pts.push([rest, k0], [leave, k1]);
+        marks.push({ name, el, mid: (rest + leave + vh) / 2, half: (leave - rest + vh) / 2, side: sideOf(el) });
+        return;
+      }
       if (typeof k === "number") pts.push([Math.max(0, y + b.height / 2 - vh / 2), k]);
       else pts.push([Math.max(0, y - vh * 0.35), k[0]], [y + b.height - vh * 0.65, k[1]]);
-      marks.push({ name, el, mid: y + b.height / 2, half: b.height / 2, side: el.dataset.side ?? "" });
+      marks.push({ name, el, mid: y + b.height / 2, half: b.height / 2, side: sideOf(el) });
     });
     // `data-place` puts a piece of the page on a surface in the world. It stays the
     // same live HTML; only wide screens pin it, small ones read it in the flow.
-    const wide = window.matchMedia("(min-width: 64rem) and (min-aspect-ratio: 1/1)").matches;
     root.toggleAttribute("data-wide", wide);
     spots = [];
     root.querySelectorAll<HTMLElement>("[data-place]").forEach((el) => {

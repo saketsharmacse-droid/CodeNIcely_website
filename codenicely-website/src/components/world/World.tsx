@@ -31,6 +31,9 @@ export function World({ name, stills, className, children }: { name: WorldName; 
     if (tier === 0) {
       // Stills: show the one whose beat is nearest the middle of the screen.
       const imgs = Array.from(s.querySelectorAll<HTMLImageElement>("img[data-still]"));
+      s.querySelectorAll("source").forEach((q) => {
+        if (q.dataset.srcset) q.srcset = q.dataset.srcset;
+      });
       imgs.forEach((i) => {
         if (i.dataset.src) i.src = i.dataset.src;
       });
@@ -79,8 +82,12 @@ export function World({ name, stills, className, children }: { name: WorldName; 
     <div ref={root} data-world={name} data-live={live ? "" : undefined} data-flat={flat ? "" : undefined} data-no-curtain className={cn(styles.world, className)}>
       <div ref={stage} className={styles.stage} aria-hidden>
         {stills.map((s, i) => (
-          // eslint-disable-next-line @next/next/no-img-element -- decorative, swapped by hand
-          <img key={s} data-still={s} data-on={i === 0 ? "" : undefined} src={i === 0 ? `/3d/worlds/${name}/still-${s}.webp` : undefined} data-src={`/3d/worlds/${name}/still-${s}.webp`} alt="" decoding="async" fetchPriority={i === 0 ? "high" : undefined} />
+          // Upright screens have their own framing, so they have their own stills.
+          <picture key={s}>
+            <source media="(max-aspect-ratio: 1/1)" srcSet={i === 0 ? `/3d/worlds/${name}/still-${s}-tall.webp` : undefined} data-srcset={`/3d/worlds/${name}/still-${s}-tall.webp`} />
+            {/* eslint-disable-next-line @next/next/no-img-element -- decorative, swapped by hand */}
+            <img data-still={s} data-on={i === 0 ? "" : undefined} src={i === 0 ? `/3d/worlds/${name}/still-${s}.webp` : undefined} data-src={`/3d/worlds/${name}/still-${s}.webp`} alt="" decoding="async" fetchPriority={i === 0 ? "high" : undefined} />
+          </picture>
         ))}
         <div ref={host} className={styles.canvas} />
       </div>

@@ -497,7 +497,7 @@ export async function forest(kit: WorldKit): Promise<World> {
       for (const b of boards) b.g.visible = f.wide && s > b.stop - 13 && s < b.stop + 8;
       onTrail(s, foot);
       onTrail(Math.min(s + 7.5, Y1), aim);
-      const portrait = clamp((1.05 - f.aspect) / 0.5);
+      const portrait = clamp((1.05 - f.aspect) / 0.3);
 
       // Which side the words are on: look a little away from them.
       let l = 0, r = 0, haze = 0;

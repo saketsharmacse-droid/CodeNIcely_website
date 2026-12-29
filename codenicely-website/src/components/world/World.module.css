@@ -11,7 +11,7 @@
   overflow: hidden;
   pointer-events: none;
 }
-.stage > img {
+.stage img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -19,7 +19,7 @@
   object-fit: cover;
   opacity: 0;
 }
-.stage > img[data-on] {
+.stage img[data-on] {
   opacity: 1;
 }
 .canvas {

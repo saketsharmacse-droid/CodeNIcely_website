@@ -7,13 +7,13 @@
  */
 .stop {
   position: relative;
-  min-height: 150svh;
+  min-height: 135svh;
 }
 .hold {
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: 150svh;
+  min-height: 135svh;
   padding: 0 var(--margin) max(5svh, 1.5rem);
 }
 @media (min-width: 64rem) and (min-aspect-ratio: 1/1) {

@@ -58,3 +58,14 @@
   justify-content: center;
   align-items: flex-start;
 }
+/* A phone on its side: words on the left half, the scene on the right. */
+@media (max-width: 63.99rem) and (max-height: 31rem) and (orientation: landscape) {
+  .head {
+    --on-surface-2: #17130f;
+    padding-block: 5.5rem 1.5rem;
+  }
+  .head h1 {
+    max-width: 9ch;
+    font-size: min(3.4rem, 15svh);
+  }
+}

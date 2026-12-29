@@ -25,7 +25,7 @@ export function ForestPage({ a }: { a: Audience }) {
   const proof = a.sections.find((s) => s.kind === "proof") as Of<"proof">;
   const plan = a.sections.find((s) => s.kind === "phases") as Of<"phases">;
   return (
-    <World name="forest" stills={["trailhead", "pair-1", "proof-1", "lookout"]}>
+    <World name="forest" stills={["trailhead", "pair-0", "proof-1", "vision"]}>
       <div data-beat="trailhead" data-side="left">
         <PageHeader
           className={styles.head}
