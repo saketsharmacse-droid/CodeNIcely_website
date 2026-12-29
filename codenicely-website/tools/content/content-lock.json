@@ -7141,6 +7141,10 @@
     false
    ],
    [
+    "Join WaitlistSchedule a Discovery Call (opens in a new tab)",
+    false
+   ],
+   [
     "Coming soon",
     false
    ],
@@ -7149,23 +7153,35 @@
     false
    ],
    [
-    "Tell me when Founder Circle is ready",
+    "In Development",
     false
    ],
    [
-    "Email address",
+    "We’re working on something for founders",
     false
    ],
    [
-    "Website",
-    true
-   ],
-   [
-    "Notify me",
+    "Community",
     false
    ],
    [
-    "One email when it launches. Your address goes only to our team.",
+    "For founders",
+    false
+   ],
+   [
+    "Networking",
+    false
+   ],
+   [
+    "Connect with peers",
+    false
+   ],
+   [
+    "Resources",
+    false
+   ],
+   [
+    "Exclusive content",
     false
    ],
    [
@@ -7213,29 +7229,51 @@
     false
    ],
    [
-    "Let’s modernize what matters.",
+    "Stay Updated",
     false
    ],
    [
-    "No jargon. No fluff. Just a team that treats your business like its own — and knows how to ship software that moves the numbers.",
+    "Get notified when this launches.",
     false
    ],
    [
-    "Book a Free Consultation (opens in a new tab)Tell Us What You Need",
+    "Tell me when Founder Circle is ready",
     false
    ],
    [
-    "Start a project",
+    "Email address",
+    false
+   ],
+   [
+    "Website",
+    true
+   ],
+   [
+    "Notify me",
+    false
+   ],
+   [
+    "One email when it launches. Your address goes only to our team.",
+    false
+   ],
+   [
+    "Schedule a Discovery Call (opens in a new tab)Tell Us What You Need",
     false
    ]
   ],
   "heads": [
    "Founder Circle",
    "Coming soon",
+   "In Development",
+   "Community",
+   "Networking",
+   "Resources",
    "Already here",
-   "Let’s modernize what matters."
+   "Stay Updated"
   ],
   "links": [
+   "#join",
+   "https://cal.com/codenicely/30min",
    "/founder-experience",
    "/what-its-like",
    "/global-impact",

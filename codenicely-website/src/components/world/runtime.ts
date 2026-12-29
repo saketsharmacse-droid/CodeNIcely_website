@@ -34,7 +34,7 @@ import { loadGsap } from "@/lib/gsap";
 import { releaseContext } from "@/lib/webgl";
 import type { Finish } from "./finish";
 
-export type WorldName = "forest" | "dive" | "fabrication" | "metropolis" | "spark" | "door" | "engine" | "highway" | "coast" | "london" | "bazaar" | "workshop" | "studio" | "cableway" | "years" | "origin" | "ledger" | "ghat" | "dispensary" | "files" | "isles" | "circuit" | "swarm" | "house" | "viaduct" | "planet" | "coilhall" | "freight" | "river" | "blueprint" | "constellation" | "podcast";
+export type WorldName = "forest" | "dive" | "fabrication" | "metropolis" | "spark" | "door" | "engine" | "highway" | "coast" | "london" | "bazaar" | "workshop" | "studio" | "cableway" | "years" | "origin" | "ledger" | "ghat" | "dispensary" | "files" | "isles" | "circuit" | "swarm" | "house" | "viaduct" | "planet" | "coilhall" | "freight" | "river" | "blueprint" | "constellation" | "podcast" | "circle";
 
 export type WorldKit = {
   tier: 1 | 2;
@@ -556,6 +556,7 @@ export function createWorld(o: {
     blueprint: () => import("./worlds/blueprint").then((m) => m.blueprint),
     constellation: () => import("./worlds/constellation").then((m) => m.constellation),
     podcast: () => import("./worlds/podcast").then((m) => m.podcast),
+    circle: () => import("./worlds/circle").then((m) => m.circle),
     london: () => import("./worlds/london").then((m) => m.london),
     highway: () => import("./worlds/highway").then((m) => m.highway),
     spark: () => import("./worlds/spark").then((m) => m.spark),
