@@ -38,16 +38,19 @@ export function World({ name, stills, className, children }: { name: WorldName; 
         if (i.dataset.src) i.src = i.dataset.src;
       });
       const show = (n: string) => imgs.forEach((i) => i.toggleAttribute("data-on", i.dataset.still === n));
+      // A beat without a picture of its own keeps the last one before it, however you got there.
+      const beats = Array.from(r.querySelectorAll<HTMLElement>("[data-beat]"));
       const io = new IntersectionObserver(
         (es) => {
           for (const e of es) {
-            const n = (e.target as HTMLElement).dataset.beat ?? "";
-            if (e.isIntersecting && stills.includes(n)) show(n);
+            if (!e.isIntersecting) continue;
+            const n = beats.slice(0, beats.indexOf(e.target as HTMLElement) + 1).reverse().map((b) => b.dataset.beat ?? "").find((b) => stills.includes(b));
+            if (n) show(n);
           }
         },
         { rootMargin: "-50% 0px -50% 0px" },
       );
-      r.querySelectorAll("[data-beat]").forEach((el) => io.observe(el));
+      beats.forEach((el) => io.observe(el));
       const id = requestAnimationFrame(() => setFlat(true));
       return () => {
         cancelAnimationFrame(id);

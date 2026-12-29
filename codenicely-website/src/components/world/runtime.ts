@@ -406,7 +406,15 @@ export function createWorld(o: {
   // Tabbing to a link on a surface goes to where that surface can be read.
   const onFocus = (e: FocusEvent) => {
     const s = spots.find((q) => q.el.contains(e.target as Node)), m = s && marks.find((q) => q.name === s.mark);
-    if (s && m && s.on < 0.9) window.scrollTo({ top: m.mid - vh / 2, behavior: "instant" });
+    if (s && m) {
+      if (s.on < 0.9) window.scrollTo({ top: m.mid - vh / 2, behavior: "instant" });
+      return;
+    }
+    // Anything else tabbed to comes fully into view, clear of the bar at the top.
+    const el = e.target as HTMLElement;
+    if (!root.hasAttribute("data-wide") || !el.matches(":focus-visible")) return;
+    const b = el.getBoundingClientRect();
+    if (b.top < 90 || b.bottom > vh - 24) window.scrollBy({ top: b.top + b.height / 2 - vh / 2, behavior: "instant" });
   };
   root.addEventListener("focusin", onFocus);
 

@@ -48,7 +48,7 @@ The owner's assignments of 29 December 2026 (evening). They replace the earlier 
 | `/software-development-company-uk` | The London Connection | Embankment, arcade, square: rain, brick and lamplight |
 | `/ai-development-company-usa` | The American Innovation Highway | One road from desert dusk to a city at dawn |
 | `/software-development-company-dubai` | The Coastal Innovation Journey | There is no Australian page; the coastal concept belongs to the coast this page is about |
-| `/contact` | The Open Door | An entrance in evening light that opens as the form is filled |
+| `/contact` | The Open Door | An entrance in morning sun; the door opens a little with each field, and through it are a hall and a garden |
 | `/our-products` | The Product Constellation | Four products, four installations, joined by light |
 | `/podcast` | The Sound Studio | Not live yet: a studio set up and quiet, needles at rest |
 | `/founder-circle` | The Inner Circle | Not live yet: a round room of empty seats |
@@ -61,7 +61,7 @@ The owner's assignments of 29 December 2026 (evening). They replace the earlier 
 
 The Mechanical Universe (34), The Kinetic Sculpture (38) and The Connected Worlds (39) have no page of their own left to take. They live inside others: the first in Scaleups and Terms, the second in Digital Transformation, the third in Offerings and the home page's last scene.
 
-**Order of building.** Group 1: Enterprises, Startups, Contact, Scaleups. Every later group mixes one city or road, one interior, one landscape and one quiet page.
+**Order of building.** Group 1: Enterprises, Startups, Contact, Scaleups (built 29 Dec 2026, waiting for the owner's review). Every later group mixes one city or road, one interior, one landscape and one quiet page.
 
 **Type.** Antonio Bold in capitals for headings, statements and figures (as on the Spylt page); Switzer for reading text, navigation, buttons and forms; Big Shoulders only for the WE CODE NICELY. signature. The type voices listed in section 7 are superseded.
 

@@ -1,5 +1,7 @@
 # Typography system
 
+> **29 Dec 2026, supersedes the faces below.** Headings, labels and figures: **Antonio** 700 in capitals (the face on the Spylt page), `--font-claim`, tracking `--track-claim`, line height 1.0 or more. Reading text, navigation, buttons, forms: **Switzer**. **Big Shoulders** only for the "WE CODE NICELY." signature. Fraunces is no longer used. The Spylt page sets paragraphs in Proxima Nova, a commercial face; it can replace Switzer once a web licence is bought. The motion rules below still hold.
+
 Foundation, unchanged: three faces, each with one job (`src/app/layout.tsx`, `globals.css` "Typographic roles").
 
 | Role | Face | Use |
