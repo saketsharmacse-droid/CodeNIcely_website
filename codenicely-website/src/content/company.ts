@@ -18,10 +18,10 @@ export const founders = [
   },
   {
     name: "Ujjwal Agrawal",
-    role: "Co-founder & CTO",
-    location: "Also CTO, GimBooks",
+    role: "Co-founder & CTO – CodeNicely | CTO – GimBooks",
+    location: "",
     education: "B.Tech — IIT Dhanbad (2019) · Ex-Walmart · 2× Google Summer of Code",
-    bio: "Ujjwal drives engineering excellence at CodeNicely and GimBooks. With experience at Walmart and two stints at Google Summer of Code, he blends deep technical leadership with startup execution speed — whether architecting scalable products or integrating AI into business systems.",
+    bio: "Ujjwal is a powerhouse technologist driving engineering excellence at CodeNicely and GimBooks. With experience at Walmart and two successful stints at Google Summer of Code, Ujjwal blends deep technical leadership with startup execution speed. Whether it’s architecting scalable products or integrating AI into business systems, he leads with a sharp eye for impact and performance.",
     focus: ["Engineering architecture", "AI/ML integrations", "Product scalability", "Tech leadership"],
   },
 ] as const;

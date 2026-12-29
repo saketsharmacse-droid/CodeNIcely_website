@@ -9,6 +9,7 @@ const worlds: Record<string, () => Promise<unknown>> = {
   "/smb": () => import("./worlds/workshop"),
   "/what-its-like": () => import("./worlds/studio"),
   "/founder-experience": () => import("./worlds/cableway"),
+  "/why-codenicely": () => import("./worlds/years"),
   "/software-development-company-uk": () => import("./worlds/london"),
   "/software-development-company-dubai": () => import("./worlds/coast"),
   "/ai-development-company-usa": () => import("./worlds/highway"),

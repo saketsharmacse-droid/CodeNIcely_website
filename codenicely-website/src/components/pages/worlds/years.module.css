@@ -1,0 +1,261 @@
+/* Years: words appear where they stand, like a season arriving; nothing slides. */
+.world {
+  --title: min(9vw, 16svh);
+  --title-w: 50vw;
+  --claim: min(5.4vw, 9.6svh);
+  --in-y: 0;
+  --in-t: 1.1s;
+}
+.night,
+.day {
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+.night {
+  --ground: #121318;
+  --ink-2: #d9d2c6;
+  --mark-ink: #f0a07c;
+}
+.day {
+  --ground: #ece2d1;
+  --ink-2: #3b342b;
+  --mark-ink: #7a2a0e;
+}
+.mission > blockquote,
+.belief blockquote {
+  font-weight: 600;
+  text-wrap: balance;
+}
+.mission > p {
+  max-width: none;
+  margin-top: 0;
+  font-size: clamp(1.9rem, 8vw, 3.4rem);
+  line-height: 1.08;
+}
+.mission > blockquote {
+  margin-top: 1.6rem;
+  font-size: 1.1875rem;
+  line-height: 1.4;
+}
+.belief blockquote {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+.sign {
+  display: inline-flex;
+  flex-direction: column;
+  margin-right: 2.5rem;
+}
+.person > .role {
+  color: var(--mark-ink);
+  font-weight: 600;
+}
+.person > .where {
+  margin-top: 0.3rem;
+  font-weight: 500;
+}
+.person h4 {
+  margin-top: 1.3rem;
+  color: var(--mark-ink);
+  font-weight: 600;
+}
+.person > .focus {
+  margin-top: 0.4rem;
+}
+.film {
+  padding-block: clamp(3rem, 9svh, 6rem);
+}
+.when {
+  font-family: var(--font-claim);
+  font-weight: 700;
+  color: var(--mark-ink);
+  letter-spacing: var(--track-claim);
+  line-height: 1;
+}
+.year > .when {
+  margin: 0 0 0.6rem;
+  font-size: 3.4rem;
+}
+.story > div {
+  position: relative;
+  padding: 0 var(--margin) max(9svh, 1.5rem);
+}
+.reel {
+  width: min(100%, 20rem);
+  margin: 2.5rem auto 0;
+}
+.team {
+  padding-block: clamp(3rem, 10svh, 7rem);
+}
+.principles > li {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--rule-strong);
+}
+.principles h3 {
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: 1.9rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.principles p {
+  margin-top: 0.35rem;
+  color: var(--on-surface-2);
+}
+.compare table {
+  width: 100%;
+  margin-top: 1.4rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+.compare th,
+.compare td {
+  padding: 0.8rem 0.3rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  text-align: center;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+.compare tr > :first-child {
+  padding-left: 0;
+  text-align: left;
+}
+.compare thead th {
+  vertical-align: bottom;
+}
+.compare thead th:nth-child(2),
+.compare tbody td:nth-child(2) {
+  color: var(--mark-ink);
+  font-weight: 700;
+}
+.designed dl {
+  margin-top: 1.2rem;
+}
+.designed dl > div {
+  padding: 0.85rem 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+}
+.designed dt {
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+.designed dd {
+  margin-top: 0.15rem;
+}
+@media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
+  .story > div {
+    padding-top: 54svh;
+    background: linear-gradient(to bottom, transparent 30svh, var(--ground) 56svh);
+  }
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .mission {
+    top: 13svh !important;
+    width: 46vw !important;
+  }
+  .mission > .claim,
+  .mission > p {
+    max-width: none !important;
+  }
+  .mission > p {
+    font-size: min(3.5vw, 6.2svh) !important;
+    line-height: 1.06 !important;
+  }
+  .four {
+    grid-template-columns: repeat(4, auto) !important;
+  }
+  .four dd {
+    font-size: min(3.4vw, 6svh) !important;
+  }
+  .four dt {
+    font-size: clamp(1rem, 1.05vw, 1.25rem) !important;
+  }
+  .mission > blockquote {
+    max-width: 38vw;
+    margin-top: 3.4svh;
+    font-size: clamp(1.125rem, 1.5vw, 1.8rem);
+  }
+  .person {
+    top: 13svh !important;
+    width: 42vw !important;
+  }
+  .person > p {
+    max-width: 39vw;
+    font-size: clamp(1.0625rem, 1.2vw, 1.42rem);
+  }
+  .person h4 {
+    margin-top: 2.2svh;
+    font-size: clamp(1rem, 1.05vw, 1.2rem);
+  }
+  .person > .focus {
+    max-width: 38vw;
+    font-size: clamp(1rem, 1.12vw, 1.35rem);
+  }
+  .belief {
+    top: 24svh !important;
+  }
+  .belief blockquote {
+    max-width: 40vw;
+    font-size: min(2.5vw, 4.4svh);
+  }
+  .year > .when {
+    font-size: min(9vw, 16svh);
+  }
+  .year h3 {
+    font-size: min(4.1vw, 7.3svh);
+  }
+  .year {
+    top: 15svh !important;
+  }
+  .story {
+    height: 200svh;
+  }
+  .story > div {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding: 0;
+  }
+  .reel {
+    position: absolute;
+    top: 14svh;
+    right: calc(var(--margin) + 6vw);
+    width: min(40svh, 24vw);
+    margin: 0;
+  }
+  .three {
+    --n: 3;
+  }
+  .compare {
+    top: 14svh !important;
+    width: 43vw !important;
+  }
+  .compare table {
+    margin-top: 2.6svh;
+  }
+  .compare th,
+  .compare td {
+    padding: 1.7svh 0.5vw;
+    font-size: clamp(1rem, 1.15vw, 1.4rem);
+  }
+  .designed {
+    top: 13svh !important;
+  }
+  .designed h2 {
+    font-size: min(4.7vw, 8.4svh);
+  }
+  .designed dl {
+    max-width: 37vw;
+    margin-top: 2.2svh;
+  }
+  .designed dl > div {
+    padding: 1.4svh 0;
+  }
+  .designed dt {
+    font-size: clamp(1.0625rem, 1.35vw, 1.55rem);
+  }
+  .designed dd {
+    font-size: clamp(1rem, 1.15vw, 1.4rem);
+  }
+}

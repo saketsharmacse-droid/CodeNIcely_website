@@ -43,8 +43,13 @@ export const aboutPage = {
   mission: {
     title: "Mission First, Always",
     body: "Our mission is to help 1,000 teams build ₹1,000 crore companies — powered by AI, accelerated by human insight, and built for scale.",
+    quote: "We believe founders shouldn’t need permission, capital, or code to build their vision.",
   },
-  leadership: { title: "Founders & Leadership", intro: "Meet the visionaries driving CodeNicely’s mission forward" },
+  leadership: {
+    title: "Founders & Leadership",
+    intro: "Meet the visionaries driving CodeNicely’s mission forward",
+    quote: "We started CodeNicely with a simple belief: every founder deserves world-class technical execution without the complexity. Today, we’re proud to be the technical co-founders for ambitious builders worldwide.",
+  },
   philosophy: {
     title: "Our Philosophy",
     subtitle: "From Idea to Impact — Powered by AI, Delivered by Humans",
