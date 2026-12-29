@@ -303,6 +303,28 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
     return { mesh: m, gain };
   };
 
+  /** Birds: circling over a place, wings beating, gliding for part of each round. `startle(1)` sends them up. */
+  const flock = (c: { count: number; at: V3; round: number; size: number; speed?: number; colour?: V3 }) => {
+    const rnd = seeded(19), p: number[] = [], w: number[] = [], b: number[] = [], up = { value: 0 }, g = new BufferGeometry();
+    const wing = [[0, 0, 0.32], [0.5, 1, 0.1], [0, 0, -0.18], [0.5, 1, 0.1], [0.46, 1, -0.16], [0, 0, -0.18], [0.5, 1, 0.1], [1.15, 2, -0.16], [0.46, 1, -0.16]];
+    for (let i = 0; i < c.count; i++) { const q = [rnd(), rnd(), rnd()]; for (const s of [1, -1]) for (const [x, k, z] of wing) { p.push(x * s, 0, z); w.push(k); b.push(...q); } for (const z of [[0.05, -0.55], [-0.05, -0.55], [0, 0.42]]) { p.push(z[0] * 1.6, -0.02, z[1]); w.push(0); b.push(...q); } }
+    g.setAttribute("position", new Float32BufferAttribute(p, 3));
+    g.setAttribute("aWing", new Float32BufferAttribute(w, 1));
+    g.setAttribute("aBird", new Float32BufferAttribute(b, 3));
+    const at = { value: new Vector3(...c.at) };
+    const m = new Mesh(g, new ShaderMaterial({ side: DoubleSide, uniforms: { ...airUniforms(air), ...shared, uFlock: at, uUp: up, uFeather: { value: new Color(...(c.colour ?? [0.86, 0.84, 0.8])) } },
+      vertexShader: `attribute float aWing; attribute vec3 aBird; uniform float uTime, uUp; uniform vec3 uFlock; varying vec3 vWorld; varying float vTip; void main() { float sp = ${(c.speed ?? 1).toFixed(2)} * (0.16 + 0.1 * aBird.x), t = uTime * sp + aBird.y * 6.283, r = ${c.round.toFixed(1)} * (0.35 + 0.65 * aBird.z) * (1.0 + uUp * 0.8);
+        float beat = sin(uTime * (7.0 + 3.0 * aBird.x) + aBird.z * 20.0) * mix(0.12, 1.0, smoothstep(-0.2, 0.5, sin(t * 3.0 + aBird.x * 9.0))) * (1.0 + uUp);
+        vec3 q = position * ${c.size.toFixed(2)}; q.y += (aWing * 0.26 * beat + step(1.5, aWing) * -0.1) * ${c.size.toFixed(2)};
+        vec2 f = vec2(-sin(t), cos(t) * 0.7); f = normalize(f); vec3 fw = vec3(f.x, 0.0, f.y), sd = vec3(f.y, 0.24, -f.x);
+        vec3 c = uFlock + vec3(cos(t) * r, aBird.x * ${(c.round * 0.3).toFixed(2)} + sin(t * 2.0 + aBird.y * 5.0) * 0.8 + uUp * ${(c.round * 0.4).toFixed(2)}, sin(t) * r * 0.7);
+        vWorld = c + sd * q.x + vec3(0.0, 1.0, 0.0) * q.y + fw * q.z; vTip = aWing * 0.5; gl_Position = projectionMatrix * viewMatrix * vec4(vWorld, 1.0); }`,
+      fragmentShader: `varying vec3 vWorld; varying float vTip; uniform vec3 uFeather; ${AIR_GLSL} ${GLSL} void main() { vec3 c = uFeather * mix(1.0, 0.45, smoothstep(0.7, 1.0, vTip)) * (skyIn(vec3(0.0, 1.0, 0.0)) * 0.45 + skyIn(normalize(uToSun * vec3(1.0, 0.0, 1.0) + vec3(0.0, 0.2, 0.0))) * 0.55); gl_FragColor = vec4(throughAir(c, vWorld), 1.0); }` }));
+    m.frustumCulled = false;
+    scene.add(m);
+    return { mesh: m, at: at.value, startle: up };
+  };
+
   const fin = o.finish ?? {};
   look.shafts = tier === 2 ? (fin.shafts ?? 0) : 0;
   look.bloom = fin.bloom ?? 0.3;
@@ -364,7 +386,7 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
     sun.position.copy(air.sun.value).multiplyScalar(reach * 2.2).add(c);
     return now;
   };
-  return { scene, camera, air, look, finish, sun, fill, under, parts, shared, GLSL, skin, dress, many, place, one, own, land, water, motes, rain, ride, mirror, last: LAST, dome,
+  return { scene, camera, air, look, finish, sun, fill, under, parts, shared, GLSL, skin, dress, many, place, one, own, land, water, motes, rain, flock, ride, mirror, last: LAST, dome,
     /** Local lamps: where, colour, how quickly they fall off. */
     lamp: (i: number, x: number, y: number, z: number, r: number, g: number, b: number, w = 0.12) => { lampAt[i].set(x, y, z, w); lampOf[i].setRGB(r, g, b); },
     /** The reflection, drawn once the camera is final. */

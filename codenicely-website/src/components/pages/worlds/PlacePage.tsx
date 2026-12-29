@@ -36,7 +36,7 @@ const HEADINGS: Record<Key, string> = {
 const ART: Record<Key, { world: WorldName; look: string; tones: { head: Tone; points: Tone; work: Tone; end: Tone }; points: Side[]; work: Side[]; set: number; deep: number }> = {
   usa: { world: "highway", look: styles.usa, tones: { head: "carbon", points: "carbon", work: "carbon", end: "bone" }, points: ["right", "left", "right", "left"], work: ["left", "right", "left", "right"], set: 9, deep: 40 },
   uk: { world: "highway", look: styles.uk, tones: { head: "carbon", points: "carbon", work: "carbon", end: "carbon" }, points: ["right", "left", "right", "left", "right", "left"], work: ["left", "right", "left", "right"], set: 6, deep: 6 },
-  dubai: { world: "highway", look: styles.dubai, tones: { head: "bone", points: "bone", work: "bone", end: "carbon" }, points: ["right", "left", "right", "left"], work: ["left", "right", "left", "right"], set: 8, deep: 20 },
+  dubai: { world: "coast", look: styles.dubai, tones: { head: "bone", points: "bone", work: "bone", end: "carbon" }, points: ["right", "left", "right", "left"], work: ["left", "right", "left", "right"], set: 8, deep: 20 },
   india: { world: "highway", look: styles.india, tones: { head: "bone", points: "bone", work: "bone", end: "bone" }, points: ["right", "left", "right", "left"], work: ["left", "right", "left", "right"], set: 7, deep: 14 },
 };
 

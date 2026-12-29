@@ -11972,7 +11972,7 @@
     false
    ],
    [
-    "Working with us from Dubai and the UAE",
+    "Why Dubai companies choose CodeNicely",
     false
    ],
    [
@@ -12008,15 +12008,11 @@
     false
    ],
    [
-    "Products we have built",
+    "Proven results",
     false
    ],
    [
-    "Results as published in each case study.",
-    false
-   ],
-   [
-    "Furhour",
+    "See all case studies",
     false
    ],
    [
@@ -12024,7 +12020,11 @@
     false
    ],
    [
-    "What we built: Product development for their pet services platform",
+    "Furhour",
+    false
+   ],
+   [
+    "What we builtProduct development for their pet services platform",
     false
    ],
    [
@@ -12032,15 +12032,15 @@
     false
    ],
    [
-    "LensWorks",
-    false
-   ],
-   [
     "Eyewear brand",
     false
    ],
    [
-    "What we built: Their platform, built end to end",
+    "LensWorks",
+    false
+   ],
+   [
+    "What we builtTheir platform, built end to end",
     false
    ],
    [
@@ -12048,15 +12048,15 @@
     false
    ],
    [
-    "Racketlon",
-    false
-   ],
-   [
     "Racket sports platform",
     false
    ],
    [
-    "What we built: Their software product, built to spec",
+    "Racketlon",
+    false
+   ],
+   [
+    "What we builtTheir software product, built to spec",
     false
    ],
    [
@@ -12064,19 +12064,27 @@
     false
    ],
    [
-    "BigMint",
-    false
-   ],
-   [
     "Commodity market intelligence",
     false
    ],
    [
-    "What we built: Internal tools, in an ongoing partnership",
+    "BigMint",
+    false
+   ],
+   [
+    "What we builtInternal tools, in an ongoing partnership",
     false
    ],
    [
     "bigmint.co (opens in a new tab)",
+    false
+   ],
+   [
+    "Companies we build for",
+    false
+   ],
+   [
+    "Every one is a real client with a website you can check. We list what we built, not adjectives.",
     false
    ],
    [
@@ -12392,15 +12400,27 @@
     false
    ],
    [
-    "Let’s modernize what matters.",
+    "Ready to build with a partner who ships?",
     false
    ],
    [
-    "No jargon. No fluff. Just a team that treats your business like its own — and knows how to ship software that moves the numbers.",
+    "Book a free strategy call. We respond within 48 hours and sign NDAs before any detailed discussion.",
     false
    ],
    [
-    "Book a Free Consultation (opens in a new tab)Tell Us What You Need",
+    "Book a Free Strategy Call (opens in a new tab)Tell Us What You Need",
+    false
+   ],
+   [
+    "48-hour response",
+    false
+   ],
+   [
+    "NDA-first, you own the IP",
+    false
+   ],
+   [
+    "50+ products launched",
     false
    ],
    [
@@ -12410,16 +12430,17 @@
   ],
   "heads": [
    "AI & Software Development Company for Dubai and the UAE",
-   "Working with us from Dubai and the UAE",
+   "Why Dubai companies choose CodeNicely",
    "Which software development company should I hire in Dubai?",
    "Do you work with UAE businesses remotely?",
    "Can you support Middle East market needs?",
    "How fast and how predictable is delivery?",
-   "Products we have built",
+   "Proven results",
    "Furhour",
    "LensWorks",
    "Racketlon",
    "BigMint",
+   "Companies we build for",
    "Mind Power Education",
    "BodSquad",
    "MedX",
@@ -12437,11 +12458,12 @@
    "Orrish Finance",
    "VNR Seeds",
    "Frequently asked questions",
-   "Let’s modernize what matters."
+   "Ready to build with a partner who ships?"
   ],
   "links": [
    "https://cal.com/codenicely/30min",
    "/contact",
+   "/case-studies",
    "https://furhour.com/",
    "https://lensworks.one/",
    "https://racketlon.net/",

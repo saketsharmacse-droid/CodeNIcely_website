@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LocationPage } from "@/components/pages/more/LocationPage";
+import { PlacePage } from "@/components/pages/worlds/PlacePage";
 import { locations } from "@/content/pagesMore";
 
 const l = locations.dubai;
@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <LocationPage k="dubai" />;
+  return <PlacePage k="dubai" />;
 }

@@ -123,3 +123,17 @@ def chair(k, X, Y, a, m="oak", seat=None, z=0):
     k.box(P(0, 0, .45), (.43, .42, .035), seat or m, (0, 0, a), bev=.012, seg=2)
     for x in (-.18, .18): k.box(P(x, .17, .22), (.035, .035, .44), m, (0, 0, a), bev=.005); k.box(P(x, -.19, .44), (.035, .035, .88), m, (0, 0, a), bev=.005)
     for h in (.62, .74, .85): k.box(P(0, -.19, h), (.35, .018, .06), m, (0, 0, a), bev=.005)
+
+def wallbox(k, x0, x1, y0, y1, z0, z1, m="wall"):
+    """Walls with enough corners in them to hold soft shade."""
+    for a, b in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
+        L = math.hypot(b[0] - a[0], b[1] - a[1]); n = max(1, round(L / 1.2)); h = max(1, round((z1 - z0) / 1.2)); k.grid([[(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n, z0 + (z1 - z0) * j / h) for i in range(n + 1)] for j in range(h + 1)], [[(L * i / n, z0 + (z1 - z0) * j / h) for i in range(n + 1)] for j in range(h + 1)], m)
+    V = [k.b.verts.new(p) for p in ((x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1))]; k.face(V, [(p.co.x, p.co.y) for p in V], m)
+def opening(k, x, y, z, w, h, side, arch_=False, shutters=True):
+    """A window or door on the face whose outward direction is side = +-1 along x."""
+    k.box((x + side * .0, y, z + h / 2), (.16, w, h), "dark", bev=0); 
+    for s in (-1, 1): k.box((x + side * .07, y + s * (w / 2 + .05), z + h / 2), (.14, .12, h + .2), "wood", bev=.02)
+    k.box((x + side * .07, y, z + h + .06), (.16, w + .3, .14), "wood", bev=.02); k.box((x + side * .09, y, z - .05), (.26, w + .3, .1), "stone", bev=.02)
+    if shutters:
+        for i in range(max(2, round(h / .13))): k.box((x + side * .085, y, z + .06 + i * .13), (.05, w, .06), "wood", (0, side * .6, 0), bev=.005)
+    if arch_: k.grid([[(x + side * .1, y + math.cos(a) * (w / 2 + .14) * q, z + h + .1 + math.sin(a) * (w / 2 + .1) * q) for a in [pi * i / 12 for i in range(13)]] for q in ((1, .72) if side > 0 else (.72, 1))], [[(i * .1, q) for i in range(13)] for q in (1, .72)], "stone"); k.box((x + side * .02, y, z + h + .3), (.1, w * .8, .42), "dark", bev=0)
