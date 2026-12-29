@@ -300,10 +300,10 @@ export const audiences: Record<"startups" | "scaleups" | "smb" | "nonTech", Audi
         title: "What We Build for SMBs",
         intro: "From back-office operations to customer-facing apps.",
         groups: [
-          { title: "Operations Software", body: "Digitize the workflows that run your business day to day.", items: ["Admin dashboards"] },
-          { title: "Customer-Facing Apps", body: "Web and mobile apps that make it easier for customers to buy and stay.", items: ["Customer portals", "Mobile apps", "Self-service tools"] },
+          { title: "Operations Software", body: "Digitize the workflows that run your business day to day.", items: ["Inventory & orders", "Scheduling & dispatch", "Billing & invoicing", "Admin dashboards"] },
+          { title: "Customer-Facing Apps", body: "Web and mobile apps that make it easier for customers to buy and stay.", items: ["Customer portals", "Booking & ordering", "Mobile apps", "Self-service tools"] },
           { title: "Automation & AI", body: "Put repetitive work and routine decisions on autopilot.", items: ["Workflow automation", "AI assistants", "Document processing", "Smart notifications"] },
-          { title: "Reporting & Insight", body: "See what’s actually happening across your business in real time.", items: ["Live dashboards", "Sales & ops reports", "Data unification"] },
+          { title: "Reporting & Insight", body: "See what’s actually happening across your business in real time.", items: ["Live dashboards", "Sales & ops reports", "Data unification", "Forecasting"] },
         ],
       },
       {
@@ -317,7 +317,7 @@ export const audiences: Record<"startups" | "scaleups" | "smb" | "nonTech", Audi
         ],
       },
     ],
-    closing: { title: "Let’s Digitize Your Business" },
+    closing: { title: "Let’s Digitize Your Business", body: "Book a free consultation and we’ll show you exactly where software and AI can save you time and money — starting with one high-impact win." },
   },
   nonTech: {
     path: "/non-tech-founders",

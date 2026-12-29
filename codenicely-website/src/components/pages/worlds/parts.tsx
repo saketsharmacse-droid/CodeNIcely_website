@@ -86,3 +86,34 @@ export const whole = (t: string) =>
       <span className="whitespace-nowrap">{w}</span>
     </Fragment>
   ));
+
+/** A wide stop: a title above the scene and several short columns below it. */
+export function Cols({ beat, set, title, intro, items, long = true, className }: { beat: string; set: number; title: ReactNode; intro?: string; items: readonly { title: string; body?: string; items?: readonly string[] }[]; long?: boolean; className?: string }) {
+  return (
+    <div data-beat={beat} data-side="wide" className={cn(stage.stop, long && stage.long, className)}>
+      <div data-hold className={cn(stage.hold, styles.row)}>
+        <div data-set={set} className={cn(styles.words, styles.over)}>
+          <h2 className={styles.claim}>{title}</h2>
+          {intro && <p>{intro}</p>}
+        </div>
+        <dl className={styles.cols} style={{ "--n": Math.min(items.length, 4) } as CSSProperties}>
+          {items.map((g, i) => (
+            <div key={g.title} data-set={set} style={{ "--i": i } as CSSProperties}>
+              <dt>{g.title}</dt>
+              {g.body && <dd>{g.body}</dd>}
+              {g.items && (
+                <dd>
+                  <ul>
+                    {g.items.map((it) => (
+                      <li key={it}>{it}</li>
+                    ))}
+                  </ul>
+                </dd>
+              )}
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  );
+}

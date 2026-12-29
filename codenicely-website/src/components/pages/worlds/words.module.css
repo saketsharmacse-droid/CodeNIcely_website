@@ -375,3 +375,71 @@
     background: var(--ground);
   }
 }
+
+/* A wide stop: the title in the sky, columns on the ground, and the scene between them. */
+.row {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 2rem;
+}
+.cols {
+  display: grid;
+  gap: 1.7rem;
+}
+.cols dt {
+  margin-bottom: 0.35rem;
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 7vw, 2.3rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.cols dd {
+  line-height: 1.45;
+}
+.cols dd + dd {
+  margin-top: 0.3rem;
+}
+.cols dd > ul {
+  margin-top: 0.5rem;
+  color: var(--ink-2);
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .words.over {
+    top: 14svh;
+    width: 62vw;
+  }
+  .over .claim {
+    font-size: var(--over, min(5.8vw, 10.4svh));
+  }
+  .cols {
+    position: absolute;
+    inset: auto var(--margin) 7svh;
+    grid-template-columns: repeat(var(--n, 4), 1fr);
+    gap: 3svh 2.8vw;
+    align-items: start;
+  }
+  .cols dt {
+    font-size: min(2.1vw, 3.8svh);
+  }
+  .cols dd {
+    font-size: clamp(1rem, 1.08vw, 1.28rem);
+    line-height: 1.4;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-wide][data-live]) .cols > div > * {
+    opacity: 0;
+    transform: translate3d(var(--in-x, 0), var(--in-y, 0.6em), 0);
+    transition:
+      opacity 0.7s cubic-bezier(0.4, 0, 0.3, 1),
+      transform var(--in-t, 0.8s) cubic-bezier(0.2, 0.75, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  :global([data-wide][data-live]) .cols > div[data-on] > * {
+    opacity: 1;
+    transform: none;
+  }
+}

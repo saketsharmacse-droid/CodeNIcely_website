@@ -11839,7 +11839,7 @@
     false
    ],
    [
-    "How we deliver itCustom software that digitizes your core workflows end to end.",
+    "Our approachCustom software that digitizes your core workflows end to end.",
     false
    ],
    [
@@ -11851,7 +11851,7 @@
     false
    ],
    [
-    "How we deliver itIntegrated systems with your data unified in one place.",
+    "Our approachIntegrated systems with your data unified in one place.",
     false
    ],
    [
@@ -11863,7 +11863,7 @@
     false
    ],
    [
-    "How we deliver itWorkflow automation and AI that hand time back to your team.",
+    "Our approachWorkflow automation and AI that hand time back to your team.",
     false
    ],
    [
@@ -11875,7 +11875,7 @@
     false
    ],
    [
-    "How we deliver itSoftware built around your business — that you own outright.",
+    "Our approachSoftware built around your business — that you own outright.",
     false
    ],
    [
@@ -11895,6 +11895,18 @@
     false
    ],
    [
+    "Inventory & orders",
+    false
+   ],
+   [
+    "Scheduling & dispatch",
+    false
+   ],
+   [
+    "Billing & invoicing",
+    false
+   ],
+   [
     "Admin dashboards",
     false
    ],
@@ -11907,7 +11919,19 @@
     false
    ],
    [
-    "Customer portalsMobile appsSelf-service tools",
+    "Customer portals",
+    false
+   ],
+   [
+    "Booking & ordering",
+    false
+   ],
+   [
+    "Mobile apps",
+    false
+   ],
+   [
+    "Self-service tools",
     false
    ],
    [
@@ -11919,7 +11943,19 @@
     false
    ],
    [
-    "Workflow automationAI assistantsDocument processingSmart notifications",
+    "Workflow automation",
+    false
+   ],
+   [
+    "AI assistants",
+    false
+   ],
+   [
+    "Document processing",
+    false
+   ],
+   [
+    "Smart notifications",
     false
    ],
    [
@@ -11931,7 +11967,19 @@
     false
    ],
    [
-    "Live dashboardsSales & ops reportsData unification",
+    "Live dashboards",
+    false
+   ],
+   [
+    "Sales & ops reports",
+    false
+   ],
+   [
+    "Data unification",
+    false
+   ],
+   [
+    "Forecasting",
     false
    ],
    [
@@ -11967,11 +12015,15 @@
     false
    ],
    [
+    "Explore Our Full Transformation Approach",
+    false
+   ],
+   [
     "Let’s Digitize Your Business",
     false
    ],
    [
-    "No jargon. No fluff. Just a team that treats your business like its own — and knows how to ship software that moves the numbers.",
+    "Book a free consultation and we’ll show you exactly where software and AI can save you time and money — starting with one high-impact win.",
     false
    ],
    [
@@ -11992,14 +12044,12 @@
    "Software Built Around You",
    "What We Build for SMBs",
    "Why SMBs Choose CodeNicely",
-   "Affordable, Phased Delivery",
-   "Software You Own",
-   "Senior Team, Fast",
    "Let’s Digitize Your Business"
   ],
   "links": [
    "https://cal.com/codenicely/30min",
    "/contact",
+   "/digital-transformation",
    "https://cal.com/codenicely/30min",
    "/contact"
   ],
