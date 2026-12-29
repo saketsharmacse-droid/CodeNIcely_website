@@ -3858,7 +3858,7 @@
     false
    ],
    [
-    "All case studies",
+    "All case studiesGimBooks website (gimbooks.com, opens in a new tab)",
     false
    ],
    [
@@ -3868,10 +3868,6 @@
    [
     "50L+",
     false
-   ],
-   [
-    "50L+50L+",
-    true
    ],
    [
     "Invoices generated",
@@ -3888,10 +3884,6 @@
    [
     "2L+",
     false
-   ],
-   [
-    "2L+2L+",
-    true
    ],
    [
     "Backed",
@@ -3919,6 +3911,10 @@
    ],
    [
     "GimBooks was built to make accounting accessible to India’s micro, small, and medium-sized businesses. With a focus on vernacular design and simplicity, the product aimed to provide an easy-to-use mobile-first alternative to Tally for millions of business owners.",
+    false
+   ],
+   [
+    "Raipur, India · Ongoing since 2019",
     false
    ],
    [
@@ -3998,30 +3994,6 @@
     false
    ],
    [
-    "Business impact",
-    false
-   ],
-   [
-    "Y Combinator & Upekkha backed",
-    false
-   ],
-   [
-    "50 lakh+mobile app downloads",
-    false
-   ],
-   [
-    "1 crore+invoices generated on platform",
-    false
-   ],
-   [
-    "2 lakh+e-way bills issued",
-    false
-   ],
-   [
-    "30+types of business reports supported",
-    false
-   ],
-   [
     "Technical achievement",
     false
    ],
@@ -4046,7 +4018,75 @@
     false
    ],
    [
+    "Business impact",
+    false
+   ],
+   [
+    "Y Combinator & Upekkha backed",
+    false
+   ],
+   [
+    "50 lakh+mobile app downloads",
+    false
+   ],
+   [
+    "1 crore+invoices generated on platform",
+    false
+   ],
+   [
+    "2 lakh+e-way bills issued",
+    false
+   ],
+   [
+    "30+types of business reports supported",
+    false
+   ],
+   [
     "Built with",
+    false
+   ],
+   [
+    "Android",
+    false
+   ],
+   [
+    "Django",
+    false
+   ],
+   [
+    "PostgreSQL",
+    false
+   ],
+   [
+    "Firebase",
+    false
+   ],
+   [
+    "Razorpay",
+    false
+   ],
+   [
+    "AWS",
+    false
+   ],
+   [
+    "React",
+    false
+   ],
+   [
+    "Duration",
+    false
+   ],
+   [
+    "Ongoing since 2019",
+    false
+   ],
+   [
+    "Team size",
+    false
+   ],
+   [
+    "6 members",
     false
    ],
    [
@@ -4074,35 +4114,15 @@
     false
    ],
    [
-    "Duration",
-    false
-   ],
-   [
-    "Ongoing since 2019",
-    false
-   ],
-   [
     "Client testimonial",
     false
    ],
    [
-    "“",
-    true
-   ],
-   [
-    "We have been working with CodeNicely for the past year and it has been a very positive experience for us and our startup. They are timely, efficient, and use best practices in their development work. We are constantly impressed by their services and their dedication towards our projects. I appreciate their work and would recommend them to anyone.",
+    "“We have been working with CodeNicely for the past year and it has been a very positive experience for us and our startup. They are timely, efficient, and use best practices in their development work. We are constantly impressed by their services and their dedication towards our projects. I appreciate their work and would recommend them to anyone.”",
     false
-   ],
-   [
-    "”",
-    true
    ],
    [
     "— Yash Agrawal, Founder of GimBooks",
-    false
-   ],
-   [
-    "Next case studyVahakLogistics / B2B SaaS",
     false
    ],
    [
@@ -4120,6 +4140,10 @@
    [
     "Start a project",
     false
+   ],
+   [
+    "Next case studyVahakLogistics / B2B SaaS",
+    false
    ]
   ],
   "heads": [
@@ -4130,16 +4154,18 @@
    "Our Solution",
    "Core platform features",
    "What it took, and what it did.",
-   "Business impact",
    "Technical achievement",
+   "Business impact",
    "Built with",
+   "Client testimonial",
    "Let’s modernize what matters."
   ],
   "links": [
    "/case-studies",
-   "/case-studies/vahak",
+   "https://gimbooks.com/",
    "https://cal.com/codenicely/30min",
-   "/contact"
+   "/contact",
+   "/case-studies/vahak"
   ],
   "alts": [],
   "title": "GimBooks Case Study · CodeNicely",

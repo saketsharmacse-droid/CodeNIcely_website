@@ -11,6 +11,7 @@ const worlds: Record<string, () => Promise<unknown>> = {
   "/founder-experience": () => import("./worlds/cableway"),
   "/why-codenicely": () => import("./worlds/years"),
   "/": () => import("./worlds/origin"),
+  "/case-studies/gimbooks": () => import("./worlds/ledger"),
   "/software-development-company-uk": () => import("./worlds/london"),
   "/software-development-company-dubai": () => import("./worlds/coast"),
   "/ai-development-company-usa": () => import("./worlds/highway"),
