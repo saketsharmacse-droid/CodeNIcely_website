@@ -14382,7 +14382,7 @@
     false
    ],
    [
-    "Last updated April 10, 2026.",
+    "Last updated: April 10, 2026",
     false
    ],
    [
@@ -14530,11 +14530,35 @@
     false
    ],
    [
-    "11Contact",
+    "Contact",
     false
    ],
    [
     "For any questions about these Terms of Service, please contact us:",
+    false
+   ],
+   [
+    "Email",
+    false
+   ],
+   [
+    "hello@codenicelystudio.com",
+    false
+   ],
+   [
+    "Phone",
+    false
+   ],
+   [
+    "+91 6263971724",
+    false
+   ],
+   [
+    "Address",
+    false
+   ],
+   [
+    "CodeNicely Office, 2nd Floor, 106/3, Avanti Vihar Rd, Geetanjali Nagar, Sector - 3, Shankar Nagar, Raipur, Chhattisgarh 492004, India",
     false
    ]
   ],
@@ -14550,7 +14574,7 @@
    "08Third-Party Links",
    "09Governing Law",
    "10Changes to Terms",
-   "11Contact"
+   "Contact"
   ],
   "links": [
    "#1-agreement-to-terms",
@@ -14563,7 +14587,9 @@
    "#8-third-party-links",
    "#9-governing-law",
    "#10-changes-to-terms",
-   "#11-contact"
+   "#11-contact",
+   "mailto:hello@codenicelystudio.com",
+   "tel:+916263971724"
   ],
   "alts": [],
   "title": "Terms of Service · CodeNicely",
