@@ -1051,4 +1051,20 @@ Vahak on every page. All 38 official pages were compared with ours sentence by s
   HealthPotli, VNR Seeds.
 - Two figures on which the official site disagrees with itself were settled by the owner on 29 Dec: GimBooks
   50L+ downloads, HealthPotli 10L+ (orders delivered, as the official pages label it).
-- Not yet compared line by line: pages still to be rebuilt; each is compared when its world is built.
+- Every page was compared with its official original when its world was built.
+
+## 29 Dec 2026: all 39 pages built
+
+Every page now has its own world; `/our-space` stays as approved, untouched. The list of page, world and
+concept is `docs/WORLD_MATRIX.md`, sections 2 and 2a.
+
+- **How a page is made:** a component in `src/components/pages/worlds/` holds the real text as sections with
+  `data-beat`; a world in `src/components/world/worlds/` holds the place; `tools/worlds/<name>.py` models its
+  parts in Blender (headless) and `pack.mjs` compresses them. `world/set.ts` is the shared toolkit.
+- **Runtime additions:** `World.drift` sets how far the camera keeps moving while words are read (small when
+  the way to the next stop is long); links to a section land where its stop is.
+- **Small screens:** each stop's words stand on a panel under the picture that fades out at both ends.
+- **Global Impact** needs the Earth maps' credit (Solar System Scope, CC BY 4.0). It stands under the closing.
+- **Removed:** the components no page used after the rebuild, and Fraunces. The tag `pre-cinematic` has them.
+- **Checks per page** (tools kept outside the repository): text contrast against the drawn pixels on wide and
+  phone screens, no sideways scroll at 360 px, GPU time per stop, and the text lock in `tools/content/lock.py`.

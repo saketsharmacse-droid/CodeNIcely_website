@@ -61,7 +61,53 @@ The owner's assignments of 29 December 2026 (evening). They replace the earlier 
 
 The Mechanical Universe (34), The Kinetic Sculpture (38) and The Connected Worlds (39) have no page of their own left to take. They live inside others: the first in Scaleups and Terms, the second in Digital Transformation, the third in Offerings and the home page's last scene.
 
-**Order of building.** Group 1: Enterprises, Startups, Contact, Scaleups (built 29 Dec 2026, waiting for the owner's review). Every later group mixes one city or road, one interior, one landscape and one quiet page.
+**Order of building.** All 39 pages are built (29 December 2026).
+
+### 2a. As built
+
+| Page | World file (`src/components/world/worlds/`) |
+|---|---|
+| `/non-tech-founders` | `forest.ts` |
+| `/enterprises` | `metropolis.ts` |
+| `/startups` | `spark.ts` |
+| `/contact` | `door.ts` |
+| `/scaleups` | `engine.ts` |
+| `/ai-development-company-india` | `bazaar.ts` |
+| `/smb` | `workshop.ts` |
+| `/what-its-like` | `studio.ts` |
+| `/founder-experience` | `cableway.ts` |
+| `/why-codenicely` | `years.ts` |
+| `/` | `origin.ts` |
+| `/case-studies/gimbooks` | `ledger.ts` |
+| `/case-studies/vahak` | `ghat.ts` |
+| `/case-studies/healthpotli` | `dispensary.ts` |
+| `/case-studies/cashpo` | `files.ts` |
+| `/offerings` | `isles.ts` |
+| `/digital-transformation` | `circuit.ts` |
+| `/ai-studio` | `swarm.ts` |
+| `/careers` | `house.ts` |
+| `/clients` | `viaduct.ts` |
+| `/industries` | `planet.ts` |
+| `/industries/metals-distribution` | `coilhall.ts` |
+| `/industries/logistics-trucking` | `freight.ts` |
+| `/industries/property-community-management` | `river.ts` |
+| `/manifesto` | `blueprint.ts` |
+| `/our-products` | `constellation.ts` |
+| `/podcast` | `podcast.ts` |
+| `/founder-circle` | `circle.ts` |
+| `/resources` | `archive.ts` |
+| `/faq` | `gallery.ts` |
+| `/privacy` | `vault.ts` |
+| `/terms` | `clock.ts` |
+| `/global-impact` | `observatory.ts` |
+| `/software-development-company-uk` | `london.ts` |
+| `/software-development-company-dubai` | `coast.ts` |
+| `/ai-development-company-usa` | `highway.ts` |
+| `/case-studies` | `dive.ts` |
+| `/industries/metal-fabrication` | `fabrication.ts` |
+| `/our-space` | As approved: `src/components/space/` |
+
+Two stories were settled while building: Global Impact's observatory stands on the Moon with its telescope turned on the Earth, and Terms is a tower clock that shows the reader's own time.
 
 **Type.** Antonio Bold in capitals for headings, statements and figures (as on the Spylt page); Switzer for reading text, navigation, buttons and forms; Big Shoulders only for the WE CODE NICELY. signature. The type voices listed in section 7 are superseded.
 
