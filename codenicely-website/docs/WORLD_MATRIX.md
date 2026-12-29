@@ -15,81 +15,57 @@ Everything else should differ: place, scale, hour, weather, camera, pace, and ho
 
 ## 2. Worlds and stories
 
-An arrow means the page travels between places. "New" marks a world that changed from Phase 1.
+The owner's assignments of 29 December 2026 (evening). They replace the earlier worlds wherever the two differ, and sections 3, 4, 6 and 7 below give way to this table. The blueprint names a few kinds of page the site does not have; those concepts go to the closest real route, and no route is invented.
 
-### Home and services
+| Route | Assigned concept | How it is told here |
+|---|---|---|
+| `/` | The Origin of Everything | An ember becomes a line, the line a drawing, the drawing a working city |
+| `/offerings` | The Seven Worlds | Seven places, each entered through its own gate |
+| `/digital-transformation` | The Evolution Machine | Disconnected machines join, stage by stage, into one running system |
+| `/enterprises` | The Connected Metropolis | A night flight: each district answers one part of the page, and their lights fall into step |
+| `/founder-experience` | The Founder's Journey | A small desk, a prototype bench, a working company |
+| `/ai-studio` | The Intelligence Laboratory | Chamber to chamber: arms, data made visible, prototypes learning |
+| `/careers` | The Human Engine | Workshops and studios, each open role a place kept ready |
+| `/case-studies` *pilot* | The Deep Ocean Expedition | Surface, coral garden, cave, seabed; shoals and an octopus lead on |
+| `/case-studies/gimbooks` | The Journey of Creation: financial architecture | Loose paper bills become the storeys of one ordered building |
+| `/case-studies/vahak` | The Journey of Creation: transport network | One lorry, one load, then the whole road network at once |
+| `/case-studies/healthpotli` | The Journey of Creation: a product's route | One order travels a precise dispensary line to a doorstep |
+| `/case-studies/cashpo` | The Journey of Creation: a digital ecosystem | A stack of loan files clears into linked, lit structures |
+| `/clients` | 37. The Bridge of Connections | Foundations to finished span; each client is a pier that carries the next |
+| `/industries` | The Planet of Industries | One landscape, four working worlds on it |
+| `/industries/metal-fabrication` *pilot* | From Raw Steel to Structure | One beam, from the rack to a standing frame |
+| `/industries/metals-distribution` | 36. The Intelligent Warehouse | Coil bays where every lift is known before it moves |
+| `/industries/logistics-trucking` | The Global Shipping Network | Yard, motorway, port: one load followed without a phone call |
+| `/industries/property-community-management` | 33. The River Journey | A river from its spring through one neighbourhood and its seasons |
+| `/manifesto` | The Blueprint of Belief | A drawing the size of a field stands up into architecture |
+| `/what-its-like` | A Day Inside the Studio | Seven weeks told as one day, morning to evening |
+| `/why-codenicely` | The Moments That Built Us | The camera stays; the place changes year by year |
+| `/startups` | The First Spark | An ember on a workbench, a prototype, a product, a small lit world |
+| `/scaleups` | The Engine Upgrade | One engine rebuilt while it runs, each stage faster and quieter |
+| `/smb` | The Growing Workshop | One room opens into the next until it is a business |
+| `/non-tech-founders` *pilot* | The Forest Expedition | Out of deep shade, along the rope, into open morning |
+| `/ai-development-company-india` | The Indian Business Landscape | Markets, workshops and towers along one morning road |
+| `/software-development-company-uk` | The London Connection | Embankment, arcade, square: rain, brick and lamplight |
+| `/ai-development-company-usa` | The American Innovation Highway | One road from desert dusk to a city at dawn |
+| `/software-development-company-dubai` | The Coastal Innovation Journey | There is no Australian page; the coastal concept belongs to the coast this page is about |
+| `/contact` | The Open Door | An entrance in evening light that opens as the form is filled |
+| `/our-products` | The Product Constellation | Four products, four installations, joined by light |
+| `/podcast` | The Sound Studio | Not live yet: a studio set up and quiet, needles at rest |
+| `/founder-circle` | The Inner Circle | Not live yet: a round room of empty seats |
+| `/resources` | The Knowledge Archive | Not live yet: an archive whose shelves are being filled |
+| `/faq` | The Question Gallery | A gallery; each question lights its own frame |
+| `/privacy` | The Digital Vault | One opening picture of the vault, then plain reading |
+| `/terms` | The Rules of the System | One opening picture of an exact mechanism, then plain reading |
+| `/our-space` | Beyond the Stars | As approved |
+| `/global-impact` | 35. The Observatory | From the eyepiece out to a turning Earth, market by market |
 
-| Page | World | Story and visual metaphor | How it is told |
-|---|---|---|---|
-| `/` | Drafting table → harbour city | A pencil plan becomes the working miniature city: ideas become systems | Change of scale |
-| `/digital-transformation` **New** | Railway viaduct across a deep valley | Old iron spans are swapped for new ones while the trains keep crossing: systems replaced without stopping the business | Construction, span by span |
-| `/offerings` | Robotic vehicle assembly hall | One product moves down the line and each service adds its part | Horizontal sequence |
-| `/ai-studio` **New** | Endless data hall → open dark | The status lights lift off the racks, drift as noise, then take shape when a person draws a line: AI amplifies human work | Particles changing form |
-| `/our-products` **New** | Space station, from inside | Four products are four modules that dock to one hull: add what you need without rebuilding | Docking, module by module |
+The Mechanical Universe (34), The Kinetic Sculpture (38) and The Connected Worlds (39) have no page of their own left to take. They live inside others: the first in Scaleups and Terms, the second in Digital Transformation, the third in Offerings and the home page's last scene.
 
-### Work
+**Order of building.** Group 1: Enterprises, Startups, Contact, Scaleups. Every later group mixes one city or road, one interior, one landscape and one quiet page.
 
-| Page | World | Story and visual metaphor | How it is told |
-|---|---|---|---|
-| `/case-studies` *pilot* | Sea surface → reef → seabed | Buoys above, the work beneath, all tied to one foundation | Descent |
-| `/case-studies/gimbooks` | Indian market street at opening time | Shutters rise and paper bills become entries in one book | Street coming to life |
-| `/case-studies/vahak` | National highway → mountain tunnel → road network from above | An empty lorry and a waiting load find each other | Chase |
-| `/case-studies/healthpotli` | Wall of medicine drawers → small-town doorstep | One order finds the right drawer and reaches the right door | Macro mechanism |
-| `/case-studies/cashpo` **New** | Mountain range made of loan files → white salt plain | Wind strips the paper mountain until one signed sheet is left | Erosion |
-| `/clients` | Theatre stage → backstage and fly loft | The systems behind other people's businesses, seen from behind the scenery | Reveal by turning the set |
+**Type.** Antonio Bold in capitals for headings, statements and figures (as on the Spylt page); Switzer for reading text, navigation, buttons and forms; Big Shoulders only for the WE CODE NICELY. signature. The type voices listed in section 7 are superseded.
 
-### Company
-
-| Page | World | Story and visual metaphor | How it is told |
-|---|---|---|---|
-| `/why-codenicely` | One studio room | The room fills and changes from 2017 to today | Time passing, camera fixed |
-| `/founder-experience` | Snow ridge, five camps, above the cloud | Two climbers on one rope that never goes slack: supported, not carried | Ascent |
-| `/manifesto` **New** | Limestone quarry amphitheatre | Beliefs are cut in the rock and appear only when the sun reaches them | Sun crossing a still place |
-| `/global-impact` | Earth from orbit | Dawn reaches each market in turn | One orbit |
-| `/our-space` | The approved planet | As approved; only arrival and exit change | As approved |
-| `/careers` | Craft workshop before anyone arrives | Each open role is a bench set up and waiting | Lights coming on |
-
-### For founders and businesses
-
-| Page | World | Story and visual metaphor | How it is told |
-|---|---|---|---|
-| `/startups` **New** | Folding table → golden wheat field → sky | A folded sheet becomes a glider and leaves the ground in four steps | Making, then flight |
-| `/smb` | One shop, front and back rooms | Customers see the counter, the owner lives with the back room; both become calm | Half-circle through the wall |
-| `/scaleups` **New** | Ship's engine room → open sea | Parts of the engine are changed while the ship keeps its speed | Mechanical transformation |
-| `/enterprises` | Vast living city at night, after rain | Departments are districts; their lights fall into step as systems connect | Flight between towers |
-| `/non-tech-founders` *pilot* | Dense forest → clearing → lookout | Unknown ground feels different with someone who knows the way | Walk |
-| `/what-its-like` | River valley: reeds, gorge, waterfall, village | Seven bends for seven weeks, dawn to dusk | Drift with the current |
-| `/founder-circle` **New** | Mountain observatory | A ring of empty seats under an opening dome; each founder is a light in one constellation | Dome opening, stars turning |
-
-### Industries
-
-| Page | World | Story and visual metaphor | How it is told |
-|---|---|---|---|
-| `/industries` | Printed survey map → living country | Four industries on one landscape; land at yours | Map folding into terrain |
-| `/industries/metals-distribution` | Steel service centre, coil racks | From the crane every coil is visible; sales gets the same view | Overhead lifts, in straight lines |
-| `/industries/metal-fabrication` *pilot* | Fabrication shop, night → frame at dawn | One beam goes from cut list to standing frame | Assembly around one part |
-| `/industries/logistics-trucking` | Distribution yard in the rain → inside the dock | Nobody has to ask where the load is: you watch it | Straight-down view that tilts |
-| `/industries/property-community-management` | One residential street | Every season brings requests, and each one is handled | Four seasons in a circle |
-
-### Locations
-
-| Page | World | Story and visual metaphor | How it is told |
-|---|---|---|---|
-| `/ai-development-company-india` | City rooftops under monsoon | Built in the same weather: the rain lifts as questions are answered | Weather clearing |
-| `/ai-development-company-usa` | Room at sunset ↔ room at sunrise | One desk hands over to the other: the time difference as a working day | Two places side by side |
-| `/software-development-company-uk` | Domed circular library in fog | The site's longest answers get a place made for reading | One lamp, one shelf, then stillness |
-| `/software-development-company-dubai` | Desert dunes → rising structure | A plan drawn in sand becomes foundations | Lines growing into architecture |
-
-### Useful pages
-
-| Page | World | Story and visual metaphor | How it is told |
-|---|---|---|---|
-| `/contact` **New** | Vast green field, one door standing in it | The door opens a little with each answered field | Reacts to the form |
-| `/faq` **New** | Telephone exchange | Each question is a socket; opening it plugs in the ember cord and lights the answer | Reacts to each question |
-| `/podcast` **New** | Limestone cave with a black pool | Not live yet: a voice shown as rings crossing still water, one pattern per topic | Ripples meeting |
-| `/resources` **New** | Greenhouse → ploughed field | Not live yet: things are planted and just coming up, never shown as harvested | Growth |
-| `/privacy` **New** | Small vault in the ice | A large door and very few boxes: we keep little, and know where it is | One establishing picture, then plain reading |
-| `/terms` **New** | Letterpress workshop | Type is set, locked and printed once: both sides hold the same page | One establishing picture, then plain reading |
+**Legibility rule for every scene.** Words stand on air, water, shade or a plain face. `banked()` in `world/air.ts` keeps the scene visible behind them but limits how far it may differ from its ground colour, so contrast never depends on what happens to pass behind.
 
 ## 3. Camera, light and production
 

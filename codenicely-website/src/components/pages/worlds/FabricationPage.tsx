@@ -163,7 +163,7 @@ export function FabricationPage({ ind }: { ind: Industry }) {
 
       <div data-surface="bone">
         <div className={styles.rise} />
-        <div data-beat="close" data-side="left">
+        <div data-beat="close" data-side="left" className={styles.close}>
           <ClosingCta surface="bone" />
         </div>
       </div>

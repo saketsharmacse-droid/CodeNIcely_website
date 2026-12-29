@@ -171,8 +171,14 @@
     font-size: min(6.4vw, 11.5svh);
     line-height: 1.07;
   }
-  .job {
-    top: 17svh;
+  .words.sign {
+    top: 15svh;
+  }
+  .close h2 {
+    max-width: 11ch;
+  }
+  .words.job {
+    top: 13svh;
     width: 44vw;
   }
 }
