@@ -155,8 +155,12 @@ export const globalImpactPage = {
 
 export const manifestoPage = {
   title: "The CodeNicely Manifesto",
+  quote: "“We believe founders shouldn’t need permission, capital, or code to build their vision.”",
   intro: "CodeNicely’s product philosophy: built with AI, perfected by humans.",
-  closing: { title: "Join the Movement", body: "Ready to turn your vision into velocity? Let’s build something remarkable together." },
+  beliefs: "Our Core Beliefs",
+  promise: "Our Promise",
+  mission: "Our Mission",
+  closing: { title: "Join the Movement", body: "Ready to turn your vision into velocity? Let’s build something remarkable together.", cta: "Start Your Journey" },
 };
 
 export const faqPage = {
