@@ -68,8 +68,8 @@ const WIDE: Stop[] = [
   [7, 36.4, 1.78, 3.9, 36.55, 1.56, -0.6],
   [8, 45.6, 1.9, 5.1, 47.1, 2.4, -1],
   [8.5, 50.6, 2.5, 1.7, 60, 3.4, 0],
-  [9, 54.6, 3.3, 0, 69, 4.05, 0],
-  [10, 57.6, 1.7, 5.2, 69, 6.3, -5.6],
+  [9, 54.6, 3.6, 0, 69, 4.4, 0],
+  [10, 57.2, 1.7, 5.6, 69, 6.1, -12.4],
 ];
 const TALL: Stop[] = [
   [0, 0.4, 1.6, 4.4, 3.4, 1.9, -4],
@@ -106,7 +106,7 @@ const LOOSE = /* glsl */ `
 { vec3 n = inverseTransformDirection(normal, viewMatrix); vec3 w = vec3(${WELD}.0, 1.22, 0.16) - vWorld; float r2 = dot(w, w) + 0.04;
   vec3 q = vec3(0.3, 1.5, -0.9) - vWorld; float k = dot(q, q); float in_ = 1.0 - smoothstep(${DOOR_X - 2}.0, ${DOOR_X + 1}.0, vWorld.x);
   vec3 L = vec3(0.016, 0.030, 0.045) * in_ + vec3(1.0, 0.72, 0.42) * 7.0 * max(dot(n, q) / sqrt(k), 0.0) / (k + 2.0) * in_;
-  L += LAMP * (0.42 + 0.42 * n.y + 0.12 * abs(n.z)) * lampsOn(vWorld.x) * in_; L += ARC * uLit.y * 0.9 * max(dot(n, w) / sqrt(r2), 0.0) / r2;
+  L += LAMP * (0.27 + 0.27 * n.y + 0.1 * abs(n.z)) * lampsOn(vWorld.x) * in_; L += ARC * uLit.y * 0.9 * max(dot(n, w) / sqrt(r2), 0.0) / r2;
   L += DAWN * uLit.z * mix(max(n.x, 0.0) * smoothstep(38.0, 54.0, vWorld.x) * 0.9, 1.1 + 0.25 * n.y + 2.2 * max(dot(n, uAirSun), 0.0), 1.0 - in_);
   reflectedLight.directDiffuse = vec3(0.0); reflectedLight.indirectDiffuse = L * diffuseColor.rgb * (1.0 - metalnessFactor); reflectedLight.indirectSpecular *= min(dot(L, vec3(0.6)), 1.5); }
 `;
@@ -182,15 +182,16 @@ export async function fabrication(kit: WorldKit): Promise<World> {
       m.normalMap = map(k.n, true);
       m.normalScale = new Vector2(k.ns ?? 1, k.ns ?? 1);
     }
-    const s = (k.s ?? 1).toFixed(3);
     let colour = "";
-    if (kind === "raw") colour = `{ float a = n3(vec3(vWorld.x * 0.25, vWorld.yz * 7.0)), b = n3(vWorld * vec3(1.3, 9.0, 9.0)); vec3 rust = diffuseColor.rgb; float l = dot(rust, vec3(0.4)); diffuseColor.rgb = mix(vec3(0.055, 0.060, 0.068) + l * 0.45, rust * 0.95, smoothstep(0.46, 0.80, a * 0.65 + b * 0.45)); }\n`;
+    if (kind === "raw") colour = `{ float a = n3(vec3(vWorld.x * 0.25, vWorld.yz * 7.0)), b = n3(vWorld * vec3(1.3, 9.0, 9.0)); vec3 rust = diffuseColor.rgb; float l = dot(rust, vec3(0.4)); diffuseColor.rgb = mix(vec3(0.055, 0.060, 0.068) + l * 0.45, mix(vec3(l), rust, 0.62) * 0.8, smoothstep(0.50, 0.86, a * 0.65 + b * 0.45)); }\n`;
     else if (k.map === "wear") colour = `{ float w = diffuseColor.r / max(diffuse.r, 0.01); diffuseColor.rgb = diffuse * (0.62 + w * 3.4) * (0.86 + 0.24 * n3(vWorld * 1.7)); }\n`;
     else if (k.map === "concrete") colour = `{ float w = diffuseColor.r / max(diffuse.r, 0.01); diffuseColor.rgb = diffuse * (0.35 + w * 5.2) * (0.8 + 0.35 * n3(vWorld * 2.3)); }\n`;
+    // Kinds that differ only in numbers share one shader.
+    const type = kind === "raw" ? "raw" : scan ? "scan" : (k.map ?? "plain");
     const out = inAir(m, air, {
-      key: id,
-      vert: "attribute vec2 uv1;\nvarying vec2 vUv2;\n",
-      move: `vUv2 = uv1;${k.map && !scan ? ` vMapUv = uv * ${s};` : ""}${k.n ? ` vNormalMapUv = uv * ${s};` : ""}`,
+      key: `${group}:${type}:${k.n ? 1 : 0}`,
+      vert: "attribute vec2 uv1;\nvarying vec2 vUv2;\nuniform float uScale;\n",
+      move: `vUv2 = uv1;${k.map ? " vMapUv = uv * uScale;" : ""}${k.n ? " vNormalMapUv = uv * uScale;" : ""}`,
       frag: `varying vec2 vUv2; uniform sampler2D tNight, tMix;\n${LIGHT}`,
       colour,
       light:
@@ -199,7 +200,7 @@ export async function fabrication(kit: WorldKit): Promise<World> {
           : group === "yard"
             ? "{ vec3 a = texture2D(tNight, vUv2).rgb; vec3 L = a * a * uGain.x * uLit.z; reflectedLight.directDiffuse = vec3(0.0); reflectedLight.indirectDiffuse = L * diffuseColor.rgb * (1.0 - metalnessFactor); reflectedLight.indirectSpecular *= dot(L, vec3(0.5)); }\n"
             : BAKED,
-      uniforms: { uLit: lit, uDoor: door, ...(group === "loose" ? { uGain: { value: new Vector4() } } : bakes[group]) },
+      uniforms: { uScale: { value: scan ? 1 : (k.s ?? 1) }, uLit: lit, uDoor: door, ...(group === "loose" ? { uGain: { value: new Vector4() } } : bakes[group]) },
     });
     made.set(id, out);
     return out;
@@ -231,6 +232,7 @@ export async function fabrication(kit: WorldKit): Promise<World> {
       fragmentShader: `varying vec2 vUv, vUv2; varying vec3 vWorld; ${AIR_GLSL} ${LIGHT} ${frag}`,
     });
   const own: Record<string, Material> = {
+    bulb: glowing("void main() { gl_FragColor = vec4(vec3(1.0, 0.88, 0.70) * 5.0, 1.0); }"),
     floor,
     slab,
     bay: glowing("void main() { float r = floor((vWorld.x + 9.4) / 4.8333) * 4.8333 - 7.0; gl_FragColor = vec4(throughAir(mix(vec3(0.02), LAMP * 7.0, smoothstep(0.0, 1.0, (uLit.x - 3.0 - r))), vWorld), 1.0); }"),
@@ -254,7 +256,7 @@ export async function fabrication(kit: WorldKit): Promise<World> {
     vert: "varying float vAlong;\n",
     move: "vMapUv = uv * 0.6; vAlong = position.x;",
     frag: `varying float vAlong; uniform float uCoat;\n${LIGHT}`,
-    colour: "{ vec3 rust = diffuseColor.rgb; float l = dot(rust, vec3(0.4)), a = n3(vec3(vAlong * 1.4, vMapUv * 9.0)); vec3 bare = mix(vec3(0.10, 0.105, 0.115) + l * 0.5, rust, smoothstep(0.62, 0.9, a) * 0.8); float wetEdge = uCoat + 0.12 * n3(vWorld * 14.0); diffuseColor.rgb = mix(bare, vec3(0.62, 0.105, 0.028) * (0.85 + 0.2 * a), smoothstep(wetEdge + 0.05, wetEdge - 0.05, vAlong)); }\n",
+    colour: "{ vec3 rust = diffuseColor.rgb; float l = dot(rust, vec3(0.4)), a = n3(vec3(vAlong * 1.4, vMapUv * 9.0)); vec3 bare = mix(vec3(0.10, 0.105, 0.115) + l * 0.5, mix(vec3(l), rust, 0.55) * 0.8, smoothstep(0.6, 0.95, a) * 0.42); float wetEdge = uCoat + 0.12 * n3(vWorld * 14.0); diffuseColor.rgb = mix(bare, vec3(0.62, 0.105, 0.028) * (0.85 + 0.2 * a), smoothstep(wetEdge + 0.05, wetEdge - 0.05, vAlong)); }\n",
     light: LOOSE,
     uniforms: { uCoat: coat, uLit: lit, uDoor: door, uGain: { value: new Vector4() } },
   });
@@ -357,6 +359,7 @@ export async function fabrication(kit: WorldKit): Promise<World> {
   // ---- finish ----
   const look = createLook();
   look.shade = new Color(0.006, 0.009, 0.011);
+  look.veil.set(0, 0, 0, 0);
   const finish = createFinish(renderer, air, look, {
     steps: tier === 2 ? 14 : 8,
     reach: 26,
@@ -418,7 +421,7 @@ export async function fabrication(kit: WorldKit): Promise<World> {
       const x = bx(u), reach = smooth(0.35, 0.85, s);
       const up = smooth(7.62, 8.3, s), away = smooth(8.55, 9, s), land = smooth(8.86, 9.02, s);
       let y = mix(ROLL + 0.035, ROLL, reach), z = mix(-3.08, 0, reach);
-      y = mix(y, 3.5, up);
+      y = mix(y, 3.78, up);
       y = mix(y, home.y - 0.155 + 1.5, away);
       y = mix(y, home.y - 0.155, land);
       z = mix(z, home.z, away);
@@ -490,8 +493,8 @@ export async function fabrication(kit: WorldKit): Promise<World> {
       }
 
       // ---- picture ----
-      look.exposure = mix(mix(1.35, 0.8, on), 0.62, out);
-      look.shafts = mix(1, 0.32, smooth(7.6, 7.9, s));
+      look.exposure = mix(mix(3.4, 2.75, on), 0.98, out);
+      look.shafts = mix(0.16, 0.14, smooth(7.6, 7.9, s));
       look.shaftColour.setRGB(mix(0.45, 1, smooth(7.5, 7.9, s)), mix(0.62, 0.66, smooth(7.5, 7.9, s)), mix(0.9, 0.4, smooth(7.5, 7.9, s)));
       look.bloom = mix(0.38, 0.22, out);
       look.saturation = 1.04;

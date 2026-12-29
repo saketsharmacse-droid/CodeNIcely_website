@@ -11,16 +11,17 @@
   min-height: 100svh;
 }
 .head h1 {
-  max-width: 13ch;
+  max-width: 15ch;
   font-family: var(--font-claim);
   font-weight: 800;
-  font-size: clamp(3.4rem, 6.7vw, 7.25rem);
+  font-size: clamp(3.2rem, min(5.5vw, 9.6svh), 7rem);
   line-height: 0.9;
   letter-spacing: 0;
   text-transform: uppercase;
 }
 .head :global(.ph-intro) {
-  max-width: 33rem;
+  max-width: 31rem;
+  margin-top: 1.5rem;
 }
 .plate {
   width: 100%;
@@ -183,7 +184,7 @@
   font-size: 20px;
 }
 :global([data-wide]) .gap h3 {
-  font-size: 71px;
+  font-size: 60px;
   line-height: 0.9;
   white-space: nowrap;
 }
@@ -237,7 +238,7 @@
   align-items: center;
   justify-content: center;
   padding: 0;
-  font-size: 77px;
+  font-size: 71px;
   white-space: nowrap;
 }
 :global([data-wide]) .bay {

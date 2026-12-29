@@ -173,6 +173,7 @@ def props():
     # the sign that hangs over the line
     r = -math.pi / 2; board("sign", "enamel", (25.6, 4.55, -2.2), 6.4, 2.5, r, "crane", .06)
     for z in (-4.9, .5): [cyl(g, "galv", (25.6, 5.8, z), (25.6, 7.3, z), .014, 6)]
+    for x, z in ((12.1, -1.7), (16.9, -1.4)): cyl(g, "crane", (x, 4.66, z), (x, 4.9, z), .2, 20, .07); cyl(g, "mach", (x, 4.9, z), (x, 7.3, z), .01, 6); cyl(g, "bulb", (x, 4.645, z), (x, 4.66, z), .18, 20)
     # saw
     s = SAW; box(g, "mach", (s, .45, 0), (1.1, .9, 1.5), .03); box(g, "macp", (s, .5, .9), (1.3, .95, .5), .03); box(g, "macp", (s, .5, -.95), (1.3, .95, .5), .03)
     for z in (-1.02, 1.02): cyl(g, "galv", (s + .35, .9, z), (s + .35, 3.0, z), .075, 18); cyl(g, "galv", (s - .35, .9, z), (s - .35, 3.0, z), .05, 16); box(g, "mach", (s, 3.03, z), (1.1, .14, .3), .02)
@@ -187,7 +188,7 @@ def props():
     [cyl(g, "crane" if j == 1 else "mach", (d - .55 + j * .22, 2.3, 1.7), (d - .55 + j * .22, 2.3, 1.725), .035, 14) for j in range(4)]
     hose(g, "rub", [(d + .7, 3.1, -1.3), (d + 1., 3.9, -1.6), (d + .6, 4.4, -4.), (d + .4, 4.4, -8.4)], .04)
     # machine screens
-    for n, x, y_ in (("cut", SAW - 3., .1), ("drill", DRILL + 3.1, -.1), ("weld", WELD - 3.1, .1), ("lift", LIFT + 3.2, -.1)):
+    for n, x, y_ in (("cut", SAW - 3., .1), ("drill", DRILL + 2.85, -.1), ("weld", WELD - 2.65, .1), ("lift", LIFT + 3.2, -.1)):
         c = (x, 2.05, -1.75); board(n, "screen", c, 2.9, 1.7, y_, "mach", .09); t = rot(0, y_)
         for q in (-1, 1): box(g, "mach", np.array(c) + t @ np.array([q * 1.05, -1.42, -.08]), (.09, 1.2, .09), .01, t)
         box(g, "mach", np.array(c) + t @ np.array([0, -2.03, -.05]), (2.4, .05, .6), .01, t); box(g, "crane", np.array(c) + t @ np.array([1.33, .9, .02]), (.1, .06, .1), .01, t); hose(g, "rub", [np.array(c) + t @ np.array(q) for q in ((-1.2, -.8, -.1), (-1.3, -1.6, -.2), (-1.5, -2., -.5), (-1.8, -2.03, -1.6))], .018)
@@ -245,8 +246,10 @@ def movers():
     for x in (-2.55, 2.55): box("cleat", "steel", (x, .155, .05), (.014, .284, .078), .003); box("cleat", "steel", (x, .155, -.05), (.014, .284, .078), .003)
     [cyl("holes", "hole", (x + a, .155 + b, .0048), (x + a, .155 + b, .0062), .013, 14) for x in (-2.2, -.9, .9, 2.2) for a in (-.045, .045) for b in (-.07, 0, .07)]
     # saw bow: two wheels, the band between them
-    for z in (-1.02, 1.02): cyl("bow", "macp", (-.2, .42, z), (.2, .42, z), .5, 36); cyl("bow", "mach", (.2, .42, z), (.235, .42, z), .42, 32); cyl("bow", "crane", (.235, .42, z), (.26, .42, z), .09, 18)
-    box("bow", "macp", (0, .78, 0), (.36, .24, 2.), .03); box("bow", "crane", (.185, .78, 0), (.012, .1, 1.3), 0); box("bow", "galv", (0, .02, 0), (.0025, .045, 1.9), 0)
+    for z in (-1.02, 1.02):
+        box("bow", "macp", (0, .4, z), (.26, .92, .86), .13); box("bow", "mach", (.134, .4, z), (.012, .7, .64), .004); box("bow", "macp", (.142, .4, z), (.012, .66, .6), .004)
+        box("bow", "crane", (.155, .4, z - math.copysign(.24, z)), (.03, .16, .03), .008); [box("bow", "mach", (.15, .2 + j * .045, z), (.006, .016, .34), 0) for j in range(4)]; [cyl("bow", "galv", (.14, .4 + q * .27, z + r * .24), (.158, .4 + q * .27, z + r * .24), .014, 8) for q in (-1, 1) for r in (-1, 1)]
+    box("bow", "mach", (0, .72, 0), (.2, .2, 2.), .03); box("bow", "crane", (.106, .72, 0), (.012, .07, 1.2), 0); box("bow", "galv", (0, .02, 0), (.0025, .045, 1.9), 0)
     for z in (-.42, .42): box("bow", "mach", (0, .28, z), (.12, .55, .06), .01)
     cyl("bow", "mach", (-.1, .9, .2), (-.1, 1.25, .2), .13, 18)
     # drill heads: one from above, two from the sides
@@ -287,7 +290,6 @@ def yard():
         c = (FX - .02, 1.98, (i - 1.5) * BAY); box(g, "panel", c, (.06, 3.3, BAY - .36), .006); place(f"bay-{i}", (FX - .055, 1.98, c[2]), BAY - .36, 3.3, r)
         [box(g, "panel", (FX - .052, 1.98, c[2] + q), (.012, 3.3, .025), 0) for q in (-1.655, 1.655)]
     box(g, "enamel", (FX - .26, ST + .52, 0), (.07, 1.15, 4 * BAY + .2), .008); place("fascia", (FX - .3, ST + .52, 0), 4 * BAY, 1.15, r)
-    for i in range(5): box(g, "crane", (FX - .3, ST + .52, (i - 2) * BAY), (.03, 1.15, .05), 0)
     for i in range(46): z = (i - 23) * 1.9; box(g, "mach", (X1 + 55, 1., z), (.05, 2., .05), 0)
     for y in (.3, 1.1, 1.9): box(g, "mach", (X1 + 55, y, 0), (.03, .04, 88), 0)
     for i in range(6): bar(g, "raw", (FX - 5.5, .3 + (i // 3) * .33, -8.2 - (i % 3) * .24), 6, "I", .31, .165, .013, .009)
@@ -297,7 +299,7 @@ def yard():
 
 # ---------------------------------------------------------------- into Blender
 ALB = dict(floor=(.2, .2, .195), wall=(.075, .088, .083), roof=(.07, .075, .072), conc=(.3, .29, .27), colm=(.045, .12, .098), mull=(.05, .05, .05), galv=(.36, .36, .35), crane=(.5, .31, .08), mach=(.07, .068, .064), macp=(.52, .48, .4), raw=(.13, .11, .1), rub=(.02, .02, .02), wood=(.32, .22, .13),
-    chalk=(.03, .04, .037), white=(.7, .69, .65), screen=(.012, .015, .015), enamel=(.02, .018, .016), curtain=(.6, .12, .03), leather=(.09, .06, .04), mask=(.05, .05, .05), visor=(.02, .05, .03), line=(.55, .36, .1), bay=(.8, .8, .8), slab=(.24, .235, .225), steelg=(.24, .24, .235), panel=(.68, .63, .55), hall=(.1, .1, .1), steel=(.2, .19, .18), hole=(.01, .01, .01))
+    chalk=(.03, .04, .037), white=(.7, .69, .65), screen=(.012, .015, .015), enamel=(.02, .018, .016), curtain=(.6, .12, .03), leather=(.09, .06, .04), mask=(.05, .05, .05), visor=(.02, .05, .03), line=(.55, .36, .1), bay=(.8, .8, .8), bulb=(.8, .8, .8), slab=(.24, .235, .225), steelg=(.24, .24, .235), panel=(.68, .63, .55), hall=(.1, .1, .1), steel=(.2, .19, .18), hole=(.01, .01, .01))
 def realise(name):
     parts = G[name]; V, F, M, S, n = [], [], [], [], 0; kinds = list(parts)
     for mi, k in enumerate(kinds):
@@ -311,7 +313,7 @@ def realise(name):
     uv = np.where(ax[:, None] == 0, c[:, [1, 2]], np.where(ax[:, None] == 1, c[:, [0, 2]], c[:, [0, 1]])); me.uv_layers.new(name="UVMap").data.foreach_set("uv", uv.astype("f").ravel())
     return o
 
-SCANS = [("flood_lights", "stand", "flood", [(.3, 0, -.9, 2.3), (WELD - 2.5, 0, 1.9, -2.2)]), ("propane_tank", "propane_tank", "propane", [(WELD + 3.7, 0, -2.6, 0), (WELD + 4.1, 0, -2.9, 1), (14.3, 0, -6.2, 0)]), ("metal_toolbox", "metal_toolbox", "tool", [(WELD + .6, .83, -2.05, .3), (6.2, .89, 6.9, 2.)]),
+SCANS = [("flood_lights", "stand", "flood", [(.3, 0, -.9, 2.3), (WELD + 3.1, 0, 1.5, 2.6)]), ("propane_tank", "propane_tank", "propane", [(WELD + 3.7, 0, -2.6, 0), (WELD + 4.1, 0, -2.9, 1), (14.3, 0, -6.2, 0)]), ("metal_toolbox", "metal_toolbox", "tool", [(WELD + .6, .83, -2.05, .3), (6.2, .89, 6.9, 2.)]),
     ("steel_frame_shelves_01", "steel_frame_shelves_01", "shelf", [(20.5, 0, -8.2, 0), (21.7, 0, -8.2, 0), (30.5, 0, -8.2, 0), (31.7, 0, -8.2, 0), (41., 0, -8.2, 0)]), ("ladder_sectioned_01", "ladder_section_01", "ladder", [(10.6, 0, -8.5, 0), (46.5, 0, -8.5, 0)]), ("utility_box_01", "utility_box_01_box_low", "utility", [(18.6, 1., -8.75, 0), (39.6, 1., -8.75, 0), (28.2, 1., -8.75, 0)])]
 def scans():
     out = []
@@ -359,7 +361,7 @@ def light(layer):
         return o
     sky = {"night": ((.10, .19, .30), 1.), "lamps": ((0, 0, 0), 0), "arc": ((0, 0, 0), 0), "dawn": ((.75, .62, .5), 1.)}[layer]
     bg.inputs[0].default_value = (*sky[0], 1); bg.inputs[1].default_value = sky[1]
-    if layer == "night": lamp("SPOT", (.3, 1.5, -.9), 420, (1, .72, .42), .12, (5.5, 1.5, -3.6), spot_size=2.3, spot_blend=.6); lamp("SPOT", (-1.2, 5.6, -.5), 260, (1, .78, .5), .2, (-2.6, 2.6, -8.8), spot_size=1.9, spot_blend=.8)
+    if layer == "night": lamp("SPOT", (12.1, 4.6, -1.7), 760, (1, .84, .62), .15, (12., 1.2, -3.9), spot_size=2.1, spot_blend=.9); lamp("SPOT", (16.9, 4.6, -1.4), 700, (.86, .93, 1), .15, (17., 1.4, -4.), spot_size=2.1, spot_blend=.9); lamp("SPOT", (.3, 1.5, -.9), 420, (1, .72, .42), .12, (5.5, 1.5, -3.6), spot_size=2.3, spot_blend=.6); lamp("SPOT", (-1.2, 5.6, -.5), 260, (1, .78, .5), .2, (-2.6, 2.6, -8.8), spot_size=1.9, spot_blend=.8)
     if layer == "lamps":
         for i in range(13):
             for z in (-4.4, 4.4): lamp("SPOT", (X0 + 3 + i * (X1 - X0 - 6) / 12, 6.9, z), 520, (1, 1, 1), .25, (X0 + 3 + i * (X1 - X0 - 6) / 12, 0, z), spot_size=2.5, spot_blend=.7)

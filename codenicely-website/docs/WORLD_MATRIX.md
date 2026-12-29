@@ -180,3 +180,70 @@ Rules for production:
    - **E, rooms and paper:** Why CodeNicely, SMB, Clients, Cashpo, USA, UK, Manifesto, Industries
    - **F, quiet pages:** FAQ, Resources, Privacy, Terms, and Our Space's arrival and exit
 3. Review each group before the next begins.
+
+## 7. Words, type and phones
+
+Text is planned with the scene, never added after it. There are four ways a page may carry its words, and most pages use two:
+
+- **On a thing:** a sign, screen, board, label or panel built for it. It is real page text laid on that surface in perspective, so it can still be selected, searched and read aloud.
+- **In the open:** sky, mist, water or bare wall that the composition keeps empty.
+- **On a sheet:** a flat, deliberate 2D section for close reading, entered and left through something in the scene.
+- **On a plate:** the phone version, under the picture.
+
+**Type.** Fraunces, Switzer and Big Shoulders stay the family. A page may add at most one supporting face, used only for lettering that belongs to that place. Body text is always Switzer. All suggested faces are under the SIL Open Font License, would be self-hosted and cut down to the characters used. Only the stencil is in the project so far.
+
+| Page | Where the words live | Type voice | Phone composition |
+|---|---|---|---|
+| `/` | On the drawing; painted on the ground of each district | Fraunces, with Big Shoulders as survey lettering | City from closer in, one district per screen |
+| `/digital-transformation` | On the viaduct's piers and in the sky between them | Big Shoulders, very tall | One arch fills the width; the pier rises beside a plate |
+| `/offerings` | On hanging station signs; detail on work-order sheets | Big Shoulders and Switzer tables | Stations stacked, seen from the end of the line |
+| `/ai-studio` | In the dark the particles leave clear; lines the flock draws | Switzer, light and large; IBM Plex Mono for data labels only | Fewer points, formations above the text |
+| `/our-products` | On hatch rims and module panels | Switzer, with B612 (made for cockpits) on panels | Look into one module at a time |
+| `/case-studies` | Hanging in the water beside each lamp; the stack map on the seabed | Fraunces, large | Lamp above, words in the dark below it |
+| `/case-studies/gimbooks` | On shop fascias, shutters and the open ledger | Fraunces; Yatra One for the painted sign only | One shopfront per screen |
+| `/case-studies/vahak` | On gantries and mileposts | Big Shoulders, with Overpass (road-sign type) | Truck above, road plate below |
+| `/case-studies/healthpotli` | On drawer labels; the open drawer holds the text | Switzer, small and exact | One drawer, full width |
+| `/case-studies/cashpo` | On the sheets themselves | Fraunces on paper | One sheet fills the screen |
+| `/clients` | On the backs of the scenery flats; the roll call on bare stage | Big Shoulders roll call, Fraunces notes | Flats turn one at a time |
+| `/why-codenicely` | On the room's wall and calendar | Fraunces, with outlined Big Shoulders years | The room cropped to one wall |
+| `/founder-experience` | Camp flags; open sky beside the ridge | Fraunces, wide spacing | Ridge on the diagonal, sky text above |
+| `/manifesto` | Cut into the stone | Fraunces, drawn as if carved | One belief per screen, light from the side |
+| `/global-impact` | In the black beside the planet's edge | Switzer light, Big Shoulders figures | Planet as a horizon at the foot |
+| `/our-space` | As approved | As approved | As approved |
+| `/careers` | On brass bench plates and a job sheet on each bench | Fraunces and Switzer | One bench per screen |
+| `/startups` | On the table's paper; then the open sky ahead of the wing | Fraunces, loose and airy | Wing along the bottom, sky text above |
+| `/smb` | Price board in front, notes on the wall behind | Fraunces board, Switzer notes | Front and back as two screens |
+| `/scaleups` | On gauges and engraved machine plates | Big Shoulders, engraved | Vertical shaft, plates between parts |
+| `/enterprises` | One lit rooftop sign; the rest on street-level panels | Big Shoulders sign, Switzer panels | Street canyon, portrait by nature |
+| `/non-tech-founders` | On trail boards; client stories in the mist between trees | Fraunces, painted | Trail above, mist and words below |
+| `/what-its-like` | On jetty boards; reflections in still water | Fraunces | River runs up the screen |
+| `/founder-circle` | On the dome's inside edge and in the night sky | Fraunces, sparse | Dome slit becomes a tall strip of stars |
+| `/industries` | Printed on the map, then standing on the land | Big Shoulders map lettering, Switzer keys | Map scrolls north to south |
+| `/industries/metals-distribution` | On coil tags and floor bays seen from above | Big Shoulders Stencil on the floor | One bay per screen |
+| `/industries/metal-fabrication` | Empty rack, blackboard, whiteboard, hanging sign, machine screens, wall panels of the frame | Big Shoulders and its stencil; Fraunces in chalk | Work above, steel plate below |
+| `/industries/logistics-trucking` | Painted on the yard as dock numbers; status boards | Big Shoulders road paint, Switzer boards | Yard is already a tall plan view |
+| `/industries/property-community-management` | Notice board, letterboxes, porch signs | Fraunces notice, Switzer requests | One house per season |
+| `/ai-development-company-india` | On painted rooftop walls; then the washed sky | Fraunces statement, Switzer answers | Terrace wall fills the width |
+| `/ai-development-company-usa` | On the wall between the two rooms | Fraunces, two clocks in Big Shoulders | Rooms stacked, evening over morning |
+| `/software-development-company-uk` | In an open book, as set pages | Fraunces book setting | One page of the book |
+| `/software-development-company-dubai` | Along the horizon line, then on the rising walls | Switzer light and wide, Fraunces lead | Dune crest low, sky text |
+| `/contact` | Form on a clean sheet beside the door | Fraunces and Switzer, quiet | Form first, door as a small picture |
+| `/faq` | On the exchange's label strips | Switzer strips, Big Shoulders numerals | Board becomes a simple list with lamps |
+| `/podcast` | On the still water's edge | Fraunces, very light | Pool from above, one ripple |
+| `/resources` | On plant labels | Fraunces labels | One tray per screen |
+| `/privacy` | Plain page after the opening | Switzer, best reading measure | Plain page |
+| `/terms` | Plain page after the opening | Libre Caslon for the heading only, then Switzer | Plain page |
+
+### Screens every page is composed for
+
+| Screen | Tested at | What changes |
+|---|---|---|
+| Large desktop | 1920 × 1080 and up | Wider framing; text surfaces keep a readable size, not a fixed share of the screen |
+| Laptop | 1440 × 900, 1280 × 720 | The reference composition |
+| Tablet, landscape | 1024 × 768 | Surfaces move nearer the centre; camera steps back where a full width must fit |
+| Tablet and phone, portrait | 820 × 1180, 390 × 844, 360 × 740 | Own camera path framing the subject in the upper half; text on plates in the flow; no pinned stops |
+| Phone, landscape | 844 × 390 | Plates in the flow, shorter stops |
+
+### Decided together, in this order, before any page is built
+
+Place, story, camera, content structure, type, position of every text block, motion and section changes, wide and tall compositions, then budget and access. A page's plan names the surface for each text block before that surface is modelled.

@@ -1021,3 +1021,14 @@ Brief: "Awwwards-Level Motion, Typography & Interactive Storytelling". The audit
 ## Cinematic rebuild, Phase 1 (29 Dec 2026)
 
 The owner authorised a full creative rebuild of every page ("34 worlds"; the site really has 39 pages). `docs/CINEMATIC_DIRECTION.md` is the draft direction: a concept for every page, measured cost of the requested graphics techniques, assets, architecture, budgets and order of work. **No site code has changed.** The direction is not locked until the owner's schemas and reference sites arrive. The brief allows pinned sequences, which replaces the earlier rule against them.
+
+## Cinematic worlds, pilots (29 Dec 2026)
+
+Three pages rebuilt as places: `/non-tech-founders` (forest), `/case-studies` (dive), `/industries/metal-fabrication` (shop). All 39 pages are planned in `docs/WORLD_MATRIX.md`. The other 36 wait for the owner's approval of the pilots.
+
+- **Runtime:** `src/components/world/`. `World` puts one sticky canvas behind ordinary HTML sections. A section's `data-beat` ties it to a stop on the world's timeline (`keys`). One scrubbed ScrollTrigger is the only link to the scroll.
+- **Words on things:** `data-place="name"` lays an element on a surface the world lists in `places`, as a `matrix3d` worked out from the camera every frame. Only on wide, landscape screens (`data-wide` on the root); elsewhere it is normal flow on a plate. `data-px` is the element's own width in CSS pixels. `stage.module.css` has the stop/hold layout.
+- **Picture:** `finish.ts` draws the scene below full size with jitter and gathers it over time (this replaced 4x multisampling, which cost 11 ms), then light in the air, bloom and grade. `air.ts` is fog, or water for the dive.
+- **Assets:** `tools/worlds/*.py` run headless in Blender 5.3; `pack.mjs` and `pack_tex.py` compress into `public/3d/worlds`.
+- **Traps:** glTF flips V on every UV set, so a value stored in uv.y is read as `1.0 - uv.y`. Blender's `PLACEHOLDER` material export drops names; bare `~name` materials keep them. three r188 shadow maps are hardware-compare depth textures.
+
