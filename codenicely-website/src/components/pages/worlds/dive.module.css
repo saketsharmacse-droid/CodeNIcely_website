@@ -45,8 +45,11 @@
   color: var(--on-surface-2);
   font-size: 0.9375rem;
 }
+.seabed {
+  height: 110svh;
+}
 .foundation {
-  padding-block: 70svh 30svh;
+  padding-bottom: 30svh;
 }
 .claim {
   max-width: 14ch;

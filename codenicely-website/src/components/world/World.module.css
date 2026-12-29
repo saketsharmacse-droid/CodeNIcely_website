@@ -31,6 +31,11 @@
 .world[data-live] .canvas {
   opacity: 1;
 }
+/* Room for descenders inside the line masks of `data-say="surface"`. */
+.page :global(.say-l-mask) {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
 .page {
   position: relative;
   z-index: 1;

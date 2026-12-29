@@ -19,7 +19,7 @@ import styles from "./dive.module.css";
 export function DivePage() {
   return (
     <World name="dive" stills={["surface", "study-0", "study-2", "foundation"]}>
-      <div data-beat="surface">
+      <div data-beat="surface" data-side="left">
         <PageHeader
           className={styles.head}
           title={
@@ -64,8 +64,9 @@ export function DivePage() {
         </ol>
       </section>
 
-      <section data-surface="carbon" data-beat="foundation" data-side="wide" className={styles.foundation}>
-        <div className="container-page">
+      <section data-surface="carbon">
+        <div data-beat="seabed" className={styles.seabed} />
+        <div data-beat="foundation" data-side="wide" className={cn("container-page", styles.foundation)}>
           <h2 className={cn("t-display", styles.claim)} data-say="surface">Every product, and the stack beneath it.</h2>
           <div className="mt-14">
             <WorkMap />

@@ -80,8 +80,9 @@ vec3 airColour(vec3 d) {
 }
 vec3 throughAir(vec3 c, vec3 wp) {
   vec3 v = wp - cameraPosition; float d = length(v); v /= d;
-  if (beneath(v) < 0.5) return mix(c, sky(normalize(vec3(v.x, 0.01, v.z))), 1.0 - exp(-max(d - 14.0, 0.0) * 0.011));
-  return c * exp(-uAbsorb * d) + airColour(v) * (1.0 - exp(-uAirBody.x * d));
+  vec3 wet = c * exp(-uAbsorb * d) + airColour(v) * (1.0 - exp(-uAirBody.x * d));
+  vec3 dry = mix(c, sky(normalize(vec3(v.x, 0.01, v.z))), 1.0 - exp(-max(d - 14.0, 0.0) * 0.011));
+  return mix(dry, wet, beneath(v));
 }
 float caustic(vec2 p) {
   p *= 0.62; vec2 i = p; float c = 1.0, t = uTime * 0.42;
@@ -94,8 +95,8 @@ const LIT = /* glsl */ `
   float c = caustic(vWorld.xz - uAirSun.xz / uAirSun.y * vWorld.y) * smoothstep(-24.0, -3.0, vWorld.y);
   reflectedLight.directDiffuse *= d * (0.35 + 0.65 * open_) * (0.55 + 1.5 * c); reflectedLight.indirectDiffuse *= d * (0.12 + 0.88 * open_ * open_) * uRise;
   vec3 nW = inverseTransformDirection(normal, viewMatrix);
-  for (int i = 0; i < ${LAMPS}; i++) { vec3 l = uLamps[i].xyz - vWorld; float r2 = dot(l, l); float k = uLamps[i].w * (0.25 + 0.75 * max(dot(nW, l) / sqrt(r2), 0.0)) / (0.35 + r2);
-    totalEmissiveRadiance += diffuseColor.rgb * vec3(1.0, 0.40, 0.13) * k * (0.35 + 0.65 * open_); } }
+  for (int i = 0; i < ${LAMPS}; i++) { vec3 l = uLamps[i].xyz - vWorld; float r2 = dot(l, l); float k = uLamps[i].w * (0.25 + 0.75 * max(dot(nW, l) / sqrt(r2), 0.0)) / (0.8 + r2);
+    totalEmissiveRadiance += diffuseColor.rgb * vec3(1.0, 0.40, 0.13) * k * (0.4 + 0.6 * open_); } }
 `;
 
 export async function dive(kit: WorldKit): Promise<World> {
@@ -175,7 +176,7 @@ export async function dive(kit: WorldKit): Promise<World> {
       vert: "varying vec2 vB;\n",
       move: `vB = uv;${sway("0.035 * position.y + 0.012 * position.y * position.y")}`,
       frag: "varying vec2 vB;\n",
-      colour: "diffuseColor.rgb = mix(vec3(0.10, 0.085, 0.022), vec3(0.42, 0.34, 0.075), smoothstep(0.05, 0.9, vB.x)) * (0.75 + 0.5 * n2(vWorld.xy * 9.0));\n",
+      colour: "diffuseColor.rgb = mix(vec3(0.075, 0.055, 0.018), vec3(0.27, 0.19, 0.055), smoothstep(0.05, 0.9, vB.x)) * (0.55 + 0.8 * n2(vWorld.xy * 9.0)); if (vWorld.y > sea(vWorld.xz) - 0.12) discard;\n",
       normal: leafUp,
     }),
     sponge: wet(new MeshLambertMaterial({ side: DoubleSide }), {
@@ -200,7 +201,7 @@ export async function dive(kit: WorldKit): Promise<World> {
     iron: wet(new MeshLambertMaterial({ color: 0x4b3f35 }), { key: "iron", colour: "diffuseColor.rgb *= 0.55 + 0.8 * n2(vWorld.xy * 21.0 + vWorld.z * 13.0);\n" }),
     cast: wet(new MeshLambertMaterial({ map: kit.map("cast"), color: 0xb9aa92 }), { key: "cast", colour: "diffuseColor.rgb *= 1.5 * mix(vec3(1.0), vec3(0.5, 0.58, 0.36), smoothstep(0.45, 0.75, n2(vWorld.xy * 1.3) * 0.6 + n2(vWorld.zy * 4.0) * 0.4)) * (0.6 + 0.4 * smoothstep(0.0, 0.8, vUp.y + 0.4));\n" }),
     // The buoys sit across the waterline: dry above it, wet and dim below.
-    buoy: wet(new MeshLambertMaterial({ map: kit.map("buoy") }), { key: "buoy", colour: "diffuseColor.rgb *= mix(vec3(0.42, 0.5, 0.42), vec3(1.0), smoothstep(-0.02, 0.1, vWorld.y - sea(vWorld.xz)));\n" }),
+    buoy: wet(new MeshLambertMaterial({ map: kit.map("buoy") }), { key: "buoy", colour: "diffuseColor.rgb *= mix(vec3(0.36, 0.42, 0.36), vec3(0.66, 0.58, 0.54), smoothstep(-0.02, 0.1, vWorld.y - sea(vWorld.xz)));\n" }),
   };
 
   // ---- the reef ----
@@ -224,7 +225,7 @@ export async function dive(kit: WorldKit): Promise<World> {
 
   // ---- the way down ----
   const STOPS = [0, 1, 2, 3, 4, 5, 6, 7];
-  const depth = curve([0, 1, 2, 3, 4, 5, 6, 7].map((t, i) => [t * 100, [-1.05, 1.0, 8.2, 16.8, 25.6, 34.2, 40.6, 40.9][i]]));
+  const depth = curve([0, 1, 2, 3, 4, 5, 6, 7].map((t, i) => [t * 100, [-1.05, 1.0, 8.2, 16.8, 25.6, 34.2, 41.3, 41.2][i]]));
   const orbit = curve(STOPS.map((t, i) => [t * 100, [0.02, 0.1, 0.5, 1.7, 2.9, 4.1, 4.9, 4.98][i]]));
   const FAR = 14.6; // from the pinnacle's axis
   const at = (a: number, r: number, y: number) => new Vector3(Math.cos(a) * r, y, -Math.sin(a) * r);
@@ -270,7 +271,7 @@ export async function dive(kit: WorldKit): Promise<World> {
     }
     const buoy = new Mesh(life.get("buoy")?.[0].geometry, mats.buoy);
     scene.add(buoy);
-    return { stop, a, lamp, glow, buoy, top: at([-0.16, 0.1, 0.52, -0.5][i], [10.6, 5.2, 1.5, -3][i], 0), spin: i * 1.9 };
+    return { stop, a, lamp, glow, buoy, top: new Vector3([9.6, 1, -9, -19][i], 0, [-1.7, -5.6, -3.2, 1.5][i]), spin: i * 1.9 };
   });
   // The buoys gather where the page opens; each tether leaves for its own side below.
 
@@ -292,8 +293,8 @@ export async function dive(kit: WorldKit): Promise<World> {
     side: DoubleSide,
     vertexShader: `varying vec3 vWorld; ${WATER} void main() { vec3 p = position; p.xz += cameraPosition.xz; p.y = sea(p.xz) * smoothstep(500.0, 60.0, length(position.xz)); vWorld = p; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); }`,
     fragmentShader: /* glsl */ `varying vec3 vWorld; ${WATER}
-      vec2 slope(vec2 p, float d) { vec2 g = vec2(0.0); float e = 0.02, a = 0.030, f = 1.6; mat2 r = mat2(0.8, -0.6, 0.6, 0.8);
-        for (int i = 0; i < 4; i++) { float k = a * smoothstep(1.0, 0.1, d * f * 0.006); vec2 q = p * f + uTime * vec2(0.32, 0.21) * float(i + 1); float n = n2(q); g += k * vec2(n2(q + vec2(e, 0.0)) - n, n2(q + vec2(0.0, e)) - n) / e; p = r * p + 3.1; f *= 1.9; a *= 0.82; } return g * 3.2; }
+      vec2 slope(vec2 p, float d) { vec2 g = vec2(0.0); float e = 0.02, a = 0.034, f = 2.3; mat2 r = mat2(0.8, -0.6, 0.6, 0.8);
+        for (int i = 0; i < 5; i++) { float k = a * smoothstep(1.0, 0.1, d * f * 0.0045); vec2 q = p * f + uTime * vec2(0.32, 0.21) * float(i + 1); float n = n2(q); g += k * vec2(n2(q + vec2(e, 0.0)) - n, n2(q + vec2(0.0, e)) - n) / e; p = r * p + 3.1; f *= 1.9; a *= 0.82; } return g * 3.2; }
       void main() {
         vec3 v = vWorld - cameraPosition; float d = length(v); v /= d; float below = beneath(v), e = 0.05;
         vec2 g = vec2(sea(vWorld.xz + vec2(e, 0.0)) - sea(vWorld.xz - vec2(e, 0.0)), sea(vWorld.xz + vec2(0.0, e)) - sea(vWorld.xz - vec2(0.0, e))) / (2.0 * e) + slope(vWorld.xz, d);
@@ -328,7 +329,7 @@ export async function dive(kit: WorldKit): Promise<World> {
   scene.add(dome, surface);
 
   // ---- a school that keeps you company through the first half ----
-  const N = tier === 2 ? 360 : 140;
+  const N = tier === 2 ? 230 : 110;
   const fishGeo = life.get("fish")?.[0].geometry;
   const school = { value: new Vector4(0, -9, 0, 0) };
   let fish: InstancedMesh | null = null;
@@ -340,13 +341,13 @@ export async function dive(kit: WorldKit): Promise<World> {
         void main() { vec3 s = instanceMatrix[3].xyz; float ph = instanceMatrix[0].x; float t = uTime * (0.85 + 0.2 * ph);
           float a = uSchool.x + s.x * 0.34 + 0.05 * sin(t * 0.5 + ph * 40.0), r = uSchool.z + s.z * 1.5 + 0.3 * sin(t * 0.37 + ph * 17.0), y = uSchool.y + s.y * 1.35 + 0.22 * sin(t * 0.6 + s.x * 3.0) + 0.7 * sin(s.x * 2.2 + uTime * 0.2);
           vec3 c = vec3(cos(a) * r, y, -sin(a) * r), f = normalize(vec3(-sin(a), 0.12 * cos(t * 0.6 + s.x * 3.0), -cos(a))), u = vec3(0.0, 1.0, 0.0), z = normalize(cross(f, u)); u = cross(z, f);
-          float k = uv.x; vec3 p = position * (0.62 + 0.5 * ph) * 0.62; p.z += sin(uTime * 8.0 * (0.8 + ph * 0.4) - k * 5.0 + ph * 60.0) * 0.045 * k * k;
+          float k = uv.x; vec3 p = position * (0.55 + 0.6 * ph) * 0.5; p.z += sin(uTime * 8.0 * (0.8 + ph * 0.4) - k * 5.0 + ph * 60.0) * 0.045 * k * k;
           vWorld = c + f * p.x + u * p.y + z * p.z; vN = normalize(f * normal.x + u * normal.y + z * normal.z); vK = position.y / 0.09;
           gl_Position = projectionMatrix * viewMatrix * vec4(vWorld, 1.0); }`,
       fragmentShader: /* glsl */ `varying vec3 vWorld; varying vec3 vN; varying float vK; ${WATER}
         void main() { vec3 n = normalize(vN), v = normalize(cameraPosition - vWorld); if (dot(n, v) < 0.0) n = -n; vec3 l = dim(vWorld.y) * uRise;
-          vec3 base = mix(vec3(0.62, 0.66, 0.60), vec3(0.07, 0.10, 0.09), smoothstep(0.1, 0.85, vK)); vec3 h = normalize(v + uAirSun);
-          vec3 c = base * (airColour(vec3(0.0, 1.0, 0.0)) * 1.6 + vec3(0.9, 1.0, 0.85) * max(dot(n, uAirSun), 0.0) * l) + vec3(1.0) * pow(max(dot(n, h), 0.0), 24.0) * 1.4 * l;
+          vec3 base = mix(vec3(0.34, 0.37, 0.33), vec3(0.025, 0.045, 0.04), smoothstep(-0.25, 0.55, vK)); base = mix(base, vec3(0.42, 0.36, 0.2), 0.6 * smoothstep(0.16, 0.0, abs(vK - 0.12))); vec3 h = normalize(v + uAirSun);
+          vec3 c = base * (airColour(vec3(0.0, 1.0, 0.0)) * (0.9 + 0.7 * n.y) + vec3(0.9, 1.0, 0.85) * max(dot(n, uAirSun), 0.0) * l) + vec3(1.0) * pow(max(dot(n, h), 0.0), 30.0) * 0.8 * l;
           gl_FragColor = vec4(throughAir(c, vWorld), 1.0); }`,
     });
     fish = new InstancedMesh(fishGeo, mat, N);
@@ -400,7 +401,7 @@ export async function dive(kit: WorldKit): Promise<World> {
     density: "float density(vec3 p) { vec2 s = p.xz - uAirSun.xz / uAirSun.y * p.y; float n = n2(s * 0.42 + uTime * 0.05) * n2(s * 0.95 - uTime * 0.07 + 5.0); return smoothstep(0.22, 0.62, n) * dim(p.y).g * step(p.y, 0.0); }",
   });
 
-  let turn = 0, tilt = 0;
+  let turn = 0;
   const eye = new Vector3(), aim = new Vector3(), up = new Vector3(0, 1, 0);
   const veil = { l: 0, r: 0, b: 0 };
 
@@ -408,7 +409,7 @@ export async function dive(kit: WorldKit): Promise<World> {
     scene,
     camera,
     finish,
-    keys: { surface: 0, plunge: 1, "study-0": 2, "study-1": 3, "study-2": 4, "study-3": 5, foundation: [5.7, 6], ascent: 7 },
+    keys: { surface: 0, plunge: 1, "study-0": 2, "study-1": 3, "study-2": 4, "study-3": 5, seabed: 5.8, foundation: [5.9, 6.05], ascent: 7 },
     frame(f) {
       const s = clamp(f.at, 0, 7), portrait = clamp((1.05 - f.aspect) / 0.5), dt = f.dt > 0.04 ? 1 : Math.min(1, f.dt * 2.5);
       air.time.value = f.time;
@@ -417,23 +418,22 @@ export async function dive(kit: WorldKit): Promise<World> {
       for (const q of f.beats) {
         if (q.side === "left" || q.side === "wide") l = Math.max(l, q.weight);
         if (q.side === "right") r = Math.max(r, q.weight);
-        if (q.side === "wide") haze = Math.max(haze, q.weight * 0.5);
+        if (q.side === "wide") haze = Math.max(haze, q.weight * 0.72);
       }
       turn += ((l - r) * (1 - portrait) - turn) * dt;
-      tilt += ((haze > 0.05 ? 1 : 0) - tilt) * dt;
       veil.l = l * (1 - portrait);
       veil.r = r * (1 - portrait);
       veil.b = Math.max(l, r) * portrait;
 
       // A slow drift, as if held by the water.
       const float = under * 0.09;
-      eye.copy(at(a + f.px * 0.012, mix(FAR + 1.6, FAR, under), y + Math.sin(f.time * 0.5) * float + (1 - under) * swell(0, 0, f.time) * 0.6));
+      eye.copy(at(a + f.px * 0.012, mix(FAR + 1.6, FAR, under) + smooth(5.1, 5.8, s) * 3.6, y + Math.sin(f.time * 0.5) * float + (1 - under) * swell(0, 0, f.time) * 0.6));
       camera.position.copy(eye);
       aim.set(0, y - mix(0.55, 0.9, under), 0);
       camera.up.copy(up);
       camera.lookAt(aim);
-      camera.rotateY(turn * mix(0.12, 0.3, under) - f.px * 0.04);
-      camera.rotateX(mix(0.04, 0.0, under) - f.py * 0.03 + last * 0.62 - portrait * mix(0.0, 0.16, under) * (1 - last));
+      camera.rotateY(turn * (mix(0.12, 0.3, under) + last * 0.2) - f.px * 0.04);
+      camera.rotateX(mix(0.04, 0.0, under) - f.py * 0.03 + last * 0.62 - portrait * mix(0.0, 0.16, under) * (1 - last) - smooth(5.1, 5.75, s) * (1 - last) * 0.17);
       camera.rotateZ(Math.sin(f.time * 0.31) * 0.006 * under);
       const fov = mix(mix(46, 52, under), mix(60, 64, under), portrait);
       if (Math.abs(camera.fov - fov) > 0.01) {
@@ -445,7 +445,7 @@ export async function dive(kit: WorldKit): Promise<World> {
 
       // The deeper it gets the wider the eye opens; for the look back the water clears.
       const deep = smooth(8, 40, -y);
-      rise.value = 1 + deep * 1.6 + last * 3.2;
+      rise.value = 1 + deep * 1.6 + last * 1.9;
       absorb.set(mix(0.115, 0.05, last), mix(0.044, 0.016, last), mix(0.05, 0.022, last));
       air.body.value.x = mix(0.062, 0.03, last);
       look.exposure = mix(0.86, mix(1.12, 1.3, deep), under);
@@ -455,23 +455,23 @@ export async function dive(kit: WorldKit): Promise<World> {
       look.contrast = mix(0.12, 0.3, under);
       look.vignette = mix(0.12, 0.3, under);
       const v = under * 0.8;
-      look.veil.set(veil.l * v, veil.r * v, veil.b * v, haze * under);
+      look.veil.set(veil.l * v, veil.r * v, veil.b * v, Math.max(haze, last * portrait * 0.55) * under);
 
       studies.forEach((k, i) => {
         const on = smooth(k.stop - 0.75, k.stop - 0.2, s);
         k.glow.uniforms.uOn.value = on * (1 + Math.sin(f.time * 7 + i) * 0.02);
-        lampLight[i].set(k.lamp.x, k.lamp.y, k.lamp.z, on * 7);
+        lampLight[i].set(k.lamp.x, k.lamp.y, k.lamp.z, on * 24);
         const h = swell(k.top.x, k.top.z, f.time);
         k.buoy.position.set(k.top.x, h, k.top.z);
         k.buoy.rotation.set((swell(k.top.x, k.top.z + 1.5, f.time) - h) * 0.9, k.spin, (h - swell(k.top.x + 1.5, k.top.z, f.time)) * 0.9);
       });
       const tied = smooth(5.15, 5.9, s);
       lampLight[4].set(base.x * 1.13, base.y + 1.9, base.z * 1.13, tied * 9);
-      lampLight[5].set(base.x * 0.86, base.y + 2.6, base.z * 0.86, tied * 5);
+      lampLight[5].set(base.x * 0.86, base.y + 2.6, base.z * 0.86, tied * 6);
 
       if (fish) {
         const w = f.time * 0.05;
-        school.value.set(a + 0.02 + Math.sin(w * 2.1) * 0.24, mix(-6.4, -17.5, smooth(1.2, 3.4, s)) + Math.sin(w * 3) * 0.6, 8.6 + Math.cos(w * 1.7) * 0.8, 0);
+        school.value.set(a + 0.02 + Math.sin(w * 2.1) * 0.24, mix(-6.4, -17.5, smooth(1.2, 3.4, s)) + Math.sin(w * 3) * 0.6, 8.1 + Math.cos(w * 1.7) * 0.6, 0);
         fish.visible = s > 0.8 && s < 3.9;
       }
       surface.visible = s < 3 || s > 6.1;

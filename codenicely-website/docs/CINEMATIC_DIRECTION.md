@@ -34,6 +34,8 @@ The home city is the exception, and the best evidence that this can work: it alr
 
 ## 3. Page overview
 
+> Superseded on 29 December by [WORLD_MATRIX.md](WORLD_MATRIX.md), which widens the range of worlds. Section 10 still applies where the two agree.
+
 Levels say how much 3D a page gets. More is not better: legal text and a contact form are worse with a world around them.
 
 - **A: full world.** The scene carries the whole page (13 pages).

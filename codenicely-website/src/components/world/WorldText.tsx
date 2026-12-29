@@ -40,7 +40,7 @@ export function WorldText({ root }: { root: RefObject<HTMLElement | null> }) {
             gsap.fromTo(el, { opacity: 1 }, { opacity: 0, ease: "none", immediateRender: false, scrollTrigger: away });
           } else if (kind === "surface") {
             const t = SplitText.create(el, { type: "lines", mask: "lines", linesClass: "say-l" });
-            gsap.fromTo(t.lines, { yPercent: 105, skewX: -7 }, { yPercent: 0, skewX: 0, ease: "none", stagger: 0.16, duration: 0.6, scrollTrigger: into });
+            gsap.fromTo(t.lines, { yPercent: 124, skewX: -7 }, { yPercent: 0, skewX: 0, ease: "none", stagger: 0.16, duration: 0.6, scrollTrigger: into });
             gsap.fromTo(el, { opacity: 1, y: 0 }, { opacity: 0, y: -46, ease: "none", immediateRender: false, scrollTrigger: away });
           } else if (kind === "stencil") {
             const t = SplitText.create(el, { type: "words,chars", charsClass: "say-c" });
