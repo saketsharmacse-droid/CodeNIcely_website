@@ -1,0 +1,101 @@
+.world {
+  --claim: min(4.9vw, 8.8svh);
+  --claim-w: 42vw;
+  --title: min(4.9vw, 8.8svh);
+  --title-w: 42vw;
+  --in-x: 0;
+  --in-y: 0.4em;
+  --in-t: 0.85s;
+}
+.night {
+  --ground: #16110e;
+  --ink-2: #ddd2c2;
+  --mark-ink: #f0a07c;
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+.day {
+  --ground: #ebe2d1;
+  --ink-2: #3b342b;
+  --mark-ink: #7a2a0e;
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+.head .high {
+  margin: 0 0 1.5rem;
+}
+.world .kicker {
+  margin: 0 0 0.7rem;
+  color: var(--mark-ink);
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(1.35rem, min(2vw, 3.6svh), 2.4rem);
+  line-height: 1.1;
+}
+.world .scope {
+  max-width: 21ch;
+  margin-top: 0;
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(1.9rem, min(3.7vw, 6.6svh), 4.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  word-spacing: 0.05em;
+  text-wrap: balance;
+}
+.steps {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.4rem;
+}
+.steps li {
+  max-width: 34rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+}
+.steps h3 {
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+.steps p {
+  margin-top: 0.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+.claim {
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 3.9vw, 4.1rem);
+  line-height: 1.05;
+  letter-spacing: var(--track-claim);
+  text-transform: uppercase;
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .world .how {
+    top: 14svh;
+  }
+  .steps {
+    gap: 1.9svh;
+    margin-top: 2.4svh;
+  }
+  .steps li {
+    padding-top: 1.4svh;
+  }
+  .steps h3 {
+    font-size: min(1.8vw, 3.2svh);
+  }
+  .steps p {
+    font-size: clamp(1.0625rem, min(1.25vw, 2.25svh), 1.45rem);
+  }
+}
+.plan dt {
+  font-size: 1.0625rem;
+}
+.plan dd {
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(1.35rem, min(1.9vw, 3.4svh), 2.2rem);
+  line-height: 1.2;
+}

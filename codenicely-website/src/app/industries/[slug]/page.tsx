@@ -10,6 +10,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { CtaPair } from "@/components/pages/services/CtaPair";
 import { FabricationPage } from "@/components/pages/worlds/FabricationPage";
+import { IndustryPage as WorldPage, type Staging } from "@/components/pages/worlds/IndustryPage";
 import { Bullets } from "@/components/pages/services/Bullets";
 import { getIndustry, industries, industryFaq, proofOf } from "@/content/industries";
 import { firstProject, youOwn } from "@/content/services";
@@ -19,6 +20,19 @@ const sceneFor: Record<string, Variant> = {
   "metals-distribution": "steel",
   "logistics-trucking": "logistics",
   "property-community-management": "property",
+};
+
+/** Where each industry's words stand in its world. */
+const staging: Record<string, Staging> = {
+  "metals-distribution": {
+    world: "coilhall",
+    pains: [["gut", "left"], ["landed", "right"], ["certs", "left"]],
+    plan: ["plan", "left"],
+    scope: [["cost", "right"], ["margin", "left"], ["remnants", "right"], ["filed", "left"]],
+    how: ["how", "left"],
+    dark: ["arrival", "gut", "landed", "certs", "plan"],
+    set: 7,
+  },
 };
 
 export function generateStaticParams() {
@@ -54,6 +68,7 @@ async function IndustryBody({ params }: { params: PageProps<"/industries/[slug]"
   const ind = getIndustry(slug);
   if (!ind) notFound();
   if (ind.slug === "metal-fabrication") return <FabricationPage ind={ind} />;
+  if (staging[ind.slug]) return <WorldPage ind={ind} at={staging[ind.slug]} />;
 
   const proof = proofOf(ind);
   const faq = industryFaq(ind);
