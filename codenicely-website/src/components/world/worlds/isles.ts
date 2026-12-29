@@ -141,7 +141,7 @@ export async function isles(kit: WorldKit): Promise<World> {
     { at: new Vector3(7.8, 3.6, at(2) + 0.5), r: 3, hover: 0, on: () => now > 4.4 && now < 5.7, act: () => { rush = 1; } },
     { at: new Vector3(8.4, 7.2, at(5) - 3), r: 4.4, hover: 0, on: () => now > 7.4 && now < 8.7, act: () => { gust = 1; } },
   ];
-  const M = new Matrix4(), Q = new Quaternion(), Q2 = new Quaternion(), P = new Vector3(), one = new Vector3(1, 1, 1), X = new Vector3(1, 0, 0), Z = new Vector3(0, 0, 1), Y = new Vector3(0, 1, 0), dir = new Vector3();
+  const M = new Matrix4(), Q = new Quaternion(), Q2 = new Quaternion(), P = new Vector3(), one = new Vector3(1, 1, 1), Z = new Vector3(0, 0, 1), Y = new Vector3(0, 1, 0), dir = new Vector3();
   const HOURS = S.map((q) => q.hour);
 
   return {

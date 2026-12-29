@@ -15,7 +15,7 @@
  */
 import { BufferAttribute, BufferGeometry, CatmullRomCurve3, Group, TubeGeometry, Vector3 } from "three";
 import type { Thing, World, WorldKit } from "../runtime";
-import { along, clamp, createSet, during, mix, seeded, smooth, type StopAt, view } from "../set";
+import { along, clamp, createSet, mix, seeded, smooth, type StopAt, view } from "../set";
 
 const SX = [-122, -72, -22, 22, 72, 122], SZ = [-66, -22, 22, 66, 110];
 /** part, x, z, turn, half-width, half-depth. */

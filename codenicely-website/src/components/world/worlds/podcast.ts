@@ -14,7 +14,7 @@ import { CatmullRomCurve3, Float32BufferAttribute, Matrix4, Mesh, Quaternion, Tu
 import type { Thing, World, WorldKit } from "../runtime";
 import { clamp, createSet, during, mix, seeded, smooth, type StopAt, type V3, view } from "../set";
 
-const DESK: V3 = [4.05, 0, -4.4], BAY: V3 = [-4.72, 0, -3.3], DISC: V3 = [-2.6, 0, -6.2], REC: V3 = [-2.6, 0.834, -6.2], W = 2.6;
+const DESK: V3 = [4.05, 0, -4.4], BAY: V3 = [-4.72, 0, -3.3], DISC: V3 = [-2.6, 0, -6.2], W = 2.6;
 const S: StopAt[] = [
   view([1.5, 1.62, 2.1], [0.1, 1.25, -4], 0.36, { fov: 44, up: -0.05, tall: { eye: [0, 1.9, 2.6], at: [0, 1.0, -3.4], fov: 54 } }), // arrival
   view([0.32, 1.3, -1.15], [-0.36, 1.22, -2.5], -0.34, { fov: 36, tall: { eye: [0.05, 1.34, -0.95], at: [-0.36, 1.36, -2.5], fov: 44 } }), // coming soon

@@ -14,7 +14,7 @@
  */
 import { BufferGeometry, Float32BufferAttribute, Matrix4, Quaternion, SphereGeometry, Vector3 } from "three";
 import type { Thing, World, WorldKit } from "../runtime";
-import { along, clamp, createSet, during, mix, seeded, smooth, steady, type V3, view } from "../set";
+import { clamp, createSet, during, mix, seeded, smooth, steady, type V3, view } from "../set";
 
 const R = 0.17, GAP = 0.9874, RW = 4.4, WY = 5.3, STONE = 10, READ = 17.5, STAIR = 25, TANK = 36, LIFT = 45;
 const S = [
@@ -161,7 +161,7 @@ export async function circuit(kit: WorldKit): Promise<World> {
     keys: { arrival: 0, six: 1, p1: [1.95, 2.05], p2: [2.95, 3.05], p3: [3.95, 4.05], p4: [4.95, 5.05], p5: [5.95, 6.05], p6: [6.95, 7.05], steps: [7.96, 8.04], proof: 9, own: 10, close: 11 },
     frame(f) {
       now = clamp(f.at, 0, LAST);
-      const s = now, t = f.time, on = smooth(1.35, 1.75, s), over = during(7.3, 7.9, 8.1, 8.7, s), reach = reachAt(s), whole = s >= 7.95, late = lastTurn(s);
+      const s = now, on = smooth(1.35, 1.75, s), over = during(7.3, 7.9, 8.1, 8.7, s), reach = reachAt(s), whole = s >= 7.95, late = lastTurn(s);
       if (!f.probe) { rush = Math.max(0, rush - f.dt * 0.4); phase += (f.dt * on * 1.5 * (1 + 1.6 * rush)) / gap; turn += f.dt; }
       gold.value = late; run.value = phase;
       const passed = (d: number) => { const u = phase - d / gap; return u - Math.floor(u); };

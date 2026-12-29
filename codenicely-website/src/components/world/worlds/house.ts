@@ -13,7 +13,7 @@
  */
 import { Matrix4, Quaternion, Vector3 } from "three";
 import type { Thing, World, WorldKit } from "../runtime";
-import { clamp, createSet, during, mix, seeded, smooth, type V3, view } from "../set";
+import { clamp, createSet, during, mix, smooth, view } from "../set";
 
 const S = [
   view([-13, 3.0, 31], [1.5, 4.9, -2], 0.33, { fov: 40, tall: { eye: [-6, 4, 38], at: [0, 5.4, 0], fov: 46 } }), // arrival
@@ -69,7 +69,7 @@ export async function house(kit: WorldKit): Promise<World> {
     lamps: 3,
     finish: { bloom: 0.5, knee: 1.05 },
   });
-  const { scene, air, look, sun, fill } = T, rnd = seeded(12);
+  const { scene, air, look, sun, fill } = T;
   const X = (b: number) => (b - 2) * 6, F = (f: number) => f * 3.5;
   type P5 = [number, number, number, number, number?, number?, number?]; // bay, storey, dx, dz, turn, size, up
   const put = (part: string, l: P5[], cast = true) => T.place(part, l.map(([b, f, x, z, ry = 0, k = 1, up = 0]) => [X(b) + x, F(f) + up, z, ry, k]), cast);

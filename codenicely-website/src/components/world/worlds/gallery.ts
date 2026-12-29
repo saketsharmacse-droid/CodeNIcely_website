@@ -26,7 +26,7 @@ const S: StopAt[] = [
 const LAST = S.length - 1;
 
 export async function gallery(kit: WorldKit): Promise<World> {
-  const big = kit.tier === 2, on = { value: Array(16).fill(0) as number[] }, spots = { value: HANG.map((p) => new Vector3(...p)) }, open = { value: 0 }, art = { value: paintings() };
+  const on = { value: Array(16).fill(0) as number[] }, spots = { value: HANG.map((p) => new Vector3(...p)) }, open = { value: 0 }, art = { value: paintings() };
   const T = await createSet(kit, "gallery", {
     stops: S,
     far: 160,

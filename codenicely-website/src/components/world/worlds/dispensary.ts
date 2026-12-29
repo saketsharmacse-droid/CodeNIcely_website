@@ -112,7 +112,7 @@ export async function dispensary(kit: WorldKit): Promise<World> {
   const dust = T.motes({ count: big ? 260 : 100, box: [9, 5, 8], size: 0.008, colour: [1, 0.95, 0.82], drift: [0.02, 0.01, 0.01], wander: 0.2, gain: 0.35 });
   T.flock({ count: 14, at: [116, 24, -36], round: 26, size: 0.4, colour: [0.2, 0.19, 0.18] });
 
-  const along = steady(X), follow = following(STOPS, X.map((x) => [x, 0, 0])), M = new Matrix4(), Q = new Quaternion(), Y = new Vector3(0, 1, 0), one = new Vector3(1, 1, 1), p = new Vector3(), q = new Vector3(), here = new Vector3();
+  const along = steady(X), follow = following(STOPS, X.map((x) => [x, 0, 0])), M = new Matrix4(), Q = new Quaternion(), Y = new Vector3(0, 1, 0), p = new Vector3(), q = new Vector3(), here = new Vector3();
   const hop = new CatmullRomCurve3([new Vector3(31.7, 0.93, 0), new Vector3(33.6, 1.9, 0.2), new Vector3(36.4, 2.1, 0.5), new Vector3(38.6, 1.34, LANE)]);
   const HOUR = [0, 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.65, 1, 1.35, 1.9, 2];
   let now = 0, spun = 0, spin = 0, fetch = 0, bell = 0;
