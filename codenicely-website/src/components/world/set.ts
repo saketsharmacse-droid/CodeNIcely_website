@@ -1,0 +1,386 @@
+/**
+ * A set: what every world needs before anything can happen in it. Materials in
+ * the shared air with their baked shade, a sky that polished things reflect,
+ * lamps, water, ground, dust, and the camera's ride from stop to stop. A world
+ * file then holds only its own place and its own story.
+ */
+import {
+  AdditiveBlending,
+  BackSide,
+  BufferGeometry,
+  CatmullRomCurve3,
+  Color,
+  DirectionalLight,
+  DoubleSide,
+  Float32BufferAttribute,
+  FrontSide,
+  HemisphereLight,
+  InstancedMesh,
+  LineSegments,
+  type Material,
+  Matrix4,
+  Mesh,
+  MeshLambertMaterial,
+  MeshStandardMaterial,
+  NormalBlending,
+  type Object3D,
+  PerspectiveCamera,
+  PlaneGeometry,
+  Points,
+  Quaternion,
+  Scene,
+  ShaderMaterial,
+  SphereGeometry,
+  Vector3,
+  Vector4,
+} from "three";
+import { AIR_GLSL, airUniforms, createAir, inAir } from "./air";
+import { createFinish, createLook } from "./finish";
+import { createMirror, MIRROR_GLSL } from "./mirror";
+import type { Frame, WorldKit } from "./runtime";
+import { SKY_GLSL } from "./sky";
+
+export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+export const smooth = (a: number, b: number, x: number) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+/** 0 outside [a, d], 1 between b and c. */
+export const during = (a: number, b: number, c: number, d: number, x: number) => smooth(a, b, x) * (1 - smooth(c, d, x));
+export const seeded = (s: number) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+/** Piecewise: a value for each stop, eased between them. */
+export const along = (v: number[], s: number) => { const i = clamp(Math.floor(s), 0, v.length - 2); return mix(v[i], v[i + 1], smooth(0, 1, s - i)); };
+export const alongRGB = (v: [number, number, number][], s: number): [number, number, number] => [0, 1, 2].map((c) => along(v.map((q) => q[c]), s)) as [number, number, number];
+
+export const NOISE_GLSL = /* glsl */ `
+float h1(float n) { return fract(sin(n * 127.1) * 43758.5453); }
+float h2(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
+float fbm(vec2 p) { return 0.5 * n2(p) + 0.25 * n2(p * 2.03 + 7.1) + 0.125 * n2(p * 4.1 + 3.7) + 0.0625 * n2(p * 8.3 + 1.3); }
+/** Clouds seen from below, 0..1, in direction d. */
+float clouds(vec3 d, float cover, float drift) { vec2 q = d.xz / (abs(d.y) + 0.14) * 1.1 + vec2(drift, drift * 0.4); float n = fbm(q) + 0.35 * fbm(q * 3.1 + 4.0); return smoothstep(1.0 - cover, 1.45 - cover, n * 1.35) * smoothstep(0.0, 0.16, d.y); }
+float stars(vec3 d) { vec3 q = d * 190.0, i = floor(q); vec3 f = fract(q) - 0.5; float r = h2(i.xy + i.z * 17.0); return step(0.985, r) * smoothstep(0.42, 0.05, length(f + (vec3(h1(r * 91.0), h1(r * 57.0), h1(r * 23.0)) - 0.5) * 0.4)) * (0.35 + 0.65 * h1(r * 311.0)); }
+/** A drawn line on a grid of cells: 1 on the joint. Fades out before it can shimmer. */
+float joint(vec2 q, float w) { vec2 d = fwidth(q), g = abs(fract(q) - 0.5); return max(smoothstep(0.5 - w - d.x, 0.5 - w * 0.5, g.x), smoothstep(0.5 - w - d.y, 0.5 - w * 0.5, g.y)) * clamp(1.5 - max(d.x, d.y) * 2.2, 0.0, 1.0); }
+/** Brick courses: joint in x, brick's own number in y. */
+vec2 bricks(vec2 m, vec2 size) { vec2 q = m / size; q.x += 0.5 * mod(floor(q.y), 2.0); return vec2(joint(q, 0.06), h2(floor(q))); }
+/** Windows on a wall, in metres. x: 1 on glass, y: that window's own number, z: how far in from its edge. */
+vec3 windows(vec2 m, vec2 cell, vec2 gap) { vec2 q = m / cell, i = floor(q), f = abs(fract(q) - 0.5) * cell, e = (cell - gap) * 0.5 - f, w = fwidth(m); float far = clamp(1.6 - max(w.x / cell.x, w.y / cell.y) * 2.4, 0.0, 1.0); float in_ = smoothstep(-w.x, w.x, e.x) * smoothstep(-w.y, w.y, e.y); return vec3(mix((1.0 - gap.x / cell.x) * (1.0 - gap.y / cell.y), in_, far), h2(i + 0.5), min(e.x, e.y)); }
+`;
+
+export type V3 = [number, number, number];
+/** One place the camera stands. `tall`: where it stands on an upright screen, if that differs. */
+export type StopAt = { eye: V3; at: V3; fov?: number; tall?: { eye?: V3; at?: V3; fov?: number } };
+export type Dress = {
+  colour: number;
+  rough?: number;
+  metal?: number;
+  /** How much of the surroundings it mirrors, 0..1.5. */
+  shine?: number;
+  /** GLSL on `diffuseColor`; `vMetre`, `vWorld`, `vOwn` (the copy's own place) and `vAo` are at hand. */
+  grain?: string;
+  /** GLSL giving the light it sends out: sets `vec3 own`. */
+  glow?: string;
+  /** GLSL on `transformed`. */
+  move?: string;
+  vert?: string;
+  sides?: boolean;
+  /** Big plain faces have too few corners to carry baked shade. */
+  flat?: boolean;
+  /** Leaves and cloth let light through. */
+  thin?: number;
+  /** A level surface that reflects the scene: strength and blur. */
+  mirror?: [number, number];
+  glass?: number;
+};
+
+export type SetOptions = {
+  stops: StopAt[];
+  dresses: Record<string, Dress>;
+  /** GLSL: `vec3 skyIn(vec3 d)`. The dome shows it and polished things reflect it. Night to noon is the world's own business. */
+  sky: string;
+  /** What is seen in a reflection that looks down. */
+  ground?: V3;
+  /** GLSL at the top of every material, with its uniforms. */
+  decl?: string;
+  uniforms?: Record<string, { value: unknown }>;
+  sun: { dir: V3; colour?: number; power: number; reach?: number };
+  fill: { sky: number; ground: number; power: number };
+  lamps?: number;
+  mirror?: { y: number; scale?: number };
+  finish?: { shafts?: number; density?: string; bloom?: number; knee?: number; reach?: number };
+  far?: number;
+  fov?: number;
+  /** How far the pointer moves the camera, in metres. */
+  sway?: number;
+  tilt?: number;
+};
+
+export type Moment = { s: number; portrait: number; dt: number; time: number; left: number; right: number; all: number; eye: Vector3; aim: Vector3 };
+const curveOf = (p: V3[]) => new CatmullRomCurve3(p.map((q) => new Vector3(...q)), false, "centripetal");
+
+export async function createSet(kit: WorldKit, name: string, o: SetOptions, file: string | null = name) {
+  const { renderer, tier } = kit;
+  const parts = file ? await kit.meshes(file) : new Map<string, { geometry: BufferGeometry; material: string }[]>();
+  // GLB files count texture height from the top; everything here counts it from the ground up.
+  for (const p of [...parts.values()].flat()) { const u = p.geometry.getAttribute("uv"); if (u) for (let i = 0; i < u.count; i++) u.setY(i, 1 - u.getY(i)); }
+  const scene = new Scene(), camera = new PerspectiveCamera(o.fov ?? 42, 1.6, 0.1, o.far ?? 900);
+  const air = createAir(), look = createLook();
+  const toSun = new Vector3(...o.sun.dir).normalize();
+  air.sun.value.copy(toSun);
+  const sun = new DirectionalLight(o.sun.colour ?? 0xffffff, o.sun.power), fill = new HemisphereLight(o.fill.sky, o.fill.ground, o.fill.power);
+  const reach = o.sun.reach ?? 30;
+  sun.castShadow = true;
+  sun.shadow.mapSize.setScalar(tier === 2 ? 2048 : 1024);
+  Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: reach * 5 });
+  sun.shadow.bias = -0.0006;
+  sun.shadow.normalBias = 0.0012 * reach;
+  sun.shadow.radius = 3;
+  scene.add(sun, sun.target, fill);
+
+  const N = Math.max(1, o.lamps ?? 0);
+  const lampAt = Array.from({ length: N }, () => new Vector4(0, -999, 0, 1)), lampOf = Array.from({ length: N }, () => new Color(0, 0, 0));
+  const mirror = o.mirror ? createMirror(renderer, { y: o.mirror.y, scale: o.mirror.scale ?? (tier === 2 ? 0.45 : 0.3), all: true }) : null;
+  const under = { value: new Color(...(o.ground ?? [0.2, 0.18, 0.15])) };
+  const shared = { uLampAt: { value: lampAt }, uLampOf: { value: lampOf }, uUnder: under, uToSun: air.sun, ...o.uniforms };
+  const GLSL = /* glsl */ `
+    uniform vec4 uLampAt[${N}]; uniform vec3 uLampOf[${N}]; uniform vec3 uUnder, uToSun; ${NOISE_GLSL} ${SKY_GLSL} ${o.decl ?? ""} ${o.sky}
+    vec3 lamplight(vec3 p, vec3 n) { vec3 e = vec3(0.0); ${o.lamps ? `for (int i = 0; i < ${N}; i++) { vec3 a = uLampAt[i].xyz - p; float q = dot(a, a); e += uLampOf[i] * max(dot(n, a) / sqrt(q + 1e-4) * 0.75 + 0.25, 0.0) / (1.0 + q * uLampAt[i].w); }` : ""} return e; }
+    vec3 seenIn(vec3 p, vec3 d) { return mix(uUnder, skyIn(normalize(vec3(d.x, max(d.y, 0.02), d.z))), smoothstep(-0.05, 0.06, d.y)); }
+  `;
+  const VARY = "varying float vAo; varying vec2 vMetre; varying vec3 vOwn;";
+
+  const dress = (key: string, d: Dress): Material => {
+    const m = d.rough !== undefined || d.metal ? new MeshStandardMaterial({ color: d.colour, roughness: d.rough ?? 0.5, metalness: d.metal ?? 0 }) : new MeshLambertMaterial({ color: d.colour });
+    m.side = d.sides || d.thin ? DoubleSide : FrontSide;
+    m.shadowSide = DoubleSide;
+    if (d.glass) { m.transparent = true; m.opacity = d.glass; m.depthWrite = false; }
+    return inAir(m, air, {
+      key: `${name}-${key}`,
+      vert: `attribute vec2 shade; ${VARY} ${d.vert ?? ""}`,
+      move: `vAo = ${d.flat ? "max(1.0 - shade.y, 0.86)" : "(1.0 - shade.y)"}; vMetre = uv; vOwn = toWorld[3].xyz; ${d.move ?? ""}`,
+      frag: `${VARY} ${GLSL} ${d.mirror ? MIRROR_GLSL : ""}`,
+      colour: `${d.grain ?? ""} diffuseColor.rgb *= mix(0.5, 1.0, vAo);`,
+      light: `{ vec3 wn = inverseTransformDirection(normal, viewMatrix), v = normalize(vWorld - cameraPosition), d = reflect(v, wn); float f = pow(1.0 - max(dot(-v, wn), 0.0), 5.0), wet = 1.0;
+        reflectedLight.indirectDiffuse *= vAo;
+        reflectedLight.indirectDiffuse += diffuseColor.rgb * lamplight(vWorld, wn) * vAo;
+        ${d.thin ? `reflectedLight.indirectDiffuse += diffuseColor.rgb * ${d.thin.toFixed(2)} * vAo * (0.4 + 0.6 * max(dot(-wn, uToSun), 0.0));` : ""}
+        ${d.shine ? `reflectedLight.indirectSpecular += seenIn(vWorld, d) * ${d.metal ? "diffuseColor.rgb * 1.1" : `(${(d.shine * 0.05).toFixed(3)} + f * ${(d.shine * 0.55).toFixed(2)})`} * mix(0.25, 1.0, vAo);` : ""}
+        ${d.mirror ? `{ vec3 c = mirrored(vWorld, (vec2(n2(vWorld.xz * 5.0), n2(vWorld.xz * 5.0 + 9.0)) - 0.5) * 0.006, ${d.mirror[1].toFixed(2)}).rgb; reflectedLight.indirectSpecular += c * (${d.mirror[0].toFixed(3)} + ${(0.55 + d.mirror[0]).toFixed(2)} * f) * wet; }` : ""}
+        ${d.glow ? `{ vec3 own = vec3(0.0); ${d.glow} totalEmissiveRadiance += own; }` : ""} }\n`,
+      uniforms: { ...shared, ...(d.mirror && mirror ? mirror.uniforms : {}) },
+    });
+  };
+  const made = new Map<string, Material>();
+  const skin = (k: string) => {
+    if (!made.has(k)) made.set(k, dress(k, o.dresses[k] ?? { colour: 0xff00ff }));
+    return made.get(k) as Material;
+  };
+  const shaded = (g: BufferGeometry) => {
+    if (!g.getAttribute("shade")) g.setAttribute("shade", g.getAttribute("uv1") ?? new Float32BufferAttribute(new Float32Array(g.getAttribute("position").count * 2), 2));
+    return g;
+  };
+
+  const M = new Matrix4(), Q = new Quaternion(), Y = new Vector3(0, 1, 0), P = new Vector3(), Z = new Vector3();
+  /** A part in many places. */
+  const many = (part: string, count: number, cast = true, into: Object3D = scene) => {
+    const set = (parts.get(part) ?? []).map((p) => {
+      const m = new InstancedMesh(shaded(p.geometry), skin(p.material), count);
+      m.castShadow = cast && !o.dresses[p.material]?.glow && !o.dresses[p.material]?.glass;
+      m.receiveShadow = true;
+      m.frustumCulled = false;
+      into.add(m);
+      return m;
+    });
+    return {
+      set: (i: number, q: Matrix4) => set.forEach((m) => { m.setMatrixAt(i, q); m.instanceMatrix.needsUpdate = true; }),
+      put: (i: number, x: number, y: number, z: number, ry = 0, k = 1, ky = k) => { M.compose(P.set(x, y, z), Q.setFromAxisAngle(Y, ry), Z.set(k, ky, k)); set.forEach((m) => { m.setMatrixAt(i, M); m.instanceMatrix.needsUpdate = true; }); },
+      count: (n: number) => set.forEach((m) => { m.count = n; m.visible = n > 0; }),
+      show: (v: boolean) => set.forEach((m) => (m.visible = v)),
+      meshes: set,
+    };
+  };
+  /** A part at each of `at`: x, y, z, turn, size, height. */
+  const place = (part: string, at: number[][], cast = true) => {
+    const m = many(part, at.length, cast);
+    at.forEach(([x, y, z, ry = 0, k = 1, ky = k], i) => m.put(i, x, y, z, ry, k, ky));
+    return m;
+  };
+  /** One of a part, free to move. */
+  const one = (part: string, into: Object3D = scene, cast = true) => {
+    const g = new Mesh();
+    for (const p of parts.get(part) ?? []) {
+      const m = new Mesh(shaded(p.geometry), skin(p.material));
+      m.castShadow = cast && !o.dresses[p.material]?.glow && !o.dresses[p.material]?.glass;
+      m.receiveShadow = true;
+      g.add(m);
+    }
+    into.add(g);
+    return g;
+  };
+  /** Any geometry of the world's own. */
+  const own = (g: BufferGeometry, key: string, cast = true, into: Object3D = scene) => {
+    const m = new Mesh(shaded(g), skin(key));
+    m.castShadow = cast;
+    m.receiveShadow = true;
+    into.add(m);
+    return m;
+  };
+  /** Level ground, or ground with a shape: `h(x, z)` in metres. */
+  const land = (key: string, x0: number, x1: number, z0: number, z1: number, h: (x: number, z: number) => number = () => 0, nx = 1, nz = 1) => {
+    const p: number[] = [], u: number[] = [], ix: number[] = [], sh: number[] = [];
+    if (z0 > z1) [z0, z1] = [z1, z0];
+    for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = mix(x0, x1, i / nx), z = mix(z0, z1, j / nz); p.push(x, h(x, z), z); u.push(x, z); sh.push(0, 0); }
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i; ix.push(a, a + nx + 1, a + 1, a + 1, a + nx + 1, a + nx + 2); }
+    const g = new BufferGeometry();
+    g.setIndex(ix);
+    g.setAttribute("position", new Float32BufferAttribute(p, 3));
+    g.setAttribute("uv", new Float32BufferAttribute(u, 2));
+    g.setAttribute("shade", new Float32BufferAttribute(sh, 2));
+    g.computeVertexNormals();
+    return own(g, key, nx > 1 || nz > 1);
+  };
+
+  const dome = new Mesh(new SphereGeometry((o.far ?? 900) * 0.92, 32, 20), new ShaderMaterial({
+    side: BackSide,
+    depthWrite: false,
+    uniforms: { ...airUniforms(air), ...shared },
+    vertexShader: "varying vec3 vDir; void main() { vDir = position; vec4 p = projectionMatrix * mat4(mat3(viewMatrix)) * vec4(position, 1.0); gl_Position = p; }",
+    fragmentShader: `varying vec3 vDir; ${AIR_GLSL} ${GLSL} void main() { vec3 d = normalize(vDir); gl_FragColor = vec4(banked(skyIn(d), 400.0), 1.0); }`,
+  }));
+  dome.frustumCulled = false;
+  dome.renderOrder = -1;
+  scene.add(dome);
+
+  /** Open water, or a river: it reflects what stands on it and shows the sky's own colour in its slopes. */
+  const flows: Mesh[] = [];
+  const water = (w: number, d: number, x: number, z: number, c: { deep: V3; chop?: number; size?: number; flow?: [number, number]; gain?: number }) => {
+    const chop = c.chop ?? 1, size = c.size ?? 1, flow = c.flow ?? [0.35, 0.2];
+    const m = new Mesh(new PlaneGeometry(w, d, 1, 1).rotateX(-Math.PI / 2), new ShaderMaterial({
+      uniforms: { ...airUniforms(air), ...shared, ...(mirror?.uniforms ?? {}), uDeep: { value: new Color(...c.deep) }, uFlow: { value: new Vector3(flow[0], flow[1], size) } },
+      vertexShader: "varying vec3 vWorld; void main() { vWorld = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(vWorld, 1.0); }",
+      fragmentShader: `varying vec3 vWorld; uniform vec3 uDeep, uFlow; ${AIR_GLSL} ${GLSL} ${mirror ? MIRROR_GLSL : ""}
+        vec2 slope(vec2 p) { const float e = 0.35; vec2 a = p * 0.9 / uFlow.z + uFlow.xy * uTime, b = p * vec2(2.3, 2.7) / uFlow.z - uFlow.yx * uTime * 1.3, c = p * 0.21 / uFlow.z + uFlow.xy * uTime * 0.3;
+          return vec2(n2(a + vec2(e, 0)) - n2(a - vec2(e, 0)), n2(a + vec2(0, e)) - n2(a - vec2(0, e))) + 0.5 * vec2(n2(b + vec2(e, 0)) - n2(b - vec2(e, 0)), n2(b + vec2(0, e)) - n2(b - vec2(0, e))) + 0.8 * vec2(n2(c + vec2(e, 0)) - n2(c - vec2(e, 0)), n2(c + vec2(0, e)) - n2(c - vec2(0, e))); }
+        void main() { vec3 v = vWorld - cameraPosition; float dist = length(v); v /= dist; float far = 1.0 / (1.0 + dist * 0.022);
+          vec2 s = slope(vWorld.xz) * ${(0.16 * chop).toFixed(3)} * (0.25 + 0.75 * far); vec3 n = normalize(vec3(-s.x, 1.0, -s.y)); vec3 d = reflect(v, n); d.y = abs(d.y) + 0.015;
+          float f = 0.03 + 0.97 * pow(1.0 - max(dot(-v, n), 0.0), 5.0); f *= 0.86;
+          vec3 sky = skyIn(normalize(d)); ${mirror ? "vec4 q = mirrored(vWorld, s * vec2(0.55, 0.9) * (0.35 + far), 0.6 + length(s) * 5.0); sky = mix(sky, q.rgb, clamp(q.a, 0.0, 1.0));" : ""}
+          vec3 body = uDeep * (0.55 + 0.75 * max(uToSun.y, 0.12)) + uDeep * 1.6 * max(0.0, s.x + s.y);
+          vec3 h = normalize(uToSun - v); float glint = pow(max(dot(n, h), 0.0), 420.0) * ${(c.gain ?? 1).toFixed(2)} * 9.0;
+          gl_FragColor = vec4(throughAir(mix(body, sky, f) + skyIn(uToSun) * 0.0 + vec3(1.0, 0.82, 0.58) * glint, vWorld), 1.0); }`,
+    }));
+    m.position.set(x, o.mirror?.y ?? 0, z);
+    scene.add(m);
+    flows.push(m);
+    return m;
+  };
+
+  /** Dust, snow, spray, sparks: a box of specks that goes with the camera and never runs out. */
+  const motes = (c: { count: number; box: V3; size: number; colour: V3; drift: V3; wander?: number; gain?: number; solid?: boolean }) => {
+    const rnd = seeded(77), g = new BufferGeometry(), gain = { value: c.gain ?? 1 }, px = { value: 900 };
+    g.setAttribute("position", new Float32BufferAttribute(Array.from({ length: c.count * 3 }, () => rnd()), 3));
+    const m = new Points(g, new ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: c.solid ? NormalBlending : AdditiveBlending,
+      uniforms: { ...airUniforms(air), uBox: { value: new Vector3(...c.box) }, uDrift: { value: new Vector3(...c.drift) }, uGain: gain, uPx: px, uTint: { value: new Color(...c.colour) } },
+      vertexShader: `uniform float uTime, uGain, uPx; uniform vec3 uBox, uDrift; varying float vA; void main() { vec3 p = position * uBox + uDrift * uTime * (0.6 + 0.8 * position.yzx) + ${(c.wander ?? 0.3).toFixed(2)} * sin(uTime * (0.3 + position.zxy) + position * 40.0); p = cameraPosition + mod(p - cameraPosition + uBox * 0.5, uBox) - uBox * 0.5; vec4 v = viewMatrix * vec4(p, 1.0); vec3 e = abs(p - cameraPosition) / uBox * 2.0; vA = uGain * smoothstep(0.4, 1.5, -v.z) * (1.0 - smoothstep(0.7, 1.0, max(e.x, max(e.y, e.z)))) * (0.4 + 0.6 * position.x); gl_PointSize = clamp(uPx * ${c.size.toFixed(4)} * (0.5 + position.y) / max(-v.z, 0.1), 1.0, 60.0); gl_Position = projectionMatrix * v; }`,
+      fragmentShader: `varying float vA; uniform vec3 uTint; ${AIR_GLSL} void main() { float r = length(gl_PointCoord - 0.5) * 2.0; float a = smoothstep(1.0, 0.25, r) * vA * (1.0 - bankShare(gl_FragCoord.xy / uBankAt.zw)); gl_FragColor = vec4(uTint${c.solid ? "" : " * a"}, ${c.solid ? "a" : "1.0"}); }`,
+    }));
+    m.frustumCulled = false;
+    m.onBeforeRender = () => { px.value = renderer.domElement.height; };
+    scene.add(m);
+    return { mesh: m, gain };
+  };
+  /** Rain: short strokes, falling with a lean. */
+  const rain = (count: number, box: V3, colour: V3, lean = 0.12) => {
+    const rnd = seeded(31), p: number[] = [], e: number[] = [], gain = { value: 1 }, g = new BufferGeometry();
+    for (let i = 0; i < count; i++) { const a = [rnd(), rnd(), rnd()]; p.push(...a, ...a); e.push(0, 1); }
+    g.setAttribute("position", new Float32BufferAttribute(p, 3));
+    g.setAttribute("aEnd", new Float32BufferAttribute(e, 1));
+    const m = new LineSegments(g, new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...airUniforms(air), uGain: gain }, vertexShader: `attribute float aEnd; uniform float uTime, uGain; varying float vA; void main() { vec3 B = vec3(${box.join(",")}); vec3 p = position * B + vec3(${lean.toFixed(2)}, -1.0, 0.04) * uTime * (9.0 + 3.0 * position.x); p = cameraPosition + mod(p - cameraPosition + B * 0.5, B) - B * 0.5; p += vec3(${lean.toFixed(2)}, -1.0, 0.04) * aEnd * (0.28 + 0.25 * position.z); vec4 v = viewMatrix * vec4(p, 1.0); vA = uGain * smoothstep(0.6, 2.5, -v.z) * (1.0 - smoothstep(0.35, 0.5, length((p - cameraPosition).xz) / B.x)) * mix(0.15, 1.0, aEnd); gl_Position = projectionMatrix * v; }`, fragmentShader: `varying float vA; ${AIR_GLSL} void main() { gl_FragColor = vec4(vec3(${colour.join(",")}) * vA * (1.0 - 0.8 * bankShare(gl_FragCoord.xy / uBankAt.zw)), 1.0); }` }));
+    m.frustumCulled = false;
+    scene.add(m);
+    return { mesh: m, gain };
+  };
+
+  const fin = o.finish ?? {};
+  look.shafts = tier === 2 ? (fin.shafts ?? 0) : 0;
+  look.bloom = fin.bloom ?? 0.3;
+  const finish = createFinish(renderer, air, look, { steps: tier === 2 && fin.shafts ? 14 : 0, reach: fin.reach ?? reach * 1.4, detail: 0.85, bloom: true, knee: fin.knee ?? 1.3, light: sun, ...(fin.density ? { density: fin.density } : {}) });
+
+  // ---- the ride ----
+  const LAST = o.stops.length - 1;
+  const from = curveOf(o.stops.map((q) => q.eye)), to = curveOf(o.stops.map((q) => q.at));
+  const fromTall = curveOf(o.stops.map((q) => q.tall?.eye ?? q.eye)), toTall = curveOf(o.stops.map((q) => q.tall?.at ?? q.at));
+  const fovs = o.stops.map((q) => q.fov ?? o.fov ?? 42), fovsTall = o.stops.map((q) => q.tall?.fov ?? Math.min(70, (q.fov ?? o.fov ?? 42) * 1.42));
+  const eye = new Vector3(), aim = new Vector3(), e2 = new Vector3(), a2 = new Vector3();
+  const now: Moment = { s: 0, portrait: 0, dt: 0, time: 0, left: 0, right: 0, all: 0, eye, aim };
+  /**
+   * Where the camera is this moment, and how much of the picture the words need.
+   * `bank`: how strongly the ground behind them gathers on wide screens.
+   */
+  const ride = (f: Frame, bank: { side?: number; foot?: number; near?: number; far?: number; colour: V3; left?: [number, number]; right?: [number, number]; low?: [number, number] }, move?: (m: Moment) => void) => {
+    const s = clamp(f.at, 0, LAST), portrait = clamp((1.05 - f.aspect) / 0.3);
+    Object.assign(now, { s, portrait, dt: Math.min(f.dt, 0.05), time: f.time });
+    air.time.value = f.time;
+    from.getPoint(s / LAST, eye);
+    to.getPoint(s / LAST, aim);
+    if (portrait > 0) { eye.lerp(fromTall.getPoint(s / LAST, e2), portrait); aim.lerp(toTall.getPoint(s / LAST, a2), portrait); }
+    now.left = now.right = now.all = 0;
+    for (const b of f.beats) {
+      if (b.side === "left") now.left = Math.max(now.left, b.weight);
+      if (b.side === "right") now.right = Math.max(now.right, b.weight);
+      if (b.side === "wide") now.all = Math.max(now.all, b.weight);
+    }
+    move?.(now);
+    const sway = o.sway ?? 0.25;
+    camera.position.copy(eye);
+    camera.lookAt(aim);
+    camera.translateX(f.px * sway);
+    camera.translateY(-f.py * sway * 0.3);
+    camera.rotateX(-portrait * (o.tilt ?? 0.24));
+    const fov = mix(along(fovs, s), along(fovsTall, s), portrait);
+    if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
+    camera.updateMatrixWorld();
+    air.bankColour.value.setRGB(...bank.colour);
+    if (f.wide) {
+      const side = bank.side ?? 0.82;
+      air.bank.value.set(now.left * side, now.right * side, now.all * (bank.foot ?? 0.86), 0);
+      air.bankAt.value.x = bank.near ?? 2;
+      air.bankAt.value.y = bank.far ?? 7;
+      const e = now.right > now.left ? (bank.right ?? [0.44, 0.62]) : (bank.left ?? [0.4, 0.6]);
+      air.bankEdge.value.set(e[0], e[1]);
+      const low = bank.low ?? [0.44, 0.62];
+      air.bankFoot.value.set(low[0], low[1]);
+      look.veil.set(0, 0, 0, 0);
+    } else {
+      air.bank.value.set(0, 0, 0, 0);
+      const owned = f.beats.reduce((m, b) => (b.name === "arrival" || b.name === "close" ? Math.max(m, b.weight) : m), 0);
+      look.veil.set(owned * (1 - portrait) * 0.95, 0, owned * portrait * 0.97, 0);
+    }
+    const c = sun.target.position.copy(aim).sub(eye).setY(0).normalize().multiplyScalar(reach * 0.55).add(eye);
+    // In whole steps of a shadow texel or so, or edges crawl as the camera moves.
+    c.set(Math.round(c.x), Math.round(aim.y > 0 && aim.y < reach ? 0 : aim.y), Math.round(c.z));
+    sun.position.copy(air.sun.value).multiplyScalar(reach * 2.2).add(c);
+    return now;
+  };
+  return { scene, camera, air, look, finish, sun, fill, under, parts, shared, GLSL, skin, dress, many, place, one, own, land, water, motes, rain, ride, mirror, last: LAST, dome,
+    /** Local lamps: where, colour, how quickly they fall off. */
+    lamp: (i: number, x: number, y: number, z: number, r: number, g: number, b: number, w = 0.12) => { lampAt[i].set(x, y, z, w); lampOf[i].setRGB(r, g, b); },
+    /** The reflection, drawn once the camera is final. */
+    reflect: (hide: Object3D[] = flows) => mirror?.render(scene, camera, hide),
+    dispose: () => mirror?.dispose() };
+}
+
+/**
+ * A stop described the way one would say it: stand at `eye`, look at `see`, and
+ * have it `put` that far across the picture (-1 left edge, 0 middle, 1 right) and
+ * `up` that far above its middle. Upright screens look straight at it.
+ */
+export const view = (eye: V3, see: V3, put = 0, o: { fov?: number; up?: number; tall?: StopAt["tall"] } = {}): StopAt => {
+  const fov = o.fov ?? 42, half = Math.tan((fov * Math.PI) / 360), a = Math.atan(put * half * 1.6), b = Math.atan((o.up ?? 0) * half);
+  const dx = see[0] - eye[0], dy = see[1] - eye[1], dz = see[2] - eye[2], flat = Math.hypot(dx, dz), c = Math.cos(a), s = Math.sin(a);
+  const pitch = Math.atan2(dy, flat) - b, len = Math.hypot(flat, dy);
+  const x = (dx * c + dz * s) / flat, z = (-dx * s + dz * c) / flat;
+  return { eye, at: [eye[0] + x * Math.cos(pitch) * len, eye[1] + Math.sin(pitch) * len, eye[2] + z * Math.cos(pitch) * len], fov, tall: { at: see, ...o.tall } };
+};

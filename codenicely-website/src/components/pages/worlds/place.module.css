@@ -1,0 +1,54 @@
+/* Four markets, four grounds and four ways of setting a line. */
+.carbon {
+  --ground: #16110f;
+  --ink-2: #d9cdbb;
+  --mark-ink: #f0a07c;
+}
+.bone {
+  --ground: #ece2d1;
+  --ink-2: #3f372e;
+  --mark-ink: #7a2a0e;
+}
+.carbon,
+.bone {
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+/* America: long low lines, sliding in like road signs passing. */
+.usa {
+  --title: min(5.1vw, 9svh);
+  --claim: min(5.4vw, 9.6svh);
+  --in-x: 1.6em;
+  --in-y: 0;
+  --in-t: 0.9s;
+}
+.usa .carbon {
+  --ground: #17110f;
+}
+.uk {
+  --claim: min(4.6vw, 8.4svh);
+}
+.dubai {
+  --claim: min(5vw, 9svh);
+}
+.india {
+  --claim: min(5.2vw, 9.2svh);
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .title :global(h2) {
+    font-size: min(6.6vw, 11.6svh);
+  }
+  .story :global(h3) {
+    font-size: min(8vw, 14svh);
+  }
+  .clock > div {
+    width: 100%;
+    max-width: none;
+  }
+  .clock :global(.t-note) {
+    font-size: clamp(0.875rem, 1.05vw, 1.3rem);
+  }
+  .clock :global(.text-lead) {
+    font-size: min(2vw, 3.6svh);
+  }
+}
