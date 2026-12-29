@@ -18,7 +18,7 @@
     true
    ],
    [
-    "The systems behind your business, rebuilt for what comes next. We modernize what slows you down, build what’s missing and put AI where it earns its keep — in weeks, and every line of it yours.",
+    "We modernize legacy systems, build custom software, and embed AI into how your business runs — shipped fast, owned fully by you.",
     false
    ],
    [
@@ -35,10 +35,6 @@
    ],
    [
     "Growth compounds when your systems keep pace. We map how your business actually runs, modernize it one piece at a time and show measurable wins early — building on everything that already works.",
-    false
-   ],
-   [
-    "Read the manifesto",
     false
    ],
    [
@@ -74,11 +70,15 @@
     false
    ],
    [
-    "Every systemstarts as a sketch.",
+    "Read the manifesto",
     false
    ],
    [
-    "Photograph: Kit, Unsplash",
+    "Every system starts as a sketch.",
+    false
+   ],
+   [
+    "How a transformation runs",
     false
    ],
    [
@@ -118,12 +118,8 @@
     false
    ],
    [
-    "Steel yards and fabrication shops, freight and trucking, housing communities, lenders, pharmacies and the shops on the high street: the kinds of businesses we build software for. Keep scrolling and it builds itself;Together they make a working city; choose a district to see the work.",
+    "Steel yards and fabrication shops, freight and trucking, housing communities, lenders, pharmacies and the shops on the high street: the kinds of businesses we build software for. Keep scrolling and it builds itself; Together they make a working city; choose a district to see the work.",
     false
-   ],
-   [
-    "Metals distributionSteel yardMetal fabricationWorkshopLogistics & truckingWarehouse and docksProperty & community managementHousing societyKarroFinDigital lendingVahakTruck loads marketplaceGimBooksBookkeeping for small businessesHealthPotliOnline pharmacy",
-    true
    ],
    [
     "Metals distributionSteel yard",
@@ -158,42 +154,6 @@
     false
    ],
    [
-    "Six ways we make a business run better.",
-    false
-   ],
-   [
-    "Senior engineers, accelerated by AI. Working software in weeks, not quarters — and nothing that already works gets ripped out.",
-    false
-   ],
-   [
-    "Legacy ModernizationReplace brittle, outdated systems with modern, maintainable platforms — migrated incrementally with zero-downtime strategies so the business keeps running.Re-architected core systems · Modern UI/UX · Phased, low-risk migration",
-    false
-   ],
-   [
-    "Custom Software DevelopmentBuild software that fits how your business actually works, instead of bending your operations around off-the-shelf tools — and you own all of it.Web & mobile applications · Internal tools & portals · Full IP ownership",
-    false
-   ],
-   [
-    "AI Integration & AutomationEmbed AI where it moves the numbers — copilots, document processing, intelligent support, and decisioning wired into your existing software.LLM copilots & agents · Automated document processing · Smart customer support",
-    false
-   ],
-   [
-    "Process DigitizationTurn manual, spreadsheet-and-email workflows into automated, auditable digital processes that save hours every week.Workflow automation · Approvals & audit trails · Fewer manual errors",
-    false
-   ],
-   [
-    "Data Platforms & AnalyticsUnify siloed data into a single source of truth, with dashboards and predictive insight your team can actually act on.Unified data pipelines · BI dashboards · Predictive analytics",
-    false
-   ],
-   [
-    "Cloud MigrationMove to AWS, Google Cloud, or Azure with optimized architecture, security hardening, and cost control built in from day one.Cloud-native architecture · Security hardening · Lower run-rate costs",
-    false
-   ],
-   [
-    "Explore digital transformationSee every service",
-    false
-   ],
-   [
     "Built in Raipur. Running far beyond it.",
     false
    ],
@@ -214,14 +174,6 @@
     false
    ],
    [
-    "Metals distribution",
-    false
-   ],
-   [
-    "Metal fabrication",
-    false
-   ],
-   [
     "Tirupati StructuresSteel trading ERP, the Karya platform and their website",
     false
    ],
@@ -238,7 +190,7 @@
     false
    ],
    [
-    "Photograph: Morteza Mohammadi, Unsplash",
+    "Metals distribution Metal fabrication",
     false
    ],
    [
@@ -254,10 +206,6 @@
     false
    ],
    [
-    "Logistics & trucking",
-    false
-   ],
-   [
     "VahakProduct development across their road transport marketplace",
     false
    ],
@@ -266,7 +214,7 @@
     false
    ],
    [
-    "Photograph: Zoshua Colah, Unsplash",
+    "Logistics & trucking",
     false
    ],
    [
@@ -290,10 +238,6 @@
     false
    ],
    [
-    "Photograph: Árpád Czapp, Unsplash",
-    false
-   ],
-   [
     "Associations, schools and clubs",
     false
    ],
@@ -303,10 +247,6 @@
    ],
    [
     "Tools for the people who run neighbourhoods, schools and teams, most of them in the United States.",
-    false
-   ],
-   [
-    "Property & community management",
     false
    ],
    [
@@ -322,7 +262,7 @@
     false
    ],
    [
-    "Photograph: Michael Tuszynski, Unsplash",
+    "Property & community management",
     false
    ],
    [
@@ -354,10 +294,6 @@
     false
    ],
    [
-    "Photograph: Varsha Prakash, Unsplash",
-    false
-   ],
-   [
     "United States · Ireland · UAE · Singapore",
     false
    ],
@@ -366,31 +302,119 @@
     false
    ],
    [
-    "United StatesCommunity Management AssociatesInternal tools for the teams running their communities",
+    "Community Management AssociatesUnited States. Internal tools for the teams running their communities",
     false
    ],
    [
-    "United StatesHarlem WizardsProduct development for their WizFit Challenge platform",
+    "Harlem WizardsUnited States. Product development for their WizFit Challenge platform",
     false
    ],
    [
-    "United StatesCreekside PTSATheir online fundraising website",
+    "Creekside PTSAUnited States. Their online fundraising website",
     false
    ],
    [
-    "IrelandPygmalionAn inventory management system for their club operations",
+    "PygmalionIreland. An inventory management system for their club operations",
     false
    ],
    [
-    "United Arab EmiratesFurhourProduct development for their pet services platform",
+    "FurhourUnited Arab Emirates. Product development for their pet services platform",
     false
    ],
    [
-    "SingaporeEblityProduct development services, as their technology partner",
+    "EblitySingapore. Product development services, as their technology partner",
     false
    ],
    [
     "Our global impact",
+    false
+   ],
+   [
+    "Six ways we make a business run better.",
+    false
+   ],
+   [
+    "Senior engineers, accelerated by AI. Working software in weeks, not quarters — and nothing that already works gets ripped out.",
+    false
+   ],
+   [
+    "Explore digital transformationSee every service",
+    false
+   ],
+   [
+    "Legacy Modernization",
+    false
+   ],
+   [
+    "Replace brittle, outdated systems with modern, maintainable platforms — migrated incrementally with zero-downtime strategies so the business keeps running.",
+    false
+   ],
+   [
+    "Re-architected core systems · Modern UI/UX · Phased, low-risk migration",
+    false
+   ],
+   [
+    "Custom Software Development",
+    false
+   ],
+   [
+    "Build software that fits how your business actually works, instead of bending your operations around off-the-shelf tools — and you own all of it.",
+    false
+   ],
+   [
+    "Web & mobile applications · Internal tools & portals · Full IP ownership",
+    false
+   ],
+   [
+    "AI Integration & Automation",
+    false
+   ],
+   [
+    "Embed AI where it moves the numbers — copilots, document processing, intelligent support, and decisioning wired into your existing software.",
+    false
+   ],
+   [
+    "LLM copilots & agents · Automated document processing · Smart customer support",
+    false
+   ],
+   [
+    "Process Digitization",
+    false
+   ],
+   [
+    "Turn manual, spreadsheet-and-email workflows into automated, auditable digital processes that save hours every week.",
+    false
+   ],
+   [
+    "Workflow automation · Approvals & audit trails · Fewer manual errors",
+    false
+   ],
+   [
+    "Data Platforms & Analytics",
+    false
+   ],
+   [
+    "Unify siloed data into a single source of truth, with dashboards and predictive insight your team can actually act on.",
+    false
+   ],
+   [
+    "Unified data pipelines · BI dashboards · Predictive analytics",
+    false
+   ],
+   [
+    "Cloud Migration",
+    false
+   ],
+   [
+    "Move to AWS, Google Cloud, or Azure with optimized architecture, security hardening, and cost control built in from day one.",
+    false
+   ],
+   [
+    "Cloud-native architecture · Security hardening · Lower run-rate costs",
+    false
+   ],
+   [
+    "Now Launching, PerformNicely — AI-Powered Performance Tracking for high-growth companies.",
     false
    ],
    [
@@ -650,7 +674,7 @@
     false
    ],
    [
-    "Teams that trusted us with their systems",
+    "Trusted by teams across the US, Europe, Singapore, the UAE and India",
     false
    ],
    [
@@ -658,11 +682,227 @@
     false
    ],
    [
+    "Community Management Associates",
+    false
+   ],
+   [
+    "Internal tools for the teams running their communities",
+    false
+   ],
+   [
+    "Harlem Wizards",
+    false
+   ],
+   [
+    "Product development for their WizFit Challenge platform",
+    false
+   ],
+   [
+    "Creekside PTSA",
+    false
+   ],
+   [
+    "Their online fundraising website",
+    false
+   ],
+   [
+    "Pygmalion",
+    false
+   ],
+   [
+    "An inventory management system for their club operations",
+    false
+   ],
+   [
+    "Furhour",
+    false
+   ],
+   [
+    "Product development for their pet services platform",
+    false
+   ],
+   [
+    "Eblity",
+    false
+   ],
+   [
+    "Product development services, as their technology partner",
+    false
+   ],
+   [
+    "LensWorks",
+    false
+   ],
+   [
+    "Their platform, built end to end",
+    false
+   ],
+   [
+    "BigMint",
+    false
+   ],
+   [
+    "Internal tools, in an ongoing partnership",
+    false
+   ],
+   [
+    "Racketlon",
+    false
+   ],
+   [
+    "Their software product, built to spec",
+    false
+   ],
+   [
+    "Mind Power Education",
+    false
+   ],
+   [
+    "Product development for their education platform",
+    false
+   ],
+   [
+    "BodSquad",
+    false
+   ],
+   [
+    "Internal software for running their operations",
+    false
+   ],
+   [
+    "MedX",
+    false
+   ],
+   [
+    "The software running their delivery operations",
+    false
+   ],
+   [
+    "Advice Bazaar",
+    false
+   ],
+   [
+    "Product development for their expert marketplace",
+    false
+   ],
+   [
+    "Kārya",
+    false
+   ],
+   [
+    "Built end to end, and still evolving with the team",
+    false
+   ],
+   [
+    "Chikoo Kids",
+    false
+   ],
+   [
+    "Their learning platform, built end to end",
+    false
+   ],
+   [
+    "Finavenue",
+    false
+   ],
+   [
+    "Product development for their investment platform",
+    false
+   ],
+   [
+    "Touchstone",
+    false
+   ],
+   [
+    "TouchBase, a new product built for their teams",
+    false
+   ],
+   [
+    "Hira Group",
+    false
+   ],
+   [
+    "A task management system for their teams",
+    false
+   ],
+   [
+    "EarthMet",
+    false
+   ],
+   [
+    "An internal ERP bringing their operations data together",
+    false
+   ],
+   [
+    "The Dhobi App",
+    false
+   ],
+   [
+    "Their end-to-end platform, from booking to delivery",
+    false
+   ],
+   [
+    "Tirupati Structures",
+    false
+   ],
+   [
+    "Their steel trading ERP, the Karya platform and their website",
+    false
+   ],
+   [
+    "Vahak",
+    false
+   ],
+   [
+    "Product development services across their marketplace",
+    false
+   ],
+   [
+    "GimBooks",
+    false
+   ],
+   [
+    "Product development for their billing and accounting app",
+    false
+   ],
+   [
+    "HealthPotli",
+    false
+   ],
+   [
+    "Their e-pharmacy platform, built end to end",
+    false
+   ],
+   [
+    "KarroFin",
+    false
+   ],
+   [
+    "Loan origination across their lending platform",
+    false
+   ],
+   [
+    "Orrish Finance",
+    false
+   ],
+   [
+    "Their lending platform, from origination through to the customer app",
+    false
+   ],
+   [
+    "VNR Seeds",
+    false
+   ],
+   [
+    "NexSeed, the platform running their warehouse operations",
+    false
+   ],
+   [
     "Read the case studiesOur clients",
     false
    ],
    [
-    "Built by peopleyou can meet.",
+    "Built by people you can meet.",
     false
    ],
    [
@@ -778,7 +1018,7 @@
     false
    ],
    [
-    "Co-founder & CTO · B.Tech — IIT Dhanbad (2019) · Ex-Walmart · 2× Google Summer of Code",
+    "Co-founder & CTO – CodeNicely | CTO – GimBooks · B.Tech — IIT Dhanbad (2019) · Ex-Walmart · 2× Google Summer of Code",
     false
    ],
    [
@@ -787,6 +1027,14 @@
    ],
    [
     "Built entirely on word-of-mouth.",
+    false
+   ],
+   [
+    "“CodeNicely has been a reliable and efficient tech partner for our business. Their dedication and quality of work have truly impressed us.”",
+    false
+   ],
+   [
+    "Mr. Yash Agrawal, Founder - GimBooks",
     false
    ],
    [
@@ -845,13 +1093,9 @@
   "heads": [
    "Digital Transformation for Growing BusinessesDigitalTransformationfor GrowingBusinesses",
    "Your business has grown up. Your software should too.",
-   "Every systemstarts as a sketch.",
-   "Transformation Assessment",
-   "Roadmap & Architecture",
-   "Build & Modernize",
-   "Adopt & Scale",
+   "Every system starts as a sketch.",
+   "How a transformation runs",
    "The systems behind a working city.",
-   "Six ways we make a business run better.",
    "Built in Raipur. Running far beyond it.",
    "Steel",
    "Freight",
@@ -859,9 +1103,17 @@
    "Communities",
    "Small business",
    "Far from Raipur",
+   "Six ways we make a business run better.",
+   "Legacy Modernization",
+   "Custom Software Development",
+   "AI Integration & Automation",
+   "Process Digitization",
+   "Data Platforms & Analytics",
+   "Cloud Migration",
    "Software we’re proud to use ourselves.",
    "Work that runs real businesses.",
-   "Built by peopleyou can meet.",
+   "Trusted by teams across the US, Europe, Singapore, the UAE and India",
+   "Built by people you can meet.",
    "Start right, start fast",
    "Senior engineering, no in-house team needed",
    "Ship fast, modernize incrementally",
@@ -887,29 +1139,21 @@
    "/case-studies/healthpotli",
    "/industries/metals-distribution",
    "/industries/metal-fabrication",
-   "/industries/logistics-trucking",
-   "/industries/property-community-management",
-   "/case-studies/cashpo",
    "/case-studies/vahak",
-   "/case-studies/gimbooks",
+   "/industries/logistics-trucking",
    "/case-studies/healthpotli",
+   "/industries/property-community-management",
+   "/case-studies/gimbooks",
+   "/case-studies/cashpo",
+   "/global-impact",
+   "/digital-transformation",
+   "/offerings",
    "/digital-transformation#pillar-01",
    "/digital-transformation#pillar-02",
    "/digital-transformation#pillar-03",
    "/digital-transformation#pillar-04",
    "/digital-transformation#pillar-05",
    "/digital-transformation#pillar-06",
-   "/digital-transformation",
-   "/offerings",
-   "/industries/metals-distribution",
-   "/industries/metal-fabrication",
-   "/industries/logistics-trucking",
-   "/case-studies/vahak",
-   "/case-studies/healthpotli",
-   "/industries/property-community-management",
-   "/case-studies/gimbooks",
-   "/case-studies/cashpo",
-   "/global-impact",
    "https://thesteelos.com",
    "https://recruitnicely.com",
    "https://performnicely.com",
@@ -925,12 +1169,6 @@
    "/contact"
   ],
   "alts": [
-   "A hand sketching screen layouts in a spiral notebook.",
-   "Rows of rolled steel coils in a dim warehouse.",
-   "A truck with its lights on, coming down a misty hillside road.",
-   "Pharmacy shelves stocked with boxes of medicine.",
-   "An aerial view of a suburban neighbourhood of houses and curving streets.",
-   "A small variety store with goods hanging at its front and a scooter passing.",
    "The SteelOS website, thesteelos.com",
    "The RecruitNicely website, recruitnicely.com",
    "The PerformNicely website, performnicely.com",
