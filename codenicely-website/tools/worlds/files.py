@@ -53,7 +53,7 @@ def paper():
         for j in range(2):
             for x, y in ((-.21, -.18), (.21, -.18), (-.21, .18), (.21, .18)):
                 a = R.uniform(-.09, .09); dx, dy = R.uniform(-.025, .025), R.uniform(-.03, .03); z = j * .17; h = .152
-                b(k, x + dx, y + dy, z, .37, .30, h, "edge", 0, (0, 0, a)); b(k, x + dx, y + dy, z - .001, .392, .315, .007, "file", 0, (0, 0, a)); b(k, x + dx, y + dy, z + h - .004, .392, .315, .008, "file", 0, (0, 0, a))
+                b(k, x + dx, y + dy, z, .37, .30, h, "edge", 0, (0, 0, a)); b(k, x + dx, y + dy, z + h - .004, .392, .315, .008, "file", 0, (0, 0, a))
                 b(k, x + dx, y + dy, z - .003, .022, .325, h + .01, "tape", 0, (0, 0, a)); b(k, x + dx, y + dy, z - .003, .402, .022, h + .01, "tape", 0, (0, 0, a))
         A.append(k.done(f"layer_{'ab'[q]}", 8, .2))
     k = Kit(); b(k, 0, 0, 0, .39, .31, .006, "file", 0); b(k, .0, 0, .006, .36, .29, .02, "edge", 0); b(k, 0, 0, .026, .39, .31, .006, "file", 0, (0, .09, 0)); A.append(k.done("folder", 6, .1)); return A

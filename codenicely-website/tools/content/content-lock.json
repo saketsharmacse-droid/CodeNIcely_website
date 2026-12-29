@@ -3548,7 +3548,7 @@
     false
    ],
    [
-    "All case studies",
+    "All case studiesKarroFin website (karrofin.com, opens in a new tab)",
     false
    ],
    [
@@ -3560,20 +3560,12 @@
     false
    ],
    [
-    "2.5L+2.5L+",
-    true
-   ],
-   [
     "Loans disbursed",
     false
    ],
    [
     "3K+",
     false
-   ],
-   [
-    "3K+3K+",
-    true
    ],
    [
     "Paperless flow",
@@ -3584,20 +3576,12 @@
     false
    ],
    [
-    "100%100%",
-    true
-   ],
-   [
     "Years of partnership",
     false
    ],
    [
     "3.5+",
     false
-   ],
-   [
-    "3.5+3.5+",
-    true
    ],
    [
     "FinTech",
@@ -3617,6 +3601,10 @@
    ],
    [
     "KarroFin was founded to simplify access to personal loans for underserved yet creditworthy individuals in India. Their vision was to create a completely digital, transparent, and paperless process — from eligibility checks to loan disbursement.",
+    false
+   ],
+   [
+    "India · Ongoing since 2021",
     false
    ],
    [
@@ -3696,30 +3684,6 @@
     false
    ],
    [
-    "Business impact",
-    false
-   ],
-   [
-    "2.5 lakh+users successfully onboarded",
-    false
-   ],
-   [
-    "3,000+loans disbursed through platform",
-    false
-   ],
-   [
-    "100%paperless application and approval flow",
-    false
-   ],
-   [
-    "Fully functional LOS & LMS systems in production",
-    false
-   ],
-   [
-    "Regulatory compliance across all operations",
-    false
-   ],
-   [
     "Technical achievement",
     false
    ],
@@ -3744,7 +3708,71 @@
     false
    ],
    [
+    "Business impact",
+    false
+   ],
+   [
+    "2.5 lakh+users successfully onboarded",
+    false
+   ],
+   [
+    "3,000+loans disbursed through platform",
+    false
+   ],
+   [
+    "100%paperless application and approval flow",
+    false
+   ],
+   [
+    "Fully functional LOS & LMS systems in production",
+    false
+   ],
+   [
+    "Regulatory compliance across all operations",
+    false
+   ],
+   [
     "Built with",
+    false
+   ],
+   [
+    "Android",
+    false
+   ],
+   [
+    "Django",
+    false
+   ],
+   [
+    "PostgreSQL",
+    false
+   ],
+   [
+    "Razorpay",
+    false
+   ],
+   [
+    "Firebase",
+    false
+   ],
+   [
+    "AWS",
+    false
+   ],
+   [
+    "Duration",
+    false
+   ],
+   [
+    "Ongoing since 2021",
+    false
+   ],
+   [
+    "Team size",
+    false
+   ],
+   [
+    "5 members",
     false
    ],
    [
@@ -3772,35 +3800,15 @@
     false
    ],
    [
-    "Duration",
-    false
-   ],
-   [
-    "Ongoing since 2021",
-    false
-   ],
-   [
     "Client testimonial",
     false
    ],
    [
-    "“",
-    true
-   ],
-   [
-    "We needed a strong tech team to build financial-grade systems. CodeNicely’s clarity, speed, and control helped us go live with confidence.",
+    "“We needed a strong tech team to build financial-grade systems. CodeNicely’s clarity, speed, and control helped us go live with confidence.”",
     false
-   ],
-   [
-    "”",
-    true
    ],
    [
     "— KarroFin founders",
-    false
-   ],
-   [
-    "Next case studyGimBooksFinTech / Accounting SaaS",
     false
    ],
    [
@@ -3818,6 +3826,10 @@
    [
     "Start a project",
     false
+   ],
+   [
+    "Next case studyGimBooksFinTech / Accounting SaaS",
+    false
    ]
   ],
   "heads": [
@@ -3828,16 +3840,18 @@
    "Our Solution",
    "Core platform features",
    "What it took, and what it did.",
-   "Business impact",
    "Technical achievement",
+   "Business impact",
    "Built with",
+   "Client testimonial",
    "Let’s modernize what matters."
   ],
   "links": [
    "/case-studies",
-   "/case-studies/gimbooks",
+   "https://karrofin.com/",
    "https://cal.com/codenicely/30min",
-   "/contact"
+   "/contact",
+   "/case-studies/gimbooks"
   ],
   "alts": [],
   "title": "KarroFin Case Study · CodeNicely",
