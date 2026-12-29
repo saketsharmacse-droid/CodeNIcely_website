@@ -12,6 +12,7 @@ import styles from "./study.module.css";
 type Beat = "arrival" | "figures" | "context" | "challenge" | "needs" | "solution" | "features" | "engineering" | "impact" | "built" | "quote" | "close";
 /** Where each study takes place, where its words stand, and which of its stops are after dark. */
 const PLACE: Record<string, { world: WorldName; theme: string; right?: Beat[]; night: Beat[]; set: number }> = {
+  vahak: { world: "ghat", theme: styles.ghat, right: ["needs", "features"], night: ["arrival", "figures", "context", "challenge", "needs", "solution", "features", "engineering", "impact", "close"], set: 14 },
   gimbooks: { world: "ledger", theme: styles.ledger, right: ["needs", "features"], night: ["arrival", "figures", "context", "challenge", "quote", "close"], set: 1.4 },
 };
 const BEATS: Beat[] = ["arrival", "figures", "context", "challenge", "needs", "solution", "features", "engineering", "impact", "built", "quote", "close"];

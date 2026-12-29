@@ -142,7 +142,7 @@ export async function ledger(kit: WorldKit): Promise<World> {
       air.sun.value.copy(dir.set(Math.sin(a) * Math.cos(el), Math.sin(el), -Math.cos(a) * Math.cos(el)));
       const pale = smooth(0.62, 0.9, d) * (1 - out);
       // The counter is close and the street is far: what gathers behind the words starts just past the counter's edge.
-      T.ride(f, { side: 0.95, foot: 0.93, near: mix(0.12, 1.2, out), far: mix(mix(0.62, 1.5, smooth(5.6, 7, s)), 5.5, out), colour: [mix(0.034, 0.80, pale), mix(0.026, 0.735, pale), mix(0.022, 0.63, pale)], left: [0.36, 0.64], right: [0.36, 0.64] }, (m) => {
+      T.ride(f, { side: 0.95, foot: 0.93, near: mix(0.06, 1.2, out), far: mix(mix(0.34, 1.5, smooth(5.6, 7, s)), 5.5, out), colour: [mix(0.034, 0.80, pale), mix(0.026, 0.735, pale), mix(0.022, 0.63, pale)], left: [0.36, 0.64], right: [0.36, 0.64] }, (m) => {
         // On the way out the camera clears the paper house and the lamps.
         const over = during(10.0, 10.35, 10.55, 10.85, s);
         m.eye.x += -0.55 * over; m.eye.y += 0.12 * over;
