@@ -135,7 +135,7 @@ export async function spark({ tier, renderer, meshes, map }: WorldKit): Promise<
     return inAir(m, air, {
       key: `room-${key}`,
       vert: "attribute vec2 shade; varying float vAo; varying vec2 vMetre;",
-      move: "vAo = shade.y; vMetre = uv;",
+      move: "vAo = 1.0 - shade.y; vMetre = uv;",
       frag: `${ROOM} varying vec2 vMetre; ${NOISE}`,
       colour: `diffuseColor.rgb *= mix(0.28, 1.0, vAo * vAo); ${o.grain ?? ""}`,
       light: `{ vec3 wn = ${WORLD_N}, d = reflect(normalize(vWorld - cameraPosition), wn); float f = pow(1.0 - max(dot(-normalize(vWorld - cameraPosition), wn), 0.0), 5.0); reflectedLight.indirectSpecular += roomSeen(vWorld, d) * ${o.metal ? "diffuseColor.rgb * 2.4" : `(0.04 + f * ${(1 - (o.rough ?? 0.8)).toFixed(2)})`} * vAo;
@@ -184,7 +184,7 @@ export async function spark({ tier, renderer, meshes, map }: WorldKit): Promise<
   const sheet = new Mesh(new PlaneGeometry(0.5, 0.66, 40, 52).rotateX(-Math.PI / 2), stuff("sheet", 0xd8c8a8, { rough: 0.94 }));
   {
     const p = sheet.geometry.getAttribute("position");
-    sheet.geometry.setAttribute("shade", new Float32BufferAttribute(new Float32Array(p.count * 2).fill(1), 2));
+    sheet.geometry.setAttribute("shade", new Float32BufferAttribute(new Float32Array(p.count * 2), 2));
     // A sheet that was rolled lifts a little at its corners.
     for (let i = 0; i < p.count; i++) { const x = p.getX(i) / 0.25, z = p.getZ(i) / 0.33; p.setY(i, 0.0018 + 0.02 * Math.max(0, x * z * Math.sign(x) - 0.62) ** 1.5 + 0.012 * Math.max(0, -z - 0.86)); }
     sheet.geometry.computeVertexNormals();
@@ -332,7 +332,7 @@ export async function spark({ tier, renderer, meshes, map }: WorldKit): Promise<
   const lamps = { value: 1 }, wave = { value: new Vector4(0, 0, 0, 0) };
   const world = { ...shared, tGlow: { value: glow }, uLamps: lamps, uWave: wave };
   const soil = (key: string, colour: string, extra = "") => inAir(new MeshLambertMaterial({ color: 0xffffff }), air, {
-    key, vert: "varying vec3 vO; varying vec2 vShade; varying float vSeed; attribute vec2 shade; attribute float seed;", move: "vO = position; vShade = shade; vSeed = seed;",
+    key, vert: "varying vec3 vO; varying vec2 vShade; varying float vSeed; attribute vec2 shade; attribute float seed;", move: "vO = position; vShade = vec2(shade.x, 1.0 - shade.y); vSeed = seed;",
     frag: `varying vec3 vO; varying vec2 vShade; varying float vSeed; uniform float uDay, uLamps; uniform vec4 uWave; ${NOISE} ${GLOW}`,
     colour: `diffuseColor.rgb = ${colour};`,
     light: `{ float g = townLight(vWorld); reflectedLight.indirectDiffuse += diffuseColor.rgb * (vec3(1.0, 0.50, 0.20) * g * 0.42 * uLamps * exp(-vO.y * 0.12) + mix(vec3(0.075, 0.10, 0.165), vec3(0.34, 0.29, 0.30), uDay)); } ${extra}\n`,
@@ -409,7 +409,7 @@ export async function spark({ tier, renderer, meshes, map }: WorldKit): Promise<
   const fleet = new InstancedMesh(fleetGeo, skin(true), MANY);
   fleet.frustumCulled = false;
   const baskets = new InstancedMesh(new SphereGeometry(0.03, 8, 6).scale(1, 0.62, 1).translate(0, 0.02, 0), soil("basket", "vec3(0.10, 0.06, 0.035)"), MANY);
-  baskets.geometry.setAttribute("shade", new Float32BufferAttribute(new Float32Array(baskets.geometry.getAttribute("position").count * 2).fill(1), 2));
+  baskets.geometry.setAttribute("shade", new Float32BufferAttribute(new Float32Array(baskets.geometry.getAttribute("position").count * 2), 2));
   baskets.geometry.setAttribute("seed", new InstancedBufferAttribute(new Float32Array(MANY), 1));
   baskets.frustumCulled = false;
   const fires = new BufferGeometry(), fireAt = new Float32BufferAttribute(new Float32Array(MANY * 3), 3), fireOwn = new Float32BufferAttribute(new Float32Array(MANY), 1);

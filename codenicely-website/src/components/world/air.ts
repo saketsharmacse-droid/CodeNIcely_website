@@ -24,6 +24,8 @@ export type Air = {
   bankColour: { value: Color };
   /** Where its edge runs, as shares of the width: full up to the first, gone at the second. */
   bankEdge: { value: Vector2 };
+  /** The same for the bank along the foot, as shares of the height. */
+  bankFoot: { value: Vector2 };
   /** A world with its own medium (water) replaces the GLSL; `throughAir`, `airColour` and `uAirSun` must exist. */
   glsl?: string;
   extra?: Record<string, { value: unknown }>;
@@ -40,6 +42,7 @@ export const createAir = (): Air => ({
   bankAt: { value: new Vector4(4, 9, 1, 1) },
   bankColour: { value: new Color(1, 1, 1) },
   bankEdge: { value: new Vector2(0.3, 0.74) },
+  bankFoot: { value: new Vector2(0.4, 0.8) },
 });
 
 /**
@@ -49,10 +52,10 @@ export const createAir = (): Air => ({
  * trunk or a bright lamp behind a line of text can never cost it its contrast.
  */
 export const BANK_GLSL = /* glsl */ `
-uniform vec4 uBank, uBankAt; uniform vec3 uBankColour; uniform vec2 uBankEdge;
+uniform vec4 uBank, uBankAt; uniform vec3 uBankColour; uniform vec2 uBankEdge, uBankFoot;
 float bankShare(vec2 q) {
   float r = 0.045 * sin(q.y * 7.0 + uTime * 0.11) + 0.03 * sin(q.y * 17.0 - uTime * 0.07 + q.x * 5.0), s = 0.05 * sin(q.x * 6.0 + uTime * 0.09) + 0.03 * sin(q.x * 15.0 - uTime * 0.06);
-  return max(max((1.0 - smoothstep(uBankEdge.x, uBankEdge.y, q.x + r)) * uBank.x, smoothstep(1.0 - uBankEdge.y, 1.0 - uBankEdge.x, q.x + r) * uBank.y), max((1.0 - smoothstep(0.40, 0.80, q.y + s)) * uBank.z, uBank.w));
+  return max(max((1.0 - smoothstep(uBankEdge.x, uBankEdge.y, q.x + r)) * uBank.x, smoothstep(1.0 - uBankEdge.y, 1.0 - uBankEdge.x, q.x + r) * uBank.y), max((1.0 - smoothstep(uBankFoot.x, uBankFoot.y, q.y + s * min(1.0, (uBankFoot.y - uBankFoot.x) * 2.5))) * uBank.z, uBank.w));
 }
 vec3 banked(vec3 c, float d) {
   float k = bankShare(gl_FragCoord.xy / uBankAt.zw) * smoothstep(uBankAt.x, uBankAt.y, d);
@@ -76,7 +79,7 @@ vec3 throughAir(vec3 c, vec3 wp) { return banked(mix(c, airColour(normalize(wp -
 `;
 
 export function airUniforms(air: Air) {
-  return { uAirBody: air.body, uAirColour: air.colour, uAirGlow: air.glow, uAirSun: air.sun, uAirFocus: air.focus, uTime: air.time, uBank: air.bank, uBankAt: air.bankAt, uBankColour: air.bankColour, uBankEdge: air.bankEdge, ...air.extra };
+  return { uAirBody: air.body, uAirColour: air.colour, uAirGlow: air.glow, uAirSun: air.sun, uAirFocus: air.focus, uTime: air.time, uBank: air.bank, uBankAt: air.bankAt, uBankColour: air.bankColour, uBankEdge: air.bankEdge, uBankFoot: air.bankFoot, ...air.extra };
 }
 
 export type Patch = {

@@ -247,7 +247,7 @@ export function createFinish(renderer: WebGLRenderer, air: Air, look: Look, o: F
   const blur = pass(BLUR, { tMap: { value: null }, uDir: { value: new Vector2() } });
   const u = {
     tScene: { value: null as unknown }, tShafts: { value: shafts?.texture ?? null }, tBloomA: { value: a1.texture }, tBloomB: { value: b1.texture },
-    uBank: air.bank, uBankAt: air.bankAt, uBankColour: air.bankColour, uBankEdge: air.bankEdge, uHalf: { value: new Vector2() }, uAspect: { value: 1 }, uTime: air.time,
+    uBank: air.bank, uBankAt: air.bankAt, uBankColour: air.bankColour, uBankEdge: air.bankEdge, uBankFoot: air.bankFoot, uHalf: { value: new Vector2() }, uAspect: { value: 1 }, uTime: air.time,
     uExposure: { value: 1 }, uShafts: { value: 0 }, uBloom: { value: 0 }, uSaturation: { value: 1 }, uContrast: { value: 0 }, uVignette: { value: 0 }, uFade: { value: 0 },
     uShaftColour: { value: look.shaftColour }, uShade: { value: new Vector3() }, uTint: { value: new Vector3(1, 1, 1) }, uVeilColour: { value: new Vector3(1, 1, 1) }, uVeil: { value: look.veil },
   };

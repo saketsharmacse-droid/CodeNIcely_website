@@ -105,7 +105,7 @@ export async function door({ tier, renderer, meshes, map }: WorldKit): Promise<W
     return inAir(m, air, {
       key: `door-${key}-${within ? 1 : 0}`,
       vert: "attribute vec2 shade; varying float vAo; varying vec2 vMetre; uniform float uWind;",
-      move: `vAo = ${key === "tile" || key === "inner" ? "max(shade.y, 0.86)" : "shade.y"}; vMetre = uv; ${o.leaf ? "{ vec3 q = position; float g = sin(uTime * 1.7 + q.x * 1.9 + q.y * 1.3) + 0.5 * sin(uTime * 3.9 + q.x * 7.0 + q.z * 9.0); transformed += normal * 0.006 * g * uWind + vec3(0.007, 0.0, 0.002) * g * uWind; }" : ""}`,
+      move: `vAo = ${key === "tile" || key === "inner" ? "max(1.0 - shade.y, 0.86)" : "(1.0 - shade.y)"}; vMetre = uv; ${o.leaf ? "{ vec3 q = position; float g = sin(uTime * 1.7 + q.x * 1.9 + q.y * 1.3) + 0.5 * sin(uTime * 3.9 + q.x * 7.0 + q.z * 9.0); transformed += normal * 0.006 * g * uWind + vec3(0.007, 0.0, 0.002) * g * uWind; }" : ""}`,
       frag: `${HALL} ${tile ? MIRROR_GLSL : ""}`,
       colour: `${o.grain ?? ""} diffuseColor.rgb *= mix(0.42, 1.0, vAo);`,
       light: `{ vec3 wn = ${WORLD_N}, v = normalize(vWorld - cameraPosition), d = reflect(v, wn); float f = pow(1.0 - max(dot(-v, wn), 0.0), 5.0);

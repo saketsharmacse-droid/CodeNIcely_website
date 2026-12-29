@@ -86,6 +86,7 @@
   font-weight: 500;
 }
 .words .scope {
+  text-transform: uppercase;
   max-width: none;
   margin-top: 0;
   font-family: var(--font-claim);

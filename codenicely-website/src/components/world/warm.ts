@@ -4,6 +4,7 @@ const worlds: Record<string, () => Promise<unknown>> = {
   "/enterprises": () => import("./worlds/metropolis"),
   "/startups": () => import("./worlds/spark"),
   "/contact": () => import("./worlds/door"),
+  "/scaleups": () => import("./worlds/engine"),
   "/case-studies": () => import("./worlds/dive"),
   "/industries/metal-fabrication": () => import("./worlds/fabrication"),
 };

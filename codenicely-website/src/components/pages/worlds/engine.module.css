@@ -1,0 +1,276 @@
+/* A bright hall: ink on tile and daylight. The four pods stand on the floor, each under its own engine. */
+.world {
+  --ground: #e9e0cf;
+  --on-surface-2: #433b31;
+}
+.head {
+  --on-surface-2: #433b31;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+}
+.head > div {
+  width: 100%;
+}
+.head h1 {
+  max-width: 12ch;
+}
+.words {
+  width: 100%;
+}
+.claim {
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(2.7rem, 12vw, 5.6rem);
+  line-height: 1.02;
+  letter-spacing: var(--track-claim);
+  word-spacing: 0.07em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.words > p {
+  max-width: 32rem;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.words > .answer {
+  margin-top: 1.4rem;
+  padding-top: 1.1rem;
+  border-top: 3px solid #d2552b;
+  font-weight: 600;
+}
+.answer > span {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: #7a2a0e;
+  font-weight: 400;
+  font-size: 0.9375rem;
+}
+.words > .sector {
+  margin: 0 0 0.5rem;
+  color: #7a2a0e;
+  font-family: var(--font-claim);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+.row {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 2.2rem;
+}
+.four {
+  display: grid;
+  gap: 2rem;
+}
+.four h3 {
+  margin-bottom: 0.4rem;
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 7.6vw, 2.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.four p {
+  max-width: 30rem;
+  line-height: 1.45;
+}
+.four ul {
+  margin-top: 0.7rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+.figures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem 1.5rem;
+  margin-top: 1.6rem;
+}
+.figures > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+.figures dt {
+  font-size: 0.9375rem;
+}
+.figures dd {
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: 2.6rem;
+  line-height: 1.08;
+}
+.close > section {
+  min-height: 100svh;
+  align-content: end;
+}
+@media (min-width: 34rem) {
+  .four {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .head {
+    align-items: center;
+  }
+  .head h1 {
+    max-width: 13ch;
+    font-size: min(6.2vw, 11svh);
+  }
+  .head :global(.measure-lead) {
+    max-width: 33vw;
+  }
+  .words {
+    position: absolute;
+    top: 20svh;
+    left: var(--margin);
+    width: 40vw;
+  }
+  .right .words {
+    right: var(--margin);
+    left: auto;
+    width: 38vw;
+  }
+  .brief {
+    height: 150svh;
+  }
+  .claim {
+    font-size: min(6.6vw, 11.8svh);
+    line-height: 1.03;
+  }
+  .words > p {
+    max-width: 32vw;
+    margin-top: 2.2svh;
+    font-size: clamp(1.125rem, 1.45vw, 1.65rem);
+    line-height: 1.42;
+  }
+  .words > .answer {
+    margin-top: 3svh;
+    padding-top: 2.6svh;
+  }
+  .words > .sector {
+    font-size: min(2.2vw, 3.8svh);
+  }
+  .pair .claim {
+    font-size: min(5.5vw, 11svh);
+  }
+  .words.lead {
+    top: 54svh;
+    width: calc(100% - 2 * var(--margin));
+  }
+  .lead .claim {
+    font-size: min(4.6vw, 8svh);
+  }
+  .four {
+    position: absolute;
+    inset: auto var(--margin) 5svh;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0 3vw;
+    align-items: start;
+  }
+  .four > div {
+    padding-top: 1.8svh;
+    border-top: 3px solid #17130f;
+    transition: border-color 0.3s;
+  }
+  .four > div:hover {
+    border-color: #d2552b;
+  }
+  .four h3 {
+    font-size: min(2.6vw, 4.6svh);
+  }
+  .four p,
+  .four ul {
+    font-size: clamp(1rem, 1.15vw, 1.35rem);
+  }
+  .words.story {
+    top: 15svh;
+    width: 40vw;
+  }
+  .story .claim {
+    font-size: min(7.6vw, 13svh);
+  }
+  .figures {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 0 1.6vw;
+    width: 38vw;
+    margin-top: 3svh;
+  }
+  .figures dd {
+    font-size: min(3.2vw, 5.6svh);
+  }
+  .figures dt {
+    font-size: clamp(0.9375rem, 0.95vw, 1.1rem);
+  }
+  .close > section {
+    align-content: center;
+  }
+  .close h2 {
+    max-width: 14ch;
+  }
+}
+/* Lines settle into place with a short, damped slide, like something heavy being seated. */
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-wide][data-live]) .words > *,
+  :global([data-wide][data-live]) .four > div > * {
+    opacity: 0;
+    transform: translate3d(0, -0.5em, 0);
+    transition:
+      opacity 0.5s cubic-bezier(0.4, 0, 0.3, 1),
+      transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  :global([data-wide][data-live]) .words[data-on] > *,
+  :global([data-wide][data-live]) .four > div[data-on] > * {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  .words > :nth-child(2) {
+    transition-delay: 0.08s;
+  }
+  .words > :nth-child(n + 3) {
+    transition-delay: 0.16s;
+  }
+}
+@media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
+  .head {
+    padding-top: 42svh;
+    background: linear-gradient(to bottom, transparent 30svh, var(--ground) 47svh);
+  }
+  .head h1 {
+    max-width: none;
+    font-size: clamp(2.4rem, 10.4vw, 5rem);
+  }
+  .close > section > div:first-child {
+    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--ground) 82%, transparent) 30%, var(--ground) 62%);
+  }
+}
+@media (max-width: 63.99rem) and (max-height: 31rem) and (orientation: landscape) {
+  .head {
+    padding-top: 0;
+    background: linear-gradient(to right, var(--ground) 30%, transparent 62%);
+  }
+  .head h1 {
+    max-width: 44vw;
+    font-size: 15svh;
+  }
+  .claim,
+  .close h2 {
+    max-width: 48vw;
+    font-size: 14.5svh;
+  }
+  .four h3 {
+    font-size: 8.5svh;
+  }
+  .head :global(.measure-lead) {
+    max-width: 44vw;
+  }
+  .close > section > div:first-child {
+    background: linear-gradient(to right, var(--ground) 40%, transparent 88%);
+  }
+}
