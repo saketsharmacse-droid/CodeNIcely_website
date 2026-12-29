@@ -1,0 +1,69 @@
+.world {
+  --ground: #100e0d;
+  --ink-2: #ddd2c2;
+  --mark-ink: #f0a07c;
+  --claim: min(5vw, 8.9svh);
+  --claim-w: 40vw;
+  --title: min(6vw, 10.6svh);
+  --title-w: 42vw;
+  --in-x: 0;
+  --in-y: 0.3em;
+  --in-t: 1s;
+}
+.mission {
+  --claim: min(4.2vw, 7.4svh);
+}
+.world .goals {
+  margin-top: 1.6rem;
+}
+.markets {
+  display: contents;
+}
+.market {
+  --claim: min(7.4vw, 13svh);
+}
+.themes {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.6rem;
+}
+.themes dt {
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(1.35rem, min(1.9vw, 3.4svh), 2.3rem);
+  line-height: 1.15;
+}
+.themes dd {
+  max-width: 34rem;
+  margin-top: 0.2rem;
+  color: var(--ink-2);
+  font-size: clamp(1.0625rem, min(1.25vw, 2.2svh), 1.4rem);
+  line-height: 1.42;
+}
+.credit {
+  padding-block: 0.6rem 1.4rem;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .world .goals {
+    grid-template-columns: 1fr 1fr;
+    gap: 2svh 2.4vw;
+    margin-top: 3svh;
+  }
+  .world .goals dt {
+    margin-top: 0.55em;
+  }
+  .end {
+    text-align: right;
+  }
+  .themes {
+    gap: 1.8svh;
+    margin-top: 3svh;
+  }
+}
+@media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
+  .markets > li {
+    min-height: 78svh;
+  }
+}

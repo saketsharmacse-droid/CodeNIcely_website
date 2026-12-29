@@ -144,12 +144,15 @@ export const fxPage = {
 };
 
 export const globalImpactPage = {
+  kicker: "Our Mission",
   title: "Global Impact: The 1000×1000 Mission",
   intro:
     "We’re not just building products — we’re building the future of how products get built. Our mission: 1000 products, 1000 founder stories, one transformative decade.",
   closing: {
     title: "Join the 1000×1000 Movement",
     body: "Every product we build makes the world a little more innovative, accessible, and human-centered. Be part of the movement that’s redefining what’s possible for founders everywhere.",
+    primary: "Start Your Journey",
+    second: "Learn About 1000×1000",
   },
 };
 

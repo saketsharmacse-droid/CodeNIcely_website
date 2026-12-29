@@ -67,6 +67,7 @@ These maps are by **Solar System Scope** (https://www.solarsystemscope.com/textu
 | `earth-day.webp` | 2k Earth day map |
 | `earth-night.webp` | 2k Earth night map |
 | `earth-clouds.webp` | 2k Earth clouds |
+| `/public/3d/worlds/observatory/day.webp`, `night.webp`, `clouds.webp` and their `-s` versions | The 8k Earth day, night and cloud maps, downsized to 4096, 2048 and 1024 pixels wide, the night map in greyscale. Shown on the Global Impact page, which carries the credit |
 | `earth-ocean.webp` | A derivative: an ocean mask computed from the 2k day map (wherever blue exceeds red), used for sun glint |
 | `jupiter.webp` | 2k Jupiter (light quality tier) |
 | `jupiter-4k.webp` | "8k Jupiter" download (served by Solar System Scope at 4096×2048), re-encoded to WebP (full quality tier) |

@@ -185,17 +185,19 @@ export const fx = {
   ],
 };
 
+/** Official text of the Global Impact page. */
 export const globalImpact = {
   goals: [
     { value: "1,000", label: "Products — our long-term goal", note: "The mission we are building towards, not a number we have reached" },
-    { value: "1,000", label: "Founder stories", note: "The other half of the 1000×1000 mission" },
-    { value: "5", label: "Countries served", note: "The US, Europe, the UAE, Singapore and India" },
+    { value: "1,000", label: "Founder Stories", note: "Real journeys, real impact, real success" },
+    { value: "5", label: "Countries Served", note: "The US, Europe, the UAE, Singapore and India — clients you can check" },
+    { value: "₹100Cr+", label: "Value Created", note: "Combined valuation of funded startups" },
   ],
   themes: [
-    { title: "AI-first development", body: "Pioneering the future of product development with AI-human collaboration." },
-    { title: "Democratized innovation", body: "Making world-class product development accessible to every founder." },
-    { title: "Global startup ecosystem", body: "Building bridges between ideas and reality across borders." },
-    { title: "Future of work", body: "Redefining how creative and technical work gets done." },
+    { title: "AI-First Development", body: "Pioneering the future of product development with AI-human collaboration" },
+    { title: "Democratized Innovation", body: "Making world-class product development accessible to every founder" },
+    { title: "Global Startup Ecosystem", body: "Building bridges between ideas and reality across borders" },
+    { title: "Future of Work", body: "Redefining how creative and technical work gets done" },
   ],
 };
 
