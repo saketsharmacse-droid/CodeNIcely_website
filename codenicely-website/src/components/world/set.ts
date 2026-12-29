@@ -252,7 +252,8 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
     fragmentShader: `varying vec3 vDir; ${AIR_GLSL} ${GLSL} void main() { vec3 d = normalize(vDir); gl_FragColor = vec4(banked(skyIn(d), 400.0), 1.0); }`,
   }));
   dome.frustumCulled = false;
-  dome.renderOrder = -1;
+  // After everything solid, so the sky is only worked out where it shows.
+  dome.renderOrder = 1;
   scene.add(dome);
 
   /** Open water, or a river: it reflects what stands on it and shows the sky's own colour in its slopes. */

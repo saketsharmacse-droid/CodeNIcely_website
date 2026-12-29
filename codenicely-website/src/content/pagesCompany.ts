@@ -86,6 +86,12 @@ export const fxPage = {
   badge: "Introducing Fx Framework",
   title: "The World’s First Founder Experience Framework",
   intro: "Everyone talks about UX and CX. We believe it’s time the world talks about Fx — Founder Experience.",
+  figures: [
+    { value: "100%", label: "Founder-Focused" },
+    { value: "21 days", label: "MVP Launch" },
+    { value: "200+", label: "Founders Helped" },
+    { value: "0", label: "Marketing Budget" },
+  ],
   supported: {
     title: "The Founder Deserves to Be Supported",
     body: "Behind every product, every launch, and every milestone is a founder carrying the vision forward.",

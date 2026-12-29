@@ -34,7 +34,7 @@ import { loadGsap } from "@/lib/gsap";
 import { releaseContext } from "@/lib/webgl";
 import type { Finish } from "./finish";
 
-export type WorldName = "forest" | "dive" | "fabrication" | "metropolis" | "spark" | "door" | "engine" | "highway" | "coast" | "london" | "bazaar" | "workshop" | "studio";
+export type WorldName = "forest" | "dive" | "fabrication" | "metropolis" | "spark" | "door" | "engine" | "highway" | "coast" | "london" | "bazaar" | "workshop" | "studio" | "cableway";
 
 export type WorldKit = {
   tier: 1 | 2;
@@ -537,6 +537,7 @@ export function createWorld(o: {
     bazaar: () => import("./worlds/bazaar").then((m) => m.bazaar),
     workshop: () => import("./worlds/workshop").then((m) => m.workshop),
     studio: () => import("./worlds/studio").then((m) => m.studio),
+    cableway: () => import("./worlds/cableway").then((m) => m.cableway),
     london: () => import("./worlds/london").then((m) => m.london),
     highway: () => import("./worlds/highway").then((m) => m.highway),
     spark: () => import("./worlds/spark").then((m) => m.spark),

@@ -1,0 +1,164 @@
+/* Uphill: lines rise a little further than elsewhere and take their time. */
+.world {
+  --title: min(6vw, 10.7svh);
+  --title-w: 46vw;
+  --claim: min(5.8vw, 10.4svh);
+  --in-y: 1.1em;
+  --in-t: 1s;
+}
+.night,
+.day {
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+.night {
+  --ground: #10111a;
+  --ink-2: #d8d3cb;
+  --mark-ink: #f0a07c;
+}
+.day {
+  --ground: #ebe3d6;
+  --ink-2: #3b3630;
+  --mark-ink: #7a2a0e;
+}
+.note {
+  margin-top: 1.5rem;
+  color: var(--mark-ink);
+  font-weight: 600;
+  font-size: 1.0625rem;
+}
+.note + ul {
+  margin-top: 0.5rem;
+}
+.provides {
+  display: grid;
+  gap: 0.9rem 1.6rem;
+  margin-top: 0.8rem;
+}
+.provides dt,
+.support dt {
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+.provides dt {
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: 1.8rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.support dl {
+  margin-top: 1.2rem;
+}
+.support dl > div {
+  padding: 0.85rem 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+}
+.support dd {
+  margin-top: 0.15rem;
+  line-height: 1.45;
+}
+.lead {
+  font-weight: 600;
+}
+.pair {
+  position: relative;
+}
+.pair > div {
+  position: relative;
+  padding: 0 var(--margin) max(9svh, 1.5rem);
+}
+.reel {
+  width: min(100%, 20rem);
+  margin: 0 auto 2.5rem;
+}
+@media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
+  .pair > div {
+    padding-top: 30svh;
+    background: linear-gradient(to bottom, transparent 12svh, var(--ground) 44svh);
+  }
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .pair {
+    height: 210svh;
+  }
+  .pair > div {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding: 0;
+  }
+  .reel {
+    position: absolute;
+    top: 15svh;
+    left: calc(var(--margin) + 5vw);
+    width: min(38svh, 24vw);
+    margin: 0;
+  }
+  .comein {
+    right: var(--margin);
+    left: auto !important;
+    width: 46vw !important;
+  }
+  .comein h3 {
+    font-size: min(4.1vw, 7.3svh);
+  }
+  .figures {
+    top: 24svh !important;
+  }
+  .figures dl {
+    gap: 6svh 3vw;
+  }
+  .figures dl dd {
+    font-size: min(7.6vw, 13.5svh);
+  }
+  .figures dl dt {
+    font-size: clamp(1.125rem, 1.5vw, 1.8rem);
+  }
+  .supported {
+    top: 14svh !important;
+  }
+  .supported ul {
+    margin-top: 1svh;
+  }
+  .framework {
+    top: 13svh !important;
+    width: 44vw !important;
+  }
+  .framework h2 {
+    font-size: min(4.6vw, 8.2svh);
+  }
+  .framework > p {
+    font-size: clamp(1.0625rem, 1.25vw, 1.45rem);
+  }
+  .note {
+    margin-top: 2.6svh;
+    font-size: clamp(1.0625rem, 1.15vw, 1.35rem);
+  }
+  .provides {
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 1.2svh;
+  }
+  .provides dt {
+    font-size: min(2.7vw, 4.8svh);
+  }
+  .provides dd {
+    font-size: clamp(1rem, 1.12vw, 1.35rem);
+  }
+  .support dl {
+    max-width: 37vw;
+    margin-top: 2.4svh;
+  }
+  .support dl > div {
+    padding: 1.5svh 0;
+  }
+  .support dt {
+    font-size: clamp(1.0625rem, 1.35vw, 1.55rem);
+  }
+  .support dd {
+    font-size: clamp(1rem, 1.12vw, 1.35rem);
+  }
+  .movement li {
+    font-size: clamp(1.125rem, 1.5vw, 1.8rem);
+  }
+}
