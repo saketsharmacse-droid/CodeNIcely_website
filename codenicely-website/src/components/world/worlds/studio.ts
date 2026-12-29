@@ -12,6 +12,7 @@
  * Parts: tools/worlds/studio.py.
  */
 import { AdditiveBlending, BoxGeometry, ConeGeometry, Group, Mesh, ShaderMaterial, Vector3 } from "three";
+import { AIR_GLSL, airUniforms } from "../air";
 import type { Thing, World, WorldKit } from "../runtime";
 import { along, alongRGB, clamp, createSet, during, mix, seeded, smooth, view } from "../set";
 
@@ -121,7 +122,7 @@ export async function studio(kit: WorldKit): Promise<World> {
   scene.add(rays);
   for (const s of [1, -1]) {
     const g = new ConeGeometry(0.62, 7.4, 28, 1, true).rotateZ((s * Math.PI) / 2).translate(s * 3.72, 0, 0);
-    const m = new Mesh(g, new ShaderMaterial({ transparent: true, depthWrite: false, side: 2, blending: AdditiveBlending, uniforms: { uGain: gain }, vertexShader: "varying vec3 vP; varying vec3 vN, vV; void main() { vP = position; vec4 v = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-v.xyz); gl_Position = projectionMatrix * v; }", fragmentShader: "uniform float uGain; varying vec3 vP; varying vec3 vN, vV; void main() { float r = abs(vP.x); float a = pow(abs(dot(normalize(vN), normalize(vV))), 2.2) * (0.16 / (0.5 + r * 0.9)) * smoothstep(0.05, 0.3, r) * smoothstep(7.4, 5.0, r); gl_FragColor = vec4(vec3(1.0, 0.78, 0.48) * a * uGain, 1.0); }" }));
+    const m = new Mesh(g, new ShaderMaterial({ transparent: true, depthWrite: false, side: 2, blending: AdditiveBlending, uniforms: { ...airUniforms(air), uGain: gain }, vertexShader: "varying vec3 vP; varying vec3 vN, vV; void main() { vP = position; vec4 v = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-v.xyz); gl_Position = projectionMatrix * v; }", fragmentShader: `uniform float uGain; varying vec3 vP; varying vec3 vN, vV; ${AIR_GLSL} void main() { float r = abs(vP.x); float a = pow(abs(dot(normalize(vN), normalize(vV))), 2.2) * (0.16 / (0.5 + r * 0.9)) * smoothstep(0.05, 0.3, r) * smoothstep(7.4, 5.0, r) * (1.0 - 0.9 * bankShare(gl_FragCoord.xy / uBankAt.zw)); gl_FragColor = vec4(vec3(1.0, 0.78, 0.48) * a * uGain, 1.0); }` }));
     m.frustumCulled = false;
     m.renderOrder = 5;
     rays.add(m);
@@ -154,7 +155,7 @@ export async function studio(kit: WorldKit): Promise<World> {
       light.value = day;
       dusk.value = clamp(gold);
       const wideNow = during(5.3, 5.8, 6.25, 6.7, s0);
-      const m = T.ride(f, { side: 0.95, foot: 0.93, near: 1.5 + 0.7 * wideNow, far: 4.6 + 1.6 * wideNow, colour: [mix(0.030, 0.80, day), mix(0.023, 0.735, day), mix(0.020, 0.63, day)], left: [0.36, 0.64], right: [0.36, 0.64], low: [0.24, 0.4] });
+      const m = T.ride(f, { side: 0.95, foot: 0.93, near: 1.5 + 0.7 * wideNow - 1.0 * during(8.5, 8.9, 9.1, 9.6, s0), far: 4.6 + 1.6 * wideNow - 2 * during(8.5, 8.9, 9.1, 9.6, s0), colour: [mix(0.030, 0.80, day), mix(0.023, 0.735, day), mix(0.020, 0.63, day)], left: [0.36 + 0.06 * during(8.5, 8.9, 9.1, 9.6, s0), 0.64 + 0.08 * during(8.5, 8.9, 9.1, 9.6, s0)], right: [0.36, 0.64], low: [0.24, 0.4] });
       const s = m.s;
       if (!f.probe) {
         hurry.v = Math.max(0, hurry.v - m.dt * 0.4);
