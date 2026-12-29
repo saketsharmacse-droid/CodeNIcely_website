@@ -1,0 +1,274 @@
+/* The night city. Words stand in the dark between towers; lists line up along
+   the foot of the view, one column to a tower (world/stage.module.css). */
+.world {
+  --ground: #0c0f14;
+}
+.head {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+}
+.head > div {
+  width: 100%;
+}
+.head h1 {
+  max-width: 13ch;
+}
+.words {
+  width: 100%;
+  color: #f1eadd;
+}
+.claim {
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(2.9rem, 12.6vw, 5.8rem);
+  line-height: 1.01;
+  letter-spacing: var(--track-claim);
+  word-spacing: 0.07em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.words p {
+  max-width: 32rem;
+  margin-top: 1.1rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.answer {
+  margin-top: 1.4rem;
+  padding-top: 1.1rem;
+  border-top: 2px solid #d2552b;
+  max-width: 32rem;
+}
+.answer p {
+  margin-top: 0;
+}
+.answer > p:first-child {
+  color: #f0946c;
+  font-size: 0.9375rem;
+}
+.answer p + p {
+  margin-top: 0.35rem;
+  font-weight: 600;
+}
+.row {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 2rem;
+  color: #f1eadd;
+}
+.four,
+.three {
+  display: grid;
+  gap: 1.8rem;
+}
+.four h3,
+.three h3 {
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 7.4vw, 2.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.four li > p,
+.three li > p {
+  margin-top: 0.5rem;
+  max-width: 32rem;
+  line-height: 1.45;
+}
+.four li > :global(.t-note),
+.three li > :global(.t-note) {
+  margin-top: 0.6rem;
+  color: #f0b08f;
+}
+.words .when,
+.three .when {
+  margin-top: 0.4rem;
+  color: #f0946c;
+  font-family: var(--font-claim);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+.list {
+  margin-top: 0.9rem;
+}
+.region {
+  font-size: 0.42em;
+  letter-spacing: 0;
+  vertical-align: 0.5em;
+}
+.story dl {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.5rem;
+}
+.story dt {
+  color: #f0946c;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.story dd {
+  margin-top: 0.25rem;
+  line-height: 1.45;
+}
+.rise {
+  height: 90svh;
+}
+@media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
+  .head {
+    align-items: flex-end;
+    padding-bottom: 5svh;
+  }
+}
+@media (max-width: 63.99rem) and (max-height: 31rem) and (orientation: landscape) {
+  .head {
+    padding-block: 4rem 1rem;
+  }
+  .head h1,
+  .claim {
+    font-size: min(3.1rem, 14svh);
+  }
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .head h1 {
+    max-width: 16ch;
+    font-size: min(6.7vw, 11.6svh);
+  }
+  .words {
+    position: absolute;
+    top: 21svh;
+    left: var(--margin);
+    width: 45vw;
+  }
+  .right .words {
+    right: var(--margin);
+    left: auto;
+    width: 42vw;
+  }
+  .claim {
+    font-size: min(8.2vw, 14.6svh);
+    line-height: 1.03;
+  }
+  .words p {
+    max-width: 31vw;
+    margin-top: 3svh;
+    font-size: clamp(1.125rem, 1.45vw, 1.65rem);
+    line-height: 1.42;
+  }
+  .answer {
+    max-width: 31vw;
+    margin-top: 3svh;
+    padding-top: 2.2svh;
+  }
+  .words .answer > p:first-child {
+    margin: 0;
+    font-size: clamp(0.9375rem, 1vw, 1.2rem);
+  }
+  .words .answer p + p {
+    margin-top: 0.6svh;
+  }
+  .words.lead {
+    top: 14svh;
+    width: 62vw;
+  }
+  .lead .claim {
+    font-size: min(6.9vw, 12.2svh);
+  }
+  .lead p {
+    margin-top: 2svh;
+  }
+  .four,
+  .three {
+    position: absolute;
+    inset: auto var(--margin) 9svh;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.6vw;
+    align-items: start;
+  }
+  .three {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4vw;
+  }
+  .models .three {
+    bottom: 6svh;
+  }
+  .models .lead .claim {
+    font-size: min(5.6vw, 9.8svh);
+  }
+  .four h3,
+  .three h3 {
+    min-height: 2.16em;
+    display: flex;
+    align-items: flex-end;
+    font-size: min(2.5vw, 4.4svh);
+  }
+  .three h3 {
+    min-height: 0;
+    font-size: min(3.2vw, 5.6svh);
+  }
+  .four li > p,
+  .three li > p {
+    font-size: clamp(1.0625rem, 1.2vw, 1.4rem);
+    line-height: 1.42;
+  }
+  .three li > .when {
+    font-size: min(1.6vw, 2.8svh);
+  }
+  .list {
+    margin-top: 1.4svh;
+    font-size: clamp(0.9375rem, 1.05vw, 1.2rem);
+  }
+  .words.story {
+    top: 13svh;
+    width: 46vw;
+  }
+  .right .words.story {
+    width: 46vw;
+  }
+  .story .claim {
+    font-size: min(6.4vw, 11.2svh);
+  }
+  .words .when {
+    margin-top: 1.4svh;
+    font-size: min(1.7vw, 3svh);
+  }
+  .story dl {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.6svh 2.6vw;
+    margin-top: 3svh;
+    font-size: clamp(1rem, 1.12vw, 1.35rem);
+  }
+  .story dt {
+    font-size: clamp(0.9375rem, 0.95vw, 1.1rem);
+  }
+  .close h2 {
+    max-width: 15ch;
+  }
+}
+/* Lit a line at a time as you draw level; dark again as you pass. */
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-wide][data-live]) .words > *,
+  :global([data-wide][data-live]) .row > ul > li > * {
+    opacity: 0;
+    transform: translate3d(0, 0.5em, 0);
+    transition:
+      opacity 0.7s cubic-bezier(0.4, 0, 0.3, 1),
+      transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  :global([data-wide][data-live]) .words[data-on] > *,
+  :global([data-wide][data-live]) .row > ul > li[data-on] > * {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  .words > :nth-child(2) {
+    transition-delay: 0.09s;
+  }
+  .words > :nth-child(3) {
+    transition-delay: 0.18s;
+  }
+}

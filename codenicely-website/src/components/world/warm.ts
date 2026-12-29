@@ -1,6 +1,7 @@
 /** The pages that are worlds, and how to fetch each one's code before it is asked for. */
 const worlds: Record<string, () => Promise<unknown>> = {
   "/non-tech-founders": () => import("./worlds/forest"),
+  "/enterprises": () => import("./worlds/metropolis"),
   "/case-studies": () => import("./worlds/dive"),
   "/industries/metal-fabrication": () => import("./worlds/fabrication"),
 };

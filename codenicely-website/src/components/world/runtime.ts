@@ -34,7 +34,7 @@ import { loadGsap } from "@/lib/gsap";
 import { releaseContext } from "@/lib/webgl";
 import type { Finish } from "./finish";
 
-export type WorldName = "forest" | "dive" | "fabrication";
+export type WorldName = "forest" | "dive" | "fabrication" | "metropolis";
 
 export type WorldKit = {
   tier: 1 | 2;
@@ -505,6 +505,7 @@ export function createWorld(o: {
   // ---- start ----
   const build = {
     forest: () => import("./worlds/forest").then((m) => m.forest),
+    metropolis: () => import("./worlds/metropolis").then((m) => m.metropolis),
     dive: () => import("./worlds/dive").then((m) => m.dive),
     fabrication: () => import("./worlds/fabrication").then((m) => m.fabrication),
   }[o.name];
