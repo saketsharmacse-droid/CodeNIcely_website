@@ -9,6 +9,7 @@ import { getCaseStudy } from "@/content/caseStudies";
 import type { Audience } from "@/content/pagesMore";
 import { cn } from "@/lib/cn";
 import { StepRail } from "@/components/pages/more/blocks";
+import stage from "@/components/world/stage.module.css";
 import styles from "./forest.module.css";
 
 type Of<K> = Extract<Audience["sections"][number], { kind: K }>;
@@ -47,12 +48,14 @@ export function ForestPage({ a }: { a: Audience }) {
             {pairs.intro && <p className={cn("text-lead", styles.answer)} data-say="mist">{pairs.intro}</p>}
           </div>
         </div>
-        <ol className="container-page">
+        <ol>
           {pairs.items.map((it, i) => (
-            <li key={it.title} data-beat={`pair-${i}`} data-side={i % 2 ? "right" : "left"} className={cn(styles.turn, i % 2 ? styles.right : "")}>
-              <div className={styles.stop}>
+            <li key={it.title} data-beat={`pair-${i}`} data-side={i % 2 ? "right" : "left"} className={stage.stop}>
+              <div className={stage.hold}>
+              <div data-place={`pair-${i}`} data-px="700" className={styles.stop}>
                 <h3 className="t-display text-display-l" data-say="mist">{it.title}</h3>
                 <p className={cn("text-lead", styles.answer)} data-say="mist">{it.body}</p>
+              </div>
               </div>
             </li>
           ))}

@@ -1,0 +1,277 @@
+/*
+ * The shop. On phones each stop has a plate under its picture; on wide screens
+ * the words lie on the thing itself (world/stage.module.css) and are lettered
+ * the way that thing would be.
+ */
+.shop {
+  --ember: #d2552b;
+  --brass: #b4925a;
+}
+.head {
+  min-height: 100svh;
+}
+.head h1 {
+  max-width: 13ch;
+  font-family: var(--font-claim);
+  font-weight: 800;
+  font-size: clamp(3.4rem, 6.7vw, 7.25rem);
+  line-height: 0.9;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.head :global(.ph-intro) {
+  max-width: 33rem;
+}
+.plate {
+  width: 100%;
+  max-width: 40rem;
+  padding: 1.5rem 1.25rem 1.6rem;
+  background: #171310;
+  color: #eee8dd;
+  box-shadow: inset 0 3px 0 var(--brass);
+}
+.plate h2,
+.plate h3 {
+  font-family: var(--font-stencil);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 9vw, 3.4rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.plate p {
+  margin-top: 0.9rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.plate .kicker {
+  margin-bottom: 0.9rem;
+  color: var(--brass);
+  font-family: var(--font-switzer);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-transform: none;
+}
+.chalk h3,
+.white h3 {
+  font-family: var(--font-fraunces);
+  font-weight: 420;
+  line-height: 1.02;
+  text-transform: none;
+}
+.white {
+  background: #e9e4da;
+  color: #17130f;
+}
+.sign h2 {
+  font-family: var(--font-claim);
+}
+.sign dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 1.2rem;
+  font-weight: 500;
+}
+.sign dt {
+  color: var(--brass);
+}
+.screen {
+  background: #0c1614;
+}
+.plate .step {
+  margin: 0;
+  color: #e46a3f;
+  font-family: var(--font-stencil);
+  font-weight: 800;
+  font-size: 2.6rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.plate .scope {
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+.yard > div {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+.fascia {
+  padding: 1rem 1.25rem;
+  background: #171310;
+  color: #eee8dd;
+  font-family: var(--font-claim);
+  font-weight: 800;
+  font-size: clamp(2rem, 8vw, 3rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.bays {
+  display: grid;
+  gap: 0.75rem;
+}
+.bay {
+  position: relative;
+  padding: 1.1rem 1.25rem 1.2rem;
+  background: #eee8dd;
+  color: #17130f;
+}
+.bay h3 {
+  padding-right: 2.5rem;
+  font-family: var(--font-claim);
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.bay p {
+  margin-top: 0.5rem;
+  line-height: 1.45;
+}
+.no {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  color: #a23b17;
+  font-family: var(--font-stencil);
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.sheet {
+  padding-block: var(--section-y);
+}
+.claim {
+  font-family: var(--font-claim);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 4.6vw, 4.75rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+.rise {
+  height: 70svh;
+}
+
+/* On the thing itself. */
+:global([data-wide]) .plate,
+:global([data-wide]) .bay {
+  overflow: hidden;
+}
+:global([data-wide]) .bays {
+  display: contents;
+}
+:global([data-wide]) .plate {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 34px;
+}
+:global([data-wide]) .plate p {
+  font-size: 23px;
+  line-height: 1.38;
+}
+:global([data-wide]) .gap {
+  padding: 0 20px;
+  text-align: left;
+}
+:global([data-wide]) .gap .kicker {
+  margin-bottom: 14px;
+  font-size: 20px;
+}
+:global([data-wide]) .gap h3 {
+  font-size: 71px;
+  line-height: 0.9;
+  white-space: nowrap;
+}
+:global([data-wide]) .gap p {
+  max-width: 840px;
+}
+:global([data-wide]) .chalk,
+:global([data-wide]) .white {
+  padding: 0 48px;
+}
+:global([data-wide]) .chalk h3,
+:global([data-wide]) .white h3 {
+  font-size: 66px;
+}
+:global([data-wide]) .chalk p,
+:global([data-wide]) .white p {
+  margin-top: 20px;
+  font-size: 26px;
+}
+:global([data-wide]) .chalk {
+  color: #e9e4d6;
+}
+:global([data-wide]) .sign {
+  padding: 0 44px;
+}
+:global([data-wide]) .sign h2 {
+  font-size: 78px;
+  line-height: 0.9;
+}
+:global([data-wide]) .sign p {
+  max-width: 800px;
+  font-size: 27px;
+}
+:global([data-wide]) .sign dl {
+  font-size: 23px;
+}
+:global([data-wide]) .screen {
+  padding: 0 40px;
+}
+:global([data-wide]) .plate .step {
+  font-size: 104px;
+  line-height: 0.86;
+}
+:global([data-wide]) .plate .scope {
+  margin-top: 18px;
+  font-size: 30px;
+  line-height: 1.28;
+}
+:global([data-wide]) .fascia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 77px;
+  white-space: nowrap;
+}
+:global([data-wide]) .bay {
+  padding: 22px 20px;
+}
+:global([data-wide]) .bay h3 {
+  margin-top: 74px;
+  padding: 0;
+  font-size: 37px;
+  line-height: 0.95;
+}
+:global([data-wide]) .bay p {
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 1.38;
+}
+:global([data-wide]) .no {
+  top: 22px;
+  right: auto;
+  left: 20px;
+  font-size: 66px;
+}
+
+/* A screen comes on line by line; a board is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-wide]) .screen > * {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 520ms steps(14);
+  }
+  :global([data-wide]) .screen .scope {
+    transition-duration: 760ms;
+    transition-delay: 320ms;
+  }
+  :global([data-wide]) .screen[data-on] > * {
+    clip-path: inset(0);
+  }
+}

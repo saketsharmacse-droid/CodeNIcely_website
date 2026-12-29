@@ -29,6 +29,7 @@ export function WorldText({ root }: { root: RefObject<HTMLElement | null> }) {
       const fine = window.matchMedia("(min-width: 64rem)").matches;
       ctx = gsap.context(() => {
         r.querySelectorAll<HTMLElement>("[data-say]").forEach((el) => {
+          if (fine && el.closest("[data-place]")) return; // it is part of the scene already
           if (!hydrated(el) || el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
           const kind = el.dataset.say;
           const into = { trigger: el, start: "top 96%", end: "top 62%", scrub: 0.5 };

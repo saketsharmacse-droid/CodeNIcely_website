@@ -75,4 +75,29 @@ def dive():
     put(ph("ocean_buoy/textures/ocean_buoy_diff_1k.jpg").convert("RGB"), "buoy", 1024, 76)
     put(ph("tex/concrete_floor_worn_001_Diffuse.jpg").convert("RGB"), "cast", 512, 74)
     put(sea_fan(5), "fan", 768, 56, 60)
-globals()[W]()
+def fabrication():
+    grey_ = lambda p: Image.open(f"{SRC}/{p}").convert("L").convert("RGB")
+    put(grey_("tex/concrete_floor_worn_001_Diffuse.jpg"), "concrete", 1024, 76); put(ph("tex/concrete_floor_worn_001_nor_gl.jpg").convert("RGB"), "concrete_n", 512, 78)
+    put(ph("tex/corrugated_iron_02_nor_gl.jpg").convert("RGB"), "sheet_n", 512, 82); put(ph("tex/rust_coarse_01_Diffuse.jpg").convert("RGB"), "rust", 1024, 72); put(grey_("tex/green_metal_rust_Diffuse.jpg"), "wear", 512, 76)
+    for a, f, k in (("flood_lights", "flood_lights", "flood"), ("propane_tank",) * 2 + ("propane",), ("metal_toolbox",) * 2 + ("tool",), ("steel_frame_shelves_01",) * 2 + ("shelf",), ("ladder_sectioned_01",) * 2 + ("ladder",), ("utility_box_01",) * 2 + ("utility",)):
+        put(ph(f"{a}/textures/{f}_diff_1k.jpg").convert("RGB"), "s_" + k, 512, 74)
+    lights()
+def lights():
+    """The four baked layers: night in colour, then lamps, arc and dawn as one channel each. Stored as square roots of a share of each layer's brightest level."""
+    import json
+    L = json.load(open(RAW + "/layout.json")); L["gain"] = {}
+    def layer(g, n):
+        a = np.load(f"{RAW}/{g}_{n}.npy").astype("f"); a = np.nan_to_num(a)
+        # One pass of a small edge-keeping average: takes the sampling noise, keeps shadow edges.
+        s = np.pad(a, ((1, 1), (1, 1), (0, 0)), "edge"); acc, w = np.zeros_like(a), np.zeros(a.shape[:2] + (1,), "f"); l0 = np.sqrt(a.mean(2, keepdims=True) + 1e-4)
+        for y in (0, 1, 2):
+            for x in (0, 1, 2): b = s[y:y + a.shape[0], x:x + a.shape[1]]; k = np.exp(-((np.sqrt(b.mean(2, keepdims=True) + 1e-4) - l0) / (.10 * l0 + .02)) ** 2); acc += b * k; w += k
+        a = acc / w; hi = float(np.percentile(a, 99.7)); return np.sqrt(np.clip(a / hi, 0, 1)), hi
+    def save(img, n, q): Image.fromarray((img[::-1] * 255 + .5).astype("uint8")).save(OUT + n + ".webp", quality=q, method=6); print(f"{n:18s}{os.path.getsize(OUT + n + '.webp') // 1024:5d} KB")
+    for g in ("shell", "props"):
+        n, a = layer(g, "night"); save(n, g + "_night", 82); ch, gains = [], [a]
+        for k in ("lamps", "arc", "dawn"): m, h = layer(g, k); ch.append(m.mean(2)); gains.append(h)
+        save(np.stack(ch, 2), g + "_mix", 88); L["gain"][g] = gains
+    d, h = layer("yard", "dawn"); save(d, "yard_dawn", 82); L["gain"]["yard"] = [h]
+    json.dump(L, open(OUT + "layout.json", "w"))
+if __name__ == "__main__": globals()[W]()

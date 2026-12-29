@@ -9,6 +9,7 @@ import { ClosingCta } from "@/components/sections/ClosingCta";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { CtaPair } from "@/components/pages/services/CtaPair";
+import { FabricationPage } from "@/components/pages/worlds/FabricationPage";
 import { Bullets } from "@/components/pages/services/Bullets";
 import { getIndustry, industries, industryFaq } from "@/content/industries";
 import { firstProject, youOwn } from "@/content/services";
@@ -17,7 +18,6 @@ import { clientWork } from "@/content/company";
 /** Each industry page opens on a diorama of its own floor. */
 const sceneFor: Record<string, Variant> = {
   "metals-distribution": "steel",
-  "metal-fabrication": "fabrication",
   "logistics-trucking": "logistics",
   "property-community-management": "property",
 };
@@ -54,6 +54,7 @@ async function IndustryBody({ params }: { params: PageProps<"/industries/[slug]"
   const { slug } = await params;
   const ind = getIndustry(slug);
   if (!ind) notFound();
+  if (ind.slug === "metal-fabrication") return <FabricationPage ind={ind} />;
 
   const proof = ind.proof.map((name) => clientWork.find((c) => c.name === name) ?? { name, sector: "", built: "" });
   const faq = industryFaq(ind);

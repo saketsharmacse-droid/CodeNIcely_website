@@ -13,6 +13,7 @@
 import {
   AdditiveBlending,
   BackSide,
+  BoxGeometry,
   BufferGeometry,
   CatmullRomCurve3,
   Color,
@@ -424,17 +425,76 @@ export async function forest(kit: WorldKit): Promise<World> {
   const onTrail = (y: number, v: Vector3) => path.getPoint(clamp((y - Y0) / (Y1 - Y0)), v);
   const eye = new Vector3(), aim = new Vector3(), foot = new Vector3(), side = new Vector3();
   let turn = 0;
+
+  // ---- trail boards: the four worries, lettered where a walker would read them ----
+  const BW = 2.2, BH = 1.28;
+  const plank = inAir(new MeshLambertMaterial({ color: 0xffffff }), air, {
+    key: "plank",
+    vert: "varying vec3 vP;\n",
+    move: "vP = position;",
+    frag: `varying vec3 vP;
+      float ph(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+      float pn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(ph(i), ph(i + vec2(1, 0)), f.x), mix(ph(i + vec2(0, 1)), ph(i + vec2(1, 1)), f.x), f.y); }\n`,
+    colour: "{ float row = floor((vP.y + 9.6) / 0.256); vec2 g = vec2(vP.x * 1.1 + row * 7.3, vP.y * 34.0 + 1.5 * pn(vec2(vP.x * 1.6, row))); float n = pn(g) * 0.6 + pn(g * vec2(2.0, 3.1)) * 0.4; float damp = pn(vP.xy * 2.3 + 9.0); diffuseColor.rgb = mix(vec3(0.055, 0.036, 0.023), vec3(0.20, 0.13, 0.078), n) * (0.75 + 0.25 * ph(vec2(row, 3.0))) * (0.75 + 0.35 * damp); diffuseColor.rgb *= 1.0 - 0.6 * smoothstep(0.118, 0.127, abs(fract((vP.y + 9.6) / 0.256) - 0.5) * 0.256); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.08, 0.10, 0.03), 0.75 * smoothstep(0.55, 0.75, damp) * smoothstep(0.35, 0.95, abs(vP.y) / 0.64)); }\n",
+  });
+  const places: NonNullable<World["places"]> = {};
+  const boards = [8.4, 20.4, 32.4, 44.4].map((stop, i) => {
+    const g = new Group();
+    const add = (w: number, h: number, d: number, x: number, y: number, z: number, tilt = 0) => {
+      const m = new Mesh(new BoxGeometry(w, h, d).translate(x, y, z), plank);
+      m.rotation.z = tilt;
+      m.receiveShadow = true;
+      g.add(m);
+    };
+    for (let k = 0; k < 5; k++) add(BW + 0.08 + Math.sin(k * 5 + i) * 0.03, 0.253, 0.04, Math.sin(k * 3.1 + i * 2) * 0.016, (k - 2) * 0.256, 0);
+    add(BW - 0.02, BH - 0.02, 0.02, 0, 0, -0.022);
+    for (const x of [-0.84, 0.84]) add(0.1, 3.4, 0.1, x, -0.98, -0.08);
+    add(BW + 0.26, 0.04, 0.24, 0, BH / 2 + 0.035, 0.02);
+    scene.add(g);
+    const p = { matrix: new Matrix4(), w: BW, h: BH };
+    places[`pair-${i}`] = p;
+    return { stop, g, p, left: i % 2 === 0 ? 1 : -1 };
+  });
+  const probe = new PerspectiveCamera(), step_ = new Vector3();
+  let laid = 0;
+  const lay = (aspect: number) => {
+    laid = aspect;
+    for (const b of boards) {
+      const D = 3.7, half = Math.tan((46 * Math.PI) / 360) * D * aspect;
+      onTrail(b.stop, foot);
+      onTrail(b.stop + 7.5, aim);
+      side.subVectors(aim, foot).setY(0).normalize().cross(UP);
+      probe.position.copy(foot).addScaledVector(side, -0.35);
+      const ground = probe.position.y;
+      probe.position.y += 1.62;
+      aim.y = probe.position.y;
+      probe.lookAt(aim);
+      probe.rotateY(b.left * (b.left < 0 ? 0.36 : 0.18));
+      step_.set(-b.left * Math.max(0.3, half - BW / 2 - 0.34), 0, -D).applyQuaternion(probe.quaternion);
+      probe.position.add(step_).setY(ground + 1.62);
+      probe.rotateY(b.left * 0.13);
+      probe.updateMatrix();
+      b.g.position.copy(probe.position);
+      b.g.quaternion.copy(probe.quaternion);
+      probe.translateZ(0.034);
+      probe.updateMatrix();
+      b.p.matrix.copy(probe.matrix);
+    }
+  };
   const veil = { l: 0, r: 0, b: 0 };
 
   return {
     scene,
     camera,
     finish,
-    keys: { trailhead: -3.5, simple: 3, "pair-0": 8.4, "pair-1": 20.4, "pair-2": 32.4, "pair-3": 44.4, results: 50, "proof-0": 56.4, "proof-1": 68.4, "proof-2": 80.4, plan: [84, 91], lookout: 97.5, vision: 99 },
+    places,
+    keys: { trailhead: -3.5, simple: 3, "pair-0": [7.9, 8.9], "pair-1": [19.9, 20.9], "pair-2": [31.9, 32.9], "pair-3": [43.9, 44.9], results: 50, "proof-0": 56.4, "proof-1": 68.4, "proof-2": 80.4, plan: [84, 91], lookout: 97.5, vision: 99 },
     frame(f) {
       const s = clamp(f.at, -5, 101);
       const out = smooth(88, 100, s); // how far into the open
       air.time.value = f.time;
+      if (f.wide && Math.abs(laid - f.aspect) > 0.004) lay(f.aspect);
+      for (const b of boards) b.g.visible = f.wide && s > b.stop - 13 && s < b.stop + 8;
       onTrail(s, foot);
       onTrail(Math.min(s + 7.5, Y1), aim);
       const portrait = clamp((1.05 - f.aspect) / 0.5);
@@ -448,6 +508,8 @@ export async function forest(kit: WorldKit): Promise<World> {
       }
       const ease = Math.min(1, f.dt * 2.5);
       turn += ((l - r) * (1 - portrait) - turn) * (f.dt > 0.04 ? 1 : ease);
+      // A board carries its own words: no mist needed behind them.
+      if (f.wide && f.beats.some((b) => b.weight > 0.4 && b.name.startsWith("pair"))) l = r = 0;
       veil.l = l * (1 - portrait);
       veil.r = r * (1 - portrait);
       veil.b = Math.max(l, r) * portrait;

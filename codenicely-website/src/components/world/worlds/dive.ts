@@ -402,6 +402,26 @@ export async function dive(kit: WorldKit): Promise<World> {
   });
 
   let turn = 0;
+  // Each study's words hang in the water beside its lamp, square to where you will be floating.
+  const places: NonNullable<World["places"]> = {};
+  const probe = new PerspectiveCamera(), offset = new Vector3();
+  for (let i = 0; i < 4; i++) places[`study-${i}`] = { matrix: new Matrix4(), w: 3.5, h: 4.0 };
+  let laid = 0;
+  const lay = (aspect: number) => {
+    laid = aspect;
+    for (let i = 0; i < 4; i++) {
+      const u = (i + 2) * 100, y = -depth(u), left = i % 2 === 0 ? 1 : -1, D = 5.2;
+      probe.position.copy(at(orbit(u), FAR, y));
+      probe.lookAt(0, y - 0.9, 0);
+      probe.rotateY(left * 0.3);
+      const half = Math.tan((52 * Math.PI) / 360) * D * aspect;
+      offset.set(-left * Math.max(0.4, half - 1.75 - 0.36), 0, -D).applyQuaternion(probe.quaternion);
+      probe.position.add(offset);
+      probe.rotateY(left * 0.1);
+      probe.updateMatrix();
+      places[`study-${i}`].matrix.copy(probe.matrix);
+    }
+  };
   const eye = new Vector3(), aim = new Vector3(), up = new Vector3(0, 1, 0);
   const veil = { l: 0, r: 0, b: 0 };
 
@@ -409,10 +429,12 @@ export async function dive(kit: WorldKit): Promise<World> {
     scene,
     camera,
     finish,
-    keys: { surface: 0, plunge: 1, "study-0": 2, "study-1": 3, "study-2": 4, "study-3": 5, seabed: 5.8, foundation: [5.9, 6.05], ascent: 7 },
+    places,
+    keys: { surface: 0, plunge: 1, "study-0": [1.92, 2.08], "study-1": [2.92, 3.08], "study-2": [3.92, 4.08], "study-3": [4.92, 5.06], seabed: 5.8, foundation: [5.9, 6.05], ascent: 7 },
     frame(f) {
       const s = clamp(f.at, 0, 7), portrait = clamp((1.05 - f.aspect) / 0.5), dt = f.dt > 0.04 ? 1 : Math.min(1, f.dt * 2.5);
       air.time.value = f.time;
+      if (Math.abs(laid - f.aspect) > 0.004) lay(f.aspect);
       const y = -depth(s * 100), a = orbit(s * 100), under = smooth(0.5, 1, s), last = smooth(6.1, 7, s);
       let l = 0, r = 0, haze = 0;
       for (const q of f.beats) {

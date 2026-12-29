@@ -8,6 +8,7 @@ import { World } from "@/components/world/World";
 import { caseStudies } from "@/content/caseStudies";
 import { caseStudiesPage } from "@/content/pagesCompany";
 import { cn } from "@/lib/cn";
+import stage from "@/components/world/stage.module.css";
 import styles from "./dive.module.css";
 
 /**
@@ -36,10 +37,11 @@ export function DivePage() {
           All case studies
         </h2>
         <div data-beat="plunge" className={styles.plunge} />
-        <ol className="container-page">
+        <ol>
           {caseStudies.map((c, i) => (
-            <li key={c.slug} data-beat={`study-${i}`} data-side={i % 2 ? "right" : "left"} className={cn(styles.study, i % 2 ? styles.right : "")}>
-              <article className={styles.text}>
+            <li key={c.slug} data-beat={`study-${i}`} data-side={i % 2 ? "right" : "left"} className={stage.stop}>
+              <div className={stage.hold}>
+              <article data-place={`study-${i}`} data-px="620" className={styles.text}>
                 <p className="t-label text-[var(--on-surface-2)]" data-say="surface">
                   {c.sector} · {c.location}
                 </p>
@@ -59,6 +61,7 @@ export function DivePage() {
                   Read the case study
                 </ButtonLink>
               </article>
+              </div>
             </li>
           ))}
         </ol>

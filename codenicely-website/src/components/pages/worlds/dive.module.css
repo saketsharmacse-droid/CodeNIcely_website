@@ -5,14 +5,6 @@
 .plunge {
   height: 110svh;
 }
-.study {
-  display: flex;
-  align-items: center;
-  min-height: 165svh;
-}
-.right {
-  justify-content: flex-end;
-}
 .text {
   width: min(100%, 36rem);
 }
@@ -60,12 +52,9 @@
 .ascent {
   height: 90svh;
 }
-@media (max-width: 63.99rem) {
-  .study {
-    align-items: flex-end;
-    padding-bottom: 12svh;
-  }
-  .right {
-    justify-content: flex-start;
-  }
+:global([data-wide]) .text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
 }

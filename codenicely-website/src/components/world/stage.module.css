@@ -1,0 +1,43 @@
+/*
+ * A stop in a world: a tall section with a screen-high hold inside it. On wide
+ * screens the hold stays put while the section passes and the camera moves, and
+ * whatever carries `data-place` lies on its surface in the scene (runtime.ts).
+ * On small screens, in stills and without WebGL it is ordinary text at the foot
+ * of the hold, under the picture; each page gives it a plate.
+ */
+.stop {
+  position: relative;
+  min-height: 150svh;
+}
+.hold {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 150svh;
+  padding: 0 var(--margin) max(5svh, 1.5rem);
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .stop {
+    height: 190svh;
+    min-height: 0;
+  }
+  .long {
+    height: 220svh;
+  }
+  .hold {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 0;
+    padding-bottom: 8svh;
+  }
+}
+:global([data-wide]) .hold [data-place] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  background: none;
+  box-shadow: none;
+  transform-origin: 0 0;
+}

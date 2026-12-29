@@ -14,6 +14,7 @@ import {
   LinearFilter,
   LinearMipmapLinearFilter,
   type Material,
+  Matrix4,
   Mesh,
   NoToneMapping,
   type Object3D,
@@ -54,6 +55,8 @@ export type Frame = {
   dt: number;
   time: number;
   aspect: number;
+  /** Words are on their surfaces in the scene (wide screens) rather than in the page's flow. */
+  wide: boolean;
   /** Pointer, eased, -1..1. */
   px: number;
   py: number;
@@ -68,6 +71,8 @@ export type World = {
   /** Where each beat sits on the timeline. A pair spans a section read from top to bottom. */
   keys: Record<string, number | [number, number]>;
   frame: (f: Frame) => void;
+  /** Surfaces in the scene that carry the page's words: centre and facing (x right, y up), and size in metres. */
+  places?: Record<string, { matrix: Matrix4; w: number; h: number }>;
   dispose?: () => void;
 };
 
@@ -169,6 +174,7 @@ export function createWorld(o: {
   let to: (scroll: number) => number = () => 0;
   let marks: { name: string; el: HTMLElement; mid: number; half: number; side: string }[] = [];
   let solids: [number, number][] = [];
+  let spots: { el: HTMLElement; box: HTMLElement; mark: string; place: { matrix: Matrix4; w: number; h: number }; px: number; on: number }[] = [];
   let top = 0;
   let span = 1;
   let vh = window.innerHeight;
@@ -191,6 +197,23 @@ export function createWorld(o: {
       if (typeof k === "number") pts.push([Math.max(0, y + b.height / 2 - vh / 2), k]);
       else pts.push([Math.max(0, y - vh * 0.35), k[0]], [y + b.height - vh * 0.65, k[1]]);
       marks.push({ name, el, mid: y + b.height / 2, half: b.height / 2, side: el.dataset.side ?? "" });
+    });
+    // `data-place` puts a piece of the page on a surface in the world. It stays the
+    // same live HTML; only wide screens pin it, small ones read it in the flow.
+    const wide = window.matchMedia("(min-width: 64rem) and (min-aspect-ratio: 1/1)").matches;
+    root.toggleAttribute("data-wide", wide);
+    spots = [];
+    root.querySelectorAll<HTMLElement>("[data-place]").forEach((el) => {
+      const place = world!.places?.[el.dataset.place ?? ""], box = el.offsetParent as HTMLElement | null, beat = el.closest<HTMLElement>("[data-beat]");
+      if (!wide || !place || !box || !beat) {
+        el.removeAttribute("data-on");
+        el.style.transform = el.style.width = el.style.height = el.style.opacity = el.style.visibility = "";
+        return;
+      }
+      const px = Number(el.dataset.px) || 720;
+      el.style.width = `${px}px`;
+      el.style.height = `${(px * place.h) / place.w}px`;
+      spots.push({ el, box, mark: beat.dataset.beat ?? "", place, px, on: -1 });
     });
     pts.sort((a, b) => a[0] - b[0]);
     to = curve(pts);
@@ -233,6 +256,36 @@ export function createWorld(o: {
   };
   window.addEventListener("pointermove", onPointer, { passive: true });
 
+  // ---- words on surfaces ----
+  const lens = new Matrix4(), local = new Matrix4(), page = new Matrix4(), all = new Matrix4();
+  const pin = (beats: Beat[]) => {
+    if (!world || !spots.length) return;
+    const cam = world.camera, cw = stage.clientWidth, ch = stage.clientHeight, s0 = stage.getBoundingClientRect();
+    cam.updateMatrixWorld();
+    lens.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+    // Read every box first, then write, so the page is laid out at most once.
+    const boxes = spots.map((s) => (beats.find((b) => b.name === s.mark)?.weight ?? 0) > 0.001 ? s.box.getBoundingClientRect() : null);
+    spots.forEach((s, i) => {
+      const b = boxes[i], on = b ? smooth(0, 0.35, beats.find((q) => q.name === s.mark)!.weight) : 0;
+      if (b) {
+        const k = s.place.w / s.px;
+        local.set(k, 0, 0, -s.place.w / 2, 0, -k, 0, s.place.h / 2, 0, 0, k, 0, 0, 0, 0, 1);
+        page.set(cw / 2, 0, 0, cw / 2 + s0.left - b.left, 0, -ch / 2, 0, ch / 2 + s0.top - b.top, 0, 0, 1, 0, 0, 0, 0, 1);
+        all.multiplyMatrices(page, lens).multiply(s.place.matrix).multiply(local);
+        const e = all.elements;
+        // Scaled so the last term is one: browsers are happiest with that.
+        const q = 1 / (e[15] || 1);
+        s.el.style.transform = `matrix3d(${e.map((v) => +(v * q).toPrecision(8)).join(",")})`;
+        if (e[15] <= 0) s.el.style.visibility = "hidden";
+      }
+      if (on === s.on) return;
+      s.on = on;
+      s.el.style.opacity = on.toFixed(3);
+      s.el.style.visibility = on > 0 ? "visible" : "hidden";
+      s.el.toggleAttribute("data-on", on > 0.6);
+    });
+  };
+
   // ---- the loop ----
   let last = 0, time = 0, at = 0, speed = 0, first = true, still = 0, odd = false, slow = 0, count = 0;
   const step = (now: number, force = false) => {
@@ -258,7 +311,8 @@ export function createWorld(o: {
     if (!force && still > 0.8 && odd) return;
     const mid = scroll + vh / 2;
     const beats = marks.map((m) => ({ name: m.name, el: m.el, side: m.side, at: 0, weight: 1 - smooth(vh * 0.32, vh * 0.72, Math.max(0, Math.abs(mid - m.mid) - Math.max(0, m.half - vh * 0.5))) }));
-    world.frame({ at, speed, dt, time, aspect: w / h, px, py, beats });
+    world.frame({ at, speed, dt, time, aspect: w / h, wide: spots.length > 0, px, py, beats });
+    pin(beats);
     world.finish.render(world.scene, world.camera);
     // Slow frames in a row: draw fewer pixels rather than fewer frames.
     if (!force && still === 0) {
