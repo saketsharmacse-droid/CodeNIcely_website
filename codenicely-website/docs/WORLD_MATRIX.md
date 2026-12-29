@@ -137,6 +137,26 @@ An arrow means the page travels between places. "New" marks a world that changed
 | `/privacy` | None after the opening picture | Ice blue, one ember lamp | None | None | Rendered |
 | `/terms` | None after the opening picture | Ink black, lead grey, lamp | None | None | Rendered |
 
+### The production techniques, and what "used" means
+
+The owner made these the core of every page on 29 December. A technique counts only when it can be seen in the running page. A page that leaves one out needs a reason in its world, not a lack of time.
+
+| Technique | Where it lives | In the pilots |
+|---|---|---|
+| Procedural modelling | `tools/worlds/*.py` | The whole shop, the reef wall, the trail and its boards |
+| Instancing | each world | Trees and ferns; kelp and fish |
+| PBR textures | `kit.map` with scanned colour and normal maps; roughness is set per material and varied by wear | All three |
+| Planar reflections | `world/mirror.ts` | Buoys on the sea; the shop floor and the wet yard |
+| Emissive bloom | `world/finish.ts` | Lanterns, dive lamps, welding arc |
+| Volumetric light | `finish.ts`, marched through each world's own `density` | Mist, water, smoke and the open door |
+| Colour grading | `finish.ts` `look` | Changes along each page's timeline |
+| Water shader | `worlds/dive.ts` | Above, through and below the surface |
+| Physical sky | `world/sky.ts` | The lookout and the shop's morning. The sea opens under overcast, so it keeps its own |
+| Camera path | each world's stops | A walk; a descent round a column; a line that follows one beam |
+| Particles | each world | Dust, silt and bubbles, sparks |
+| Global illumination | Cycles light, baked in layers | Four layers in the shop, shade in the reef and the forest |
+| Blender | headless scripts, so every asset can be rebuilt | All three |
+
 ## 4. How pages stay different
 
 These pairs were the closest to each other. This is what separates them.

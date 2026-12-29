@@ -207,7 +207,7 @@ export async function forest(kit: WorldKit): Promise<World> {
   const q = new Quaternion(), tilt = new Quaternion(), X = new Vector3(1, 0, 0);
   const place = (i: Item, m: Matrix4) => m.compose(new Vector3(i[0], i[2], -i[1]), q.setFromAxisAngle(UP, i[3]).multiply(tilt.setFromAxisAngle(X, i[5])), new Vector3(i[4], i[4], i[4]));
   /** What is drawn: each patch of ground, near or far version, by distance along the trail. */
-  const rows: { mesh: Mesh; at: number; lod?: "near" | "far"; swap: number }[] = [];
+  const rows: { mesh: Mesh; at: number; lod?: "near" | "far"; swap: number; reach: number }[] = [];
   const M = new Matrix4();
   const matOf = (full: string, name: string): Material => {
     const kind = full.replace("far_", "");
@@ -223,7 +223,7 @@ export async function forest(kit: WorldKit): Promise<World> {
     const full = source.get(kind);
     if (!full) continue;
     const far = source.get(kind.startsWith("near_") ? kind.replace("near", "mid") : `far_${kind}`);
-    const swap = kind.startsWith("fern") ? 15 : 24;
+    const fern = kind.startsWith("fern"), swap = fern ? 8 : 17, reach = fern ? 30 : Infinity;
     const few = tier === 1 && kind.startsWith("fern");
     const groups = new Map<number, Item[]>();
     all.forEach((it, i) => {
@@ -240,7 +240,7 @@ export async function forest(kit: WorldKit): Promise<World> {
         mesh.receiveShadow = true;
         mesh.computeBoundingSphere();
         scene.add(mesh);
-        rows.push({ mesh, at: (Math.floor(g / 8) + 0.5) * ROW, lod: far ? lod : undefined, swap });
+        rows.push({ mesh, at: (Math.floor(g / 8) + 0.5) * ROW, lod: far ? lod : undefined, swap, reach });
       }
     }
   }
@@ -276,7 +276,7 @@ export async function forest(kit: WorldKit): Promise<World> {
     });
     mesh.frustumCulled = false;
     scene.add(mesh);
-    rows.push({ mesh, at: (g + 0.5) * ROW * 2, swap: 0 });
+    rows.push({ mesh, at: (g + 0.5) * ROW * 2, swap: 0, reach: Infinity });
   }
 
   // ---- the ridges beyond the lookout, and the sky ----
@@ -406,7 +406,7 @@ export async function forest(kit: WorldKit): Promise<World> {
   look.shade = new Color(0.012, 0.012, 0.016);
   look.tint = new Color(1, 0.985, 0.955);
   const finish = createFinish(kit.renderer, air, look, {
-    steps: tier === 2 ? 14 : 8,
+    steps: tier === 2 ? 11 : 8,
     reach: 34,
     bloom: tier === 2,
     detail: tier === 2 ? 0.74 : 0.85,
@@ -418,6 +418,11 @@ export async function forest(kit: WorldKit): Promise<World> {
   // The sun's shadow map: everything visible once, then never again.
   kit.renderer.shadowMap.autoUpdate = false;
   kit.renderer.shadowMap.needsUpdate = true;
+  // Nothing in a patch ever moves: don't work its place out again each frame.
+  for (const g of rows) {
+    g.mesh.updateMatrixWorld();
+    g.mesh.matrixAutoUpdate = g.mesh.matrixWorldAutoUpdate = false;
+  }
   let shadowed = false;
 
   // ---- the walk ----
@@ -504,7 +509,7 @@ export async function forest(kit: WorldKit): Promise<World> {
       let l = 0, r = 0, haze = 0;
       for (const b of f.beats) {
         if (b.side === "left" || b.side === "wide") l = Math.max(l, b.weight);
-        if (b.side === "wide") haze = b.weight * 0.5;
+        if (b.side === "wide") haze = b.weight * (f.wide ? 0.14 : 0.5);
         if (b.side === "right") r = Math.max(r, b.weight);
       }
       const ease = Math.min(1, f.dt * 2.5);
@@ -570,7 +575,7 @@ export async function forest(kit: WorldKit): Promise<World> {
       if (shadowed)
         for (const g of rows) {
           const d = g.at - s;
-          g.mesh.visible = d > -ROW * 1.1 && d < far && (!g.lod || (g.lod === "near") === d < g.swap);
+          g.mesh.visible = d > -ROW * 1.1 && d < Math.min(far, g.reach + out * 400) && (!g.lod || (g.lod === "near") === d < g.swap);
         }
       else shadowed = true;
       beyond.visible = s > 70;

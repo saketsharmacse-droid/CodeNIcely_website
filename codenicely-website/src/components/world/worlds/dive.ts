@@ -481,7 +481,7 @@ export async function dive(kit: WorldKit): Promise<World> {
       look.saturation = mix(0.96, 1.12, under);
       look.contrast = mix(0.12, 0.3, under);
       look.vignette = mix(0.12, 0.3, under);
-      const v = under * 0.8;
+      const v = under * (f.wide ? 0.8 : 0.96);
       look.veil.set(veil.l * v, veil.r * v, veil.b * v, Math.max(haze, last * portrait * 0.55) * under);
 
       studies.forEach((k, i) => {

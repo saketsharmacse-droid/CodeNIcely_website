@@ -340,7 +340,8 @@ export function createWorld(o: {
     pin(beats);
     world.finish.render(world.scene, world.camera);
     // Slow frames in a row: draw fewer pixels rather than fewer frames.
-    if (!force && still === 0) {
+    // (One long frame is the browser doing something else, not the picture being too big.)
+    if (!force && still === 0 && raw < 0.1) {
       count++;
       slow += raw;
       if (count >= 45) {
@@ -407,6 +408,16 @@ export function createWorld(o: {
       off = () => ScrollTrigger.removeEventListener("refresh", measure);
       state.p = Math.min(1, Math.max(0, (window.scrollY - top) / span));
       measure();
+      // Draw every stop once behind the still: buffers and shaders reach the GPU now, not mid-scroll.
+      const seen = new Set<number>(Object.values(made.keys).flatMap((k) => (typeof k === "number" ? [k] : [k[0]])));
+      for (const k of [...seen].sort((a, b) => a - b)) {
+        for (const j of [k, k + 0.5]) {
+          made.frame({ at: j, speed: 0, dt: 0.05, time: 0, aspect: w / h, wide: spots.length > 0, px: 0, py: 0, beats: [] });
+          made.finish.render(made.scene, made.camera);
+        }
+        await new Promise((r) => setTimeout(r));
+        if (dead) return;
+      }
       step(performance.now(), true);
       if (process.env.NODE_ENV !== "production") Object.assign(window, { __world: { world: made, renderer, state, step, info: () => ({ at, scale, w, h, ...renderer.info.render }) } });
       o.onReady();

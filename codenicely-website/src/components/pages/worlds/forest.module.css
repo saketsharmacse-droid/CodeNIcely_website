@@ -77,19 +77,8 @@
 .plan {
   padding-block: 34svh 40svh;
 }
-.board {
-  aspect-ratio: 4 / 3;
-  width: 100%;
-}
 .lookout {
   height: 100svh;
-}
-@media (min-width: 64rem) {
-  .board {
-    position: sticky;
-    top: 20svh;
-    aspect-ratio: 1;
-  }
 }
 @media (max-width: 63.99rem) {
   .turn,

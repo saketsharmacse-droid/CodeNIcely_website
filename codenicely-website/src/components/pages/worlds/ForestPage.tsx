@@ -1,6 +1,5 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { CountText } from "@/components/motion/CountText";
-import { ContextScene } from "@/components/three/ContextScene";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { CtaPair } from "@/components/pages/services/CtaPair";
@@ -114,7 +113,6 @@ export function ForestPage({ a }: { a: Audience }) {
           <div className="col-span-full lg:col-span-7">
             <StepRail phases={plan.phases} />
           </div>
-          <ContextScene variant="cameo-whiteboard" dark={false} className={cn("col-span-full lg:col-span-5", styles.board)} />
         </div>
       </section>
 
