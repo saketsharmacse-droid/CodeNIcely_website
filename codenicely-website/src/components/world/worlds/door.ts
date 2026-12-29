@@ -8,28 +8,36 @@
  *
  * Metres; pavement y = 0, the front z = 0, the hall runs away along -z. Stops:
  * 0 the front, 1 the form, 2 the doorway (no words), 3 the hall, 4 the table,
- * 5 past it, 6 the garden. Everything but the figure: tools/worlds/door.py.
+ * 5 past it, 6 the garden doors, 7 the table at the end of the path, where a small
+ * timber pavilion puts itself together. Everything but the figures: tools/worlds/door.py.
  */
 import {
   AdditiveBlending,
   BackSide,
+  BoxGeometry,
   BufferGeometry,
   CatmullRomCurve3,
+  Color,
   DirectionalLight,
   DoubleSide,
   Float32BufferAttribute,
   Group,
+  InstancedMesh,
+  Matrix4,
+  Quaternion,
   HemisphereLight,
   type Material,
   Mesh,
   MeshBasicMaterial,
   MeshLambertMaterial,
   MeshStandardMaterial,
+  type Object3D,
   PerspectiveCamera,
   Points,
   Scene,
   ShaderMaterial,
   SphereGeometry,
+  TubeGeometry,
   Vector3,
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -46,8 +54,8 @@ const smooth = (a: number, b: number, x: number) => { const t = clamp((x - a) / 
 const seeded = (s: number) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
 
 const DOOR = 1.9, HALF = 0.65, FLOOR = 0.34;
-const FROM: [number, number, number][] = [[0.05, 1.7, 7.1], [0.42, 1.66, 5.7], [1.88, 1.72, 0.35], [1.35, 1.72, -1.1], [3.3, 1.8, -2.9], [3.35, 1.78, -6.2], [1.86, 1.8, -10.2]];
-const AT: [number, number, number][] = [[0.05, 1.98, 0], [0.42, 1.78, 0], [1.88, 1.62, -6], [1.95, 1.62, -7], [1.2, 1.45, -7.6], [1.6, 1.5, -11.5], [1.9, 1.72, -16]];
+const FROM: [number, number, number][] = [[0.05, 1.7, 7.1], [0.42, 1.66, 5.7], [1.88, 1.72, 0.35], [1.35, 1.72, -1.1], [3.3, 1.8, -2.9], [3.35, 1.78, -6.2], [1.86, 1.8, -10.4], [1.62, 1.86, -15.1]];
+const AT: [number, number, number][] = [[0.05, 1.98, 0], [0.42, 1.78, 0], [1.88, 1.62, -6], [1.95, 1.62, -7], [1.2, 1.45, -7.6], [1.6, 1.5, -11.5], [1.9, 1.62, -16], [2.05, 1.36, -18.4]];
 
 const NOISE = /* glsl */ `
 float h2(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
@@ -58,6 +66,7 @@ const WORLD_N = "inverseTransformDirection(normal, viewMatrix)";
 export async function door({ tier, renderer, meshes, map }: WorldKit): Promise<World> {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const [parts, man] = await Promise.all([meshes("door"), loader.loadAsync("/3d/models/founder-meghal.glb").then((g) => g.scene)]);
+  const late = loader.loadAsync("/3d/models/founder-ujjwal.glb").then((g) => g.scene);
   const scene = new Scene(), camera = new PerspectiveCamera(40, 1.6, 0.05, 200);
   const air = createAir();
   air.body.value.set(0.004, 0.05, 0, 6);
@@ -91,7 +100,7 @@ export async function door({ tier, renderer, meshes, map }: WorldKit): Promise<W
     return e + vec3(0.62, 0.52, 0.41) * (0.75 + 0.3 * n.y);
   }\n`;
   const maps = { oak: map("wood", { plane: true }), oakN: map("wood_n", { data: true, plane: true }), wall: map("plaster", { plane: true }), wallN: map("plaster_n", { data: true, plane: true }) };
-  type Dress = { colour: number; rough?: number; metal?: number; shine?: number; grain?: string; leaf?: boolean; map?: "oak" | "wall"; scale?: number };
+  type Dress = { colour: number; sides?: boolean; rough?: number; metal?: number; shine?: number; grain?: string; leaf?: boolean; map?: "oak" | "wall"; scale?: number };
   const mirror = createMirror(renderer, { y: FLOOR, scale: tier === 2 ? 0.45 : 0.3, all: true });
   const dress = (key: string, o: Dress, within: boolean) => {
     const m = o.metal || o.rough !== undefined ? new MeshStandardMaterial({ color: o.colour, roughness: o.rough ?? 0.6, metalness: o.metal ?? 0 }) : new MeshLambertMaterial({ color: o.colour });
@@ -100,7 +109,7 @@ export async function door({ tier, renderer, meshes, map }: WorldKit): Promise<W
       m.normalMap = maps[o.map === "oak" ? "oakN" : "wallN"];
       m.normalScale.setScalar(o.map === "oak" ? 0.7 : 0.55);
     }
-    if (o.leaf) m.side = DoubleSide;
+    if (o.leaf || o.sides) m.side = DoubleSide;
     const tile = key === "tile";
     return inAir(m, air, {
       key: `door-${key}-${within ? 1 : 0}`,
@@ -124,7 +133,7 @@ export async function door({ tier, renderer, meshes, map }: WorldKit): Promise<W
     brass: { colour: 0xc8974a, rough: 0.24, metal: 0.85, shine: 1 },
     iron: { colour: 0x1b1a19, rough: 0.5, shine: 0.6 },
     oak: { colour: 0xe0b48a, rough: 0.55, shine: 0.5, map: "oak" },
-    limb: { colour: 0x6a4a34 },
+    limb: { colour: 0x5d5347, rough: 0.95, grain: "{ float a = vMetre.x * 34.0; float ridge = abs(fract(a + 0.35 * sin(vMetre.y * 9.0) + 0.2 * sin(vMetre.y * 23.0 + a)) - 0.5) * 2.0; diffuseColor.rgb *= 0.5 + 0.62 * smoothstep(0.1, 0.75, ridge); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.10, 0.13, 0.05), 0.35 * smoothstep(1.1, 0.0, vMetre.y)); }" },
     pane: { colour: 0x0b0f12, rough: 0.06, shine: 1.6 },
     lamp: { colour: 0x000000 },
     clay: { colour: 0xb4603a, grain: "diffuseColor.rgb *= 0.82 + 0.3 * n2(vMetre * 30.0) + 0.1 * step(0.9, n2(vMetre * vec2(3.0, 90.0)));" },
@@ -136,6 +145,7 @@ export async function door({ tier, renderer, meshes, map }: WorldKit): Promise<W
     print: { colour: 0xffffff, grain: "{ vec2 q = vMetre; float s = floor(vWorld.z * 0.4); float a = n2(q * 1.6 + s * 3.0), b = length(q - vec2(0.6, 0.55)); diffuseColor.rgb = b < 0.27 ? vec3(0.62, 0.13, 0.045) : q.y + 0.12 * sin(q.x * 5.0 + s) < 0.42 ? vec3(0.05, 0.12, 0.095) : vec3(0.70, 0.58, 0.40); diffuseColor.rgb *= 0.9 + 0.2 * a; }" },
     book: { colour: 0xffffff, grain: "{ float q = h2(floor(vWorld.zy * vec2(27.0, 2.17)) + 3.0); diffuseColor.rgb = q < 0.24 ? vec3(0.32, 0.075, 0.035) : q < 0.45 ? vec3(0.055, 0.12, 0.10) : q < 0.66 ? vec3(0.50, 0.42, 0.30) : q < 0.84 ? vec3(0.10, 0.09, 0.08) : vec3(0.42, 0.26, 0.09); }" },
     lawn: { colour: 0xffffff, grain: "diffuseColor.rgb = mix(vec3(0.07, 0.13, 0.03), vec3(0.15, 0.21, 0.055), n2(vWorld.xz * 1.1)) * (0.7 + 0.5 * n2(vWorld.xz * 42.0));" },
+    paper: { colour: 0xffffff, sides: true, grain: "{ vec2 q = vMetre; vec3 ink = vec3(0.13, 0.20, 0.30); vec2 g = abs(fract(q * vec2(24.0, 16.0)) - 0.5); float line = 0.16 * smoothstep(0.46, 0.5, max(g.x, g.y)); vec2 p = (q - vec2(0.36, 0.42)) * vec2(0.98, 0.66); float e = 1.0; vec2 a = abs(p - vec2(0.0, -0.03)) - vec2(0.17, 0.09); e = min(e, abs(max(a.x, a.y))); e = min(e, max(abs(p.y - 0.17 + abs(p.x) * 0.55), abs(p.x) - 0.2)); e = min(e, max(abs(fract(p.x * 9.0) - 0.5) / 9.0, max(a.x, a.y))); vec2 r = q * vec2(0.98, 0.66) - vec2(0.78, 0.4); e = min(e, abs(length(r) - 0.09)); e = min(e, abs(length(r) - 0.05)); line = max(line, smoothstep(0.0032, 0.0012, e)); diffuseColor.rgb = mix(vec3(0.80, 0.75, 0.64), ink, line * 0.85); }" },
     coir: { colour: 0x8a6238, grain: "diffuseColor.rgb *= 0.55 + 0.7 * n2(vWorld.xz * 190.0);" },
     soil: { colour: 0x4a3f2e },
   };
@@ -220,6 +230,75 @@ export async function door({ tier, renderer, meshes, map }: WorldKit): Promise<W
   man.rotation.y = -0.28;
   scene.add(man);
 
+  // ---- the end of the path: a table under the trees, and what is being built on it ----
+  const TABLE = new Vector3(2.1, 0.33, -18.4);
+  const picnic = new Group();
+  picnic.position.copy(TABLE);
+  put("table", picnic, false);
+  scene.add(picnic);
+  // A little open pavilion of forty-odd sticks: sill, posts, plates, rafters, ridge, battens, in the order a carpenter would.
+  const STICKS: { c: number[]; d: number[]; r: number }[] = [];
+  const PW = 0.36, PD = 0.24, PH = 0.2, RISE = 0.115, S = 0.011;
+  for (const z of [-PD / 2, 0, PD / 2]) STICKS.push({ c: [0, S / 2, z], d: [PW + 0.04, S, S], r: 0 });
+  for (let i = 0; i < 9; i++) STICKS.push({ c: [-PW / 2 + (i * PW) / 8, S * 1.3, 0], d: [PW / 9.5, S * 0.5, PD + 0.03], r: 0 });
+  for (const x of [-PW / 2, -PW / 6, PW / 6, PW / 2]) for (const z of [-PD / 2, PD / 2]) STICKS.push({ c: [x, S * 1.5 + PH / 2, z], d: [S, PH, S], r: 0 });
+  for (const z of [-PD / 2, PD / 2]) STICKS.push({ c: [0, PH + S * 2, z], d: [PW + 0.05, S, S], r: 0 });
+  for (const x of [-PW / 2, -PW / 6, PW / 6, PW / 2]) STICKS.push({ c: [x, PH + S * 2, 0], d: [S, S, PD + 0.02], r: 0 });
+  STICKS.push({ c: [0, PH + S * 2.6 + RISE, 0], d: [PW + 0.07, S, S], r: 0 });
+  const slope = Math.atan2(RISE, PD / 2), long = Math.hypot(RISE, PD / 2) + 0.03;
+  for (const s of [-1, 1]) for (let i = 0; i < 7; i++) STICKS.push({ c: [-PW / 2 - 0.012 + (i * (PW + 0.024)) / 6, PH + S * 2.5 + RISE / 2, (s * PD) / 4], d: [S * 0.8, S * 0.8, long], r: s * slope });
+  for (const s of [-1, 1]) for (let i = 0; i < 6; i++) { const t = (i + 0.5) / 6; STICKS.push({ c: [0, PH + S * 3.4 + RISE * (1 - t), s * (PD / 2) * t * 1.08], d: [PW + 0.06, S * 0.35, PD / 11], r: s * slope }); }
+  const stickGeo = new BoxGeometry(1, 1, 1);
+  stickGeo.setAttribute("shade", new Float32BufferAttribute(new Float32Array(48), 2));
+  const sticks = new InstancedMesh(stickGeo, dress("stick", { colour: 0xe2b27a, grain: "diffuseColor.rgb *= 0.86 + 0.2 * n2(vWorld.xz * 90.0 + vWorld.y * 60.0);" }, false), STICKS.length);
+  sticks.frustumCulled = false;
+  sticks.castShadow = true;
+  picnic.add(sticks);
+  const lantern = new Mesh(new SphereGeometry(0.02, 14, 10), new MeshBasicMaterial({ color: 0x000000 }));
+  lantern.position.set(0.08, 0.77 + PH * 0.72, 0.02);
+  picnic.add(lantern);
+  const seat = new Matrix4(), turn = new Quaternion(), xAxis = new Vector3(1, 0, 0), spin = new Vector3(0.6, 0.5, 0.62).normalize(), away = new Vector3(), big = new Vector3(), q2 = new Quaternion();
+  const chance = seeded(19), LOOSE = STICKS.map(() => [chance(), chance(), chance()]);
+  const raise = (k: number) => STICKS.forEach((q, i) => {
+    // Each lifts off the pile at the end of the table, swings over and is set down.
+    const a = (i / STICKS.length) * 0.78, t = smooth(a, a + 0.22, k), [u, v, w] = LOOSE[i], up = Math.sin(Math.PI * t) * 0.16;
+    away.set(mix(0.6 + u * 0.12, 0.08 + q.c[0], t), 0.772 + mix(0.006 + Math.floor(i / 6) * 0.009, q.c[1], t) + up, mix(-0.02 + w * 0.2 + v * 0.05, q.c[2] + 0.02, t));
+    turn.setFromAxisAngle(xAxis, q.r).slerp(q2.setFromAxisAngle(spin, 0.0), 1 - t);
+    if (t < 1) turn.multiply(q2.setFromAxisAngle(spin.set(0, 1, 0), (1 - t) * (1.4 + u * 0.4)));
+    big.set(q.d[0], q.d[1], q.d[2]);
+    sticks.setMatrixAt(i, seat.compose(away, turn, big));
+  });
+  let host: Founder | null = null, hostMan: Object3D | null = null, greeted = false, built = 0;
+  void late.then((g) => {
+    for (const c of g.children) c.position.set(0, 0, 0);
+    g.scale.setScalar(0.0114);
+    g.traverse((o) => {
+      const m = o as Mesh;
+      if (!m.isMesh) return;
+      m.castShadow = true;
+      for (const q of Array.isArray(m.material) ? m.material : [m.material]) if (!q.userData.aired) { q.userData.aired = true; inAir(q, air, { key: "figure", light: "reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(1.0, 0.82, 0.62) * 0.30;\n" }); }
+    });
+    host = new Founder(g, "ujjwal", false);
+    for (const j of ["hipL", "hipR", "kneeL", "kneeR"]) host.pose(j, 0, 0, 0);
+    host.pose("shoulderL", 0.05, 0, 0.1);
+    host.pose("shoulderR", 0.05, 0, -0.1);
+    host.pose("elbowL", -0.18);
+    host.pose("elbowR", -0.18);
+    g.position.set(TABLE.x + 0.95, 0.32 + 0.77 * (0.0114 / 0.0105), TABLE.z - 0.95);
+    g.rotation.y = -0.36;
+    hostMan = g;
+    scene.add(g);
+  }).catch(() => {});
+  // Lights strung between the two trees: they come on as you walk up.
+  const bulbs = new InstancedMesh(new SphereGeometry(0.035, 10, 8), new MeshBasicMaterial({ color: 0xffffff }), 22), glow = new Color();
+  const wire: Vector3[] = [];
+  for (let i = 0; i < 22; i++) { const t = i / 21, x = mix(-0.4, 4.6, t), p = new Vector3(x, 3.05 - 0.55 * Math.sin(Math.PI * ((t * 2) % 1)), -19.3 - 0.4 * Math.sin(t * 9)); wire.push(p); bulbs.setMatrixAt(i, seat.makeTranslation(p.x, p.y, p.z)); bulbs.setColorAt(i, glow.setRGB(1, 1, 1)); }
+  bulbs.frustumCulled = false;
+  const cord = new Mesh(new TubeGeometry(new CatmullRomCurve3(wire.map((p) => p.clone().setY(p.y + 0.045))), 80, 0.006, 5), new MeshBasicMaterial({ color: 0x1d1a16 }));
+  const strung = new Group();
+  strung.add(bulbs, cord);
+  scene.add(strung);
+
   // ---- sky above the wall, and light beyond the garden ----
   const sky = new Mesh(new SphereGeometry(90, 24, 16), new ShaderMaterial({ side: BackSide, depthWrite: false, uniforms: { ...airUniforms(air) }, vertexShader: "varying vec3 vWorld; void main() { vWorld = position; gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0); }", fragmentShader: `varying vec3 vWorld; ${AIR_GLSL} void main() { vec3 d = normalize(vWorld); gl_FragColor = vec4(banked(mix(vec3(1.05, 1.0, 0.82), vec3(0.42, 0.62, 0.92), smoothstep(0.02, 0.6, d.y)), 90.0), 1.0); }` }));
   sky.renderOrder = -1;
@@ -250,6 +329,8 @@ export async function door({ tier, renderer, meshes, map }: WorldKit): Promise<W
   const finish = createFinish(renderer, air, look, { steps: tier === 2 ? 12 : 0, reach: 9, detail: 0.85, bloom: true, knee: 1.15, light: sun, density: "float density(vec3 p) { return step(p.z, -0.05) * smoothstep(-5.0, -3.0, p.z) * smoothstep(3.6, 3.0, p.y); }" });
 
   // ---- what answers ----
+  const buildThing: Thing = { at: TABLE.clone().add(new Vector3(0.08, 0.95, 0)), r: 0.3, hover: 0, on: () => stop > 6.3, act: () => (built = 0) };
+  const hostThing: Thing = { at: new Vector3(TABLE.x + 0.95, 1.8, TABLE.z - 0.95), r: 0.4, hover: 0, on: () => stop > 6.3, act: () => host?.play("wave") };
   let stop = 0, wide = 0.08, filled = 0, looked = -1, knock = -1, sent = false, nodded = false, gustOn = 0, rattle = 0;
   const LAST = FROM.length - 1, curveOf = (p: [number, number, number][]) => new CatmullRomCurve3(p.map((q) => new Vector3(...q)), false, "centripetal");
   const from = curveOf(FROM), to = curveOf(AT), eye = new Vector3(), aim = new Vector3(), meet = new Vector3();
@@ -264,8 +345,8 @@ export async function door({ tier, renderer, meshes, map }: WorldKit): Promise<W
     scene,
     camera,
     finish,
-    things: [manThing, doorThing, roseThing, roseThing2],
-    keys: { arrival: 0, form: [0.9, 1.2], talk: [2.95, 3.03], ask: [3.95, 4.05], leave: 6 },
+    things: [manThing, doorThing, roseThing, roseThing2, buildThing, hostThing],
+    keys: { arrival: 0, form: [0.9, 1.2], talk: [2.95, 3.03], ask: [3.95, 4.05], leave: [6.1, 7] },
     frame(f) {
       const s = clamp(f.at, 0, LAST), portrait = clamp((1.05 - f.aspect) / 0.3), dt = Math.min(f.dt, 0.05), T = f.time;
       air.time.value = T;
@@ -280,6 +361,10 @@ export async function door({ tier, renderer, meshes, map }: WorldKit): Promise<W
         aim.x = mix(aim.x, 2.15, k);
         eye.z = mix(eye.z, eye.z + 1.1, k);
       }
+      // At the table an upright screen steps to the right, so the chairs and the host are all in it.
+      const end = portrait * smooth(6.2, 7, s);
+      eye.x += end * 0.5;
+      eye.z += end * 0.5;
       let l = 0, all = 0;
       for (const b of f.beats) {
         if (b.side === "left") l = Math.max(l, b.weight);
@@ -311,7 +396,7 @@ export async function door({ tier, renderer, meshes, map }: WorldKit): Promise<W
         const own = f.beats.reduce((m, b) => (b.name === "arrival" ? Math.max(m, b.weight) : m), 0);
         look.veil.set(own * (1 - portrait) * 0.95, 0, own * portrait * 0.97, 0);
       }
-      look.exposure = mix(1.0, 1.12, within) + 0.6 * smooth(4.8, 5.8, s);
+      look.exposure = mix(1.0, 1.12, within) + 0.6 * smooth(4.8, 5.8, s) * (1 - 0.25 * smooth(6.2, 6.9, s));
       look.shafts = tier === 2 ? 0.05 * smooth(1.3, 2, s) * (1 - smooth(3.1, 4, s)) : 0;
       look.bloom = mix(0.16, 0.32, within);
       look.saturation = 1.06;
@@ -350,6 +435,26 @@ export async function door({ tier, renderer, meshes, map }: WorldKit): Promise<W
       }
       meet.copy(eye).setX(eye.x + f.px * 1.2);
       if (stop < 2.1) meghal.update(T, dt, meet);
+
+      // ---- the garden ----
+      const out = smooth(5.6, 6.4, s), near = smooth(6.25, 6.98, s);
+      picnic.visible = strung.visible = s > 3.4;
+      built += (near - built) * Math.min(1, dt * 1.6);
+      raise(built);
+      sticks.instanceMatrix.needsUpdate = true;
+      const lamp = smooth(0.9, 1, built);
+      (lantern.material as MeshBasicMaterial).color.setRGB(0.2 + 5 * lamp, 0.14 + 3 * lamp, 0.08 + 1.3 * lamp);
+      if (strung.visible) {
+        for (let i = 0; i < 22; i++) { const on = smooth(i / 30, i / 30 + 0.2, near) * (0.85 + 0.15 * Math.sin(T * 2 + i * 1.7)); bulbs.setColorAt(i, glow.setRGB(0.8 + 4.2 * on, 0.62 + 2.4 * on, 0.4 + 0.9 * on)); }
+        if (bulbs.instanceColor) bulbs.instanceColor.needsUpdate = true;
+      }
+      if (hostMan) hostMan.visible = s > 3.4;
+      if (host && s > 5) {
+        host.update(T, dt, meet);
+        if (!greeted && near > 0.25) { greeted = true; host.play("wave"); }
+        if (s < 5.2) greeted = false;
+      }
+      gust.value = Math.max(gust.value, out * 0.4);
 
       // The bough moves in the wind, so its shade does.
       bough.rotation.set(0.03 * Math.sin(T * 0.7), 0.02 * Math.sin(T * 0.45), 0.045 * Math.sin(T * 0.55) + 0.02 * Math.sin(T * 1.7));

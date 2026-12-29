@@ -4,7 +4,7 @@ Metres, z up; the front is the plane y = 0 and faces -y (the visitor); pavement 
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
-MATS[:] = ["plaster", "stone", "pave", "door", "brass", "iron", "oak", "limb", "pane", "lamp", "clay", "leaf", "rose", "tile", "inner", "rug", "print", "book", "coir", "lawn", "soil"]
+MATS[:] = ["plaster", "stone", "pave", "door", "brass", "iron", "oak", "limb", "pane", "lamp", "clay", "leaf", "rose", "tile", "inner", "rug", "print", "book", "coir", "lawn", "paper", "soil"]
 CX, HW, FL, SP, TOP = 1.9, .65, .34, 2.64, 6.4 # door: middle, half width, floor, spring of the arch; wall top
 R_ = random.Random(12)
 
@@ -24,8 +24,8 @@ def leaves(k, spots, size, m="leaf"):
     """Folded leaves: spots = (point, outward)."""
     for p, n in spots:
         p = Vector(p); n = Vector(n).normalized(); t = n.cross(Vector((R_.random() - .5, R_.random() - .5, R_.random() - .2))).normalized(); t = (t + n * (.25 + R_.random() * .5) + Vector((0, 0, -.25))).normalized(); s = t.cross(n).normalized(); u = s.cross(t).normalized(); l = size * (.7 + R_.random() * .6); w = l * .3; q = R_.random()
-        a, b, c, d, e = [k.b.verts.new(v) for v in (p, p + t * l * .45 + s * w + u * w * .35, p + t * l * .45, p + t * l * .45 - s * w + u * w * .35, p + t * l)]
-        for f in ((a, c, b), (a, d, c), (b, c, e), (c, d, e)): k.face(f, [(q, 0), (q, .5), (q, 1)], m)
+        a, b, c, d, f, e = [k.b.verts.new(v) for v in (p, p + t * l * .26 + s * w * .92 + u * w * .3, p + t * l * .62 + s * w * .8 + u * w * .2, p + t * l * .26 - s * w * .92 + u * w * .3, p + t * l * .62 - s * w * .8 + u * w * .2, p + t * l - u * w * .3)]
+        for g, v in (((a, e, b), (0, 1, .3)), ((b, e, c), (.3, 1, .65)), ((a, d, e), (0, .3, 1)), ((d, f, e), (.3, .65, 1))): k.face(g, [(q, x) for x in v], m)
 def ball(c, r, n): 
     o = []
     for i in range(n): z = 1 - 2 * (i + .5) / n; a = i * 2.39996; f = math.sqrt(1 - z * z); d = Vector((math.cos(a) * f, math.sin(a) * f, z)); o.append((Vector(c) + d * r * (.72 + .3 * R_.random()), d))
@@ -219,16 +219,45 @@ def hall():
     return k.done("hall", 24, 1.2)
 
 def garden():
-    k = Kit(); k.tube([(.3, 18.4, 0), (.38, 18.4, 1.8), (.3, 18.4, 3.8)], .12, "limb", 8); k.tube([(3.9, 21.2, 0), (3.8, 21.2, 2), (3.6, 21.2, 4)], .15, "limb", 8)
+    k = Kit(); 
+    for x, y, r, w in ((.3, 18.4, .115, .06), (3.9, 21.2, .15, -.12)):
+        rings = []; U = []
+        for i in range(15):
+            z = 4.2 * (i / 14) ** 1.25; g = r * (1 + 1.1 * math.exp(-z * 4.5) - .08 * z); cx = x + w * math.sin(z * .9); ring = []
+            for j in range(17): a = 2 * pi * j / 16; h = g * (1 + .07 * math.sin(a * 5 + z * .8) + .22 * math.exp(-z * 3) * math.sin(a * 4)); ring.append((cx + math.cos(a) * h, y + math.sin(a) * h, z + .28))
+            rings.append(ring); U.append([(j / 16, z / 1.1) for j in range(17)])
+        k.grid(rings, U, "limb")
+        for t, a, l in ((2.6, .4, 1.3), (3.0, 2.6, 1.2), (3.3, 4.4, 1.0)): p = (x + w * math.sin(t * .9), y, t + .28); k.tube([p, (p[0] + math.cos(a) * l * .5, y + math.sin(a) * l * .5, p[2] + .5), (p[0] + math.cos(a) * l, y + math.sin(a) * l, p[2] + .75)], r * .34, "limb", 7)
     k.grid([[(-9 + 22 * i / 10, 11.5 + 24 * j / 10, .3 + .12 * math.sin(i * 1.3) * min(1, j / 3)) for i in range(11)] for j in range(11)], [[(i * 2.2, j * 2.4) for i in range(11)] for j in range(11)], "lawn")
     y = 11.75
     while y < 21: d = .5 + R_.random() * .2; k.box((CX + .12 * math.sin(y) - .05 * (y - 11), y + d / 2, .335), (1.25 + R_.random() * .2, d - .04, .05), "pave", (0, 0, (R_.random() - .5) * .08), bev=.012); y += d
-    k.box((3.75, 14.4, .74), (.42, 1.5, .05), "oak", bev=.008); k.box((3.98, 14.4, 1.0), (.04, 1.5, .34), "oak", bev=.008)
-    for q in (13.8, 15.0): k.box((3.75, q, .53), (.36, .07, .4), "oak", bev=.006)
+    k.box((-.05, 15.4, .74), (.42, 1.5, .05), "oak", bev=.008); k.box((-.28, 15.4, 1.0), (.04, 1.5, .34), "oak", bev=.008)
+    for q in (14.8, 16.0): k.box((-.05, q, .53), (.36, .07, .4), "oak", bev=.006)
     return k.done("garden", 10, 1)
+def table():
+    """Where the path ends: a table for two under the trees, a drawing on it. 0 = the table's middle, on the grass."""
+    k = Kit()
+    for i in range(5): k.box((0, -.36 + i * .18, .75), (1.7, .172, .035), "oak", bev=.005)
+    for x in (-.74, .74):
+        for y in (-.34, .34): k.box((x, y, .37), (.07, .07, .74), "oak", bev=.006)
+        k.box((x, 0, .69), (.05, .64, .08), "oak", bev=.004)
+    for y in (-.34, .34): k.box((0, y, .69), (1.42, .03, .08), "oak", bev=.004)
+    k.sheet((-.1, .0, .7685), (.98, .66), "paper", rot=.06, lift=lambda u, v: .012 * max(0, abs(u - .5) * 2 - .86) * 7, n=(20, 8))
+    k.tube([(.44, -.3, .782), (.48, .36, .782)], .014, "paper", 10)
+    for x, y in ((-.56, -.24), (.62, -.2)): # two cups on saucers
+        k.lathe([(0, .0), (.055, .004), (.07, .012), (.066, .012), (.03, .008)], "inner", (x, y, .768), 26); k.lathe([(0, .012), (.024, .012), (.036, .03), (.041, .066), (.038, .066), (.033, .034), (0, .056)], "inner", (x, y, .768), 26)
+        k.tube([(x + .038, y, .826), (x + .062, y, .82), (x + .06, y, .796), (x + .036, y, .79)], .005, "inner", 7)
+    k.tube([(-.66, .1, .776), (-.5, .16, .776)], .0045, "door", 6); k.box((-.6, .27, .79), (.2, .14, .04), "book", (0, 0, .3), bev=.004)
+    for X, Y, r in ((-.55, -.86, .25), (.6, -.9, -.12)): # two chairs, one drawn back for you
+        c, s = math.cos(r), math.sin(r); P = lambda x, y, z: (X + x * c - y * s, Y + x * s + y * c, z)
+        k.box(P(0, 0, .45), (.42, .4, .03), "oak", (0, 0, r), bev=.008)
+        for x in (-.18, .18):
+            k.box(P(x, .17, .22), (.035, .035, .44), "oak", (0, 0, r), bev=.004); k.box(P(x, -.18, .45), (.035, .035, .9), "oak", (0, 0, r), bev=.004)
+        for z in (.62, .74, .86): k.box(P(0, -.18, z), (.36, .018, .055), "oak", (0, 0, r), bev=.004)
+    return k.done("table", 26, .4)
 def bush():
     """One round of leaves; the garden and the bough are many of it."""
-    k = Kit(); leaves(k, ball((0, 0, 0), 1, 620), .19); return k.done("bush", 24, 1)
+    k = Kit(); leaves(k, ball((0, 0, 0), 1, 900), .15); return k.done("bush", 24, 1)
 def bough():
     """The tree behind the visitor: only its shade is ever seen. Open, so that most of the sun comes through."""
     k = Kit(); S = []
@@ -236,12 +265,12 @@ def bough():
         a = i * 2.4; r = math.sqrt((i + .5) / 17); S += ball((math.cos(a) * r * 5.2, math.sin(a) * r * 2.9, R_.uniform(-1, 1)), .34 + R_.random() * .3, 34)
     leaves(k, S, .22); k.tube([(-5, 0, 0), (-2, .3, .2), (1, -.2, .1), (4.6, .5, .3)], .035, "limb", 6); return k.done("bough")
 
-clear(); A = [front(), pavement(), pots(), climber(), *leaves_()]; H = [hall(), garden(), bush(), bough()]
+clear(); A = [front(), pavement(), pots(), climber(), *leaves_()]; H = [hall(), garden(), table(), bush(), bough()]
 if STEP == "kit": export(A + H, "door.glb")
 else:
     for o, x, r in ((A[4], CX - HW + .036, 0), (A[5], CX + HW - .036, 0)): o.location = (x, .26, FL + .02)
-    A[5].scale.x = -1; A[4].rotation_euler.z = .9; H[3].location = (-3.5, -5.5, 7); s = gpu(); s.cycles.samples = 40; s.render.resolution_x, s.render.resolution_y = 1500, 850
-    C = {"plaster": (.72, .62, .48), "stone": (.55, .5, .42), "pave": (.4, .37, .33), "door": (.028, .07, .054), "brass": (.6, .42, .16), "iron": (.03, .03, .03), "oak": (.3, .18, .09), "limb": (.14, .09, .06), "pane": (.03, .04, .05), "lamp": (1, .8, .5), "clay": (.5, .2, .1), "leaf": (.07, .14, .04), "rose": (.7, .15, .1), "tile": (.5, .45, .38), "inner": (.75, .66, .52), "rug": (.4, .1, .05), "print": (.6, .2, .1), "book": (.3, .12, .08), "coir": (.3, .19, .1), "soil": (.06, .045, .03), "lawn": (.1, .16, .04)}
+    A[5].scale.x = -1; A[4].rotation_euler.z = .9; H[4].location = (-3.5, -5.5, 7); s = gpu(); s.cycles.samples = 40; s.render.resolution_x, s.render.resolution_y = 1500, 850
+    C = {"plaster": (.72, .62, .48), "stone": (.55, .5, .42), "pave": (.4, .37, .33), "door": (.028, .07, .054), "brass": (.6, .42, .16), "iron": (.03, .03, .03), "oak": (.3, .18, .09), "limb": (.14, .09, .06), "pane": (.03, .04, .05), "lamp": (1, .8, .5), "clay": (.5, .2, .1), "leaf": (.07, .14, .04), "rose": (.7, .15, .1), "tile": (.5, .45, .38), "inner": (.75, .66, .52), "rug": (.4, .1, .05), "print": (.6, .2, .1), "book": (.3, .12, .08), "coir": (.3, .19, .1), "soil": (.06, .045, .03), "lawn": (.1, .16, .04), "paper": (.8, .75, .65)}
     for n, c_ in C.items():
         m = bpy.data.materials[n]; m.use_nodes = True; p = m.node_tree.nodes["Principled BSDF"]; p.inputs["Base Color"].default_value = (*c_, 1); p.inputs["Roughness"].default_value = .3 if n in ("brass", "door") else .8; p.inputs["Metallic"].default_value = 1 if n == "brass" else 0
         if n == "lamp": p.inputs["Emission Color"].default_value = (1, .7, .4, 1); p.inputs["Emission Strength"].default_value = 20

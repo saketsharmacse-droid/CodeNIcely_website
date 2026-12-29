@@ -87,7 +87,7 @@
   grid-row: span 2;
 }
 .garden {
-  height: 70svh;
+  height: 150svh;
 }
 @media (min-width: 34rem) {
   .ways {
@@ -178,7 +178,7 @@
     padding: 1.6rem 1.8rem;
   }
   .garden {
-    height: 120svh;
+    height: 250svh;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

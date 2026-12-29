@@ -188,13 +188,12 @@ export function createWorld(o: {
 
   let world: World | null = null;
   let dead = false;
-  let raf = 0;
   let visible = false;
   let to: (scroll: number) => number = () => 0;
   let marks: { name: string; el: HTMLElement; mid: number; half: number; side: string }[] = [];
   let solids: [number, number][] = [];
   /** Words that stand in the scene: `to` takes the element's own pixels to where they are in the world. */
-  let spots: { el: HTMLElement; box: HTMLElement; mark: string; to: Matrix4; ox: number; oy: number; on: number }[] = [];
+  let spots: { el: HTMLElement; box: HTMLElement; mark: string; to: Matrix4; ox: number; oy: number; on: number; d?: number }[] = [];
   const poses = new Map<string, { view: Matrix4; x: number; y: number }>();
   let posed = 0, snap = false;
   let top = 0;
@@ -211,6 +210,7 @@ export function createWorld(o: {
     top = r.top + y0;
     span = Math.max(1, r.height - window.innerHeight);
     const pts: [number, number][] = [];
+    const stops: { a: number; z: number; k0: number; k1: number }[] = [];
     marks = [];
     const wide = window.matchMedia("(min-width: 64rem) and (min-aspect-ratio: 1/1)").matches;
     // Below 64rem every page sets its words on the left, whatever side they take on wide screens.
@@ -231,13 +231,12 @@ export function createWorld(o: {
         marks.push({ name, el, mid: (rest + leave + vh) / 2, half: (leave - rest + vh) / 2, side: sideOf(el) });
         return;
       }
-      if (typeof k === "number") pts.push([Math.max(0, y + b.height / 2 - vh / 2), k]);
-      else {
-        // The stop holds only while its words are being read; the rest of the scroll is
-        // travel, so the camera glides between stops and never has to rush.
-        const lead = wide ? 0.1 : 0.35;
-        pts.push([Math.max(0, y - vh * lead), k[0]], [y + b.height - vh * (1 - lead), k[1]]);
-      }
+      // A stop is a slow stretch, not a halt: the camera keeps drifting while its words are
+      // read and has more than half of the way between two stops to pick up speed and lose it.
+      // Sections taller than a stop (a form, a list) hold for as long as they take to read.
+      const mid = y + b.height / 2 - vh / 2;
+      const hold = wide ? Math.max((b.height - vh * 0.8) * 0.62, b.height - vh * 1.3, vh * 0.2) : Math.max(b.height - vh * 0.52, vh * 0.2);
+      stops.push({ a: mid - hold / 2, z: mid + hold / 2, k0: typeof k === "number" ? k : k[0], k1: typeof k === "number" ? k : k[1] });
       marks.push({ name, el, mid: y + b.height / 2, half: b.height / 2, side: sideOf(el) });
     });
     // `data-place` puts a piece of the page on a surface in the world. It stays the
@@ -285,7 +284,18 @@ export function createWorld(o: {
         y += q.offsetTop;
       }
       const d = Number(el.dataset.set) || 6, u = at.x * d, v = at.y * d;
-      spots.push({ el, box, mark: name, to: new Matrix4().set((2 * u) / cw, 0, 0, ((2 * x) / cw - 1) * u, 0, (-2 * v) / ch, 0, (1 - (2 * y) / ch) * v, 0, 0, 1, -d, 0, 0, 0, 1).premultiply(at.view), ox: x, oy: y, on: -1 });
+      spots.push({ el, box, mark: name, to: new Matrix4().set((2 * u) / cw, 0, 0, ((2 * x) / cw - 1) * u, 0, (-2 * v) / ch, 0, (1 - (2 * y) / ch) * v, 0, 0, 1, -d, 0, 0, 0, 1).premultiply(at.view), ox: x, oy: y, on: -1, d });
+    });
+    stops.sort((a, b) => a.a - b.a);
+    stops.forEach((s, i) => {
+      const before = stops[i - 1], after = stops[i + 1];
+      const drift = 0.05 * Math.min(before ? s.k0 - before.k1 : Infinity, after ? after.k0 - s.k1 : Infinity);
+      if (Number.isFinite(drift) && drift > 0) {
+        const c = (s.k0 + s.k1) / 2;
+        if (before) s.k0 = Math.min(s.k0, c - drift);
+        if (after) s.k1 = Math.max(s.k1, c + drift);
+      }
+      pts.push([Math.max(0, s.a), s.k0], [Math.max(1, s.z), s.k1]);
     });
     pts.sort((a, b) => a[0] - b[0]);
     to = curve(pts);
@@ -387,7 +397,10 @@ export function createWorld(o: {
         // Scaled so the last term is one: browsers are happiest with that.
         const q = 1 / (e[15] || 1);
         s.el.style.transform = `matrix3d(${e.map((v) => +(v * q).toPrecision(8)).join(",")})`;
-        if (e[15] <= 0) on = 0;
+        // Walking up to words, they thin out before they loom: you never pass through them.
+        const deep = e[3] * (s.el.offsetWidth / 2) + e[7] * (s.el.offsetHeight / 2) + e[15];
+        if (e[15] <= 0 || deep <= 0) on = 0;
+        else if (s.d) on *= smooth(0.5, 0.84, deep / s.d);
         // Words are for reading: they are there while you face them, and gone before they turn edge-on.
         const n = s.to.elements;
         on *= smooth(0.8, 0.93, Math.abs(gaze.x * n[8] + gaze.y * n[9] + gaze.z * n[10]) / (Math.hypot(n[8], n[9], n[10]) || 1));
@@ -399,7 +412,8 @@ export function createWorld(o: {
       // catch the pointer or stretch the page.
       s.el.style.pointerEvents = on > 0.5 ? "" : "none";
       if (on === 0) s.el.style.transform = "none";
-      s.el.toggleAttribute("data-on", on > 0.6);
+      // Each line's own entrance begins as the words begin to show, so both are one movement.
+      s.el.toggleAttribute("data-on", on > (s.el.hasAttribute("data-on") ? 0.06 : 0.22));
     });
   };
 
@@ -419,7 +433,7 @@ export function createWorld(o: {
   root.addEventListener("focusin", onFocus);
 
   // ---- the loop ----
-  const PULL = 8.5;
+  const PULL = 6.8;
   let pos = 0, vel = 0;
   let last = 0, time = 0, at = 0, speed = 0, first = true, still = 0, odd = false, slow = 0, count = 0;
   const step = (now: number, force = false) => {
@@ -430,7 +444,7 @@ export function createWorld(o: {
     // The camera has weight: it is drawn after the scroll by a critically damped spring,
     // so it always sets off from the speed it already has and never overshoots a stop.
     const goal = state.p * span + top;
-    if (!run_ || Math.abs(goal - pos) > vh * 2.5) {
+    if (!run_ || Math.abs(goal - pos) > vh * 3.5) {
       // Too far to fly past everything between: dissolve there instead.
       if (run_ && !force) stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 560, easing: "cubic-bezier(.4,0,.2,1)" });
       pos = goal;
@@ -464,9 +478,9 @@ export function createWorld(o: {
     }
     px += (tx - px) * Math.min(1, dt * 2.4);
     py += (ty - py) * Math.min(1, dt * 2.4);
-    // At rest the wind and the dust need no more than half the frames.
+    // At rest the wind and the dust need no more than half the frames on a small machine.
     odd = !odd;
-    if (!force && still > 0.8 && odd) return;
+    if (!force && tier === 1 && still > 0.8 && odd) return;
     const mid = scroll + vh / 2;
     const beats = marks.map((m) => ({ name: m.name, el: m.el, side: m.side, at: 0, weight: 1 - smooth(vh * 0.32, vh * 0.72, Math.max(0, Math.abs(mid - m.mid) - Math.max(0, m.half - vh * 0.5))) }));
     world.frame({ at, speed, dt: snap ? 0.05 : dt, time, aspect: w / h, wide: spots.length > 0, px, py, beats });
@@ -488,20 +502,21 @@ export function createWorld(o: {
       }
     }
   };
-  const loop = (now: number) => {
-    raf = requestAnimationFrame(loop);
-    step(now);
-  };
+  // One clock for everything: GSAP's ticker moves the page first (SmoothScroll), then the
+  // scroll-tied text, then the camera and the words that stand in front of it, all in the
+  // same frame. Two clocks would leave the words one frame of scrolling away from their place.
+  let ticker: { add: (f: () => void) => void; remove: (f: () => void) => void } | null = null;
+  let running = false;
+  const loop = () => step(performance.now());
   const run = () => {
-    const on = visible && !document.hidden && !!world && !dead;
-    if (on && !raf) {
+    const on = visible && !document.hidden && !!world && !dead && !!ticker;
+    if (on === running) return;
+    running = on;
+    if (on) {
       last = 0;
       count = slow = 0;
-      raf = requestAnimationFrame(loop);
-    } else if (!on && raf) {
-      cancelAnimationFrame(raf);
-      raf = 0;
-    }
+      ticker?.add(loop);
+    } else ticker?.remove(loop);
   };
   const io = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
@@ -528,6 +543,7 @@ export function createWorld(o: {
       await Promise.all(waits);
       if (dead) return made.dispose?.();
       world = made;
+      ticker = gsap.ticker;
       resize();
       measure();
       // Upload and compile before the first frame is due, a little at a time.
@@ -569,8 +585,7 @@ export function createWorld(o: {
   return {
     dispose() {
       dead = true;
-      cancelAnimationFrame(raf);
-      raf = 0;
+      run();
       off();
       root.removeEventListener("focusin", onFocus);
       ctx?.revert();

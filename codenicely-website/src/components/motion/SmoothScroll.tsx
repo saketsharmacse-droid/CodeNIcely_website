@@ -25,15 +25,16 @@ export function SmoothScroll() {
         const header = () =>
           parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 72;
         const lenis = new Lenis({
-          lerp: 0.095,
-          wheelMultiplier: 0.95,
+          lerp: 0.082,
+          wheelMultiplier: 1,
           anchors: { offset: -(header() + 16) },
           allowNestedScroll: true,
         });
         setLenis(lenis);
         lenis.on("scroll", ScrollTrigger.update);
         const tick = (t: number) => lenis.raf(t * 1000);
-        gsap.ticker.add(tick);
+        // First in every frame: whatever reads the scroll position reads this frame's.
+        gsap.ticker.add(tick, false, true);
         gsap.ticker.lagSmoothing(0);
         cleanup = () => {
           gsap.ticker.remove(tick);
