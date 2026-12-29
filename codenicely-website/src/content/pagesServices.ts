@@ -22,6 +22,14 @@ export const dtPage = {
   stepsTitle: "How We Transform Your Business",
   stepsIntro: "A pragmatic, incremental approach — measurable value early, lower risk throughout.",
   proofTitle: "Proven Across Businesses Worldwide",
+  proofIntro:
+    "50+ products delivered across the US, UK, Australia, India, and the Middle East — digitizing operations for SMBs and enterprises alike.",
+  proof: [
+    { value: "50+", label: "Products Delivered" },
+    { value: "25K+", label: "SMBs Served" },
+    { value: "5M+", label: "End Users" },
+    { value: "7+", label: "Years in Business" },
+  ],
   closingTitle: "Ready to Modernize Your Business?",
   closingBody:
     "Book a transformation assessment and get a prioritized roadmap for modernizing your systems, automating your processes, and putting AI to work.",

@@ -16,6 +16,7 @@ const worlds: Record<string, () => Promise<unknown>> = {
   "/case-studies/healthpotli": () => import("./worlds/dispensary"),
   "/case-studies/cashpo": () => import("./worlds/files"),
   "/offerings": () => import("./worlds/isles"),
+  "/digital-transformation": () => import("./worlds/circuit"),
   "/software-development-company-uk": () => import("./worlds/london"),
   "/software-development-company-dubai": () => import("./worlds/coast"),
   "/ai-development-company-usa": () => import("./worlds/highway"),

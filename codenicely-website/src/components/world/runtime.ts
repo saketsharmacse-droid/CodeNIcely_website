@@ -34,7 +34,7 @@ import { loadGsap } from "@/lib/gsap";
 import { releaseContext } from "@/lib/webgl";
 import type { Finish } from "./finish";
 
-export type WorldName = "forest" | "dive" | "fabrication" | "metropolis" | "spark" | "door" | "engine" | "highway" | "coast" | "london" | "bazaar" | "workshop" | "studio" | "cableway" | "years" | "origin" | "ledger" | "ghat" | "dispensary" | "files" | "isles";
+export type WorldName = "forest" | "dive" | "fabrication" | "metropolis" | "spark" | "door" | "engine" | "highway" | "coast" | "london" | "bazaar" | "workshop" | "studio" | "cableway" | "years" | "origin" | "ledger" | "ghat" | "dispensary" | "files" | "isles" | "circuit";
 
 export type WorldKit = {
   tier: 1 | 2;
@@ -545,6 +545,7 @@ export function createWorld(o: {
     dispensary: () => import("./worlds/dispensary").then((m) => m.dispensary),
     files: () => import("./worlds/files").then((m) => m.files),
     isles: () => import("./worlds/isles").then((m) => m.isles),
+    circuit: () => import("./worlds/circuit").then((m) => m.circuit),
     london: () => import("./worlds/london").then((m) => m.london),
     highway: () => import("./worlds/highway").then((m) => m.highway),
     spark: () => import("./worlds/spark").then((m) => m.spark),

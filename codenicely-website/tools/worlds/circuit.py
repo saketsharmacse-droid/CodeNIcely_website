@@ -29,8 +29,8 @@ def stand():
         rod(k, (-1.55, y * 1.2, 2.1), (1.55, y * 1.2, 2.1), .06, "steel"); k.lathe([(0, -.16), (.3, -.16), (.34, -.1), (.34, .1), (.3, .16), (0, .16)], "brass", (0, y, h), 24, (pi / 2, 0, 0))
     rod(k, (0, -1.2, h), (0, 1.2, h), .11, "brass", 16); k.lathe([(0, -.36), (.42, -.36), (.5, -.3), (.5, .3), (.42, .36), (0, .36)], "steel", (0, 0, h), 28, (pi / 2, 0, 0))
     k.lathe([(0, 1.2), (.1, 1.2), (.1, 1.45), (0, 1.45)], "brass", (0, 0, h), 12, (pi / 2, 0, 0))
-    for s in (-1, 1): b(k, 1.5, s * .42, .28, 3.2, .05, .34, "wood"); [b(k, x, s * .4, 0, .08, .08, .3, "wood") for x in (0, 3)] # the trough the loose ones are gathered in
-    b(k, 1.5, 0, .28, 3.2, .8, .05, "wood"); return k.done("stand", 12, 1.2)
+    for s in (-1, 1): b(k, 1.5, s * .42, .62, 3.2, .05, .34, "wood"); [b(k, x, s * .4, 0, .08, .08, .66, "wood") for x in (0, 3)] # the trough the loose ones are gathered in
+    b(k, 1.5, 0, .64, 3.2, .8, .05, "wood"); return k.done("stand", 12, 1.2)
 def stone():
     """A tall rough block nobody cut: the track is bent to it, not it to the track."""
     k = Kit(); rad = lambda z: 1.42 + .42 * math.sin(z * .9 + .6) + .2 * math.sin(z * 2.1); P = []; U = []; n = 44; m = 56

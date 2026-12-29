@@ -5920,19 +5920,11 @@
     false
    ],
    [
-    "01",
-    false
-   ],
-   [
     "Transformation Assessment",
     false
    ],
    [
     "We map your systems, processes, and data — and identify where modernization and AI deliver the fastest, highest-value wins.",
-    false
-   ],
-   [
-    "02",
     false
    ],
    [
@@ -5944,19 +5936,11 @@
     false
    ],
    [
-    "03",
-    false
-   ],
-   [
     "Build & Modernize",
     false
    ],
    [
     "Senior engineers ship working software in focused sprints — modernizing piece by piece without disrupting operations.",
-    false
-   ],
-   [
-    "04",
     false
    ],
    [
@@ -5976,15 +5960,7 @@
     false
    ],
    [
-    "End users worldwide",
-    false
-   ],
-   [
-    "5M+",
-    false
-   ],
-   [
-    "Products built",
+    "Products Delivered",
     false
    ],
    [
@@ -5992,7 +5968,7 @@
     false
    ],
    [
-    "SMBs served",
+    "SMBs Served",
     false
    ],
    [
@@ -6000,11 +5976,19 @@
     false
    ],
    [
-    "Building since",
+    "End Users",
     false
    ],
    [
-    "2017",
+    "5M+",
+    false
+   ],
+   [
+    "Years in Business",
+    false
+   ],
+   [
+    "7+",
     false
    ],
    [
@@ -6058,11 +6042,8 @@
    "Data Platforms & Analytics",
    "Cloud Migration",
    "How We Transform Your Business",
-   "Transformation Assessment",
-   "Roadmap & Architecture",
-   "Build & Modernize",
-   "Adopt & Scale",
    "Proven Across Businesses Worldwide",
+   "Every engagement",
    "Ready to Modernize Your Business?"
   ],
   "links": [
