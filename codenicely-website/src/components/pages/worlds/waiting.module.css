@@ -1,0 +1,61 @@
+.world {
+  --claim: min(5.4vw, 9.6svh);
+  --claim-w: 41vw;
+  --title: min(6.4vw, 11.4svh);
+  --title-w: 43vw;
+  --in-x: 0;
+  --in-y: 0.35em;
+  --in-t: 0.95s;
+}
+.night {
+  --ground: #16110e;
+  --ink-2: #ddd2c2;
+  --mark-ink: #f0a07c;
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+.day {
+  --ground: #ebe2d1;
+  --ink-2: #3b342b;
+  --mark-ink: #7a2a0e;
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+.world .kicker {
+  margin: 0;
+  color: var(--mark-ink);
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(1.35rem, min(2vw, 3.6svh), 2.4rem);
+  line-height: 1.1;
+}
+.world .under {
+  margin: 0.3rem 0 1.1rem;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.form {
+  max-width: 34rem;
+  margin-top: 1.6rem;
+}
+.form + .buttons {
+  margin-top: 1.8rem;
+}
+.why {
+  --claim: min(4.4vw, 7.8svh);
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .why .tally {
+    grid-template-columns: repeat(var(--n, 3), 1fr);
+    gap: 0 3vw;
+    margin-top: 2.6svh;
+  }
+}
+@media (max-width: 63.99rem) {
+  .why .tally:has(> :nth-child(3):last-child) {
+    grid-template-columns: 1fr;
+  }
+}

@@ -11326,6 +11326,10 @@
     false
    ],
    [
+    "Subscribe for UpdatesRead Case Studies",
+    false
+   ],
+   [
     "Coming soon",
     false
    ],
@@ -11334,31 +11338,11 @@
     false
    ],
    [
-    "Tell me when The Build Podcast is ready",
-    false
-   ],
-   [
-    "Email address",
-    false
-   ],
-   [
-    "Website",
-    true
-   ],
-   [
-    "Notify me",
-    false
-   ],
-   [
-    "One email when it launches. Your address goes only to our team.",
-    false
-   ],
-   [
     "What We’re Planning",
     false
    ],
    [
-    "The topics the first season is being planned around.",
+    "Authentic conversations with real founders who’ve built successful products",
     false
    ],
    [
@@ -11391,6 +11375,46 @@
    ],
    [
     "Honest discussions about pivots, smart decisions, and what really works in startup building.",
+    false
+   ],
+   [
+    "Why Subscribe Early?",
+    false
+   ],
+   [
+    "Real Client Stories",
+    false
+   ],
+   [
+    "200+",
+    false
+   ],
+   [
+    "Authentic experiences from actual projects",
+    false
+   ],
+   [
+    "Sales Pitches",
+    false
+   ],
+   [
+    "Zero",
+    false
+   ],
+   [
+    "Just honest conversations and real insights",
+    false
+   ],
+   [
+    "Practical Focus",
+    false
+   ],
+   [
+    "100%",
+    false
+   ],
+   [
+    "Actionable advice from real founder journeys",
     false
    ],
    [
@@ -11438,19 +11462,35 @@
     false
    ],
    [
-    "Let’s modernize what matters.",
+    "Ready for Real Founder Stories?",
     false
    ],
    [
-    "No jargon. No fluff. Just a team that treats your business like its own — and knows how to ship software that moves the numbers.",
+    "Be the first to hear authentic conversations when our podcast launches.",
     false
    ],
    [
-    "Book a Free Consultation (opens in a new tab)Tell Us What You Need",
+    "Tell me when The Build Podcast is ready",
     false
    ],
    [
-    "Start a project",
+    "Email address",
+    false
+   ],
+   [
+    "Website",
+    true
+   ],
+   [
+    "Notify me",
+    false
+   ],
+   [
+    "One email when it launches. Your address goes only to our team.",
+    false
+   ],
+   [
+    "Schedule a Discovery Call (opens in a new tab)Tell Us What You Need",
     false
    ]
   ],
@@ -11462,10 +11502,13 @@
    "AI & Development",
    "Building Without Code",
    "Lessons from the Trenches",
+   "Why Subscribe Early?",
    "Already here",
-   "Let’s modernize what matters."
+   "Ready for Real Founder Stories?"
   ],
   "links": [
+   "#join",
+   "/case-studies",
    "/why-codenicely",
    "/non-tech-founders",
    "/global-impact",

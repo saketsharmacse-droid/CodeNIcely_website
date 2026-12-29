@@ -485,8 +485,15 @@ export type Preparing = {
   title: string;
   lede: string;
   intro: string;
-  plans?: { title: string; body: string }[];
-  plansTitle?: string;
+  /** The official buttons of the opening: the first leads to the waitlist. */
+  join: string;
+  other: { label: string; href?: string };
+  /** What is being worked on, as announced. */
+  plansTitle: string;
+  plansIntro: string;
+  plans: { title: string; body: string }[];
+  figures?: { title?: string; items: { value: string; label: string; note?: string }[] };
+  closing: { title: string; body: string };
 };
 
 export const preparing: Record<"founderCircle" | "resources" | "podcast", Preparing> = {
@@ -496,6 +503,16 @@ export const preparing: Record<"founderCircle" | "resources" | "podcast", Prepar
     title: "Founder Circle",
     lede: "Something special for founders. Coming soon.",
     intro: "We’re working on something for the founder community. Join the waitlist to be the first to know.",
+    join: "Join Waitlist",
+    other: { label: "Schedule a Discovery Call" },
+    plansTitle: "In Development",
+    plansIntro: "We’re working on something for founders",
+    plans: [
+      { title: "Community", body: "For founders" },
+      { title: "Networking", body: "Connect with peers" },
+      { title: "Resources", body: "Exclusive content" },
+    ],
+    closing: { title: "Stay Updated", body: "Get notified when this launches." },
   },
   resources: {
     path: "/resources",
@@ -503,6 +520,24 @@ export const preparing: Record<"founderCircle" | "resources" | "podcast", Prepar
     title: "Resources Hub",
     lede: "Something exciting is brewing. Stay tuned.",
     intro: "We’re working on something special for founders. Join the waitlist to be the first to know when it’s ready.",
+    join: "Join Waitlist",
+    other: { label: "View Case Studies", href: "/case-studies" },
+    figures: {
+      items: [
+        { value: "5M+", label: "Users Served Globally" },
+        { value: "50+", label: "Products Built" },
+        { value: "200+", label: "Inbound Leads (Zero Marketing)" },
+        { value: "2017", label: "Since" },
+      ],
+    },
+    plansTitle: "In Development",
+    plansIntro: "We’re working on resources for founders",
+    plans: [
+      { title: "Learning Resources", body: "Educational content for founders" },
+      { title: "Tools & Frameworks", body: "Practical guides and templates" },
+      { title: "Founder Resources", body: "Curated content and insights" },
+    ],
+    closing: { title: "Stay Updated", body: "Get notified when this launches." },
   },
   podcast: {
     path: "/podcast",
@@ -511,13 +546,25 @@ export const preparing: Record<"founderCircle" | "resources" | "podcast", Prepar
     lede: "Real founder conversations from our 1000×1000 journey. Stories, lessons, and tactics that actually work.",
     intro:
       "We’re preparing our first season featuring authentic founder interviews and startup insights. No fluff, just real conversations about building great products.",
+    join: "Subscribe for Updates",
+    other: { label: "Read Case Studies", href: "/case-studies" },
     plansTitle: "What We’re Planning",
+    plansIntro: "Authentic conversations with real founders who’ve built successful products",
     plans: [
       { title: "Founder Stories", body: "Real conversations with founders who’ve built successful products from the ground up." },
       { title: "AI & Development", body: "Practical insights on using AI tools effectively in product development and scaling." },
       { title: "Building Without Code", body: "How non-technical founders can successfully build and launch tech products." },
       { title: "Lessons from the Trenches", body: "Honest discussions about pivots, smart decisions, and what really works in startup building." },
     ],
+    figures: {
+      title: "Why Subscribe Early?",
+      items: [
+        { value: "200+", label: "Real Client Stories", note: "Authentic experiences from actual projects" },
+        { value: "Zero", label: "Sales Pitches", note: "Just honest conversations and real insights" },
+        { value: "100%", label: "Practical Focus", note: "Actionable advice from real founder journeys" },
+      ],
+    },
+    closing: { title: "Ready for Real Founder Stories?", body: "Be the first to hear authentic conversations when our podcast launches." },
   },
 };
 
