@@ -1,0 +1,91 @@
+"use client";
+
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/cn";
+import { chooseTier } from "@/lib/quality";
+import { mountCanvas } from "@/lib/webgl";
+import type { WorldName } from "./runtime";
+import { WorldText } from "./WorldText";
+import styles from "./World.module.css";
+
+/**
+ * A page that takes place somewhere. The world is one canvas that stays behind
+ * the page while its sections pass over it; the sections stay ordinary HTML in
+ * reading order and the page scrolls natively.
+ *
+ * Until the world is ready, and always where it can't or shouldn't run (reduced
+ * motion, Save-Data, no WebGL), the same places are shown as stills, one for
+ * each beat named in `stills`.
+ */
+export function World({ name, stills, className, children }: { name: WorldName; stills: string[]; className?: string; children: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const host = useRef<HTMLDivElement>(null);
+  const [live, setLive] = useState(false);
+  const [flat, setFlat] = useState(false);
+
+  useEffect(() => {
+    const r = root.current, s = stage.current, h = host.current;
+    if (!r || !s || !h) return;
+    const tier = chooseTier();
+    if (tier === 0) {
+      // Stills: show the one whose beat is nearest the middle of the screen.
+      const imgs = Array.from(s.querySelectorAll<HTMLImageElement>("img[data-still]"));
+      imgs.forEach((i) => {
+        if (i.dataset.src) i.src = i.dataset.src;
+      });
+      const show = (n: string) => imgs.forEach((i) => i.toggleAttribute("data-on", i.dataset.still === n));
+      const io = new IntersectionObserver(
+        (es) => {
+          for (const e of es) {
+            const n = (e.target as HTMLElement).dataset.beat ?? "";
+            if (e.isIntersecting && stills.includes(n)) show(n);
+          }
+        },
+        { rootMargin: "-50% 0px -50% 0px" },
+      );
+      r.querySelectorAll("[data-beat]").forEach((el) => io.observe(el));
+      const id = requestAnimationFrame(() => setFlat(true));
+      return () => {
+        cancelAnimationFrame(id);
+        io.disconnect();
+      };
+    }
+    let dead = false;
+    let handle: { dispose: () => void } | null = null;
+    const canvas = mountCanvas(h);
+    const start = () =>
+      import("./runtime")
+        .then(({ createWorld }) => {
+          if (dead) return;
+          handle = createWorld({ name, root: r, stage: s, canvas, tier, onReady: () => !dead && setLive(true) });
+        })
+        .catch(() => {});
+    const idle = "requestIdleCallback" in window;
+    const id = idle ? window.requestIdleCallback(start, { timeout: 900 }) : window.setTimeout(start, 200);
+    return () => {
+      dead = true;
+      if (idle) window.cancelIdleCallback(id);
+      else window.clearTimeout(id);
+      handle?.dispose();
+      canvas.remove();
+      setLive(false);
+    };
+    // `stills` is a literal in every page.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [name]);
+
+  return (
+    <div ref={root} data-world={name} data-live={live ? "" : undefined} data-flat={flat ? "" : undefined} data-no-curtain className={cn(styles.world, className)}>
+      <div ref={stage} className={styles.stage} aria-hidden>
+        {stills.map((s, i) => (
+          // eslint-disable-next-line @next/next/no-img-element -- decorative, swapped by hand
+          <img key={s} data-still={s} data-on={i === 0 ? "" : undefined} src={i === 0 ? `/3d/worlds/${name}/still-${s}.webp` : undefined} data-src={`/3d/worlds/${name}/still-${s}.webp`} alt="" decoding="async" fetchPriority={i === 0 ? "high" : undefined} />
+        ))}
+        <div ref={host} className={styles.canvas} />
+      </div>
+      <div className={styles.page}>{children}</div>
+      <WorldText root={root} />
+    </div>
+  );
+}

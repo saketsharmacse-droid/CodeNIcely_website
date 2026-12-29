@@ -1,0 +1,41 @@
+.world {
+  position: relative;
+  isolation: isolate;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100lvh;
+  margin-bottom: -100lvh;
+  overflow: hidden;
+  pointer-events: none;
+}
+.stage > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.stage > img[data-on] {
+  opacity: 1;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms ease-out;
+}
+.world[data-live] .canvas {
+  opacity: 1;
+}
+.page {
+  position: relative;
+  z-index: 1;
+}
+/* Sections over the world keep their ink and their header tone, not their fill. */
+.page :global([data-surface]:not([data-solid], [data-solid] *)) {
+  background-color: transparent;
+}
