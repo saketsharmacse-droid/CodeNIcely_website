@@ -50,6 +50,35 @@ export const careers = {
   life: {
     title: "Life at CodeNicely",
     body: "Office-based team located in Raipur, Chhattisgarh. We believe great work happens when talented people collaborate together in person.",
+    intro: "Meet our amazing team building the future.",
+    building: {
+      title: "We’re Building Something Special",
+      body: "Our diverse team of builders, designers, and innovators comes together in our Raipur office to create AI-powered solutions that empower founders. We believe in close collaboration, continuous learning, and making a real impact on the startup ecosystem.",
+      points: [
+        "Collaborative team based in Raipur, Chhattisgarh",
+        "Cutting-edge tech stack and AI tools",
+        "Continuous learning and growth opportunities",
+        "Direct impact on global startup ecosystem",
+      ],
+    },
+    culture: {
+      title: "Culture & Celebrations",
+      intro: "We celebrate diversity, achievements, and special moments together.",
+      items: [
+        { title: "Women’s Day Celebration", body: "Honoring our amazing women." },
+        { title: "Team Collaboration", body: "Working together on solutions." },
+        { title: "Innovation Sessions", body: "Brainstorming the next big idea." },
+        { title: "Collaborative Spirit", body: "We believe in the power of teamwork and celebrate every milestone together." },
+        { title: "Innovation Focus", body: "Constant learning and pushing boundaries to create breakthrough solutions." },
+        { title: "Global Impact", body: "Making a difference for founders and startups around the world." },
+      ],
+    },
+    numbers: [
+      { value: "60+", label: "Team Members" },
+      { value: "1", label: "Office Location" },
+      { value: "50+", label: "Products Built" },
+    ],
+    visit: { title: "Visit Our Office", body: "Come meet our team in person and see where the magic happens." },
   },
   roles: {
     title: "Open Roles",

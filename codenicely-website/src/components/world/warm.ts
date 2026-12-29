@@ -18,6 +18,7 @@ const worlds: Record<string, () => Promise<unknown>> = {
   "/offerings": () => import("./worlds/isles"),
   "/digital-transformation": () => import("./worlds/circuit"),
   "/ai-studio": () => import("./worlds/swarm"),
+  "/careers": () => import("./worlds/house"),
   "/software-development-company-uk": () => import("./worlds/london"),
   "/software-development-company-dubai": () => import("./worlds/coast"),
   "/ai-development-company-usa": () => import("./worlds/highway"),

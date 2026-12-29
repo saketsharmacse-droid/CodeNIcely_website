@@ -133,18 +133,20 @@ export async function swarm(kit: WorldKit): Promise<World> {
 
   // ---- the swarm ----
   const maps = shapes(n).map((a) => { const t = new DataTexture(a, W, W, RGBAFormat, FloatType); t.minFilter = t.magFilter = NearestFilter; t.needsUpdate = true; return t; });
-  const U = { uA: { value: maps[0] }, uB: { value: maps[1] }, uMix: { value: 0 }, uTurn: { value: new Vector4(0, 0, 0, 0) }, uBurst: { value: 0 }, uPx: { value: 900 }, uWave: { value: 0 }, uFine: { value: 1 } };
+  const U = { uA: { value: maps[0] }, uB: { value: maps[1] }, uMix: { value: 0 }, uTurn: { value: new Vector4(0, 0, 0, 0) }, uBurst: { value: 0 }, uPx: { value: 900 }, uWave: { value: 0 }, uFine: { value: 1 }, uFit: { value: new Vector4(1, 0, 0, 0) } };
   const geo = new BufferGeometry(), rnd = seeded(8); geo.setAttribute("position", new Float32BufferAttribute(Array.from({ length: n * 3 }, () => rnd()), 3)); geo.setAttribute("aAt", new Float32BufferAttribute(Array.from({ length: n * 2 }, (_, i) => (i % 2 ? (Math.floor((i >> 1) / W) + 0.5) / W : (((i >> 1) % W) + 0.5) / W)), 2));
   const dust = new Points(geo, new ShaderMaterial({
     transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...airUniforms(air), ...U },
-    vertexShader: /* glsl */ `attribute vec2 aAt; uniform sampler2D uA, uB; uniform float uMix, uBurst, uPx, uTime, uWave, uFine; uniform vec4 uTurn; varying vec3 vTint;
+    vertexShader: /* glsl */ `attribute vec2 aAt; uniform sampler2D uA, uB; uniform float uMix, uBurst, uPx, uTime, uWave, uFine; uniform vec4 uTurn, uFit; varying vec3 vTint;
       vec3 turn(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(p.x * c + p.z * s, p.y, p.z * c - p.x * s); }
+      // On a narrow screen the four jobs stand two over two.
+      vec3 fold(vec3 p) { float s = sign(p.x), far = step(4.7, abs(p.x)); vec2 o = vec2(p.x - s * mix(2.4, 7.1, far), p.y - 1.35); return vec3(s * 1.28 + o.x * 0.95, mix(-1.25, 1.35, far) + o.y * 0.95, p.z); }
       void main() {
-        vec4 a = texture2D(uA, aAt), b = texture2D(uB, aAt); vec3 r = position; float d = r.x * 0.42, k = smoothstep(d, d + 0.58, uMix), go = sin(3.14159 * k);
+        vec4 a = texture2D(uA, aAt), b = texture2D(uB, aAt); if (uFit.y > 0.5) a.xyz = fold(a.xyz); if (uFit.z > 0.5) b.xyz = fold(b.xyz); vec3 r = position; float d = r.x * 0.42, k = smoothstep(d, d + 0.58, uMix), go = sin(3.14159 * k);
         vec3 p = mix(turn(a.xyz, uTurn.x), turn(b.xyz, uTurn.y), k); vec3 q = p * 1.1 + r * 0.6;
         p += vec3(sin(q.y * 2.1 + uTime * 0.7 + r.y * 6.0), sin(q.z * 1.9 - uTime * 0.6 + r.z * 6.0) * 0.8, sin(q.x * 2.3 + uTime * 0.5 + r.x * 6.0)) * (go * 0.62 + uBurst * (0.5 + r.z));
         p += 0.012 * sin(uTime * (1.0 + r * 2.0) + r * 40.0) + uWave * 0.05 * sin(vec3(p.y, p.z, p.x) * 5.0 + uTime * 4.0);
-        vec4 v = viewMatrix * vec4(p + vec3(0.0, ${HANG}, 0.0), 1.0); float w = mix(a.w, b.w, k), near = max(-v.z, 0.3);
+        p *= uFit.x; vec4 v = viewMatrix * vec4(p + vec3(0.0, uFit.w + ${HANG}, 0.0), 1.0); float w = mix(a.w, b.w, k), near = max(-v.z, 0.3);
         gl_PointSize = clamp(uPx * (0.0024 + 0.0030 * r.y * r.y + 0.0012 * w) / near * uFine * 5.2, 1.0, 14.0); gl_Position = projectionMatrix * v;
         vTint = mix(mix(vec3(0.95, 0.30, 0.09), vec3(1.0, 0.74, 0.46), r.z), vec3(0.42, 1.0, 0.82), w) * (0.22 + 0.5 * r.y) * (0.8 + 0.2 * sin(uTime * (0.6 + r.x * 2.0) + r.y * 60.0)) * (1.0 + 0.7 * go) * (1.0 + 0.5 * w); }`,
     fragmentShader: /* glsl */ `varying vec3 vTint; ${AIR_GLSL} void main() { float r = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(vTint * smoothstep(1.0, 0.1, r) * (1.0 - bankShare(gl_FragCoord.xy / uBankAt.zw)), 1.0); }`,
@@ -168,7 +170,7 @@ export async function swarm(kit: WorldKit): Promise<World> {
       const s = now, t = f.time, i = Math.min(LAST - 1, Math.floor(s)), fr = s - i, k = smooth(0.1, 0.9, fr), hover = things[0].hover;
       if (!f.probe) { burst = Math.max(0, burst - f.dt * 0.75); spin += f.dt; }
       const face = (j: number) => TH[j] + (TURNS[j] ? spin * TURNS[j] : 0.1 * Math.sin(t * 0.3 + j)) + (f.wide ? f.px * 0.16 : 0);
-      U.uA.value = maps[i]; U.uB.value = maps[i + 1]; U.uMix.value = k; U.uTurn.value.set(face(i), face(i + 1), 0, 0); U.uBurst.value = burst * burst * (3 - 2 * burst); U.uWave.value = hover; U.uFine.value = big ? 1 : 1.3;
+      U.uA.value = maps[i]; U.uB.value = maps[i + 1]; U.uMix.value = k; U.uTurn.value.set(face(i), face(i + 1), 0, 0); U.uBurst.value = burst * burst * (3 - 2 * burst); U.uWave.value = hover; U.uFine.value = big ? 1 : 1.3; if (f.wide) U.uFit.value.set(1, 0, 0, 0); else U.uFit.value.set(0.74, i === 2 ? 1 : 0, i === 1 ? 1 : 0, -0.22);
 
       T.ride(f, { side: 0.94, foot: 0.93, near: 2.2, far: 9, colour: [0.0125, 0.0125, 0.0115], left: [0.37, 0.65], right: [0.37, 0.65], low: [0.22, 0.38] });
 

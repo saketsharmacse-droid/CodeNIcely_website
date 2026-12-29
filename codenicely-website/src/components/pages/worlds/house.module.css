@@ -1,0 +1,48 @@
+.world {
+  --claim: min(4.8vw, 8.6svh);
+  --claim-w: 40vw;
+  --title: min(6vw, 11svh);
+  --title-w: 44vw;
+  --over: min(5.4vw, 9.4svh);
+  --in-x: 0;
+  --in-y: 0.35em;
+  --in-t: 0.9s;
+}
+.night {
+  --ground: #11151b;
+  --ink-2: #d8d7d2;
+  --mark-ink: #f0a07c;
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+.points {
+  display: grid;
+  gap: 0.6rem;
+}
+.points li {
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--rule);
+  font-weight: 500;
+}
+.meta {
+  color: var(--mark-ink);
+  font-weight: 600;
+}
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.3rem;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+.apply {
+  margin-top: 1.4rem;
+}
+.address {
+  margin-top: 1.4rem;
+  font-style: normal;
+  line-height: 1.5;
+}
+.world .three {
+  grid-template-columns: repeat(3, auto);
+}

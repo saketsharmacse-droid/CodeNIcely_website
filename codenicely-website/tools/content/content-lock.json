@@ -2792,10 +2792,6 @@
  "/careers": {
   "text": [
    [
-    "Careers",
-    false
-   ],
-   [
     "Build the Future of Startup Technology",
     false
    ],
@@ -2805,34 +2801,6 @@
    ],
    [
     "See open rolesSend Us Your Resume",
-    false
-   ],
-   [
-    "The team on the amphitheatre steps at the office.",
-    false
-   ],
-   [
-    "A workshop on the same steps: everyone with paper and a pen.",
-    false
-   ],
-   [
-    "Five years of CodeNicely, under gold balloons.",
-    false
-   ],
-   [
-    "Life at CodeNicely",
-    false
-   ],
-   [
-    "Office-based team located in Raipur, Chhattisgarh. We believe great work happens when talented people collaborate together in person.",
-    false
-   ],
-   [
-    "CodeNicely Office, 2nd Floor, 106/3, Avanti Vihar RdGeetanjali Nagar, Sector 3, Shankar NagarRaipur, Chhattisgarh 492004, India",
-    false
-   ],
-   [
-    "See Our Space",
     false
    ],
    [
@@ -2876,11 +2844,51 @@
     false
    ],
    [
-    "Our Values",
+    "Life at CodeNicely",
     false
    ],
    [
-    "What drives us every day.",
+    "Meet our amazing team building the future.",
+    false
+   ],
+   [
+    "The team on the amphitheatre steps at the office.",
+    false
+   ],
+   [
+    "A workshop on the same steps: everyone with paper and a pen.",
+    false
+   ],
+   [
+    "Five years of CodeNicely, under gold balloons.",
+    false
+   ],
+   [
+    "We’re Building Something Special",
+    false
+   ],
+   [
+    "Our diverse team of builders, designers, and innovators comes together in our Raipur office to create AI-powered solutions that empower founders. We believe in close collaboration, continuous learning, and making a real impact on the startup ecosystem.",
+    false
+   ],
+   [
+    "Collaborative team based in Raipur, Chhattisgarh",
+    false
+   ],
+   [
+    "Cutting-edge tech stack and AI tools",
+    false
+   ],
+   [
+    "Continuous learning and growth opportunities",
+    false
+   ],
+   [
+    "Direct impact on global startup ecosystem",
+    false
+   ],
+   [
+    "See Our Space",
     false
    ],
    [
@@ -2889,6 +2897,70 @@
    ],
    [
     "The team, a few seconds at a time.",
+    false
+   ],
+   [
+    "Culture & Celebrations",
+    false
+   ],
+   [
+    "We celebrate diversity, achievements, and special moments together.",
+    false
+   ],
+   [
+    "Women’s Day Celebration",
+    false
+   ],
+   [
+    "Honoring our amazing women.",
+    false
+   ],
+   [
+    "Team Collaboration",
+    false
+   ],
+   [
+    "Working together on solutions.",
+    false
+   ],
+   [
+    "Innovation Sessions",
+    false
+   ],
+   [
+    "Brainstorming the next big idea.",
+    false
+   ],
+   [
+    "Collaborative Spirit",
+    false
+   ],
+   [
+    "We believe in the power of teamwork and celebrate every milestone together.",
+    false
+   ],
+   [
+    "Innovation Focus",
+    false
+   ],
+   [
+    "Constant learning and pushing boundaries to create breakthrough solutions.",
+    false
+   ],
+   [
+    "Global Impact",
+    false
+   ],
+   [
+    "Making a difference for founders and startups around the world.",
+    false
+   ],
+   [
+    "Our Values",
+    false
+   ],
+   [
+    "What drives us every day.",
     false
    ],
    [
@@ -2936,23 +3008,15 @@
     false
    ],
    [
-    "RoleTeamExperience",
-    true
+    "Senior Full-Stack Developer",
+    false
    ],
    [
-    "Senior Full-Stack DeveloperEngineering3–5 years",
+    "Engineering, Full-time, 3–5 years",
     false
    ],
    [
     "Lead development of products using React, Node.js, and Python. Work directly with founders on challenging projects.",
-    false
-   ],
-   [
-    "Full-time · Raipur, Chhattisgarh · Office-based",
-    false
-   ],
-   [
-    "Skills",
     false
    ],
    [
@@ -2976,23 +3040,23 @@
     false
    ],
    [
+    "Raipur, Chhattisgarh, office-based",
+    false
+   ],
+   [
     "Apply by email",
     false
    ],
    [
-    "AI Product DesignerDesign2–4 years",
+    "AI Product Designer",
+    false
+   ],
+   [
+    "Design, Full-time, 2–4 years",
     false
    ],
    [
     "Design intuitive interfaces for AI-powered tools. Shape the future of how founders interact with technology.",
-    false
-   ],
-   [
-    "Full-time · Raipur, Chhattisgarh · Office-based",
-    false
-   ],
-   [
-    "Skills",
     false
    ],
    [
@@ -3012,23 +3076,23 @@
     false
    ],
    [
+    "Raipur, Chhattisgarh, office-based",
+    false
+   ],
+   [
     "Apply by email",
     false
    ],
    [
-    "Startup Success ManagerClient Success1–3 years",
+    "Startup Success Manager",
+    false
+   ],
+   [
+    "Client Success, Full-time, 1–3 years",
     false
    ],
    [
     "Guide founders through their product journey. Be the bridge between vision and execution.",
-    false
-   ],
-   [
-    "Full-time · Raipur, Chhattisgarh · Office-based",
-    false
-   ],
-   [
-    "Skills",
     false
    ],
    [
@@ -3044,23 +3108,23 @@
     false
    ],
    [
+    "Raipur, Chhattisgarh, office-based",
+    false
+   ],
+   [
     "Apply by email",
     false
    ],
    [
-    "AI EngineerAI Research2–5 years",
+    "AI Engineer",
+    false
+   ],
+   [
+    "AI Research, Full-time, 2–5 years",
     false
    ],
    [
     "Build and improve our AI tools that power project scoping, development, and testing processes.",
-    false
-   ],
-   [
-    "Full-time · Raipur, Chhattisgarh · Office-based",
-    false
-   ],
-   [
-    "Skills",
     false
    ],
    [
@@ -3080,23 +3144,23 @@
     false
    ],
    [
+    "Raipur, Chhattisgarh, office-based",
+    false
+   ],
+   [
     "Apply by email",
     false
    ],
    [
-    "Project ManagerOperations2+ years",
+    "Project Manager",
+    false
+   ],
+   [
+    "Operations, Full-time, 2+ years",
     false
    ],
    [
     "Own end-to-end delivery of client projects — from kickoff to launch. Coordinate across engineering, design, and client teams to keep timelines on track, surface blockers early, and ensure every product ships with quality. You will be the single point of contact for founders during their build journey.",
-    false
-   ],
-   [
-    "Full-time · Raipur, Chhattisgarh · Office-based",
-    false
-   ],
-   [
-    "Skills",
     false
    ],
    [
@@ -3124,7 +3188,51 @@
     false
    ],
    [
+    "Raipur, Chhattisgarh, office-based",
+    false
+   ],
+   [
     "Apply by email",
+    false
+   ],
+   [
+    "Visit Our Office",
+    false
+   ],
+   [
+    "Come meet our team in person and see where the magic happens.",
+    false
+   ],
+   [
+    "Office-based team located in Raipur, Chhattisgarh. We believe great work happens when talented people collaborate together in person.",
+    false
+   ],
+   [
+    "Team Members",
+    false
+   ],
+   [
+    "60+",
+    false
+   ],
+   [
+    "Office Location",
+    false
+   ],
+   [
+    "1",
+    false
+   ],
+   [
+    "Products Built",
+    false
+   ],
+   [
+    "50+",
+    false
+   ],
+   [
+    "CodeNicely Office, 2nd Floor, 106/3, Avanti Vihar RdGeetanjali Nagar, Sector 3, Shankar NagarRaipur, Chhattisgarh 492004, India",
     false
    ],
    [
@@ -3146,18 +3254,24 @@
   ],
   "heads": [
    "Build the Future of Startup Technology",
-   "Life at CodeNicely",
    "Why Join CodeNicely?",
-   "Modern Office Space",
-   "AI-First Learning",
-   "Founder Exposure",
-   "Modern Tech Stack",
-   "Our Values",
-   "Founder-First Mindset",
-   "AI + Human Excellence",
-   "Ship Fast, Learn Faster",
+   "Life at CodeNicely",
+   "We’re Building Something Special",
+   "Culture & Celebrations",
+   "Women’s Day Celebration",
+   "Team Collaboration",
+   "Innovation Sessions",
+   "Collaborative Spirit",
+   "Innovation Focus",
    "Global Impact",
+   "Our Values",
    "Open Roles",
+   "Senior Full-Stack Developer",
+   "AI Product Designer",
+   "Startup Success Manager",
+   "AI Engineer",
+   "Project Manager",
+   "Visit Our Office",
    "Don’t See Your Role?"
   ],
   "links": [
