@@ -17,6 +17,9 @@ export type Air = {
   sun: { value: Vector3 };
   /** How tightly the glow gathers round the light. */
   focus: { value: number };
+  /** A world with its own medium (water) replaces the GLSL; `throughAir`, `airColour` and `uAirSun` must exist. */
+  glsl?: string;
+  extra?: Record<string, { value: unknown }>;
 };
 
 export const createAir = (): Air => ({
@@ -42,7 +45,7 @@ vec3 throughAir(vec3 c, vec3 wp) { return mix(c, airColour(normalize(wp - camera
 `;
 
 export function airUniforms(air: Air) {
-  return { uAirBody: air.body, uAirColour: air.colour, uAirGlow: air.glow, uAirSun: air.sun, uAirFocus: air.focus, uTime: air.time };
+  return { uAirBody: air.body, uAirColour: air.colour, uAirGlow: air.glow, uAirSun: air.sun, uAirFocus: air.focus, uTime: air.time, ...air.extra };
 }
 
 export type Patch = {
@@ -79,7 +82,7 @@ export function inAir<M extends Material>(material: M, air: Air, patch?: Patch):
         vWorld = (toWorld * vec4(transformed, 1.0)).xyz;`,
       );
     s.fragmentShader = s.fragmentShader
-      .replace("#include <common>", `#include <common>\nvarying vec3 vWorld;\n${AIR_GLSL}\n${patch?.frag ?? ""}`)
+      .replace("#include <common>", `#include <common>\nvarying vec3 vWorld;\n${air.glsl ?? AIR_GLSL}\n${patch?.frag ?? ""}`)
       .replace("#include <map_fragment>", `#include <map_fragment>\n${patch?.colour ?? ""}`)
       .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${patch?.normal ?? ""}`)
       .replace("#include <aomap_fragment>", `#include <aomap_fragment>\n${patch?.light ?? ""}`)

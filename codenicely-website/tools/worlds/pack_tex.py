@@ -50,4 +50,29 @@ def forest():
     for i, k in enumerate("abc"):
         c = Image.open(RAW + f"/card_{k}.png").convert("RGBA"); s.paste(leaf(c.convert("RGB"), np.asarray(c)[..., 3]), (i * 512, 0))
     put(s, "cards", (1536, 1024), 76)
+def sea_fan(seed):
+    """A branching colony, grown outwards from its foot and drawn flat, colour in RGB and shape in alpha."""
+    from PIL import ImageDraw
+    r = np.random.default_rng(seed); N = 2048; m = Image.new("L", (N, N)); c = Image.new("L", (N, N), 120); dm, dc = ImageDraw.Draw(m), ImageDraw.Draw(c)
+    ends = [(N / 2, N - 4, -np.pi / 2 + a, 30.0, 0) for a in (-.35, 0, .3)]; taken = np.zeros((128, 128), bool)
+    while ends:
+        x, y, a, w, g = ends.pop(0); L = r.uniform(26, 44); x2, y2 = x + np.cos(a) * L, y + np.sin(a) * L; cx, cy = int(x2 / 16), int(y2 / 16)
+        ex, ey = (x2 / N - .5) / .49, (y2 / N - .53) / .5
+        if ex * ex + ey * ey > 1 + .08 * np.sin(a * 9) or not (0 <= cx < 128 and 0 <= cy < 128): continue
+        if g > 3 and taken[cy, cx]: continue
+        taken[cy, cx] = True; w2 = max(w * .965, 6.5)
+        dm.line((x, y, x2, y2), fill=255, width=int(w)); dm.ellipse((x2 - w2 / 2, y2 - w2 / 2, x2 + w2 / 2, y2 + w2 / 2), fill=255); dc.line((x, y, x2, y2), fill=int(np.clip(90 + g * 2.2 + r.uniform(-14, 14), 60, 235)), width=int(w) + 6)
+        out = np.arctan2(y2 - N * .97, x2 - N / 2); a2 = a * .8 + out * .2
+        ends.append((x2, y2, a2 + r.uniform(-.22, .22), w2, g + 1))
+        if r.random() < (.62 if g < 40 else .4): ends.append((x2, y2, a2 + r.choice([-1, 1]) * r.uniform(.45, .85), max(w2 * .72, 6.5), g + 1))
+    c = np.asarray(c).astype("f"); col = np.stack([c, c, c], -1)
+    return leaf(Image.fromarray(np.clip(col, 0, 255).astype("uint8")), np.asarray(m))
+
+def dive():
+    put(ph("tex/dark_rock_02_Diffuse.jpg").convert("RGB"), "rock", 1024, 74); put(ph("tex/dark_rock_02_nor_gl.jpg").convert("RGB"), "rock_n", 1024, 72)
+    put(ph("tex/coral_mud_01_Diffuse.jpg").convert("RGB"), "crust", 1024, 70); put(ph("tex/coral_mud_01_nor_gl.jpg").convert("RGB"), "crust_n", 512, 74)
+    put(ph("coast_rocks_01/textures/coast_rocks_01_diff_1k.jpg").convert("RGB"), "bed", 1024, 76)
+    put(ph("ocean_buoy/textures/ocean_buoy_diff_1k.jpg").convert("RGB"), "buoy", 1024, 76)
+    put(ph("tex/concrete_floor_worn_001_Diffuse.jpg").convert("RGB"), "cast", 512, 74)
+    put(sea_fan(5), "fan", 768, 56, 60)
 globals()[W]()

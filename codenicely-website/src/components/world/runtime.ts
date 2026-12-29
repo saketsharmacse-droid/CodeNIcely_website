@@ -123,7 +123,7 @@ function createKit(name: WorldName, renderer: WebGLRenderer, tier: 1 | 2, textur
 }
 
 /** Monotone cubic through (x, y) points sorted by x (Fritsch–Carlson). */
-function curve(points: [number, number][]) {
+export function curve(points: [number, number][]) {
   const p = points.filter((q, i) => i === 0 || q[0] > points[i - 1][0] + 0.5);
   const n = p.length;
   const d = p.slice(1).map((q, i) => (q[1] - p[i][1]) / (q[0] - p[i][0]));

@@ -97,7 +97,7 @@ export async function forest(kit: WorldKit): Promise<World> {
   // ---- materials ----
   const mats: Record<string, Material> = {};
   const earthMap = kit.map("earth", { anisotropy: 8 });
-  const barkMap = kit.map("bark"), barkN = kit.map("bark_n", { data: true });
+  const barkMap = kit.map("bark");
   const swayPatch = (amount: string, extra: Partial<Patch> = {}): Partial<Patch> => ({
     vert: SHADE_VERT + (extra.vert ?? ""),
     move: `vShade = vec2(uv1.x, 1.0 - uv1.y); { vec3 o = (toWorld * vec4(0.0, 0.0, 0.0, 1.0)).xyz; float w = uTime * 1.1 + o.x * 0.35 + o.z * 0.27;

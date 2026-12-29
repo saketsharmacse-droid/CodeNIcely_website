@@ -78,8 +78,12 @@ const VERT = /* glsl */ `varying vec2 vUv; void main() { vUv = position.xy * 0.5
 
 const MARCH = /* glsl */ `
 varying vec2 vUv;
-uniform sampler2D tDepth; uniform sampler2DShadow tShadow; uniform mat4 uShadow; uniform mat4 uUnproject; uniform float uReach;
-${AIR_GLSL}
+uniform sampler2D tDepth; uniform mat4 uUnproject;
+#ifdef SHADOW
+uniform sampler2DShadow tShadow; uniform mat4 uShadow;
+#endif
+ uniform float uReach;
+MEDIUM
 SHAPE
 void main() {
   float z = texture2D(tDepth, vUv).r;
@@ -90,8 +94,11 @@ void main() {
   float j = (float(m) + 0.5) / 16.0, sum = 0.0, step_ = len / float(STEPS);
   for (int i = 0; i < STEPS; i++) {
     vec3 q = cameraPosition + ray * step_ * (float(i) + j);
-    vec4 s = uShadow * vec4(q, 1.0); s.xyz /= s.w;
-    float lit = all(greaterThan(s.xyz, vec3(0.0))) && all(lessThan(s.xyz, vec3(1.0))) ? texture(tShadow, s.xyz) : 1.0;
+    float lit = 1.0;
+    #ifdef SHADOW
+      vec4 s = uShadow * vec4(q, 1.0); s.xyz /= s.w;
+      if (all(greaterThan(s.xyz, vec3(0.0))) && all(lessThan(s.xyz, vec3(1.0)))) lit = texture(tShadow, s.xyz);
+    #endif
     sum += lit * density(q);
   }
   float g = 0.55 + 1.7 * pow(max(dot(ray, uAirSun), 0.0), 5.0);
@@ -207,7 +214,7 @@ export function createFinish(renderer: WebGLRenderer, air: Air, look: Look, o: F
   depth.minFilter = depth.magFilter = NearestFilter;
   const main = new WebGLRenderTarget(4, 4, { type: HalfFloatType, samples: 0, depthTexture: depth });
   const half = () => new WebGLRenderTarget(4, 4, { type: HalfFloatType, depthBuffer: false, minFilter: LinearFilter, magFilter: LinearFilter });
-  const shafts = o.steps && o.light ? new WebGLRenderTarget(4, 4, { type: HalfFloatType, format: RedFormat, depthBuffer: false }) : null;
+  const shafts = o.steps && (o.light || o.density) ? new WebGLRenderTarget(4, 4, { type: HalfFloatType, format: RedFormat, depthBuffer: false }) : null;
   let keep = half(), prev = half();
   const a1 = half(), a2 = half(), b1 = half(), b2 = half();
 
@@ -222,9 +229,9 @@ export function createFinish(renderer: WebGLRenderer, air: Air, look: Look, o: F
   const unproject = new Matrix4();
   const march = shafts
     ? pass(
-        MARCH.replace("SHAPE", o.density ?? "float density(vec3 p) { return 1.0; }"),
-        { ...airUniforms(air), tDepth: { value: depth }, tShadow: { value: null }, uShadow: { value: o.light!.shadow.matrix }, uUnproject: { value: unproject }, uReach: { value: o.reach } },
-        { STEPS: o.steps },
+        MARCH.replace("MEDIUM", air.glsl ?? AIR_GLSL).replace("SHAPE", o.density ?? "float density(vec3 p) { return 1.0; }"),
+        { ...airUniforms(air), tDepth: { value: depth }, ...(o.light ? { tShadow: { value: null }, uShadow: { value: o.light.shadow.matrix } } : {}), uUnproject: { value: unproject }, uReach: { value: o.reach } },
+        { STEPS: o.steps, ...(o.light ? { SHADOW: 1 } : {}) },
       )
     : null;
   const gather = pass(GATHER, {
@@ -303,9 +310,9 @@ export function createFinish(renderer: WebGLRenderer, air: Air, look: Look, o: F
       bright.uniforms.tScene.value = u.tScene.value = keep.texture;
       [keep, prev] = [prev, keep];
       if (march && shafts && look.shafts > 0.001) {
-        march.uniforms.tShadow.value = o.light!.shadow.map?.depthTexture ?? null;
+        if (o.light) march.uniforms.tShadow.value = o.light.shadow.map?.depthTexture ?? null;
         unproject.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse);
-        if (march.uniforms.tShadow.value) {
+        if (!o.light || march.uniforms.tShadow.value) {
           // the march needs the scene camera's position, not the quad's
           cam.position.copy(camera.position);
           cam.updateMatrixWorld();
