@@ -112,7 +112,7 @@ export function HousePage() {
           <Facts items={c.values.items.map((v) => ({ t: v.title, d: v.body }))} />
         </Stop>
         <Stop beat="roles" set={10} long>
-          <h2 id="open-roles" className={cn(words.claim, "scroll-mt-28")}>
+          <h2 id="open-roles" className={cn(words.claim, "scroll-mt-28 lg:scroll-mt-[-20svh]")}>
             {c.roles.title}
           </h2>
           <p>{c.roles.intro}</p>

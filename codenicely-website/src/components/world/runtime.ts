@@ -199,7 +199,7 @@ export function createWorld(o: {
   let marks: { name: string; el: HTMLElement; mid: number; half: number; side: string }[] = [];
   let solids: [number, number][] = [];
   /** Words that stand in the scene: `to` takes the element's own pixels to where they are in the world. */
-  let spots: { el: HTMLElement; box: HTMLElement; mark: string; to: Matrix4; ox: number; oy: number; on: number; d?: number; m?: number[]; x?: number; y?: number }[] = [];
+  let spots: { el: HTMLElement; box: HTMLElement; mark: string; to: Matrix4; ox: number; oy: number; on: number; d?: number; m?: number[]; x?: number; y?: number; from?: number; till?: number }[] = [];
   let blocks: Block[] = [];
   const poses = new Map<string, { view: Matrix4; x: number; y: number }>();
   let posed = 0, snap = false;
@@ -298,6 +298,12 @@ export function createWorld(o: {
     // Read where the lines are with the words lying flat; they are stood up again with the next frame.
     spots.forEach((s) => (s.el.style.transform = "none"));
     blocks = readBlocks(root);
+    // How far the lettering itself reaches across its place, which is often wider than its lines.
+    spots.forEach((s) => {
+      const own = blocks.filter((b) => b.host === s.el);
+      s.from = own.length ? Math.min(...own.map((b) => b.x0)) : undefined;
+      s.till = own.length ? Math.max(...own.map((b) => b.x1)) : undefined;
+    });
     stops.sort((a, b) => a.a - b.a);
     stops.forEach((s, i) => {
       const before = stops[i - 1], after = stops[i + 1];
@@ -423,6 +429,13 @@ export function createWorld(o: {
         s.m = e.map((v) => v * q);
         s.x = b.left + s.ox - s0.left;
         s.y = b.top + s.oy - s0.top;
+        // Lines the edge of the screen runs through cannot be read: they come as they come into the picture.
+        if (on > 0 && s.from !== undefined && s.till !== undefined) {
+          const m = s.m, mid = s.el.offsetHeight / 2;
+          const at = (x: number) => (m[0] * x + m[4] * mid + m[12]) / Math.max(1e-3, m[3] * x + m[7] * mid + m[15]) + s.x!;
+          const l = at(s.from), r = at(s.till), out = Math.max(0, -l) + Math.max(0, r - cw);
+          on *= 1 - smooth(0.02, 0.26, out / Math.max(1, r - l));
+        }
       }
       if (on === s.on) return;
       s.on = on;

@@ -137,7 +137,8 @@ export async function freight(kit: WorldKit): Promise<World> {
     camera: T.camera,
     finish: T.finish,
     things,
-    keys: { arrival: 0, phones: 1, nostatus: 2, paper: 3, plan: [3.95, 4.12], board: [4.92, 5.08], driver: [5.9, 6.1], live: [6.9, 7.1], delivered: 8, how: [8.95, 9.06], close: 10 },
+    keys: { arrival: 0, phones: 1, nostatus: 2, paper: 3, plan: [3.95, 4.12], board: [4.92, 5.08], driver: [5.9, 6.1], live: [6.9, 7.1], delivered: 8, how: [8.99, 9.015], close: 10 },
+    drift: { how: 0.012 },
     frame(f) {
       now = clamp(f.at, 0, LAST);
       const s = now, t = f.time, dt = f.probe ? 0 : f.dt, d = along(HOURS, s), w = along(WET, s); sound = Math.max(0, sound - dt * 0.4); pinged = Math.max(0, pinged - dt * 0.35);

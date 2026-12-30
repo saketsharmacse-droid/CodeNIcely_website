@@ -193,7 +193,7 @@ export async function isles(kit: WorldKit): Promise<World> {
       look.exposure = 1; look.contrast = 0.33; look.saturation = 1.08; look.vignette = 0.24 * dark;
       motes.gain.value = 0.5 * dark + 0.12; snow.gain.value = smooth(6.35, 6.75, s) * (1 - smooth(7.35, 7.7, s)) * 0.9; snow.mesh.visible = snow.gain.value > 0.01;
       birds.mesh.visible = s > 4.5 && s < 10.8;
-      const F = (1 + flare * 1.6 + things[0].hover * 0.4) * dark; T.lamp(0, 6, 4.4, -2, 0.9 * F, 2.5 * F, 2.0 * F, 0.05); T.lamp(1, -7.5, 4, -6, 0.6 * F, 1.7 * F, 1.4 * F, 0.06);
+      const F = (1 + flare * 1.6 + things[0].hover * 0.4) * dark; T.lamp(0, 6, 4.4, -2, 1.05 * F, 1.5 * F, 1.5 * F, 0.05); T.lamp(1, -7.5, 4, -6, 0.75 * F, 1.05 * F, 1.05 * F, 0.06);
       const fire = 0.85 + 0.15 * Math.sin(t * 11) * Math.sin(t * 7.3); T.lamp(2, -5.6, on(4, -5.6, 1.4) + 0.8, at(4) + 1.4, 3.6 * fire, 1.7 * fire, 0.55 * fire, 0.12);
       const lit = dark * smooth(9, 12, s); T.lamp(3, 0, 3.4, gateZ(6) - 1, 3 * lit, 1.3 * lit, 0.5 * lit, 0.05); T.lamp(4, -4, 1.6, at(6) + 1, 2.4 * lit, 1.3 * lit, 0.5 * lit, 0.09);
       if (high) for (const q of sets) q.show(false);

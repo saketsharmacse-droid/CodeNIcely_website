@@ -11,7 +11,7 @@
  * Metres; the house front is on z = 0, the gate at z = 9.5, the camera at z = 16.
  * Parts: tools/worlds/years.py. The founders' figures: components/three/stage/founders.ts.
  */
-import { CatmullRomCurve3, Group, type Object3D, TubeGeometry, Vector3 } from "three";
+import { CatmullRomCurve3, Group, type Object3D, SphereGeometry, TubeGeometry, Vector3 } from "three";
 import type { Founder } from "@/components/three/stage/founders";
 import type { StageContext } from "@/components/three/stage/stageRuntime";
 import type { Thing, World, WorldKit } from "../runtime";
@@ -76,6 +76,7 @@ export async function years(kit: WorldKit): Promise<World> {
       iron: { colour: 0x2b2b2a, rough: 0.45, shine: 0.5 },
       steel: { colour: 0xb4b3ae, rough: 0.3, metal: 0.8, shine: 0.9 },
       pane: { colour: 0x1a252b, rough: 0.05, shine: 1.5, glow: "{ float q = h2(floor(vec2(vWorld.x * 0.42, vWorld.y / 3.1)) + 3.0); vec2 r = vec2(fract(vWorld.x * 0.42), fract(vWorld.y / 3.1)); own = vec3(1.0, 0.64, 0.32) * (0.65 + 0.6 * q) * (0.55 + 0.6 * smoothstep(0.1, 0.8, r.y)) * uLit * 1.15; own *= 1.0 - 0.45 * step(h1(floor(vWorld.x * 2.6)), 0.3) * step(r.y, 0.42); }" },
+      globe: { colour: 0xf2e6cf, rough: 0.25, shine: 0.7, glow: "own = mix(vec3(0.34, 0.24, 0.13), vec3(3.4, 2.2, 1.05), pow(1.0 - f, 2.0)) * uLit;" },
       bulb: { colour: 0xfff0d2, glow: "own = vec3(4.6, 3.0, 1.45) * uLit * (vOwn.z > 0.0055 && vOwn.z < 0.0065 ? 0.24 : 1.0);" },
       desk: { colour: 0x8a5a33 },
       paper: { colour: 0xefe7d6 },
@@ -113,7 +114,10 @@ export async function years(kit: WorldKit): Promise<World> {
   const poles = T.many("scaffold", 5);
   const tree = T.one("gulmohar");
   tree.position.set(...TREE);
+  // The globes on the gate posts are blown glass, not cut: brightest where the flame is, softer towards the rim.
+  T.parts.set("yard", (T.parts.get("yard") ?? []).filter((p) => p.material !== "bulb"));
   T.place("yard", [[0, 0, 9.5]]);
+  for (const x of [-1.2, 3.2]) T.own(new SphereGeometry(0.155, 32, 24), "globe").position.set(x, 1.53, 9.5);
   const seat = T.one("bench");
   seat.position.set(-3.8, 0, 2.7);
   seat.rotation.y = 0.35;

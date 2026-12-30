@@ -188,6 +188,29 @@
     height: 250svh;
   }
 }
+/* A low laptop screen: everything on this wall still has to fit under the header. */
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) and (max-height: 52rem) {
+  .words {
+    top: calc(var(--header-h) + 3.4svh);
+  }
+  .claim {
+    margin-top: 0.2rem;
+    font-size: min(4.2vw, 7.2svh);
+  }
+  .go {
+    margin-top: 1.8svh;
+  }
+  .ways {
+    gap: 1.3svh 2.4vw;
+    margin-top: 2svh;
+  }
+  .ways dt {
+    margin-bottom: 0.15rem;
+  }
+  .ways address {
+    line-height: 1.45;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   :global([data-wide][data-live]) .words > *,
   :global([data-wide][data-live]) .ways > div {

@@ -13,7 +13,8 @@
  * TOWN and STREETS below; ground, drawing and buildings are all made from them.
  * Parts: tools/worlds/origin.py.
  */
-import { BufferAttribute, BufferGeometry, CatmullRomCurve3, Group, TubeGeometry, Vector3 } from "three";
+import { BoxGeometry, BufferAttribute, BufferGeometry, CatmullRomCurve3, Group, TubeGeometry, Vector3 } from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { Thing, World, WorldKit } from "../runtime";
 import { along, clamp, createSet, mix, seeded, smooth, type StopAt, view } from "../set";
 
@@ -189,6 +190,14 @@ export async function origin(kit: WorldKit): Promise<World> {
     at.forEach(([x, y, z, ry = 0, w = 1, h = w], i) => { items.push({ r: Math.hypot(x, z), k: -1, put: (k) => m.put(i, x, y, z, ry, k <= 0 ? 0.0001 : w, Math.max(0.0001, h * k)) }); });
     return m;
   };
+  // The rooms over the pharmacy: joinery and drawn curtains, so its windows are openings and not panels.
+  const joinery: BufferGeometry[] = [], cloth: BufferGeometry[] = [], box = (into: BufferGeometry[], w: number, h: number, d: number, x: number, y: number, z: number) => into.push(new BoxGeometry(w, h, d).translate(x, y, z));
+  for (let i = 0; i < 5; i++) {
+    const x = -4.4 + 2.2 * i, y = 6.35, z = 5.1, drawn = [0.24, 0.42, 0.3, 0.2, 0.46][i];
+    for (const s of [-1, 1]) { box(joinery, 0.1, 2.0, 0.16, x + s * 0.72, y, z); box(cloth, 1.3 * drawn, 1.8, 0.02, x + s * (0.67 - 0.65 * drawn), y, z - 0.015); }
+    box(joinery, 1.54, 0.1, 0.16, x, y + 0.97, z); box(joinery, 0.05, 1.9, 0.1, x, y, z); box(joinery, 1.4, 0.05, 0.1, x, y + 0.42, z); box(joinery, 1.76, 0.1, 0.34, x, y - 1.0, z + 0.06);
+  }
+  T.parts.get("pharmacy")?.push({ geometry: mergeGeometries(joinery), material: "wall" }, { geometry: mergeGeometries(cloth), material: "canvas" });
   for (const part of new Set(TOWN.map((t) => t[0]))) stand(part, TOWN.filter((t) => t[0] === part).map(([, x, z, ry]) => [x, 0, z, ry]));
   // Downtown over the river, and the other cities.
   const over: number[][] = [], tall: number[][] = [], away: number[][] = [], awayTall: number[][] = [];
