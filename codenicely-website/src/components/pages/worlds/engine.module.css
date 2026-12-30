@@ -1,12 +1,12 @@
 /* A bright hall: ink on tile and daylight. The four pods stand on the floor, each under its own engine. */
 .world {
   --ground: #e9e0cf;
-  --mark-ink: #6b230a;
-  --ink-2: #433b31;
-  --on-surface-2: #433b31;
+  --mark-ink: #571b06;
+  --ink-2: #352e26;
+  --on-surface-2: #352e26;
 }
 .head {
-  --on-surface-2: #433b31;
+  --on-surface-2: #352e26;
   min-height: 100svh;
   display: flex;
   align-items: flex-end;
@@ -46,13 +46,13 @@
 .answer > span {
   display: block;
   margin-bottom: 0.3rem;
-  color: #6b230a;
+  color: #571b06;
   font-weight: 400;
   font-size: 0.9375rem;
 }
 .words > .sector {
   margin: 0 0 0.5rem;
-  color: #6b230a;
+  color: #571b06;
   font-family: var(--font-claim);
   font-weight: 600;
   font-size: 1.5rem;
@@ -301,7 +301,7 @@
 
 .four .skills {
   margin-top: 0.7rem;
-  color: #6b230a;
+  color: #571b06;
   font-size: 0.9375rem;
 }
 .four .skills + ul {

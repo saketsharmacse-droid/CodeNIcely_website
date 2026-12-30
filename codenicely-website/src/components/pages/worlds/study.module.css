@@ -10,13 +10,13 @@
 }
 .night {
   --ground: var(--dark, #14100d);
-  --ink-2: #ddd2c2;
-  --mark-ink: #f4b090;
+  --ink-2: #e6ddd0;
+  --mark-ink: #f7c1a7;
 }
 .day {
   --ground: var(--pale, #ece2d1);
-  --ink-2: #3b342b;
-  --mark-ink: #6b230a;
+  --ink-2: #2f2922;
+  --mark-ink: #571b06;
 }
 .ledger {
   --in-x: 0.8em;

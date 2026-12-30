@@ -11,7 +11,7 @@
 .night {
   --ground: #11151b;
   --ink-2: #d8d7d2;
-  --mark-ink: #f4b090;
+  --mark-ink: #f7c1a7;
   --on-surface-2: var(--ink-2);
   --accent-text: var(--mark-ink);
 }

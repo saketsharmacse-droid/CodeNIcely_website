@@ -1,6 +1,6 @@
 /* The page is a descent: its height is its depth. */
 .head {
-  --on-surface-2: #332c25;
+  --on-surface-2: #1f1a15;
   min-height: 100svh;
 }
 .plunge {
@@ -67,7 +67,7 @@
 .go {
   display: block;
   margin-top: 1.4rem;
-  color: #e46a3f;
+  color: #ee835b;
 }
 .go svg {
   width: 2.2rem;

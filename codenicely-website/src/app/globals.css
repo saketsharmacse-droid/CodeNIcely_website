@@ -175,7 +175,7 @@
   --focus: var(--color-ember-light);
   --mark: var(--color-ember);
   --btn-bg: var(--color-ember);
-  --btn-fg: var(--color-carbon);
+  --btn-fg: #0a0706;
   --btn-wipe: var(--color-bone);
   --btn-wipe-fg: var(--color-carbon);
 }
@@ -190,7 +190,7 @@
   --focus: var(--color-ember-light);
   --mark: var(--color-ember);
   --btn-bg: var(--color-ember);
-  --btn-fg: var(--color-carbon);
+  --btn-fg: #0a0706;
   --btn-wipe: var(--color-bone);
   --btn-wipe-fg: var(--color-carbon);
 }

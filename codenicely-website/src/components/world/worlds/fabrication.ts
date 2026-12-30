@@ -578,9 +578,9 @@ export async function fabrication(kit: WorldKit): Promise<World> {
       // ---- picture ----
       // Upright, the empty level is all there is to see before the lamps come on, so the eye opens for it.
       look.exposure = mix(mix(3.4 + (portrait ? 3.4 * smooth(0.5, 1, s) * (1 - smooth(1.1, 1.8, s)) : 0), 2.75, on), 0.98, out);
-      look.shafts = mix(0.16, 0.14, smooth(7.6, 7.9, s));
+      look.shafts = mix(0.16, 0.06, smooth(7.6, 7.9, s));
       look.shaftColour.setRGB(mix(0.45, 1, smooth(7.5, 7.9, s)), mix(0.62, 0.66, smooth(7.5, 7.9, s)), mix(0.9, 0.4, smooth(7.5, 7.9, s)));
-      look.bloom = mix(0.38, 0.22, out);
+      look.bloom = mix(0.38, 0.12, out);
       look.saturation = 1.04;
       look.contrast = mix(0.3, 0.12, out);
       look.vignette = mix(0.34, 0.12, out);

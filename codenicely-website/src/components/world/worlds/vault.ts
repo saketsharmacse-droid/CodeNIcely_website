@@ -7,13 +7,13 @@
  *
  * Metres; the wall's face is z = 0. Parts: tools/worlds/vault.py.
  */
-import { Matrix4, Object3D, Quaternion, Vector3 } from "three";
+import { BoxGeometry, Matrix4, Object3D, Quaternion, Vector3 } from "three";
 import type { Thing, World, WorldKit } from "../runtime";
 import { clamp, createSet, mix, smooth, type StopAt, view } from "../set";
 
 const MID = 1.6, HINGE = 1.62, DEEP = -4.3;
 const S: StopAt[] = [
-  view([-1.5, 1.7, 7.0], [0.75, 1.62, 0], 0.34, { fov: 42, tall: { eye: [0.3, 1.8, 9.2], at: [0.6, 1.6, 0], fov: 46 } }),
+  view([-1.5, 1.7, 7.0], [0.75, 1.62, 0], 0.42, { fov: 42, tall: { eye: [0.3, 1.8, 9.2], at: [0.6, 1.6, 0], fov: 46 } }),
   view([-1.5, 1.72, 4.9], [0, 1.6, 0], 0.4, { fov: 42, tall: { eye: [0, 1.7, 6.2], at: [0, 1.45, 0], fov: 46 } }),
 ];
 
@@ -38,6 +38,8 @@ export async function vault(kit: WorldKit): Promise<World> {
   const { air, look, sun, fill, place } = T, M = new Matrix4(), P = new Vector3(), Q = new Quaternion(), K = new Vector3(1, 1, 1), Z = new Vector3(0, 0, 1);
 
   T.land("floor", -7, 7, -0.05, 12); place("wall", [[0, 0, 0]]);
+  // The round opening is cut from a square of stone; its four corners are closed from behind.
+  for (const x of [-1.95, 1.95]) for (const y of [0.2, 3.55]) T.own(new BoxGeometry(0.5, 0.5, 0.04), "stone").position.set(x, y, -0.03);
   // ---- inside ----
   const lockers: number[][] = []; for (let j = 0; j < 15; j++) { const y = 0.26 + 0.19 * j; for (let i = 0; i < 9; i++) lockers.push([-1.2 + 0.3 * i, y, DEEP, 0]); for (let i = 0; i < 12; i++) lockers.push([-1.36, y, DEEP + 0.16 + 0.3 * i, Math.PI / 2], [1.36, y, DEEP + 0.16 + 0.3 * i, -Math.PI / 2]); }
   place("locker", lockers, false); T.land("floor", -1.4, 1.4, DEEP, -0.05); const lid = T.land("lining", -1.4, 1.4, DEEP, -0.4, () => 3.12); lid.scale.y = -1; lid.position.y = 6.24; place("table", [[0, 0, -2.7]]); place("hang", [[0, 3.1, -2.6]]);

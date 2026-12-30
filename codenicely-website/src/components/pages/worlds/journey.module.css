@@ -14,12 +14,12 @@
 .night {
   --ground: #10111a;
   --ink-2: #d8d3cb;
-  --mark-ink: #f4b090;
+  --mark-ink: #f7c1a7;
 }
 .day {
   --ground: #ebe3d6;
-  --ink-2: #3b3630;
-  --mark-ink: #6b230a;
+  --ink-2: #302b26;
+  --mark-ink: #571b06;
 }
 .note {
   margin-top: 1.5rem;

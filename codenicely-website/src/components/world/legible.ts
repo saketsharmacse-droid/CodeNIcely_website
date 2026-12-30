@@ -26,7 +26,7 @@ const isPale = (e: Element) => {
   return c[0] * 0.2126 + c[1] * 0.7152 + c[2] * 0.0722 > 0.2;
 };
 
-/** Every piece of text that stands straight on the picture, gathered into columns. */
+/** Every piece of text that stands straight on the picture, gathered into columns. `data-plain`: painted on something that already carries it. */
 export function readBlocks(root: HTMLElement): Block[] {
   const filled = new Map<Element, boolean>();
   const onItsOwn = (e: Element | null): boolean => {
@@ -37,7 +37,7 @@ export function readBlocks(root: HTMLElement): Block[] {
       const alpha = /rgba\([^)]*,\s*([\d.]+)\)/.exec(c.backgroundColor);
       // Lettering split for its entrance is hidden from screen readers piece by piece (its parent carries the line), yet it is what is seen.
       const unseen = e.matches("[aria-hidden='true']") && !e.parentElement?.closest("[aria-label]");
-      v = unseen || e.matches("[data-solid], .sr-only, [hidden]") || (alpha ? Number(alpha[1]) : 1) > 0.6 || onItsOwn(e.parentElement);
+      v = unseen || e.matches("[data-solid], [data-plain], .sr-only, [hidden]") || (alpha ? Number(alpha[1]) : 1) > 0.6 || onItsOwn(e.parentElement);
       filled.set(e, v);
     }
     return v;

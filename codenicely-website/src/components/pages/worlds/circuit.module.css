@@ -10,8 +10,8 @@
 }
 .day {
   --ground: #ebe2d1;
-  --ink-2: #3b342b;
-  --mark-ink: #6b230a;
+  --ink-2: #2f2922;
+  --mark-ink: #571b06;
   --on-surface-2: var(--ink-2);
   --accent-text: var(--mark-ink);
 }

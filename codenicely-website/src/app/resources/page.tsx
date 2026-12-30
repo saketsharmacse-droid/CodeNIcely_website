@@ -14,7 +14,7 @@ export default function Page() {
   return (
     <WaitingPage
       p={p}
-      at={{ world: "archive", soon: "right", plans: ["left", "right", "left"], figuresFirst: true, dark: ["arrival", "figures", "soon", "plan-1", "plan-2", "plan-3", "close"], set: 2.4 }}
+      at={{ world: "archive", soon: "right", plans: ["left", "right", "left"], figuresFirst: true, dark: ["arrival", "figures", "soon", "plan-1", "plan-2", "close"], set: 2.4 }}
       meanwhile={[
         { label: "FAQ", href: "/faq", body: "Answers on process, pricing, ownership and timelines." },
         { label: "Case Studies", href: "/case-studies", body: "Real businesses, real results." },

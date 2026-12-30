@@ -115,6 +115,7 @@ export async function files(kit: WorldKit): Promise<World> {
     finish: T.finish,
     things,
     keys: { arrival: 0, figures: 1, context: 2, challenge: 3, needs: [3.93, 4.07], solution: 5, features: [5.95, 6.05], engineering: [6.93, 7.07], impact: 8, built: [8.95, 9.05], quote: 10, close: 11 },
+    drift: { arrival: 0.02 },
     frame(f) {
       now = clamp(f.at, 0, T.last);
       const s = now, t = f.time, R = row("reach", s), d = row("day", s), light = smooth(0, 1, d), dusk = smooth(1.2, 2, d), pale = smooth(0.35, 0.72, d) * (1 - smooth(1.25, 1.65, d));

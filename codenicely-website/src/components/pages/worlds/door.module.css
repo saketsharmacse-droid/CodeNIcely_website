@@ -1,10 +1,10 @@
 /* A sunlit wall. Ink on plaster, a form that is only a form, and the door beside it. */
 .world {
   --ground: #e4d8c3;
-  --on-surface-2: #453c31;
+  --on-surface-2: #352e26;
 }
 .head {
-  --on-surface-2: #453c31;
+  --on-surface-2: #352e26;
   min-height: 100svh;
   display: flex;
   align-items: flex-end;
@@ -20,7 +20,7 @@
 }
 .form {
   --surface: #f6efe2;
-  --on-surface-2: #453c31;
+  --on-surface-2: #352e26;
   max-width: 44rem;
 }
 .form :is(input, select, textarea) {
@@ -57,7 +57,7 @@
 }
 .ways dt {
   margin-bottom: 0.4rem;
-  color: #6b230a;
+  color: #571b06;
   font-size: 0.9375rem;
 }
 .ways dd :global(.t-note) {
@@ -122,7 +122,7 @@
 }
 @media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
   .head {
-  --on-surface-2: #453c31;
+  --on-surface-2: #352e26;
     align-items: center;
   }
   .head h1 {

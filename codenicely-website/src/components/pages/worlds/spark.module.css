@@ -2,7 +2,7 @@
    the lists hang low in the dark of the valley, under the balloons. */
 .world {
   --ground: #100c0a;
-  --mark-ink: #f29a6c;
+  --mark-ink: #f7b795;
   --ink-2: #e2d3bf;
 }
 .head {
@@ -52,7 +52,7 @@
 }
 .words > .when {
   margin: 0 0 0.5rem;
-  color: #f29a6c;
+  color: #f7b795;
   font-family: var(--font-claim);
   font-weight: 600;
   font-size: 1.5rem;
@@ -64,7 +64,7 @@
 }
 .list > p {
   margin-bottom: 0.7rem;
-  color: #f29a6c;
+  color: #f7b795;
   font-size: 0.9375rem;
 }
 .rule {

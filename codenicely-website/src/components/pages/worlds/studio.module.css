@@ -14,13 +14,13 @@
 }
 .night {
   --ground: #16110e;
-  --ink-2: #dccfbc;
-  --mark-ink: #f4b090;
+  --ink-2: #e6dccd;
+  --mark-ink: #f7c1a7;
 }
 .day {
   --ground: #ece2d1;
-  --ink-2: #3f372e;
-  --mark-ink: #6b230a;
+  --ink-2: #322b24;
+  --mark-ink: #571b06;
 }
 .phase h4 {
   margin-top: 1.3rem;

@@ -2,8 +2,8 @@
    the foot of the view, one column to a tower (world/stage.module.css). */
 .world {
   --ground: #0c0f14;
-  --mark-ink: #f4b090;
-  --ink-2: #ddd2c2;
+  --mark-ink: #f7c1a7;
+  --ink-2: #e6ddd0;
 }
 .head {
   min-height: 100svh;

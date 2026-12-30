@@ -14,12 +14,12 @@
 .night {
   --ground: #121318;
   --ink-2: #d9d2c6;
-  --mark-ink: #f4b090;
+  --mark-ink: #f7c1a7;
 }
 .day {
   --ground: #ece2d1;
-  --ink-2: #3b342b;
-  --mark-ink: #6b230a;
+  --ink-2: #2f2922;
+  --mark-ink: #571b06;
 }
 .mission > blockquote,
 .belief blockquote {

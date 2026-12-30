@@ -1,13 +1,13 @@
 /* Four markets, four grounds and four ways of setting a line. */
 .carbon {
   --ground: #16110f;
-  --ink-2: #d9cdbb;
-  --mark-ink: #f4b090;
+  --ink-2: #efe7db;
+  --mark-ink: #f7c1a7;
 }
 .bone {
   --ground: #ece2d1;
-  --ink-2: #3f372e;
-  --mark-ink: #6b230a;
+  --ink-2: #282119;
+  --mark-ink: #571b06;
 }
 .carbon,
 .bone {
