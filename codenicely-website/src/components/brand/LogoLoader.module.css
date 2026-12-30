@@ -1,36 +1,36 @@
 /*
   The brand intro. It only renders when the boot script set html.intro-run
-  (every full page load, motion allowed). It is drawn with CSS from the first
-  paint and never waits for JavaScript to appear. It holds the logo and the
-  words WE CODE NICELY., and nothing else.
+  (every full page load, motion allowed), is drawn from the first paint and
+  never waits for JavaScript to appear.
 
-  The build is a function of --ld-p (0..1), set on <html> by the boot script:
-  the build's position, moving at the designed pace but never past the real
-  loading progress (see LogoLoader.tsx). Each part of the badge is a window
-  onto the artwork's own pixels, opened over its own stretch:
-    0.00–0.16 the disc opens from its centre
-    0.08–0.28 the panel slides out from behind it
-    0.16–0.46 the C sweeps round, from its lower tip
-    0.40–0.66 the N: up the left stem, down the diagonal, up the right stem
-    0.66–0.78 the rule, the bar the words hang from, draws across on its own
-    0.79–0.97 CODE rises off the rule, NICELY drops from it, letter by letter
-    0.90–1.00 the mark settles to its exact size
-    0.965–0.995 the untouched artwork is laid over the top
-  Coordinates are percentages of the artwork (936 × 497). The signature and
-  the leaving are choreographed by data-phase.
+  Everything that moves here moves by transform or opacity alone. The browser
+  hands such movement to the graphics card, so it runs on evenly while the
+  page behind it is being put together: nothing in this file may animate a
+  clip, a mask, a gradient or a custom property.
+
+  The build (1.1 s, always at its own pace):
+    0.00 the disc opens            0.12 the panel slides out from behind it
+    0.15 the C is swept round      0.37 the N: up, down the diagonal, up
+    0.53 the rule draws across     0.63 CODE rises off it, NICELY drops from it
+    0.44 WE CODE NICELY. rises beneath, letter by letter
+  Loading shows as one line: the logo's own rule carried on to both edges of
+  the screen. When the page is ready the screen parts along that line and the
+  badge goes to its place in the header (data-phase: open, handoff).
+  Coordinates are percentages of the artwork (936 × 497).
 */
-
 .root {
   display: none;
-  --p: var(--ld-p, 0);
+  --mh: min(27svh, 250px, 44vw);
+  /* The height of the logo's rule, where the screen will part. */
+  --seam: calc(51% - var(--mh) / 2);
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --part: cubic-bezier(0.7, 0, 0.16, 1);
 }
-/* data-surface would paint the root in the surface colour (globals.css) in
-   every phase: only the sheet may be opaque, or the root keeps covering the
-   page after the sheet has dissolved. */
+/* data-surface would paint the root itself: only the two leaves may be opaque. */
 .root[data-surface] {
   background: transparent;
 }
-
 :global(html.js.intro-run) .root {
   display: block;
   position: fixed;
@@ -41,37 +41,92 @@
   cursor: progress;
   color: var(--color-bone);
   /* Safety net: if the app's JavaScript never arrives, leave on our own. */
-  animation: ld-autoleave 0.6s var(--ease-in-out) 11s forwards;
+  animation: ld-autoleave 0.6s var(--ease-in-out) 7s forwards;
 }
 
-.sheet {
+/* While the logo is built the page beneath is laid out but not painted: a first painting takes the
+   graphics card a good half second, which would be taken from the logo. */
+:global(html.js.intro-run:not(.intro-built, .intro-open)) :global(:is(header, main, footer)) {
+  visibility: hidden;
+}
+:global(html.intro-built) .shine {
+  display: block;
+}
+
+/* ----- The two leaves of the screen, meeting at the logo's rule ----- */
+.leaf {
+  position: absolute;
+  inset-inline: 0;
+  background: var(--color-forge);
+  will-change: transform;
+}
+.top {
+  top: 0;
+  height: calc(var(--seam) + 0.5px);
+}
+.bottom {
+  top: var(--seam);
+  bottom: 0;
+}
+/* The edge that shows as they part. */
+.leaf::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 2px;
+  background: var(--color-ember);
+  opacity: 0;
+}
+.top::after {
+  bottom: 0;
+}
+.bottom::after {
+  top: 0;
+}
+
+/* ----- The line: how far the page has come ----- */
+.line {
+  position: absolute;
+  top: calc(var(--seam) - 1px);
+  width: calc(50% - var(--mh) * 468 / 497);
+  height: 2px;
+  overflow: hidden;
+  animation: b-show 0.255s linear 0.765s backwards;
+}
+.line i {
   position: absolute;
   inset: 0;
-  background: var(--color-forge);
-  transition: opacity 0.6s var(--ease-in-out);
+  background: var(--color-ember);
+  transform: scaleX(var(--ld, 0));
+  transition: transform 0.6s var(--soft);
+}
+.left {
+  left: 0;
+}
+.left i {
+  transform-origin: 100% 50%;
+}
+.right {
+  right: 0;
+}
+.right i {
+  transform-origin: 0 50%;
 }
 
 /* ----- The badge ----- */
 .mark {
-  /* The badge is the centre of the screen; the signature sits beneath it. */
-  --mh: min(27svh, 250px, 44vw);
   position: absolute;
   left: 50%;
-  top: calc(44% - var(--mh));
+  top: calc(51% - var(--mh));
   width: calc(var(--mh) * 936 / 497);
   height: var(--mh);
   margin-left: calc(var(--mh) * -468 / 497);
   transform-origin: 0 0;
-  transition:
-    transform 0.78s var(--ease-in-out),
-    opacity 0.25s linear;
-  /* The settle: a touch large while it is built, exact once it is complete. */
-  --sk: clamp(0, (var(--p) - 0.9) / 0.1, 1);
-  --settle: calc(1.02 - 0.02 * (1 - (1 - var(--sk)) * (1 - var(--sk)) * (1 - var(--sk))));
+  will-change: transform;
 }
+.art,
 .build,
 .layer,
-.window,
 .badge,
 .shine {
   position: absolute;
@@ -79,96 +134,150 @@
   width: 100%;
   height: 100%;
 }
+.art {
+  animation: b-settle 1.19s var(--out) backwards;
+}
 .layer {
   display: block;
   max-width: none;
 }
-.build,
-.badge {
-  transform: scale(var(--settle));
+/* A window onto the artwork: it stays, what is behind it moves. */
+.window {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: calc(var(--w) * 1%);
+  height: calc(var(--h) * 1%);
+  overflow: hidden;
+}
+.window > * {
+  position: absolute;
+  inset: 0;
+  /* Its neighbours in the artwork must not follow it in. */
+  overflow: hidden;
+}
+/* The whole artwork, laid out so that the window shows its own part of it. */
+.window .layer {
+  inset: auto;
+  left: calc(var(--x) / var(--w) * -100%);
+  top: calc(var(--y) / var(--h) * -100%);
+  width: calc(10000% / var(--w));
+  height: calc(10000% / var(--h));
+}
+.disc {
+  position: absolute;
+  inset: 0;
+  transform-origin: 26.5% 50%;
+  animation: b-disc 0.527s var(--out) backwards;
+}
+.panel > * {
+  animation: b-from-left 0.527s var(--out) 0.119s backwards;
 }
 
-/* The disc opens from its own centre (248, 248.5; radius 244). */
-.disc {
-  --k: clamp(0, var(--p) / 0.16, 1);
-  --e: calc(var(--k) * (2 - var(--k)));
-  clip-path: circle(calc(var(--mh) * 0.4955 * var(--e)) at calc(var(--mh) * 0.499) 50%);
-}
-/* The panel slides out from behind the disc, to the right. */
-.panel {
-  --k: clamp(0, (var(--p) - 0.08) / 0.2, 1);
-  --e: calc(var(--k) * (2 - var(--k)));
-  clip-path: inset(0 calc(59.5% - var(--e) * 59.5%) 0 41%);
-}
-/* The C, swept clockwise from its lower tip (136°) to its upper tip (404°).
-   The inner radial mask keeps the N, inside the ring, out of the sweep. */
+/* The C, swept clockwise from its lower tip. A half-plane turns inside a fixed one, and the
+   artwork is turned back by as much; past half-way the second pair takes over. */
 .ring {
-  --k: clamp(0, (var(--p) - 0.16) / 0.3, 1);
-  /* ease-in-out: the pen starts and finishes the stroke unhurried */
-  --e: calc(var(--k) * var(--k) * (3 - 2 * var(--k)));
-  clip-path: inset(13.4% 59.4% 13.6% 6.9%);
-  -webkit-mask-image:
-    conic-gradient(from 136deg at 26.5% 50%, #000 calc(var(--e) * 272deg), transparent calc(var(--e) * 272deg + 0.5deg)),
-    radial-gradient(circle at 26.5% 50%, transparent calc(var(--mh) * 0.27), #000 calc(var(--mh) * 0.27 + 1px));
-  mask-image:
-    conic-gradient(from 136deg at 26.5% 50%, #000 calc(var(--e) * 272deg), transparent calc(var(--e) * 272deg + 0.5deg)),
-    radial-gradient(circle at 26.5% 50%, transparent calc(var(--mh) * 0.27), #000 calc(var(--mh) * 0.27 + 1px));
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+  position: absolute;
+  left: 0.4274%;
+  top: 0.9054%;
+  width: 52.1368%;
+  height: 98.1891%;
 }
-/* The N, as a hand would write it: up, down the diagonal, up. */
-.stemL {
-  --k: clamp(0, (var(--p) - 0.4) / 0.09, 1);
-  clip-path: inset(calc(32.193% + (1 - var(--k)) * 35.413%) 77.137% 32.394% 19.231%);
-  opacity: min(1, var(--k) * 400);
+.half,
+.half > .turn {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transform-origin: 0 50%;
 }
-.diag {
-  --k: clamp(0, (var(--p) - 0.47) / 0.12, 1);
-  opacity: min(1, var(--k) * 400);
-  clip-path: polygon(
-    19.231% 32.193%,
-    23.504% 32.193%,
-    calc(23.504% + 10.47% * var(--k)) calc(32.193% + 35.211% * var(--k)),
-    calc(19.231% + 11.111% * var(--k)) calc(32.193% + 35.211% * var(--k))
-  );
+.half > .turn {
+  left: 0;
+  width: 100%;
 }
-.stemR {
-  --k: clamp(0, (var(--p) - 0.57) / 0.09, 1);
-  clip-path: inset(calc(32.193% + (1 - var(--k)) * 35.413%) 66.132% 32.394% 30.235%);
-  opacity: min(1, var(--k) * 400);
+.first {
+  transform: rotate(136deg);
 }
-/* The rule, drawn left to right (365–869, 233–264), after a beat of its own. */
-.rule {
-  --k: clamp(0, (var(--p) - 0.66) / 0.12, 1);
-  --e: calc(var(--k) * var(--k) * (3 - 2 * var(--k)));
-  clip-path: inset(46.479% calc(61.111% - var(--e) * 54.06%) 46.278% 38.889%);
+.second {
+  transform: rotate(316deg);
 }
-/* CODE rises out from behind the rule; NICELY drops out from under it. */
-.window {
-  --k: clamp(0, (var(--p) - var(--at)) / 0.09, 1);
-  --e: calc(1 - (1 - var(--k)) * (1 - var(--k)) * (1 - var(--k)));
-  clip-path: inset(var(--wy0) var(--wx1) var(--wy1) var(--wx0));
+.face {
+  position: absolute;
+  left: -100%;
+  top: 0;
+  width: 200%;
+  height: 100%;
 }
-.up .layer {
-  transform: translate3d(0, calc((1 - var(--e)) * 24%), 0);
+.face .layer {
+  inset: auto;
+  left: -0.8197%;
+  top: -0.9221%;
+  width: 191.8033%;
+  height: 101.8443%;
 }
-.down .layer {
-  transform: translate3d(0, calc((var(--e) - 1) * 24%), 0);
+.turn,
+.face {
+  /* Written out: a shorthand without a name is minified to `none`. */
+  animation-duration: 0.527s;
+  animation-delay: 0.153s;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
 }
-/* The original file, over the top: what the visitor ends up seeing. */
+.first .turn {
+  animation-name: b-turn1;
+}
+.first .face {
+  animation-name: b-back1;
+}
+.second .turn {
+  animation-name: b-turn2;
+}
+.second .face {
+  animation-name: b-back2;
+}
+
+/* The N, as a hand would write it. */
+.stemL > * {
+  animation: b-from-below 0.17s var(--soft) 0.374s backwards;
+}
+.diag > * {
+  animation: b-down-diagonal 0.204s cubic-bezier(0.45, 0, 0.4, 1) 0.476s backwards;
+}
+.stemR > * {
+  animation: b-from-below 0.187s var(--soft) 0.629s backwards;
+}
+.rule > * {
+  animation: b-from-left 0.357s cubic-bezier(0.5, 0, 0.16, 1) 0.527s backwards;
+}
+.up > *,
+.down > * {
+  animation: b-from-below 0.425s var(--out) calc(0.629s + var(--i) * 0.0238s) backwards;
+}
+.down > * {
+  animation-name: b-from-above;
+}
+/* The untouched file over the top: what the visitor ends up seeing. */
 .badge {
-  opacity: clamp(0, (var(--p) - 0.965) / 0.03, 1);
+  animation: b-show 0.102s linear 1.02s backwards;
 }
-/* A light passing across the finished badge as it leaves. */
+/* It needs a mask, so it only comes to be when the build is over. */
 .shine {
+  display: none;
+  overflow: hidden;
   pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.62) 50%, transparent 62%) no-repeat;
-  background-size: 260% 100%;
-  background-position: 130% 0;
   -webkit-mask: url("/brand/codenicely-badge.webp") center / 100% 100% no-repeat;
   mask: url("/brand/codenicely-badge.webp") center / 100% 100% no-repeat;
-  mix-blend-mode: soft-light;
+}
+.shine i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 46%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.42) 50%, transparent);
+  transform: translate3d(-110%, 0, 0);
+  /* Once as the mark is finished, and again now and then while a slow page is waited for. */
+  animation: b-shine 2.6s cubic-bezier(0.4, 0, 0.3, 1) infinite;
 }
 
 /* Where the header shows the logo (measured from the header when possible). */
@@ -188,23 +297,20 @@
   }
 }
 
-/* ----- WE CODE NICELY., rising letter by letter once the mark has settled ----- */
-.rig {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(44% + min(5svh, 2.75rem));
-  /* WE CODE NICELY. is about 6em wide: 13vw keeps it inside 80% of the width. */
-  font-size: min(13vw, 14svh);
-}
+/* ----- WE CODE NICELY., standing on the lower leaf ----- */
 .signature {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--mh) / 2 + min(5svh, 2.75rem));
   display: flex;
   justify-content: center;
+  /* WE CODE NICELY. is about 6em wide: 13vw keeps it inside 80% of the width. */
+  font-family: var(--font-signature);
+  font-weight: 800;
+  font-size: min(13vw, 14svh);
+  letter-spacing: -0.004em;
   line-height: 0.86;
   white-space: nowrap;
-  transition:
-    opacity 0.5s var(--ease-out),
-    transform 0.6s var(--ease-out);
 }
 .cell {
   display: inline-block;
@@ -217,92 +323,220 @@
 }
 .letter {
   display: inline-block;
-  transform: translate3d(0, 108%, 0);
-  color: var(--color-ember-light);
-  transition:
-    transform 0.6s var(--ease-out) calc(var(--k, 0) * 420ms),
-    color 0.9s var(--ease-out) calc(180ms + var(--k, 0) * 420ms);
+  animation: b-letter 0.561s var(--out) calc(0.442s + var(--i) * 0.0204s) backwards;
 }
-.letter.stop {
+.stop {
   color: var(--color-ember);
 }
-.root:is([data-phase="sign"], [data-phase="shine"], [data-phase="lift"], [data-phase="glide"]) .letter {
-  transform: none;
-}
-.root:is([data-phase="sign"], [data-phase="shine"], [data-phase="lift"], [data-phase="glide"]) .letter:not(.stop) {
-  color: var(--color-bone);
-}
 
-/* ----- Leaving ----- */
-.root[data-phase="shine"] .shine,
-.root[data-phase="lift"] .shine,
-.root[data-phase="glide"] .shine {
-  animation: ld-shine 0.9s var(--ease-in-out) forwards;
+/* ----- The page opens ----- */
+.root:is([data-phase="open"], [data-phase="handoff"]) {
+  pointer-events: none;
+  cursor: auto;
 }
-.root[data-phase="lift"] .signature,
-.root[data-phase="glide"] .signature {
-  opacity: 0;
-  transform: translate3d(0, -0.28em, 0);
+.root[data-phase="open"] .leaf {
+  transition: transform 0.95s var(--part);
 }
-.root[data-phase="glide"] .sheet {
-  opacity: 0;
+.root[data-phase="open"] .top {
+  transform: translate3d(0, -101%, 0);
 }
-.root[data-phase="shine"] .mark,
-.root[data-phase="lift"] .mark,
-.root[data-phase="glide"] .mark,
-.root[data-phase="handoff"] .mark {
-  transform: var(--fly, none);
+.root[data-phase="open"] .bottom {
+  transform: translate3d(0, 101%, 0);
 }
-.root[data-phase="sign"] .badge,
-.root[data-phase="shine"] .badge,
-.root[data-phase="lift"] .badge,
-.root[data-phase="glide"] .badge,
-.root[data-phase="handoff"] .badge {
+.root[data-phase="open"] .leaf::after {
   opacity: 1;
 }
-/* Once built, the mark is exact whatever --ld-p does (it is cleared at the hand-over). */
-.root:not([data-phase="run"]) .mark {
-  --settle: 1;
-}
-.root[data-phase="handoff"] .build,
-.root[data-phase="glide"] .build {
+.root[data-phase="open"] .line,
+.root:is([data-phase="open"], [data-phase="handoff"]) :is(.build, .shine) {
   visibility: hidden;
 }
-
-/* Hand-over: the page is open; only the badge remains, over the header's
-   own logo, until the header has faded in beneath it. */
+.root[data-phase="open"] .mark {
+  transform: var(--fly, none);
+  transition: transform 0.95s var(--part);
+}
+/* Hand-over: only the badge remains, over the header's own logo, pixel for pixel, until the
+   header has faded in beneath it. */
 .root[data-phase="handoff"] {
   display: block;
   position: fixed;
   inset: 0;
   z-index: 90;
-  pointer-events: none;
+  overflow: hidden;
+  animation: none;
+}
+.root[data-phase="handoff"] .mark {
+  transform: var(--fly, none);
 }
 .root[data-phase="handoff"] > :not(.mark) {
   visibility: hidden;
 }
-.root[data-phase="handoff"] .shine {
-  display: none;
+/* The scene comes to rest as the leaves clear it: a last short step of the camera. */
+:global(html.js.intro-run) :global([data-world] canvas) {
+  transform: scale(1.07);
 }
-/* No fade: the badge covers the identical header logo, pixel for pixel, and
-   is removed once the header is fully in (LogoLoader holds it 1s). */
-.root[data-phase="glide"] {
-  pointer-events: none;
+:global(html.js:is(.intro-open, .intro-done)) :global([data-world] canvas) {
+  transform: none;
+  transition: transform 1.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-@keyframes ld-shine {
-  0% {
-    opacity: 1;
-    background-position: 130% 0;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    background-position: -30% 0;
+@keyframes b-settle {
+  from {
+    transform: scale(1.05);
   }
 }
+@keyframes b-show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes b-disc {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes b-from-left {
+  from {
+    transform: translate3d(-101%, 0, 0);
+  }
+}
+@keyframes b-from-below {
+  from {
+    transform: translate3d(0, 101%, 0);
+  }
+}
+@keyframes b-from-above {
+  from {
+    transform: translate3d(0, -101%, 0);
+  }
+}
+@keyframes b-down-diagonal {
+  from {
+    transform: translate3d(-73%, -101%, 0);
+  }
+}
+@keyframes b-letter {
+  from {
+    transform: translate3d(0, 112%, 0);
+  }
+}
+@keyframes b-shine {
+  0% {
+    transform: translate3d(-110%, 0, 0);
+  }
+  34%,
+  100% {
+    transform: translate3d(330%, 0, 0);
+  }
+}
+@keyframes b-turn1 {
+  0% { transform: rotate(-180.000deg); }
+  4.167% { transform: rotate(-178.623deg); }
+  8.333% { transform: rotate(-174.648deg); }
+  12.5% { transform: rotate(-168.312deg); }
+  16.67% { transform: rotate(-159.852deg); }
+  20.83% { transform: rotate(-149.502deg); }
+  25% { transform: rotate(-137.500deg); }
+  29.17% { transform: rotate(-124.081deg); }
+  33.33% { transform: rotate(-109.481deg); }
+  37.5% { transform: rotate(-93.938deg); }
+  41.67% { transform: rotate(-77.685deg); }
+  45.83% { transform: rotate(-60.961deg); }
+  50% { transform: rotate(-44.000deg); }
+  54.17% { transform: rotate(-27.039deg); }
+  58.33% { transform: rotate(-10.315deg); }
+  62.5% { transform: rotate(0.000deg); }
+  66.67% { transform: rotate(0.000deg); }
+  70.83% { transform: rotate(0.000deg); }
+  75% { transform: rotate(0.000deg); }
+  79.17% { transform: rotate(0.000deg); }
+  83.33% { transform: rotate(0.000deg); }
+  87.5% { transform: rotate(0.000deg); }
+  91.67% { transform: rotate(0.000deg); }
+  95.83% { transform: rotate(0.000deg); }
+  100% { transform: rotate(0.000deg); }
+}
+@keyframes b-back1 {
+  0% { transform: rotate(44.000deg); }
+  4.167% { transform: rotate(42.623deg); }
+  8.333% { transform: rotate(38.648deg); }
+  12.5% { transform: rotate(32.312deg); }
+  16.67% { transform: rotate(23.852deg); }
+  20.83% { transform: rotate(13.502deg); }
+  25% { transform: rotate(1.500deg); }
+  29.17% { transform: rotate(-11.919deg); }
+  33.33% { transform: rotate(-26.519deg); }
+  37.5% { transform: rotate(-42.062deg); }
+  41.67% { transform: rotate(-58.315deg); }
+  45.83% { transform: rotate(-75.039deg); }
+  50% { transform: rotate(-92.000deg); }
+  54.17% { transform: rotate(-108.961deg); }
+  58.33% { transform: rotate(-125.685deg); }
+  62.5% { transform: rotate(-136.000deg); }
+  66.67% { transform: rotate(-136.000deg); }
+  70.83% { transform: rotate(-136.000deg); }
+  75% { transform: rotate(-136.000deg); }
+  79.17% { transform: rotate(-136.000deg); }
+  83.33% { transform: rotate(-136.000deg); }
+  87.5% { transform: rotate(-136.000deg); }
+  91.67% { transform: rotate(-136.000deg); }
+  95.83% { transform: rotate(-136.000deg); }
+  100% { transform: rotate(-136.000deg); }
+}
+@keyframes b-turn2 {
+  0% { transform: rotate(-180.000deg); }
+  4.167% { transform: rotate(-180.000deg); }
+  8.333% { transform: rotate(-180.000deg); }
+  12.5% { transform: rotate(-180.000deg); }
+  16.67% { transform: rotate(-180.000deg); }
+  20.83% { transform: rotate(-180.000deg); }
+  25% { transform: rotate(-180.000deg); }
+  29.17% { transform: rotate(-180.000deg); }
+  33.33% { transform: rotate(-180.000deg); }
+  37.5% { transform: rotate(-180.000deg); }
+  41.67% { transform: rotate(-180.000deg); }
+  45.83% { transform: rotate(-180.000deg); }
+  50% { transform: rotate(-180.000deg); }
+  54.17% { transform: rotate(-180.000deg); }
+  58.33% { transform: rotate(-180.000deg); }
+  62.5% { transform: rotate(-174.062deg); }
+  66.67% { transform: rotate(-158.519deg); }
+  70.83% { transform: rotate(-143.919deg); }
+  75% { transform: rotate(-130.500deg); }
+  79.17% { transform: rotate(-118.498deg); }
+  83.33% { transform: rotate(-108.148deg); }
+  87.5% { transform: rotate(-99.688deg); }
+  91.67% { transform: rotate(-93.352deg); }
+  95.83% { transform: rotate(-89.377deg); }
+  100% { transform: rotate(-88.000deg); }
+}
+@keyframes b-back2 {
+  0% { transform: rotate(-136.000deg); }
+  4.167% { transform: rotate(-136.000deg); }
+  8.333% { transform: rotate(-136.000deg); }
+  12.5% { transform: rotate(-136.000deg); }
+  16.67% { transform: rotate(-136.000deg); }
+  20.83% { transform: rotate(-136.000deg); }
+  25% { transform: rotate(-136.000deg); }
+  29.17% { transform: rotate(-136.000deg); }
+  33.33% { transform: rotate(-136.000deg); }
+  37.5% { transform: rotate(-136.000deg); }
+  41.67% { transform: rotate(-136.000deg); }
+  45.83% { transform: rotate(-136.000deg); }
+  50% { transform: rotate(-136.000deg); }
+  54.17% { transform: rotate(-136.000deg); }
+  58.33% { transform: rotate(-136.000deg); }
+  62.5% { transform: rotate(-141.938deg); }
+  66.67% { transform: rotate(-157.481deg); }
+  70.83% { transform: rotate(-172.081deg); }
+  75% { transform: rotate(-185.500deg); }
+  79.17% { transform: rotate(-197.502deg); }
+  83.33% { transform: rotate(-207.852deg); }
+  87.5% { transform: rotate(-216.312deg); }
+  91.67% { transform: rotate(-222.648deg); }
+  95.83% { transform: rotate(-226.623deg); }
+  100% { transform: rotate(-228.000deg); }
+}
+
 @keyframes ld-autoleave {
   to {
     opacity: 0;

@@ -27,7 +27,6 @@ const LINES: { text: string; hot?: string; em: number; cls: string }[] = [
 export function StrungHero() {
   return (
     <section data-surface="forge" className={styles.hero} aria-labelledby="hero-title" data-hero>
-      <div className={styles.atmos} aria-hidden />
       <HeroWires />
       <div className={styles.inner}>
         <div className={`${styles.meta} ${styles.rise}`} style={{ ["--d" as string]: 0 }}>
@@ -50,8 +49,7 @@ export function StrungHero() {
 
         <div className={styles.foot} data-cursor-quiet>
           <p className={`${styles.lead} ${styles.rise}`} style={{ ["--d" as string]: 1 }}>
-            The systems behind your business, rebuilt for what comes next. We modernize what slows you down, build
-            what&rsquo;s missing and put AI where it earns its keep — in weeks, and every line of it yours.
+            We modernize legacy systems, build custom software, and embed AI into how your business runs — shipped fast, owned fully by you.
           </p>
           <div className={`${styles.actions} ${styles.rise}`} style={{ ["--d" as string]: 2 }}>
             <ButtonLink href={site.booking} variant="primary">

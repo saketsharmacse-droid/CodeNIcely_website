@@ -181,3 +181,22 @@ Considered and not done: tying the home city to its district list (the city is o
 All three are CSS only and run on the existing `data-inview` / `data-in` hook. Under reduced motion each shows its finished state.
 
 Intentionally restrained: `/our-products` (spec plates), `/faq`, `/privacy`, `/terms`, the preparing pages, `/podcast`, `/resources`, `/founder-circle`, `/global-impact`, `/our-space` and `/manifesto`. They keep the first pass's devices and nothing more.
+
+## 8. Typography and motion upgrade (27 Dec 2026)
+
+Documented in `docs/`:
+- `CREATIVE_DIRECTION.md`: audit and page-by-page blueprint;
+- `TYPOGRAPHY_SYSTEM.md`: heading voices and measured font facts;
+- `MOTION_LANGUAGE.md`: tokens, ownership and the handoff;
+- `REFERENCE_ANALYSIS.md`.
+
+New treatments:
+- heading voices (`data-voice`: words, chars, weight, ink, assemble);
+- lead lines;
+- layered handoffs (`data-handoff`);
+- drawn underlines on `.link-u`;
+- answering rows on `[data-rules]`;
+- WONK on D7 titles;
+- drawn lists in `Bullets`.
+
+All approved devices above are unchanged.

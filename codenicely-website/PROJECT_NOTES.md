@@ -982,3 +982,89 @@ One heading (Founder Experience, 1440 px) failed the earlier rattle test. We che
   worst frames are ~470 ms on `/`, ~220 ms on /offerings and ~320 ms on
   /our-space; what remains is the per-scene environment prefilter (PMREM) and
   first-visit shader compile on Windows/D3D. Not measured on physical phones.
+
+## Typography and motion upgrade (27 Dec 2026)
+
+See `docs/CREATIVE_DIRECTION.md` (page-by-page blueprint), `docs/TYPOGRAPHY_SYSTEM.md`, `docs/MOTION_LANGUAGE.md` and `docs/REFERENCE_ANALYSIS.md`.
+
+**Where the code is:**
+- `components/motion/ScrollStory.tsx`: heading voices, lead lines, handoffs.
+- `globals.css`: "Heading voices, handoffs", "Drawn lists", "Answering rows", `.link-u`.
+
+**Font facts (measured in Edge):**
+- Fraunces SOFT 100 widens a line by 1.8%, so it is never animated on text that can wrap.
+- WONK is width-neutral.
+- SplitText `chars` (inline-blocks) loses kerning: −3.1% width. Character effects therefore use inline spans.
+
+**Behaviour:**
+- Voices never apply to a heading that is on screen at load (the existing ScrollStory rule).
+- Handoffs are one per page at most. They are transforms and opacity only: no pin, no sticky.
+
+## Static art-direction review (27 Dec 2026)
+
+Full report: docs/VISUAL_AUDIT.md (34 routes, three weakest areas each, priorities, before/after images in docs/visual-audit/).
+
+- Case studies: Challenge and Solution as a cols 1–5 / 7–12 split; business impact as a figure-led `Ledger` (leading published figure in display-m on a subgrid column; wording parsed, not edited); technical achievement as a quieter list.
+- `Pairs`: one-line answer lists (careers, non-tech-founders, podcast) set at text-lead in the main ink on the title baseline. Long-answer lists unchanged.
+- Proposed, not implemented: page-specific variant of the repeated "Products we have built" block (7 routes); primary/secondary split for offerings and our-products lists. Mobile footer length documented only.
+
+## Information storytelling (27 Dec 2026)
+
+Brief: "Awwwards-Level Motion, Typography & Interactive Storytelling". The audit, proposal, implemented status, deviations and verification are in `docs/STORYTELLING_PROPOSAL.md`. The pattern reference is in `docs/MOTION_LANGUAGE.md` §3.4, and before/after sheets are in `docs/storytelling/`.
+
+- New modular pattern system in `src/components/motion/patterns/`: `ledger`, `focus`, `cascade`, `thread`, `figures`, `run`, `decode`, plus a new heading voice `read`. Markup opts in with `data-motion="…"`. It runs inside ScrollStory's existing `gsap.context`, so there is no new owner or dependency. Patterns claim their elements (`data-scrub`), so the generic block rise skips them, and anything on screen at load is left alone.
+- Applied to the information sections of 22 routes. The approved scenes, loader, transitions, rattle headings, sticky process and stack, WordFill, CastType and the counters are unchanged, and so are our-space, clients, contact, faq, legal and coming-soon.
+- Rule found while measuring: never transition `font-variation-settings` on scroll-driven states. It forces text layout every frame (/offerings jank went from 9.5 to 30). The focus pattern dropped the WONK lean for this reason, and the WONK stays on hover only.
+- Thread rows: don't use `onToggle` with `end: "max"`, because it reads inactive at progress 1 (the very bottom of the page). Set the state per callback instead.
+- `cacheComponents` keeps visited routes mounted but hidden inside the same `<main>`, so DOM checks must filter to rendered elements (`getClientRects().length`).
+
+## Cinematic rebuild, Phase 1 (29 Dec 2026)
+
+The owner authorised a full creative rebuild of every page ("34 worlds"; the site really has 39 pages). `docs/CINEMATIC_DIRECTION.md` is the draft direction: a concept for every page, measured cost of the requested graphics techniques, assets, architecture, budgets and order of work. **No site code has changed.** The direction is not locked until the owner's schemas and reference sites arrive. The brief allows pinned sequences, which replaces the earlier rule against them.
+
+## Cinematic worlds, pilots (29 Dec 2026)
+
+Three pages rebuilt as places: `/non-tech-founders` (forest), `/case-studies` (dive), `/industries/metal-fabrication` (shop). All 39 pages are planned in `docs/WORLD_MATRIX.md`. The other 36 wait for the owner's approval of the pilots.
+
+- **Runtime:** `src/components/world/`. `World` puts one sticky canvas behind ordinary HTML sections. A section's `data-beat` ties it to a stop on the world's timeline (`keys`). One scrubbed ScrollTrigger is the only link to the scroll.
+- **Words on things:** `data-place="name"` lays an element on a surface the world lists in `places`, as a `matrix3d` worked out from the camera every frame. Only on wide, landscape screens (`data-wide` on the root); elsewhere it is normal flow on a plate. `data-px` is the element's own width in CSS pixels. `stage.module.css` has the stop/hold layout.
+- **Picture:** `finish.ts` draws the scene below full size with jitter and gathers it over time (this replaced 4x multisampling, which cost 11 ms), then light in the air, bloom and grade. `air.ts` is fog, or water for the dive.
+- **Assets:** `tools/worlds/*.py` run headless in Blender 5.3; `pack.mjs` and `pack_tex.py` compress into `public/3d/worlds`.
+- **Traps:** glTF flips V on every UV set, so a value stored in uv.y is read as `1.0 - uv.y`. Blender's `PLACEHOLDER` material export drops names; bare `~name` materials keep them. three r188 shadow maps are hardware-compare depth textures.
+
+
+**Shared world tools added while finishing the pilots:** `world/mirror.ts` (planar reflection, blurred by roughness), `world/sky.ts` (Rayleigh and Mie sky from the sun's position), `tools/worlds/stills.py` (wide and upright stills for each world; needs the dev server). On small screens a stop belongs to the moment its plate is in view (`runtime.ts`, `measure`). Every stop is drawn once before the reveal. The whiteboard object left `/non-tech-founders`: one live scene per page.
+
+## 29 Dec 2026: the official text is the source of truth
+
+The owner asked for the original site's content to stand as published, and for more variety than GimBooks and
+Vahak on every page. All 38 official pages were compared with ours sentence by sentence. This replaces the
+"Left out on purpose" list in Phase 7.
+
+- Restored: the audience pages' headline figures, benchmarks, client stories, questions and closing lines; the
+  enterprise solution lists, results and AI gains; the industry pages' own headings, "Works with what you run"
+  and closing invitation; the market pages' headings, client lists, extra questions, closing promise and (USA)
+  "Software for your industry"; case-study wording.
+- `src/content/clients.ts` holds all 27 official clients with what was built. Market pages show different ones:
+  USA: Community Management Associates, Harlem Wizards, Creekside PTSA, KarroFin. UK: Pygmalion, HealthPotli,
+  Eblity, Furhour. Dubai: Furhour, LensWorks, Racketlon, BigMint. India: GimBooks, Tirupati Structures,
+  HealthPotli, VNR Seeds.
+- Two figures on which the official site disagrees with itself were settled by the owner on 29 Dec: GimBooks
+  50L+ downloads, HealthPotli 10L+ (orders delivered, as the official pages label it).
+- Every page was compared with its official original when its world was built.
+
+## 29 Dec 2026: all 39 pages built
+
+Every page now has its own world; `/our-space` stays as approved, untouched. The list of page, world and
+concept is `docs/WORLD_MATRIX.md`, sections 2 and 2a.
+
+- **How a page is made:** a component in `src/components/pages/worlds/` holds the real text as sections with
+  `data-beat`; a world in `src/components/world/worlds/` holds the place; `tools/worlds/<name>.py` models its
+  parts in Blender (headless) and `pack.mjs` compresses them. `world/set.ts` is the shared toolkit.
+- **Runtime additions:** `World.drift` sets how far the camera keeps moving while words are read (small when
+  the way to the next stop is long); links to a section land where its stop is.
+- **Small screens:** each stop's words stand on a panel under the picture that fades out at both ends.
+- **Global Impact** needs the Earth maps' credit (Solar System Scope, CC BY 4.0). It stands under the closing.
+- **Removed:** the components no page used after the rebuild, and Fraunces. The tag `pre-cinematic` has them.
+- **Checks per page** (tools kept outside the repository): text contrast against the drawn pixels on wide and
+  phone screens, no sideways scroll at 360 px, GPU time per stop, and the text lock in `tools/content/lock.py`.

@@ -104,10 +104,9 @@
   font-size: var(--text-display-m);
   line-height: 1.05;
 }
-/* Active state: upright only. The selected name sets a little heavier and
+/* Active state: upright only. The selected name
    takes the ember mark; no italic anywhere on the site. */
 .mapLeftItem[aria-pressed="true"] .mapLeftLabel {
-  font-weight: 500;
   text-decoration: underline;
   text-decoration-color: var(--mark);
   text-decoration-thickness: 2px;
@@ -142,11 +141,47 @@
   border-top: 1px solid var(--rule-strong);
   padding-top: 1.5rem;
 }
-@media (max-width: 47.99rem) {
+/* Phones: one list above the other, each as wide as the screen allows, and a
+   channel down the left side that belongs to the strings alone. */
+@media (max-width: 39.99rem) {
+  .map {
+    gap: 2rem;
+  }
   .mapGrid {
-    column-gap: 2.75rem;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.25rem;
+    padding-left: clamp(3rem, 15vw, 4rem);
+  }
+  .mapRightCol {
+    max-width: none;
+  }
+  .mapCaption {
+    margin-bottom: 0;
+  }
+  .mapLeftItem {
+    justify-content: center;
+    gap: 0.25rem;
+    width: 100%;
+    min-height: 4rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--rule);
   }
   .mapLeftLabel {
-    font-size: 1.35rem;
+    font-size: 1.75rem;
+  }
+  .mapRightItem {
+    display: flex;
+    align-items: center;
+    position: relative;
+    min-height: 2.75rem;
+    padding: 0.4rem 0;
+    font-size: 1rem;
+  }
+  /* The mark sits where the string is tied, so the word beside it never shifts. */
+  .mapRightItem[data-on="1"]::before {
+    position: absolute;
+    top: calc(50% - 3px);
+    left: -11px;
+    margin: 0;
   }
 }

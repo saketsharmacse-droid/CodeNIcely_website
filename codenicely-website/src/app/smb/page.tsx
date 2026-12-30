@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AudiencePage } from "@/components/pages/more/AudiencePage";
+import { WorkshopPage } from "@/components/pages/worlds/WorkshopPage";
 import { audiences } from "@/content/pagesMore";
 
 const a = audiences.smb;
@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <AudiencePage a={a} scene="fig-owner" />;
+  return <WorkshopPage />;
 }

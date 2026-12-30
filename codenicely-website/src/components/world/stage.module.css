@@ -1,0 +1,79 @@
+/*
+ * A stop in a world: a tall section with a screen-high hold inside it. On wide
+ * screens the hold stays put while the section passes and the camera moves. Each
+ * page composes its words on the hold with its own styles; `data-set` then stands
+ * them in the scene exactly there (runtime.ts), and `data-place` lays a few on a
+ * surface. On small screens the words are at the foot of the hold, under the
+ * picture, on ground that rises out of the scene (`--ground`).
+ */
+.stop {
+  position: relative;
+  min-height: 108svh;
+}
+.hold {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 108svh;
+  padding: 54svh var(--margin) max(9svh, 1.5rem);
+}
+@media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
+  .hold {
+    align-items: flex-start;
+  }
+  .hold > * {
+    position: relative;
+  }
+  :global([data-flat]) .hold::before {
+    content: "";
+    position: absolute;
+    inset: 30svh 0 0;
+    background: linear-gradient(to bottom, transparent, var(--ground, #14110e) 25svh, var(--ground, #14110e) calc(100% - 14svh), transparent);
+  }
+}
+/* A phone on its side: the words keep the left, the picture the right. */
+@media (max-width: 63.99rem) and (max-height: 31rem) and (orientation: landscape) {
+  .hold {
+    padding-top: 24svh;
+  }
+  .hold > * {
+    max-width: 58%;
+  }
+  :global([data-flat]) .hold::before {
+    inset: 0;
+    background: linear-gradient(to right, var(--ground, #14110e) 34%, transparent 76%);
+  }
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .stop {
+    height: 190svh;
+    min-height: 0;
+  }
+  .long {
+    height: 220svh;
+  }
+  .hold {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 0;
+    padding-block: 0 8svh;
+  }
+}
+/* A link to a section arrives where its stop does: the camera is there and the words are in place. */
+:global([data-wide]) [id]:has(> .stop),
+:global([data-wide]) .stop[id] {
+  scroll-margin-top: -30svh;
+}
+.hold [data-set] {
+  transform-origin: 0 0;
+}
+:global([data-wide]) .hold [data-place] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  background: none;
+  box-shadow: none;
+  transform-origin: 0 0;
+}

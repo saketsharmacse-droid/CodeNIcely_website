@@ -43,8 +43,13 @@ export const aboutPage = {
   mission: {
     title: "Mission First, Always",
     body: "Our mission is to help 1,000 teams build ₹1,000 crore companies — powered by AI, accelerated by human insight, and built for scale.",
+    quote: "We believe founders shouldn’t need permission, capital, or code to build their vision.",
   },
-  leadership: { title: "Founders & Leadership", intro: "Meet the visionaries driving CodeNicely’s mission forward" },
+  leadership: {
+    title: "Founders & Leadership",
+    intro: "Meet the visionaries driving CodeNicely’s mission forward",
+    quote: "We started CodeNicely with a simple belief: every founder deserves world-class technical execution without the complexity. Today, we’re proud to be the technical co-founders for ambitious builders worldwide.",
+  },
   philosophy: {
     title: "Our Philosophy",
     subtitle: "From Idea to Impact — Powered by AI, Delivered by Humans",
@@ -86,6 +91,12 @@ export const fxPage = {
   badge: "Introducing Fx Framework",
   title: "The World’s First Founder Experience Framework",
   intro: "Everyone talks about UX and CX. We believe it’s time the world talks about Fx — Founder Experience.",
+  figures: [
+    { value: "100%", label: "Founder-Focused" },
+    { value: "21 days", label: "MVP Launch" },
+    { value: "200+", label: "Founders Helped" },
+    { value: "0", label: "Marketing Budget" },
+  ],
   supported: {
     title: "The Founder Deserves to Be Supported",
     body: "Behind every product, every launch, and every milestone is a founder carrying the vision forward.",
@@ -133,19 +144,26 @@ export const fxPage = {
 };
 
 export const globalImpactPage = {
+  kicker: "Our Mission",
   title: "Global Impact: The 1000×1000 Mission",
   intro:
     "We’re not just building products — we’re building the future of how products get built. Our mission: 1000 products, 1000 founder stories, one transformative decade.",
   closing: {
     title: "Join the 1000×1000 Movement",
     body: "Every product we build makes the world a little more innovative, accessible, and human-centered. Be part of the movement that’s redefining what’s possible for founders everywhere.",
+    primary: "Start Your Journey",
+    second: "Learn About 1000×1000",
   },
 };
 
 export const manifestoPage = {
   title: "The CodeNicely Manifesto",
+  quote: "“We believe founders shouldn’t need permission, capital, or code to build their vision.”",
   intro: "CodeNicely’s product philosophy: built with AI, perfected by humans.",
-  closing: { title: "Join the Movement", body: "Ready to turn your vision into velocity? Let’s build something remarkable together." },
+  beliefs: "Our Core Beliefs",
+  promise: "Our Promise",
+  mission: "Our Mission",
+  closing: { title: "Join the Movement", body: "Ready to turn your vision into velocity? Let’s build something remarkable together.", cta: "Start Your Journey" },
 };
 
 export const faqPage = {

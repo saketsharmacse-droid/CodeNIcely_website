@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AudiencePage } from "@/components/pages/more/AudiencePage";
+import { EnginePage } from "@/components/pages/worlds/EnginePage";
 import { audiences } from "@/content/pagesMore";
 
 const a = audiences.scaleups;
@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <AudiencePage a={a} scene="fig-pod" />;
+  return <EnginePage />;
 }

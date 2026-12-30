@@ -191,7 +191,7 @@ export function HeroWires() {
     });
 
     // ---------- Exit: tension released as the next chapter covers the opening ----------
-    const next = hero.nextElementSibling as HTMLElement | null;
+    const next = (hero.nextElementSibling ?? hero.parentElement?.nextElementSibling ?? null) as HTMLElement | null;
     let exitRaf = 0;
     let lastK = -1;
     function exit() {

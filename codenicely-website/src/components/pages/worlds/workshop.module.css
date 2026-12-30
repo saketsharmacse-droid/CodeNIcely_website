@@ -1,0 +1,72 @@
+/* A small business at night, room by room, and then the morning. Lines come on like lamps: no travel, only light. */
+.world {
+  --title: min(6.6vw, 11.8svh);
+  --title-w: 48vw;
+  --claim: min(5.4vw, 9.6svh);
+  --in-y: 0;
+  --in-t: 1s;
+}
+.night,
+.morning {
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+.night {
+  --ground: #16110e;
+  --ink-2: #e6dccd;
+  --mark-ink: #f7c1a7;
+}
+.morning {
+  --ground: #ece2d1;
+  --ink-2: #322b24;
+  --mark-ink: #571b06;
+}
+.approach > span {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--mark-ink);
+  font-size: 0.9375rem;
+}
+.words > .approach,
+.approach {
+  font-weight: 500;
+}
+.why dl {
+  margin-top: 1.2rem;
+}
+.why dl > div {
+  padding: 0.8rem 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+}
+.why dt {
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+.why dd {
+  margin-top: 0.2rem;
+  line-height: 1.45;
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .title :global(h2) {
+    font-size: min(5.8vw, 10.4svh);
+  }
+  .why {
+    top: 14svh !important;
+  }
+  .why :global(h2) {
+    font-size: min(4.6vw, 8.2svh);
+  }
+  .why dl {
+    max-width: 36vw;
+    margin-top: 2svh;
+  }
+  .why dl > div {
+    padding: 1.3svh 0;
+  }
+  .why dt {
+    font-size: clamp(1.0625rem, 1.35vw, 1.5rem);
+  }
+  .why dd {
+    font-size: clamp(1rem, 1.12vw, 1.3rem);
+  }
+}

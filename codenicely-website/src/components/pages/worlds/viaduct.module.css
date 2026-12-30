@@ -1,0 +1,71 @@
+.world {
+  --claim: min(4.6vw, 8.4svh);
+  --claim-w: 40vw;
+  --title: min(5.2vw, 9.4svh);
+  --title-w: 43vw;
+  --in-x: 0;
+  --in-y: 0.35em;
+  --in-t: 0.9s;
+}
+.day {
+  --ground: #ebe2d1;
+  --ink-2: #2f2922;
+  --mark-ink: #571b06;
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+.country {
+  color: var(--mark-ink);
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(1.35rem, min(1.9vw, 3.4svh), 2.2rem);
+  line-height: 1.1;
+}
+.roll {
+  margin-top: 1.1rem;
+}
+.world .roll h4 {
+  margin-bottom: 0.3rem;
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.2rem;
+}
+.world .links a {
+  gap: 0.35rem;
+}
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em 1.1em;
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 3.4vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .world .group {
+    top: 13svh;
+    width: 41vw;
+    max-width: none;
+  }
+  .roll {
+    gap: 2.4svh 2.2vw;
+  }
+  .world .roll h4 {
+    font-size: min(2vw, 3.6svh);
+  }
+  .world .roll p {
+    font-size: clamp(1rem, min(1.14vw, 2.05svh), 1.35rem);
+    line-height: 1.38;
+  }
+}

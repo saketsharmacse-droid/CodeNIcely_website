@@ -180,19 +180,19 @@
   :global(html.pt-covered) .atmos {
     opacity: 0;
     transform: scale(1.08);
-    animation: hero-failsafe 0.6s 11s forwards;
+    animation: hero-failsafe 0.6s 7.2s forwards;
   }
   :global(html.intro-run:not(.intro-open)) .rise,
   :global(html.pt-covered) .rise {
     opacity: 0;
     transform: translate3d(0, 16px, 0);
-    animation: hero-failsafe 0.6s 11s forwards;
+    animation: hero-failsafe 0.6s 7.2s forwards;
   }
   /* The lines arrive on their wires: hidden until the wires are drawn. Once
      HeroWires is live (data-live) it owns the lines' opacity. */
   :global(html.intro-run) .title:not([data-live]) [data-line] {
     opacity: 0;
-    animation: hero-failsafe 0.6s 11s forwards;
+    animation: hero-failsafe 0.6s 7.2s forwards;
   }
 }
 @keyframes hero-failsafe {

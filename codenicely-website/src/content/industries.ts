@@ -204,6 +204,38 @@ export const industries: Industry[] = [
   },
 ];
 
+/** What the official industry pages say around each industry's own part. */
+export const industryCopy = {
+  cta: "Book a 20-minute call",
+  pains: "Sound familiar?",
+  project: "Your first project",
+  scope: "What we build",
+  timeline: "Timeline",
+  own: "What you own at the end",
+  price: "Fixed price, quoted after a free scoping call.",
+  how: "How it works",
+  built: "What we have built",
+  tools: "Works with what you run",
+  toolsBody: "We can integrate with the tools you already use. We read from them first, and write back only where you want us to.",
+  toolsList: (ind: Industry) => ["QuickBooks", "Excel and Google Sheets", `Your existing ${ind.coreSystem}`],
+  questions: "Questions owners ask us",
+  closing: { title: "Tell us one problem that costs your team time every week.", body: "We will tell you whether a first project can fix it.", badges: ["20 minutes, no slide deck", "Fixed price, quoted after a free scoping call.", "First project in 4–8 weeks", "You own the code"] },
+} as const;
+
+type Proof = { name: string; sector: string; built: string; url: string; study?: string };
+/** Shown on the industry pages, in the words those pages use. */
+const PROOF: Proof[] = [
+  { name: "Tirupati Structures", sector: "Steel distribution, India", built: "Their steel trading ERP, the Karya platform and their website.", url: "https://www.tirupati.one/" },
+  { name: "BigMint", sector: "Steel and commodities market intelligence, India", built: "Internal tools, in an ongoing partnership.", url: "https://www.bigmint.co/" },
+  { name: "SteelOS", sector: "Our own product, India", built: "Our steel trading and fabrication ERP, live at thesteelos.com. We built it. It is built for India and not offered in the US.", url: "https://thesteelos.com" },
+  { name: "Vahak", sector: "Road freight marketplace, India", built: "Product development services across their marketplace.", url: "https://www.vahak.in/", study: "vahak" },
+  { name: "MedX", sector: "Medicine delivery, India", built: "The software running their delivery operations.", url: "https://themedx.in/" },
+  { name: "The Dhobi App", sector: "Laundry pickup and delivery, India", built: "Their end-to-end platform, from booking to delivery.", url: "https://thedhobiapp.com/" },
+  { name: "Community Management Associates", sector: "Community association management, US", built: "Internal tools for the teams running their communities.", url: "https://www.cmacommunities.com/" },
+];
+export const proofOf = (ind: Industry) => PROOF.filter((p) => ind.proof.includes(p.name)).sort((a, b) => ind.proof.indexOf(a.name) - ind.proof.indexOf(b.name));
+export const proofIntro = (ind: Industry) => (ind.proof.length > 1 ? "Real clients you can look up. Most are outside the US. The operations problems are the same." : "A real client you can look up.");
+
 export function industryFaq(ind: Industry) {
   const sys = ind.coreSystem;
   return [

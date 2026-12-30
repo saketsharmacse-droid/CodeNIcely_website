@@ -15,7 +15,7 @@ export function CopyEmail({ email }: { email: string }) {
     <div className="flex flex-wrap items-center gap-3 [container-type:inline-size]">
       <a
         href={`mailto:${email}`}
-        className="t-display text-display-s link-u whitespace-nowrap"
+        className="t-display text-display-s link-u whitespace-nowrap [text-transform:none]"
         style={{ fontSize: `min(var(--text-display-s), ${(100 / (email.length * 0.5 + 0.6)).toFixed(2)}cqi)` }}
       >
         {email}

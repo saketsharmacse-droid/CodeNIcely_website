@@ -40,32 +40,36 @@
   --color-ash: #a99e8f;
   --color-error: #a3152b;
 
-  /* Type: Big Shoulders for claims, Fraunces (upright only) for statements,
-     Switzer for text and interface. Self-hosted. See "Typographic roles". */
-  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
-  --font-claim: var(--font-big-shoulders), "Arial Narrow", "Roboto Condensed", sans-serif;
+  /* Type. One display face for the whole site: Antonio Bold in capitals with the
+     Spylt page's own tracking (-0.35vw on 7.2vw type, so -0.048em). It carries
+     headings, statements, labels and figures. Paragraphs and the interface are
+     Switzer. The WE CODE NICELY. signature alone stays in Big Shoulders.
+     Self-hosted. See "Typographic roles". */
+  --font-claim: var(--font-antonio), var(--font-big-shoulders), "Arial Narrow", sans-serif;
+  --font-signature: var(--font-big-shoulders), "Arial Narrow", sans-serif;
+  --track-claim: -0.042em;
+  --font-display: var(--font-claim);
   --font-sans: var(--font-switzer), ui-sans-serif, system-ui, sans-serif;
 
-  /* The statement scale (Fraunces). Weight and tracking are set per size,
-     as a typesetter would: the largest sizes are a touch lighter and tighter
-     (Fraunces' optical size already sharpens them), the smaller ones a touch
-     heavier and more open so they hold up beside text. */
-  --text-display-xl: clamp(2.875rem, 0.6rem + 8.2vw, 8.5rem);
-  --text-display-xl--line-height: 0.95;
-  --text-display-xl--letter-spacing: -0.03em;
-  --text-display-xl--font-weight: 380;
-  --text-display-l: clamp(2.35rem, 1.1rem + 4vw, 5.25rem);
-  --text-display-l--line-height: 0.99;
-  --text-display-l--letter-spacing: -0.024em;
-  --text-display-l--font-weight: 390;
-  --text-display-m: clamp(1.75rem, 1.15rem + 2vw, 3.125rem);
+  /* The display scale. Tracking opens as the size drops, where tight
+     condensed capitals would close up. Antonio is tall in the cap (0.86 em),
+     so lines need the full em between them. */
+  --text-display-xl: clamp(3.3rem, 0.7rem + 9.4vw, 10rem);
+  --text-display-xl--line-height: 1;
+  --text-display-xl--letter-spacing: -0.045em;
+  --text-display-xl--font-weight: 700;
+  --text-display-l: clamp(2.7rem, 1.2rem + 4.8vw, 6.25rem);
+  --text-display-l--line-height: 1.02;
+  --text-display-l--letter-spacing: -0.04em;
+  --text-display-l--font-weight: 700;
+  --text-display-m: clamp(2rem, 1.25rem + 2.4vw, 3.75rem);
   --text-display-m--line-height: 1.06;
-  --text-display-m--letter-spacing: -0.017em;
-  --text-display-m--font-weight: 420;
-  --text-display-s: clamp(1.375rem, 1.12rem + 0.8vw, 1.875rem);
-  --text-display-s--line-height: 1.14;
-  --text-display-s--letter-spacing: -0.01em;
-  --text-display-s--font-weight: 440;
+  --text-display-m--letter-spacing: -0.03em;
+  --text-display-m--font-weight: 700;
+  --text-display-s: clamp(1.5rem, 1.22rem + 0.9vw, 2.05rem);
+  --text-display-s--line-height: 1.12;
+  --text-display-s--letter-spacing: -0.012em;
+  --text-display-s--font-weight: 700;
   --text-lead: clamp(1.125rem, 1.02rem + 0.4vw, 1.375rem);
   --text-lead--line-height: 1.45;
   --text-lead--letter-spacing: -0.006em;
@@ -97,7 +101,7 @@
    lines ("Engineering Pods") fit the 280 px measure instead of leaving one word. */
 @media (max-width: 22.49rem) {
   :root {
-    --text-display-l: clamp(2.25rem, 1.1rem + 4vw, 5.25rem);
+    --text-display-l: clamp(2.5rem, 1.2rem + 4.8vw, 6.25rem);
   }
 }
 
@@ -171,7 +175,7 @@
   --focus: var(--color-ember-light);
   --mark: var(--color-ember);
   --btn-bg: var(--color-ember);
-  --btn-fg: var(--color-carbon);
+  --btn-fg: #0a0706;
   --btn-wipe: var(--color-bone);
   --btn-wipe-fg: var(--color-carbon);
 }
@@ -186,7 +190,7 @@
   --focus: var(--color-ember-light);
   --mark: var(--color-ember);
   --btn-bg: var(--color-ember);
-  --btn-fg: var(--color-carbon);
+  --btn-fg: #0a0706;
   --btn-wipe: var(--color-bone);
   --btn-wipe-fg: var(--color-carbon);
 }
@@ -270,61 +274,52 @@
 
 /* ---------- Typographic roles ---------- */
 @layer components {
-  .t-display {
-    font-family: var(--font-display);
-    font-weight: 400;
+  /* The display voice: Antonio as the Spylt page sets it. */
+  .t-display,
+  .t-claim {
+    font-family: var(--font-claim);
+    font-weight: 700;
     font-style: normal;
-    font-optical-sizing: auto;
-    font-variation-settings: "SOFT" 30, "WONK" 0;
+    text-transform: uppercase;
     letter-spacing: -0.02em;
+    word-spacing: 0.07em;
+    font-kerning: normal;
   }
-  /* Emphasis inside a display line: no italics. A lighter cut of the same
-     upright face gives editorial contrast without a second style. */
+  .t-claim {
+    letter-spacing: var(--track-claim);
+    line-height: 1;
+  }
   .t-display em,
   .t-display i {
     font-style: normal;
-    font-weight: 300;
-    font-variation-settings: "SOFT" 60, "WONK" 0;
+    font-weight: 500;
   }
   em,
   i {
     font-style: normal;
   }
-  /* Claims: Big Shoulders in capitals, very large, few words. Three voices on
-     the site and nothing between: claims (this), statements (.t-display,
-     Fraunces) and text (Switzer). */
-  .t-claim {
-    font-family: var(--font-claim);
-    font-weight: 800;
-    font-style: normal;
-    text-transform: uppercase;
-    letter-spacing: -0.004em;
-    line-height: 0.86;
-    font-kerning: normal;
-  }
-  /* Small labels (group headings, field groups, status words): sentence-case
-     sans. Phase 6 removed the mono uppercase eyebrow style site-wide. */
-  .t-label {
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    line-height: 1.4;
-    letter-spacing: 0;
-    font-weight: 500;
-  }
-  /* A kicker above a heading, in sentence case. Used only where it informs. */
+  /* Small labels and kickers: the same face, let out so it reads at text size. */
+  .t-label,
   .t-kicker {
-    font-family: var(--font-sans);
-    font-size: 0.9375rem;
-    line-height: 1.4;
-    letter-spacing: 0;
-    font-weight: 500;
+    font-family: var(--font-claim);
+    font-size: 1rem;
+    line-height: 1.3;
+    letter-spacing: 0.012em;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .t-kicker {
+    font-size: 1.125rem;
   }
   .t-note {
     font-family: var(--font-sans);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     line-height: 1.4;
     letter-spacing: 0.005em;
     font-weight: 500;
+  }
+  .t-display.t-tabular {
+    text-transform: none; /* 1Cr+ is not 1CR+ */
   }
   .t-tabular {
     font-variant-numeric: tabular-nums lining-nums;
@@ -388,15 +383,25 @@
   }
 
   /* Text links */
+  /* The resting rule always shows (a link is identifiable without hover).
+     On hover an ink line draws over it from the left; on leave it retracts
+     to the right. Multi-line links draw across their lines in order. */
   .link-u {
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.22em;
-    text-decoration-color: var(--rule-strong);
-    transition: text-decoration-color var(--dur-fast) linear;
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--rule-strong), var(--rule-strong));
+    background-repeat: no-repeat;
+    background-size: 0% 1px, 100% 1px;
+    background-position: 100% calc(100% - 0.06em), 0 calc(100% - 0.06em);
+    transition: background-size 420ms var(--ease-out);
   }
-  .link-u:hover {
-    text-decoration-color: currentColor;
+  .link-u:is(:hover, :focus-visible) {
+    background-size: 100% 1px, 100% 1px;
+    background-position: 0 calc(100% - 0.06em), 0 calc(100% - 0.06em);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .link-u {
+      transition: none;
+    }
   }
   /* Links in lists (footer, menus): the underline appears on hover and focus. */
   .link-h {
@@ -742,7 +747,8 @@
    it goes. Pointer devices only; touch navigates on tap. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .go-title {
-    transition: translate 520ms var(--ease-out);
+    transition:
+      translate 520ms var(--ease-out);
   }
   .group:is(:hover, :focus-visible) .go-title {
     translate: 0.28em 0;
@@ -876,6 +882,130 @@
     padding-block: 0.06em 0.14em;
     margin-block: -0.06em -0.14em;
   }
+  .st-word-mask {
+    padding: 0.06em 0.06em 0.16em;
+    margin: -0.06em -0.06em -0.16em;
+  }
+}
+
+/* ---------- Heading voices, handoffs (docs/TYPOGRAPHY_SYSTEM.md §3,
+   docs/MOTION_LANGUAGE.md) ----------
+   Start states are set by ScrollStory, so without scripts or under reduced
+   motion every heading is plain, solid, fully set text. */
+@property --fill {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+@property --rise {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+/* Ink: the statement is drawn in outline (the blueprint) and fills with ink. */
+.st-ink {
+  color: color-mix(in srgb, var(--on-surface) calc(var(--fill) * 100%), transparent);
+  -webkit-text-stroke: calc((1 - var(--fill)) * 0.022em) var(--on-surface);
+}
+/* Lines split at their final width never re-wrap while a voice plays. */
+[data-voice="chars"] .st-line,
+[data-voice="weight"] .st-line {
+  white-space: nowrap;
+}
+/* Handoff: the section before rests beneath; the arriving one is a surface
+   laid over it, its top corners and shadow settling as it takes the screen
+   (carbon and forge plates already open from an inset card instead). */
+[data-receding] {
+  position: relative;
+  z-index: 0;
+}
+[data-rising] {
+  position: relative;
+  z-index: 1;
+}
+/* The arriving surface casts a soft shadow up onto the one beneath; it fades
+   as the surface takes the screen. A small strip whose opacity changes: no
+   repaint of the section itself. */
+[data-rising]:not([data-surface="carbon"], [data-surface="forge"])::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 56px;
+  transform: translateY(-100%);
+  background: linear-gradient(to top, rgb(23 19 15 / 0.16), rgb(23 19 15 / 0));
+  opacity: var(--rise);
+  pointer-events: none;
+}
+/* The shade that dims a receding section (ScrollStory adds it). */
+.handoff-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: var(--color-carbon);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Drawn lists (components/pages/services/Bullets): each dash draws from
+   the left, then its item settles in beside it, 70 ms apart. */
+@media (prefers-reduced-motion: no-preference) {
+  html.rv .bullets > li > span:first-child {
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 700ms var(--ease-draw) calc(var(--i, 0) * 70ms + 180ms);
+  }
+  html.rv .bullets > li > span:last-child {
+    opacity: 0;
+    translate: -0.35em 0;
+    transition:
+      opacity 620ms var(--ease-out) calc(var(--i, 0) * 70ms + 300ms),
+      translate 620ms var(--ease-out) calc(var(--i, 0) * 70ms + 300ms);
+  }
+  html.rv .bullets[data-in] > li > span:first-child {
+    transform: none;
+  }
+  html.rv .bullets[data-in] > li > span:last-child {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Answering rows: a ruled list's row answers the pointer. The title steps
+   forward; the row's rule fills
+   in ember from the left. Pointer devices only. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* The fill rides D1's drawn rule (its ::after), so the two never stack. */
+  html.rv [data-rules] > li::after {
+    background:
+      linear-gradient(var(--color-ember), var(--color-ember)) no-repeat 0 0 / 0% 100%,
+      var(--rule);
+    transition:
+      transform 1.25s var(--ease-out),
+      background-size 700ms var(--ease-out);
+    transition-delay: calc(var(--reveal-delay, 0) * 1ms + 140ms), 0ms;
+  }
+  html.rv [data-rules] > li:hover::after {
+    background-size: 100% 100%, auto;
+  }
+  [data-rules] > li h3 {
+    transition:
+      translate 520ms var(--ease-out);
+  }
+  [data-rules] > li:hover h3 {
+    translate: 0.22em 0;
+  }
+}
+
+/* Whole sentences in the display face (quotes, scope lines) lose the capitals,
+   so they can be read rather than looked at. Outside the layers: it has the
+   last word over the size utilities. */
+.t-sentence,
+blockquote.t-display {
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  text-transform: none;
 }
 
 /* Rattle (components/motion/Rattle): the chosen headings' words, wrapped on
@@ -909,6 +1039,12 @@ html.lenis body {
 .lenis.lenis-stopped {
   overflow: clip;
 }
+/* Something is open over the page (lib/lenis: holdScroll). On the root only:
+   on the body as well, the body would become a scroller of its own and every
+   sticky scene inside it would let go of its place. */
+html.scroll-held {
+  overflow: hidden;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -939,5 +1075,143 @@ html.lenis body {
 @media (prefers-reduced-motion: reduce) {
   .page-enter {
     animation-name: page-enter-fade;
+  }
+}
+
+/* ---------- Information patterns (components/motion/patterns,
+   docs/STORYTELLING_PROPOSAL.md) ----------
+   Start states are applied by script, so without scripts or under reduced
+   motion every element below is in its finished, fully legible state. */
+
+/* Read voice: words turn from the secondary to the primary ink. */
+.st-read {
+  color: color-mix(in oklab, var(--on-surface) calc(var(--fill) * 100%), var(--on-surface-2));
+}
+
+/* Cascade lines: masks a little larger than the type, so nothing is cut. */
+.mo-line-mask {
+  padding-block: 0.08em 0.16em;
+  margin-block: -0.08em -0.16em;
+}
+
+/* Decode overlay (AI Studio): plays over the transparent real text. */
+.mo-decode {
+  position: absolute;
+  inset: 0;
+  color: var(--on-surface);
+  pointer-events: none;
+}
+
+/* Ledger rows: the rule is a real element (drawn by the ledger pattern). */
+[data-motion="ledger"] [data-rule] {
+  transform-origin: 0 50%;
+}
+.ledger-fig-mask {
+  display: inline-block;
+  overflow: clip;
+  padding-block: 0.1em 0.14em;
+  margin-block: -0.1em -0.14em;
+}
+.ledger-fig-mask > [data-fig] {
+  display: inline-block;
+}
+
+/* Focus: while the reader is inside a capability list (wide screens), the
+   row on the reading line leads and the others step back. */
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  /* The focus state changes colour and a translate only: an axis change
+     re-lays the text out every frame of its transition. */
+  [data-motion="focus"] [data-focus-title] {
+    transition:
+      color 450ms ease,
+      translate 520ms var(--ease-out);
+  }
+  html.rv [data-motion="focus"][data-focusing] > :not([data-active]) [data-focus-title] {
+    color: color-mix(in oklab, var(--on-surface) 58%, var(--surface));
+  }
+  [data-motion="focus"] > [data-active] [data-focus-title] {
+    translate: 0.22em 0;
+  }
+  /* The drawn rule (D1) fills ember under the active row. */
+  html.rv [data-motion="focus"][data-rules] > li::after {
+    background:
+      linear-gradient(var(--color-ember), var(--color-ember)) no-repeat 0 0 / 0% 100%,
+      var(--rule);
+    transition:
+      transform 1.25s var(--ease-out),
+      background-size 700ms var(--ease-out);
+  }
+  html.rv [data-motion="focus"][data-rules] > li[data-active]::after {
+    background-size: 100% 100%, auto;
+  }
+}
+
+/* Thread: a spine drawn down a sequence in time, nodes and dates filling as
+   it reaches them. Only while the pattern runs (data-threading). */
+@property --thread {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="thread"][data-threading] {
+    --thread-x: -0.85rem;
+    position: relative;
+  }
+  @media (min-width: 48rem) {
+    [data-motion="thread"][data-threading] {
+      --thread-x: -1.75rem;
+    }
+  }
+  [data-motion="thread"][data-threading]::before,
+  [data-motion="thread"][data-threading]::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--thread-x);
+    width: 1px;
+    pointer-events: none;
+  }
+  [data-motion="thread"][data-threading]::after {
+    background: var(--rule);
+  }
+  [data-motion="thread"][data-threading]::before {
+    z-index: 1;
+    background: var(--color-ember);
+    transform-origin: 50% 0;
+    transform: scaleY(var(--thread));
+  }
+  [data-motion="thread"][data-threading] > li {
+    position: relative;
+  }
+  [data-motion="thread"][data-threading] > li::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: -4px;
+    left: calc(var(--thread-x) - 3px);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--rule-strong);
+    transition:
+      background 400ms ease,
+      box-shadow 400ms ease;
+  }
+  [data-motion="thread"][data-threading] > li[data-reached]::before {
+    background: var(--color-ember);
+    box-shadow: inset 0 0 0 1px var(--color-ember);
+  }
+  [data-motion="thread"][data-threading] [data-when] {
+    transition:
+      color 600ms ease,
+      -webkit-text-stroke-color 600ms ease;
+    -webkit-text-stroke: 1px transparent;
+  }
+  [data-motion="thread"][data-threading] > li:not([data-reached]) [data-when] {
+    color: transparent;
+    -webkit-text-stroke-color: var(--on-surface-2);
   }
 }

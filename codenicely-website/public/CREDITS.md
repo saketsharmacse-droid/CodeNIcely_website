@@ -54,6 +54,8 @@ Poly Haven assets are released under **CC0 1.0**: public domain, with no attribu
 
 | File (`/public/3d/tex`) | Source | Licence |
 |---|---|---|
+| `../worlds/door/plaster*.webp` | Poly Haven, Painted Plaster Wall | CC0 1.0 |
+| `../worlds/spark/wood*.webp`, `../worlds/door/wood*.webp` | Poly Haven, Wood Table Worn | CC0 1.0 |
 | `oak-veneer.webp`, `oak-veneer-rough.webp` | Poly Haven "Oak Veneer 01" by Jenelle van Heerden (diffuse and roughness maps) | CC0 |
 
 ## Planet and sky textures: Solar System Scope (CC BY 4.0, attribution required)
@@ -65,6 +67,7 @@ These maps are by **Solar System Scope** (https://www.solarsystemscope.com/textu
 | `earth-day.webp` | 2k Earth day map |
 | `earth-night.webp` | 2k Earth night map |
 | `earth-clouds.webp` | 2k Earth clouds |
+| `/public/3d/worlds/observatory/day.webp`, `night.webp`, `clouds.webp` and their `-s` versions | The 8k Earth day, night and cloud maps, downsized to 4096, 2048 and 1024 pixels wide, the night map in greyscale. Shown on the Global Impact page, which carries the credit |
 | `earth-ocean.webp` | A derivative: an ocean mask computed from the 2k day map (wherever blue exceeds red), used for sun glint |
 | `jupiter.webp` | 2k Jupiter (light quality tier) |
 | `jupiter-4k.webp` | "8k Jupiter" download (served by Solar System Scope at 4096×2048), re-encoded to WebP (full quality tier) |
@@ -132,6 +135,22 @@ Deliberately **not** used:
 
 - Image-21077, Image-39653 and Image-64839, until CodeNicely confirms what they show;
 - Video-56824, a copyrighted film clip.
+
+## Cinematic worlds: Poly Haven scans (CC0)
+
+The three pilot worlds (`/public/3d/worlds`) combine models and surfaces made for this site in Blender (scripts in `tools/worlds`) with scans from [Poly Haven](https://polyhaven.com), all under [CC0](https://polyhaven.com/license). Each scan was simplified, re-coloured or re-arranged, and its textures were resized and re-encoded as WebP. No scan is hotlinked.
+
+| World | Models | Textures |
+|---|---|---|
+| Forest (`/non-tech-founders`) | fir_tree_01, fir_sapling_medium, fern_02, rock_moss_set_01, dead_tree_trunk_02, tree_stump_01 | forest_leaves_02, forrest_ground_01, forest_ground_04, bark_brown_02 |
+| Dive (`/case-studies`) | ocean_buoy, coast_rocks_01, coast_rocks_05, namaqualand_boulders_01 | dark_rock_02, coral_mud_01, concrete_floor_worn_001 |
+| Fabrication (`/industries/metal-fabrication`) | flood_lights, propane_tank, metal_toolbox, steel_frame_shelves_01, ladder_sectioned_01, utility_box_01 | concrete_floor_worn_001, corrugated_iron_02, rust_coarse_01, green_metal_rust |
+
+Made for this site: the terrain, trail boards, posts and lanterns; the reef's form, kelp, sponges, fans, fish, lamps and foundation block; the whole fabrication shop, its machines, the welder (a figure with a mask, not a likeness of anyone) and the steel frame.
+
+## Big Shoulders Stencil: SIL Open Font License 1.1
+
+`src/fonts/BigShouldersStencil-Variable-latin.woff2`, by the Big Shoulders Project Authors, from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/bigshouldersstencil). Cut down to Latin characters and weights 600 to 900. Same project and licence as Big Shoulders (`src/fonts/BigShoulders-OFL.txt`). Used only on the metal fabrication page.
 
 ## Brand
 

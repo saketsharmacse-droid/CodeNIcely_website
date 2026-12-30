@@ -1,0 +1,67 @@
+.world {
+  --claim: min(6vw, 10.6svh);
+  --claim-w: 42vw;
+  --title: min(7.4vw, 13svh);
+  --title-w: 44vw;
+  --in-x: 0;
+  --in-y: 0.35em;
+  --in-t: 1s;
+}
+.night {
+  --ground: #16110e;
+  --ink-2: #e6ddd0;
+  --mark-ink: #f7c1a7;
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+.promise {
+  max-width: 20ch;
+  color: var(--on-surface);
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(1.6rem, min(2.5vw, 4.4svh), 3rem);
+  line-height: 1.15;
+}
+.world .tagline {
+  max-width: 24ch;
+  margin-top: 0.6rem;
+  color: var(--mark-ink);
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(1.4rem, min(2.1vw, 3.8svh), 2.6rem);
+  line-height: 1.16;
+}
+.world .stats {
+  margin-top: 1.4rem;
+}
+.go {
+  margin-top: 1.6rem;
+}
+.sheet {
+  display: grid;
+  gap: 1.6rem 2.4vw;
+}
+.sheet h3 {
+  margin-bottom: 0.8rem;
+  color: var(--mark-ink);
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(1.5rem, min(2.1vw, 3.8svh), 2.6rem);
+  line-height: 1.1;
+}
+.sheet li {
+  padding: 0.6rem 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .sheet {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sheet li {
+    padding: 1.25svh 0;
+    font-size: clamp(1.0625rem, min(1.25vw, 2.3svh), 1.45rem);
+  }
+}

@@ -1,0 +1,453 @@
+/*
+ * How words are set in a world. A page gives its own ground and ink and may
+ * change the measure, the size and the way lines arrive:
+ *   --ground, --ink-2, --mark-ink   colours
+ *   --claim, --claim-w              size of a statement, width of its column
+ *   --in-x, --in-y, --in-t          where lines arrive from, and how long they take
+ */
+.page {
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+.head {
+  --on-surface-2: var(--ink-2);
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+}
+.head > div {
+  width: 100%;
+}
+.words {
+  width: 100%;
+}
+.claim {
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 11vw, 5.2rem);
+  line-height: 1.03;
+  letter-spacing: var(--track-claim);
+  word-spacing: 0.07em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.words > p {
+  max-width: 34rem;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.words > .tag {
+  margin: 0 0 0.5rem;
+  color: var(--mark-ink);
+  font-family: var(--font-claim);
+  font-weight: 600;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+.figures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem 1.5rem;
+  margin-top: 1.6rem;
+}
+.figures > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+.figures dt {
+  font-size: 0.9375rem;
+}
+.figures dd {
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: 2.6rem;
+  line-height: 1.08;
+}
+.list {
+  margin-top: 1.2rem;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.list > li {
+  padding: 0.62rem 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+}
+.high {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  margin-top: 2rem;
+  font-weight: 500;
+}
+/* A part that is read closely and at its own length: it scrolls past while the scene waits. */
+.flow {
+  position: relative;
+  padding: clamp(4rem, 12svh, 8rem) 0;
+}
+.flow > div {
+  padding-inline: var(--margin);
+}
+.close > section {
+  min-height: 100svh;
+  align-content: end;
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .head {
+    align-items: center;
+  }
+  .head h1 {
+    max-width: var(--title-w, 46vw);
+    font-size: var(--title, min(5.4vw, 9.6svh));
+  }
+  .head :global(.measure-lead) {
+    max-width: 36vw;
+  }
+  .high {
+    max-width: 38vw;
+  }
+  .words {
+    position: absolute;
+    top: 19svh;
+    left: var(--margin);
+    width: var(--claim-w, 40vw);
+  }
+  .right .words {
+    right: var(--margin);
+    left: auto;
+  }
+  .wide .words {
+    width: calc(100% - 2 * var(--margin));
+  }
+  .words.low {
+    top: auto;
+    bottom: 9svh;
+  }
+  .words.mid {
+    top: 32svh;
+  }
+  .brief {
+    height: 150svh;
+  }
+  .claim {
+    font-size: var(--claim, min(5.6vw, 10svh));
+    line-height: 1.04;
+  }
+  .words > p {
+    max-width: calc(var(--claim-w, 40vw) - 4vw);
+    margin-top: 2.2svh;
+    font-size: clamp(1.0625rem, min(1.4vw, 2.5svh), 1.6rem);
+    line-height: 1.45;
+  }
+  .words > .tag {
+    font-size: min(2vw, 3.6svh);
+  }
+  .figures {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 0 1.6vw;
+    margin-top: 3svh;
+  }
+  .figures dd {
+    font-size: min(3.1vw, 5.5svh);
+  }
+  .figures dt {
+    font-size: clamp(0.9375rem, 0.95vw, 1.1rem);
+  }
+  .list {
+    max-width: calc(var(--claim-w, 40vw) - 3vw);
+    margin-top: 2.6svh;
+    font-size: clamp(1.0625rem, min(1.3vw, 2.4svh), 1.5rem);
+  }
+  .list > li {
+    padding: 1.15svh 0;
+  }
+  .flow {
+    padding: 22svh 0 30svh;
+  }
+  .flow > div {
+    width: 47vw;
+    padding-right: 0;
+  }
+  .flow.right > div {
+    margin-left: auto;
+    padding-right: var(--margin);
+    padding-left: 0;
+  }
+  .close > section {
+    align-content: center;
+  }
+  .close h2 {
+    max-width: 14ch;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-wide][data-live]) .words > *,
+  :global([data-wide][data-live]) .words > .list > li {
+    opacity: 0;
+    transform: translate3d(var(--in-x, 0), var(--in-y, 0.6em), 0);
+    transition:
+      opacity calc(var(--in-t, 0.8s) * 0.7) cubic-bezier(0.4, 0, 0.3, 1),
+      transform var(--in-t, 0.8s) cubic-bezier(0.2, 0.75, 0.2, 1);
+  }
+  :global([data-wide][data-live]) .words[data-on] > *,
+  :global([data-wide][data-live]) .words[data-on] > .list > li {
+    opacity: 1;
+    transform: none;
+  }
+  .words > :nth-child(2) {
+    transition-delay: 0.07s;
+  }
+  .words > :nth-child(n + 3) {
+    transition-delay: 0.14s;
+  }
+  .words > .list > li:nth-child(2) {
+    transition-delay: 0.2s;
+  }
+  .words > .list > li:nth-child(3) {
+    transition-delay: 0.26s;
+  }
+  .words > .list > li:nth-child(n + 4) {
+    transition-delay: 0.32s;
+  }
+}
+@media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
+  .head {
+    padding-top: 40svh;
+  }
+  :global([data-flat]) .head {
+    background: linear-gradient(to bottom, transparent 28svh, var(--ground) 45svh);
+  }
+  .head h1 {
+    font-size: clamp(2.2rem, 9.4vw, 4.6rem);
+  }
+  .flow {
+    padding-block: 18svh;
+  }
+  :global([data-flat]) .flow {
+    background: linear-gradient(to bottom, transparent, var(--ground) 14svh, var(--ground) calc(100% - 14svh), transparent);
+  }
+  :global([data-flat]) .close > section > div:first-child {
+    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--ground) 82%, transparent) 30%, var(--ground) 62%);
+  }
+}
+@media (max-width: 63.99rem) and (max-height: 31rem) and (orientation: landscape) {
+  .head {
+    padding-top: 0;
+  }
+  :global([data-flat]) .head {
+    background: linear-gradient(to right, var(--ground) 34%, transparent 70%);
+  }
+  .head h1 {
+    max-width: 50vw;
+    font-size: 11.5svh;
+  }
+  .claim,
+  .close h2 {
+    max-width: 50vw;
+    font-size: 12.5svh;
+  }
+  .head :global(.measure-lead),
+  .high {
+    max-width: 48vw;
+  }
+  .flow > div {
+    max-width: 62%;
+  }
+  :global([data-flat]) .flow {
+    background: linear-gradient(to right, var(--ground) 48%, transparent 82%);
+  }
+  :global([data-flat]) .close > section > div:first-child {
+    background: linear-gradient(to right, var(--ground) 40%, transparent 88%);
+  }
+}
+
+/* A client's story in the page's own terms, and a few large figures. */
+.facts {
+  display: grid;
+  gap: 1rem 2rem;
+  margin-top: 1.4rem;
+}
+.facts dt {
+  color: var(--mark-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.facts dd {
+  margin-top: 0.15rem;
+  line-height: 1.42;
+}
+.tally {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 1.8rem;
+}
+.tally > div {
+  display: flex;
+  flex-direction: column;
+}
+.tally dd:nth-of-type(1) {
+  order: -1;
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 9vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.tally dt {
+  margin-top: 0.4rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.tally dd:nth-of-type(2) {
+  margin-top: 0.2rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .facts {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.2svh 2.4vw;
+    margin-top: 2.8svh;
+    font-size: clamp(1rem, 1.12vw, 1.35rem);
+  }
+  .facts dt {
+    font-size: clamp(0.9375rem, 0.95vw, 1.1rem);
+  }
+  .tally {
+    gap: 3svh 2.4vw;
+    margin-top: 3.4svh;
+  }
+  .tally dd:nth-of-type(1) {
+    font-size: min(5vw, 8.8svh);
+  }
+  .tally dt {
+    font-size: clamp(1.0625rem, 1.25vw, 1.45rem);
+  }
+  .tally dd:nth-of-type(2) {
+    font-size: clamp(0.9375rem, 1.05vw, 1.2rem);
+  }
+}
+
+/* Clients by name. */
+.roll {
+  display: grid;
+  gap: 1.6rem 2.4rem;
+  margin-top: 2rem;
+}
+.roll > li {
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 38%, transparent);
+}
+.roll h3 {
+  margin-bottom: 0.35rem;
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.roll p {
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+.roll p + p {
+  margin-top: 0.3rem;
+  color: inherit;
+  font-weight: 500;
+}
+.roll a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 500;
+}
+@media (min-width: 40rem) {
+  .roll {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* The line above the footer stands on the same ground as the words over it. */
+@media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
+  .close > section > div:last-child {
+    max-width: none;
+    margin-top: 0;
+    padding-top: 3rem;
+  }
+  :global([data-flat]) .close > section > div:last-child {
+    background: var(--ground);
+  }
+}
+
+/* A wide stop: the title in the sky, columns on the ground, and the scene between them. */
+.row {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 2rem;
+}
+.cols {
+  display: grid;
+  gap: 1.7rem;
+}
+.cols dt {
+  margin-bottom: 0.35rem;
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 7vw, 2.3rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.cols dd {
+  line-height: 1.45;
+}
+.cols dd + dd {
+  margin-top: 0.3rem;
+}
+.cols dd > ul {
+  margin-top: 0.5rem;
+  color: var(--ink-2);
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .words.over {
+    top: 14svh;
+    width: 62vw;
+  }
+  .over .claim {
+    font-size: var(--over, min(5.8vw, 10.4svh));
+  }
+  .cols {
+    position: absolute;
+    inset: auto var(--margin) 7svh;
+    grid-template-columns: repeat(var(--n, 4), 1fr);
+    gap: 3svh 2.8vw;
+    align-items: start;
+  }
+  .cols dt {
+    font-size: min(2.1vw, 3.8svh);
+  }
+  .cols dd {
+    font-size: clamp(1rem, 1.08vw, 1.28rem);
+    line-height: 1.4;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-wide][data-live]) .cols > div > * {
+    opacity: 0;
+    transform: translate3d(var(--in-x, 0), var(--in-y, 0.6em), 0);
+    transition:
+      opacity 0.7s cubic-bezier(0.4, 0, 0.3, 1),
+      transform var(--in-t, 0.8s) cubic-bezier(0.2, 0.75, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  :global([data-wide][data-live]) .cols > div[data-on] > * {
+    opacity: 1;
+    transform: none;
+  }
+}

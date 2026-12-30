@@ -13,23 +13,20 @@ import { Cursor } from "@/components/motion/Cursor";
 import { Rattle } from "@/components/motion/Rattle";
 import { site } from "@/content/site";
 
-/* Three faces, each with one job (the roles are set out in globals.css,
-   "Typographic roles"): Big Shoulders for claims, Fraunces for statements,
-   Switzer for text and interface. All self-hosted, upright only (no italic
-   styles are loaded at all), preloaded, and each paired with a fallback
-   whose metrics next/font adjusts to the real face, so a late font changes
-   no line breaks and moves nothing. Fraunces (SIL OFL): its optical size
-   axis follows the font size. Switzer (Fontshare FFL). */
-const fraunces = localFont({
-  src: "../fonts/Fraunces-Variable-latin.woff2",
-  weight: "100 900",
+/* Antonio carries every heading, statement and figure, set as on the Spylt page
+   (bold capitals, tight). Switzer carries reading text and the interface:
+   navigation, buttons, forms. Big Shoulders is only the WE CODE NICELY.
+   signature. "Typographic roles" in globals.css. Self-hosted, upright only,
+   each with a fallback whose metrics next/font adjusts to the real face.
+   Switzer: Fontshare FFL. Antonio and Big Shoulders: SIL OFL. */
+const antonio = localFont({
+  src: "../fonts/Antonio-Variable-latin.woff2",
+  weight: "400 700",
   style: "normal",
-  variable: "--font-fraunces",
+  variable: "--font-antonio",
   display: "swap",
-  adjustFontFallback: "Times New Roman",
-  fallback: ["Iowan Old Style", "Georgia", "serif"],
+  fallback: ["Arial Narrow", "Roboto Condensed", "sans-serif"],
 });
-
 const switzer = localFont({
   src: "../fonts/Switzer-Variable.woff2",
   weight: "100 900",
@@ -39,9 +36,7 @@ const switzer = localFont({
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
-/* Big Shoulders (SIL OFL): the claim face. Condensed, heavy, upright, set in
-   capitals at very large sizes: the hero, chapter claims, figures and the
-   signature. Instanced to its display optical size and weights 600–900. */
+/* Big Shoulders (SIL OFL), instanced to its display optical size and weights 600–900. */
 const bigShoulders = localFont({
   src: "../fonts/BigShoulders-Variable-latin.woff2",
   weight: "600 900",
@@ -83,18 +78,16 @@ export const viewport: Viewport = {
  * While the intro runs, it also measures real progress until React takes over
  * (see lib/readiness.ts): the share of the page's scripts that have finished
  * downloading, from Resource Timing. That estimate fills the first 60%; the
- * loader itself reports the rest. Progress is never shown as a number: it only
- * limits how far the logo's build may go. --ld-p is the build's position, which
- * moves at the designed pace (2.6 s for the whole build) but never passes the
- * real progress, so a fast page sees the full sequence and a slow page sees
- * the build wait at the step the loading has reached.
+ * loader itself reports the rest. Progress is never shown as a number: it is the
+ * length of the line that grows out of the logo (--ld on the loader). A key, wheel,
+ * touch or click made before React is there is remembered, and opens the page then.
  *
  * Failsafe: entrances held under the loader wait for html.intro-open (added
- * by LogoLoader as its signature lifts). If the app's scripts never run, this
- * inline script adds it at 11 s, when the loader also leaves on its own
+ * by LogoLoader as the page opens). If the app's scripts never run, this
+ * inline script adds it at 7 s, when the loader also leaves on its own
  * (LogoLoader.module.css), so nothing on the page can stay hidden.
  */
-const boot = `(function(){var d=document.documentElement;d.classList.add('js');var run=false;try{run=!window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}d.classList.add(run?'intro-run':'intro-skip');if(!run)return;setTimeout(function(){if(d.classList.contains('intro-run'))d.classList.add('intro-open')},11000);var L=window.__cnLd={target:0,shown:0,own:false,fast:false,stop:false},last=0;function tick(now){if(!L.own){var s=document.querySelectorAll('script[src]'),n=s.length,k=0,seen={};try{var r=performance.getEntriesByType('resource');for(var i=0;i<r.length;i++)seen[r[i].name]=1}catch(e){}for(var j=0;j<n;j++)if(seen[s[j].src])k++;var f=document.readyState==='complete'?1:(n?k/n:0);L.target=Math.max(L.target,f*0.6)}var dt=last?Math.min((now-last)/1000,0.05):0;last=now;L.shown=Math.min(L.target,L.shown+dt/2.6*(L.fast?4:1));d.style.setProperty('--ld-p',L.shown.toFixed(4));if(!L.stop)requestAnimationFrame(tick)}requestAnimationFrame(tick)})();`;
+const boot = `(function(){var d=document.documentElement;d.classList.add('js');var run=false;try{run=!window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}d.classList.add(run?'intro-run':'intro-skip');if(!run)return;setTimeout(function(){if(d.classList.contains('intro-run'))d.classList.add('intro-open')},7000);var L=window.__cnLd={target:0,own:false,skip:false};['keydown','wheel','touchstart','click'].forEach(function(e){addEventListener(e,function(){L.skip=true},{once:true,passive:true})});(function tick(){if(L.own)return;var e=document.getElementById('cn-loader');if(e){var s=document.querySelectorAll('script[src]'),n=s.length,k=0,seen={};try{var r=performance.getEntriesByType('resource');for(var i=0;i<r.length;i++)seen[r[i].name]=1}catch(x){}for(var j=0;j<n;j++)if(seen[s[j].src])k++;L.target=Math.max(L.target,(n?k/n:0)*0.6);e.style.setProperty('--ld',L.target.toFixed(3))}setTimeout(tick,120)})()})();`;
 
 const orgJsonLd = {
   "@context": "https://schema.org",
@@ -121,7 +114,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${switzer.variable} ${bigShoulders.variable}`}
+      className={`${switzer.variable} ${bigShoulders.variable} ${antonio.variable}`}
       suppressHydrationWarning
     >
       <head>

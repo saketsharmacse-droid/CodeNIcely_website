@@ -1,0 +1,48 @@
+.world {
+  --claim: min(5vw, 9svh);
+  --claim-w: 42vw;
+  --title: min(4.9vw, 8.8svh);
+  --title-w: 43vw;
+  --in-x: 0;
+  --in-y: 0.45em;
+  --in-t: 0.9s;
+}
+.night {
+  --ground: #16110e;
+  --ink-2: #e6ddd0;
+  --mark-ink: #f7c1a7;
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+.day {
+  --ground: #ebe2d1;
+  --ink-2: #2f2922;
+  --mark-ink: #571b06;
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+.way {
+  color: var(--mark-ink);
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 1.5vw, 1.7rem);
+}
+.world .say {
+  max-width: 24ch;
+  color: var(--mark-ink);
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(1.6rem, min(2.4vw, 4.3svh), 2.9rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+}
+.own {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 0.4rem;
+}
+.own li {
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--rule-strong);
+  font-size: clamp(1.15rem, 1.5vw, 1.6rem);
+}

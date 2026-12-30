@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 let hydrated = false;
 
@@ -12,7 +12,8 @@ let hydrated = false;
  * and drops the movement (see .page-enter in globals.css).
  */
 export default function Template({ children }: { children: ReactNode }) {
-  const animate = hydrated;
+  // Under the transition plates the page is moved by the transition itself.
+  const [animate] = useState(() => hydrated && !document.documentElement.classList.contains("pt-moving"));
   useEffect(() => {
     hydrated = true;
   }, []);

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { TeamMoment } from "@/components/media/TeamMoment";
 import { HangingWires } from "@/components/wire/HangingWires";
 import { principles, reasons } from "@/content/services";
@@ -11,24 +10,7 @@ import styles from "./home.module.css";
  */
 export function PeopleChapter() {
   return (
-    <section data-surface="bone-2" className={styles.people} aria-labelledby="people-title">
-      <div className="container-page pt-[var(--section-y)]">
-        <h2 id="people-title" data-rattle className={`t-display text-display-xl ${styles.bigLine}`}>
-          <span className="block">Built by people</span>
-          <span className={`block ${styles.indent}`}>
-            you can <span className="mark" data-draw>meet</span>.
-          </span>
-        </h2>
-        <p className="mt-10 max-w-[30ch] t-display text-display-s" data-reveal>
-          AI speed. Senior judgement. A partner who stays.
-        </p>
-        <p className="mt-6" data-reveal>
-          <Link href="/our-space" className="link-u font-medium">
-            Step into our space
-          </Link>
-        </p>
-      </div>
-
+    <section data-solid data-surface="bone-2" className={styles.people} aria-label="The team and how it works">
       <div className={styles.prints} data-hangers>
         <HangingWires tone="light" />
         <ul className={`container-page ${styles.printRow}`}>

@@ -22,6 +22,14 @@ export const dtPage = {
   stepsTitle: "How We Transform Your Business",
   stepsIntro: "A pragmatic, incremental approach — measurable value early, lower risk throughout.",
   proofTitle: "Proven Across Businesses Worldwide",
+  proofIntro:
+    "50+ products delivered across the US, UK, Australia, India, and the Middle East — digitizing operations for SMBs and enterprises alike.",
+  proof: [
+    { value: "50+", label: "Products Delivered" },
+    { value: "25K+", label: "SMBs Served" },
+    { value: "5M+", label: "End Users" },
+    { value: "7+", label: "Years in Business" },
+  ],
   closingTitle: "Ready to Modernize Your Business?",
   closingBody:
     "Book a transformation assessment and get a prioritized roadmap for modernizing your systems, automating your processes, and putting AI to work.",
@@ -36,6 +44,14 @@ export const offeringsPage = {
   intro:
     "From legacy modernization to enterprise-grade platforms — we partner with you to design, build, and scale software that moves your business forward.",
   line: "We’re not just building software. We’re helping businesses succeed — one winning product at a time.",
+  method: "Our team uses AI-assisted development tools to deliver faster without compromising quality.",
+  numbersTitle: "Our Impact in Numbers",
+  numbers: [
+    { value: "5M+", label: "Users Served Globally" },
+    { value: "25K+", label: "SMBs Using Our Products" },
+    { value: "50+", label: "Products Built" },
+    { value: "300+", label: "CodeNicely got inbound leads just in 2024" },
+  ],
   offeringsTitle: "Our Core Offerings",
   offeringsIntro:
     "We don’t just offer services — we build AI-first software that creates lasting impact across SMBs, enterprises, and everything in between.",
@@ -89,6 +105,11 @@ export const productsPage = {
   eyebrow: "AI Studio — Our Products",
   title: "Our Products",
   closingTitle: "Ready to Transform Your Business?",
+  closingBody: "Join hundreds of companies already using our products to streamline their operations.",
+  cta: "Schedule a Discovery Call",
+  live: "Live",
+  features: "Key features",
+  benefits: "Benefits",
 };
 
 export const enterprisePage = {
@@ -100,6 +121,12 @@ export const enterprisePage = {
   intro:
     "Agile development teams that integrate with your enterprise infrastructure. Build and modernize systems with startup speed, enterprise security, and intelligent automation.",
   badges: ["Enterprise Security", "Agile Delivery", "Global Experience"],
+  figures: [
+    { value: "60%", label: "Manual Work Eliminated", note: "Through automated workflows, bots, and smart integrations." },
+    { value: "6-8 Weeks", label: "MVPs & Tools", note: "Agile delivery with enterprise-grade speed and stability." },
+    { value: "100%", label: "Compliance-Ready", note: "Built with SOC2, HIPAA, and GDPR-aligned practices." },
+    { value: "5 Countries", label: "Projects Across", note: "Trusted by enterprises in India, UAE, USA, and Europe." },
+  ],
   challengesTitle: "How We Power Enterprise Innovation",
   challengesIntro: "We understand what enterprises need to innovate at speed — and we deliver it.",
   solutionsTitle: "Enterprise Solutions We Build",
@@ -118,7 +145,7 @@ export const enterprisePage = {
       model: "Fixed Scope",
       duration: "4–16 weeks",
       bestFor: "Well-defined projects",
-      features: ["Clear deliverables", "Fixed timeline & budget", "Milestone-based payments"],
+      features: ["Clear deliverables", "Fixed timeline & budget", "Milestone-based payments", "Guaranteed outcomes"],
       pricing: "Project-based",
     },
     {
@@ -138,7 +165,7 @@ export const enterprisePage = {
       duration: "8+ months partnership",
       challenge: "Needed multiple internal tools for bonus calculations, contract management, and operational dashboards",
       solution: "Built comprehensive suite of web-based tools with modern UI/UX and seamless integrations",
-      results: ["Automated bonus calculation system", "Digital contract management platform", "Real-time operational dashboards"],
+      results: ["Automated bonus calculation system", "Digital contract management platform", "Real-time operational dashboards", "40% reduction in manual processes"],
       stack: ["React", "Node.js", "PostgreSQL", "AWS"],
     },
     {
@@ -148,7 +175,7 @@ export const enterprisePage = {
       challenge:
         "Legacy ERP system needed custom modules for trading operations, inventory management, and workflow automation",
       solution: "Developed modular ERP extensions with modern web interface and real-time data synchronization",
-      results: ["Custom trading module integration", "Real-time inventory tracking", "Automated workflow management"],
+      results: ["Custom trading module integration", "Real-time inventory tracking", "Automated workflow management", "60% improvement in operational efficiency"],
       stack: ["Vue.js", "Python", "MySQL", "Docker"],
     },
   ],
@@ -156,11 +183,12 @@ export const enterprisePage = {
   aiIntro:
     "Improve your enterprise operations with proven AI capabilities that drive efficiency and deliver actionable insights.",
   aiCapabilities: [
-    { capability: "AI-Powered Automation", description: "Automate complex business processes with intelligent decision-making" },
-    { capability: "Predictive Analytics", description: "Machine learning models for business forecasting and insights" },
-    { capability: "Intelligent Document Processing", description: "AI-powered document analysis and automated data extraction" },
-    { capability: "Smart Customer Support", description: "AI chatbots and intelligent routing for enhanced customer experience" },
+    { capability: "AI-Powered Automation", description: "Automate complex business processes with intelligent decision-making", gains: ["80% reduction in manual tasks", "24/7 intelligent processing", "Smart error handling"] },
+    { capability: "Predictive Analytics", description: "Machine learning models for business forecasting and insights", gains: ["Forecast accuracy improvement", "Data-driven decisions", "Early trend detection"] },
+    { capability: "Intelligent Document Processing", description: "AI-powered document analysis and automated data extraction", gains: ["95% accuracy in data extraction", "Instant document processing", "Compliance monitoring"] },
+    { capability: "Smart Customer Support", description: "AI chatbots and intelligent routing for enhanced customer experience", gains: ["40% faster response times", "24/7 availability", "Personalized interactions"] },
   ],
+  aiClosing: { title: "Ready to Transform Your Enterprise with AI?", body: "From intelligent automation to predictive analytics, we help enterprises leverage AI for competitive advantage." },
   securityTitle: "Enterprise-Grade Security & Compliance",
   securityIntro: "Built for enterprise standards from day one",
   security: ["Data Privacy Compliance", "Enterprise Security Standards", "NDA & Confidentiality", "GDPR/SOC2 Ready"],
@@ -170,6 +198,7 @@ export const enterprisePage = {
   closingTitle: "Ready to Accelerate Enterprise Innovation?",
   closingBody:
     "Get enterprise case studies and see how we can help you build and modernize systems with startup agility and enterprise security.",
+  closingBadges: ["Enterprise Security", "NDA Protected", "Global Delivery"],
 };
 
 export const industriesPage = {

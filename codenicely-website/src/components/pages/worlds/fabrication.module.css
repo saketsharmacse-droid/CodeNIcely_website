@@ -1,0 +1,332 @@
+/*
+ * The shop. On phones each stop has a plate under its picture; on wide screens
+ * the words lie on the thing itself (world/stage.module.css) and are lettered
+ * the way that thing would be.
+ */
+.shop {
+  --ember: #d2552b;
+  --brass: #b4925a;
+}
+.head {
+  --on-surface-2: #c9c0b2;
+  min-height: 100svh;
+}
+.head h1 {
+  max-width: 15ch;
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(3.2rem, min(5.5vw, 9.6svh), 7rem);
+  line-height: 1.03;
+  letter-spacing: var(--track-claim);
+  text-transform: uppercase;
+}
+.head :global(.ph-intro) {
+  max-width: 31rem;
+  margin-top: 1.5rem;
+}
+@media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
+  .head {
+    display: flex;
+    align-items: flex-end;
+    padding-block: 36svh 4svh;
+  }
+  .head > div {
+    width: 100%;
+  }
+  .head h1 {
+    max-width: none;
+    font-size: clamp(2.2rem, min(10.8vw, 6.6svh), 6rem);
+  }
+  .head :global(.ph-kicker) {
+    margin-bottom: 1rem;
+  }
+  .head :global(.ph-more) {
+    margin-top: 1.5rem;
+  }
+  .head ul {
+    margin-bottom: 1.5rem;
+  }
+}
+.close {
+  --on-surface-2: #332c25;
+}
+.close section {
+  --on-surface-2: #332c25;
+}
+.words,
+.kicker {
+  color: #f1eadd;
+}
+.kicker {
+  color: var(--brass);
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  line-height: 1;
+}
+.words {
+  width: 100%;
+}
+.huge {
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(3.1rem, 15vw, 6.4rem);
+  line-height: 1.01;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.words p,
+.words dl {
+  max-width: 27rem;
+  margin-top: 1.1rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.sign .huge {
+  font-size: clamp(2.7rem, 11.4vw, 5.4rem);
+}
+.sign dt {
+  color: var(--brass);
+}
+.sign dd {
+  font-weight: 500;
+}
+.words .scope {
+  text-transform: uppercase;
+  max-width: none;
+  margin-top: 0;
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(2.3rem, 9.4vw, 4.6rem);
+  line-height: 1.11;
+  text-wrap: balance;
+}
+.job .kicker {
+  margin-bottom: 1rem;
+}
+@media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
+  .gap {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    gap: 1.1rem;
+  }
+}
+@media (max-width: 63.99rem) and (max-height: 31rem) and (orientation: landscape) {
+  .head {
+    padding-top: 6rem;
+  }
+  .huge,
+  .words .scope {
+    font-size: min(3rem, 13svh);
+  }
+}
+/*
+ * Wide: one measure for the whole shop. Lettering starts on the page margin (or
+ * ends on it), its first line hangs from the same height at every stop, and the
+ * plain text sits under it on a narrow column.
+ */
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .words {
+    position: absolute;
+    top: 24svh;
+    left: var(--margin);
+    width: 48vw;
+  }
+  .right .words {
+    right: var(--margin);
+    left: auto;
+    width: 41vw;
+  }
+  .huge {
+    font-size: min(9.8vw, 17.6svh);
+    line-height: 0.97;
+    letter-spacing: var(--track-claim);
+  }
+  .words p,
+  .words dl {
+    margin-top: 3.4svh;
+    font-size: clamp(1.125rem, 1.45vw, 1.6rem);
+    line-height: 1.42;
+  }
+  .gap .kicker {
+    position: absolute;
+    top: 17.5svh;
+    left: var(--margin);
+  }
+  .gap .words {
+    top: 24svh;
+    width: calc(100% - 2 * var(--margin));
+  }
+  .gap .huge {
+    max-width: 18ch;
+    font-size: min(9.3vw, 16svh);
+  }
+  .sign .huge {
+    font-size: min(7.4vw, 13.2svh);
+  }
+  .sign p {
+    max-width: 30vw;
+  }
+  .sign dl {
+    display: flex;
+    gap: 1.2em;
+    margin-top: 2svh;
+  }
+  .words .scope {
+    margin-top: 0;
+    font-size: min(6.4vw, 11.5svh);
+    line-height: 1.07;
+  }
+  .words.sign {
+    top: 15svh;
+  }
+  .close h2 {
+    max-width: 11ch;
+    font-size: min(5.2vw, 8.7svh);
+  }
+  /* Two short rows, so the promises stop before the building starts. */
+  .close ul {
+    max-width: 39rem;
+  }
+  .words.job {
+    top: 13svh;
+    width: 44vw;
+  }
+}
+.yard > div {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+.fascia {
+  padding: 1rem 0;
+  color: #eee8dd;
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(2rem, 8vw, 3rem);
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+.bays {
+  display: grid;
+  gap: 0.75rem;
+}
+.bay {
+  position: relative;
+  padding: 1.1rem 1.25rem 1.2rem;
+  background: #eee8dd;
+  color: #17130f;
+}
+.bay h3 {
+  padding-right: 2.5rem;
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.bay p {
+  margin-top: 0.5rem;
+  line-height: 1.45;
+}
+.no {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  color: #a23b17;
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.sheet {
+  padding-block: var(--section-y);
+}
+.claim {
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 4.6vw, 4.75rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.rise {
+  height: 70svh;
+}
+
+/* On the frame itself. */
+:global([data-wide]) .bay {
+  overflow: hidden;
+  padding: 24px 22px;
+}
+:global([data-wide]) .bays {
+  display: contents;
+}
+:global([data-wide]) .fascia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 72px;
+  white-space: nowrap;
+}
+:global([data-wide]) .bay h3 {
+  min-height: 1.9em;
+  margin-top: 78px;
+  padding: 0;
+  font-size: 40px;
+  line-height: 1.08;
+}
+:global([data-wide]) .bay p {
+  margin-top: 14px;
+  font-size: 19px;
+  line-height: 1.4;
+}
+:global([data-wide]) .no {
+  top: 24px;
+  right: auto;
+  left: 22px;
+  /* The panel stands in its own shade, so the ember is a step deeper here. */
+  color: #842a0c;
+  font-size: 66px;
+}
+
+/* The lettering is lit a line at a time, like lamps coming on. */
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-wide]) [data-set] > * {
+    opacity: 0.12;
+    transition: opacity 90ms steps(1);
+  }
+  :global([data-wide]) [data-set][data-on] > * {
+    opacity: 1;
+    animation: strike 520ms steps(1) both;
+  }
+  :global([data-wide]) [data-set][data-on] > :nth-child(2) {
+    animation-delay: 160ms;
+  }
+  :global([data-wide]) [data-set][data-on] > :nth-child(3) {
+    animation-delay: 240ms;
+  }
+}
+@keyframes strike {
+  0% {
+    opacity: 0.12;
+  }
+  18% {
+    opacity: 0.85;
+  }
+  30% {
+    opacity: 0.25;
+  }
+  48% {
+    opacity: 0.95;
+  }
+  60% {
+    opacity: 0.55;
+  }
+  74% {
+    opacity: 1;
+  }
+}

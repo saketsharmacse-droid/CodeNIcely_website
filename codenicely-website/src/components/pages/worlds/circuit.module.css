@@ -1,0 +1,28 @@
+.world {
+  --claim: min(5vw, 9svh);
+  --claim-w: 40vw;
+  --title: min(6.2vw, 11.5svh);
+  --title-w: 42vw;
+  --over: min(5.2vw, 9svh);
+  --in-x: 0;
+  --in-y: 0;
+  --in-t: 0.9s;
+}
+.day {
+  --ground: #ebe2d1;
+  --ink-2: #2f2922;
+  --mark-ink: #571b06;
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .pillar li {
+    font-weight: 600;
+  }
+}
+.links {
+  margin-top: 1.4rem;
+}
+.pillar p + div {
+  margin-top: 0.9rem;
+}

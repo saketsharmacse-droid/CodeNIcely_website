@@ -631,8 +631,8 @@ function billboardTexture(ember: Color) {
   g.strokeStyle = "rgba(238,232,221,0.18)";
   g.lineWidth = 6;
   g.strokeRect(14, 14, c.width - 28, c.height - 28);
-  const fam = getComputedStyle(document.body).getPropertyValue("--font-fraunces").trim();
-  g.font = `600 128px ${fam ? fam + "," : ""} "Iowan Old Style", Georgia, serif`;
+  const fam = getComputedStyle(document.body).getPropertyValue("--font-big-shoulders").trim();
+  g.font = `800 176px ${fam ? fam + "," : ""} "Arial Narrow", sans-serif`;
   g.textBaseline = "middle";
   const text = "WE CODE NICELY";
   const w = g.measureText(text + ".").width;

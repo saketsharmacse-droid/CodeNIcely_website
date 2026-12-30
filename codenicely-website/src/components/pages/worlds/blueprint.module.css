@@ -1,0 +1,48 @@
+.world {
+  --claim: min(4.9vw, 8.8svh);
+  --claim-w: 42vw;
+  --title: min(6.4vw, 11.5svh);
+  --title-w: 44vw;
+  --in-x: 0;
+  --in-y: 0.5em;
+  --in-t: 0.95s;
+}
+.day {
+  --ground: #ebe2d1;
+  --ink-2: #2f2922;
+  --mark-ink: #571b06;
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+.night {
+  --ground: #16110e;
+  --ink-2: #e6ddd0;
+  --mark-ink: #f7c1a7;
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+.world .kicker {
+  margin: 0 0 0.7rem;
+  color: var(--mark-ink);
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(1.35rem, min(2vw, 3.6svh), 2.4rem);
+  line-height: 1.1;
+}
+.philosophy {
+  max-width: 34rem;
+  font-size: 1.0625rem;
+  color: var(--ink-2);
+}
+.mission {
+  --claim: min(5.6vw, 9.6svh);
+  --claim-w: 74vw;
+}
+.vow {
+  font-family: var(--font-claim);
+  font-weight: 700;
+  font-size: clamp(2.1rem, min(3.9vw, 7svh), 4.8rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}

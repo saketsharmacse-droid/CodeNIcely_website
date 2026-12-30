@@ -12,7 +12,7 @@ import { Logo } from "@/components/brand/Logo";
 import { SoundToggle } from "./SoundToggle";
 import { buttonClass } from "@/components/ui/Button";
 import { primaryNav, site, type NavGroup, type NavLink } from "@/content/site";
-import { getLenis } from "@/lib/lenis";
+import { holdScroll } from "@/lib/lenis";
 import { INTRO_EVENT, TRANSITION_END_EVENT } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 import styles from "./Header.module.css";
@@ -243,9 +243,7 @@ function MobileMenu({
 
   useEffect(() => {
     if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    getLenis()?.stop();
+    const letGo = holdScroll();
     const first = panelRef.current?.querySelector<HTMLElement>("button, a");
     first?.focus();
     const onKey = (e: KeyboardEvent) => {
@@ -265,8 +263,7 @@ function MobileMenu({
     };
     document.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = prev;
-      getLenis()?.start();
+      letGo();
       document.removeEventListener("keydown", onKey);
     };
   }, [open, onClose]);

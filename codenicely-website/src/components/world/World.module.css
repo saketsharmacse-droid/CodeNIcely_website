@@ -1,0 +1,66 @@
+.world {
+  position: relative;
+  isolation: isolate;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100lvh;
+  margin-bottom: -100lvh;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* A page that opens in the dark is dark before its first picture has arrived, so its pale words can be read at once. */
+.world:has([data-beat="arrival"][data-surface="carbon"], [data-beat="arrival"] [data-surface="carbon"]) .stage {
+  background-color: #16110e;
+}
+.stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.stage img[data-on] {
+  opacity: 1;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms ease-out;
+}
+.world[data-live] .canvas {
+  opacity: 1;
+}
+/* Room for descenders inside the line masks of `data-say="surface"`. */
+.page :global(.say-l-mask) {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+.page {
+  overflow: clip;
+  position: relative;
+  z-index: 1;
+}
+/* Words that stand straight on a scene are set in stronger second tones than on plain paper, and a stop in other light than the section around it brings its own. */
+.page :global(:is([data-surface="carbon"], [data-surface="forge"]):not([data-solid], [data-solid] *)) {
+  --ground: #16110e;
+  --ink-2: #e6ddd0;
+  --mark-ink: #f7c1a7;
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+.page :global([data-surface="bone"]:not([data-solid], [data-solid] *)) {
+  --ground: #ebe2d1;
+  --ink-2: #352e26;
+  --mark-ink: #571b06;
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+/* Sections over the world keep their ink and their header tone, not their fill. */
+.page :global([data-surface]:not([data-solid], [data-solid] *)) {
+  background-color: transparent;
+}

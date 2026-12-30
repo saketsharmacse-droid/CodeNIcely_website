@@ -5,7 +5,7 @@ import { Volume2, VolumeX } from "lucide-react";
 import { onSoundChange, pluckSound, setSound, soundOn } from "@/lib/wire/sound";
 
 /**
- * The sound of the wires: off by default, remembered on this device. Turning
+ * The sound of the site, the wires and each page's own surroundings: off by default, remembered on this device. Turning
  * it on plays one soft pluck, so the visitor hears what they switched on.
  */
 export function SoundToggle({ className }: { className?: string }) {
@@ -15,7 +15,7 @@ export function SoundToggle({ className }: { className?: string }) {
       type="button"
       className={className}
       aria-pressed={on}
-      aria-label={on ? "Turn the wire sounds off" : "Turn the wire sounds on"}
+      aria-label={on ? "Turn the sound off" : "Turn the sound on"}
       title={on ? "Sound on" : "Sound off"}
       onClick={() => {
         setSound(!on);
