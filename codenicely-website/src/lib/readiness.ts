@@ -9,6 +9,8 @@
  * Outside the intro (later navigations, reduced motion) tracking is a no-op.
  */
 
+import { INTRO_EVENT } from "@/lib/motion";
+
 type Listener = () => void;
 
 let total = 0;
@@ -47,6 +49,45 @@ export function trackReady(work: PromiseLike<unknown>, { weight = 1, timeout = 6
   window.setTimeout(settle, timeout);
 }
 
+/**
+ * The page's scene wakes a moment after the loader does (it hydrates on its
+ * own), so the loader waits for it by name: from the HTML it knows that a
+ * scene is coming, and the scene says when it is there and has registered its work.
+ */
+let sceneThere: () => void = () => {};
+const scene = new Promise<void>((r) => (sceneThere = r));
+export const sceneArrived = () => sceneThere();
+export function expectScene() {
+  if (document.querySelector("[data-world]")) trackReady(scene, { timeout: 2500 });
+}
+
+/**
+ * The intro and the 3D scene share one graphics card. While the logo is being
+ * built and while the screen opens, the scene holds its heavy work back; while
+ * the logo stands still, it gets on with it. `calm()` is where the scene waits.
+ */
+let moving: boolean | null = null;
+let waiting: (() => void)[] = [];
+export function introMoves(now: boolean) {
+  moving = now;
+  if (now) return;
+  waiting.forEach((go) => go());
+  waiting = [];
+}
+export function calm(): Promise<void> {
+  if (!(moving ?? introCollecting())) return Promise.resolve();
+  return new Promise((go) => {
+    waiting.push(go);
+    window.setTimeout(go, 2500);
+  });
+}
+
+/** Resolves when the intro is over and the page's own entrance has had a moment. */
+export function introOver(): Promise<void> {
+  if (!introCollecting()) return Promise.resolve();
+  return new Promise((go) => window.addEventListener(INTRO_EVENT, () => window.setTimeout(go, 500), { once: true }));
+}
+
 export function readiness() {
   return { total, done, tasks: tasks.map((t) => ({ label: t.label, done: t.pending <= 0 })) };
 }
@@ -60,14 +101,10 @@ export function onReadiness(cb: Listener) {
 
 /** Shared with the inline boot script in app/layout.tsx (window.__cnLd). */
 export type BootProgress = {
-  /** Where the bar is heading, 0..1. Only ever increases. */
+  /** How far the line reaches, 0..1. Only ever increases. */
   target: number;
-  /** What is drawn, eased towards target every frame. */
-  shown: number;
   /** Set once React has taken over from the boot script's estimate. */
   own: boolean;
-  /** Ease faster once everything is ready. */
-  fast: boolean;
-  /** Stops the frame loop. */
-  stop: boolean;
+  /** The visitor already asked to go on, before React was there to hear it. */
+  skip?: boolean;
 };

@@ -386,6 +386,7 @@ export async function door({ tier, renderer, meshes, map }: WorldKit): Promise<W
       look.saturation = 1.06;
       look.contrast = 0.2;
       look.vignette = 0.16;
+      sun.castShadow = s < 3.4;
       if (f.probe) return;
       size.value = renderer.domElement.height;
 
@@ -447,7 +448,6 @@ export async function door({ tier, renderer, meshes, map }: WorldKit): Promise<W
       man.visible = bough.visible = s < 2.2;
       left.visible = right.visible = s < 3.2;
       inside.visible = s > 0.4 || wide > 0.02;
-      sun.castShadow = s < 3.4;
       if (s > 1.35) mirror.render(scene, camera, tiles);
     },
     dispose: () => {

@@ -4,6 +4,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { ambience } from "@/lib/ambience";
 import { chooseTier } from "@/lib/quality";
+import { calm, introCollecting, sceneArrived, trackReady } from "@/lib/readiness";
 import { mountCanvas } from "@/lib/webgl";
 import type { WorldName } from "./runtime";
 import { WorldText } from "./WorldText";
@@ -28,61 +29,96 @@ export function World({ name, stills, className, children }: { name: WorldName; 
   useEffect(() => {
     const r = root.current, s = stage.current, h = host.current;
     if (!r || !s || !h) return;
-    const tier = chooseTier();
-    if (tier === 0) {
-      // Stills: show the one whose beat is nearest the middle of the screen.
-      const imgs = Array.from(s.querySelectorAll<HTMLImageElement>("img[data-still]"));
-      // Each is fetched when it is next in line, never all at once.
-      const fetch_ = (i?: HTMLImageElement) => {
-        if (!i || i.getAttribute("src")) return;
-        const q = i.previousElementSibling as HTMLSourceElement | null;
-        if (q?.dataset.srcset) q.srcset = q.dataset.srcset;
-        if (i.dataset.src) i.src = i.dataset.src;
-      };
-      const show = (n: string) => {
-        const k = imgs.findIndex((i) => i.dataset.still === n);
-        fetch_(imgs[k]);
-        fetch_(imgs[k + 1]);
-        imgs.forEach((i, j) => i.toggleAttribute("data-on", j === k));
-      };
-      // A beat without a picture of its own keeps the last one before it, however you got there.
-      const beats = Array.from(r.querySelectorAll<HTMLElement>("[data-beat]"));
-      const io = new IntersectionObserver(
-        (es) => {
-          for (const e of es) {
-            if (!e.isIntersecting) continue;
-            const n = beats.slice(0, beats.indexOf(e.target as HTMLElement) + 1).reverse().map((b) => b.dataset.beat ?? "").find((b) => stills.includes(b));
-            if (n) show(n);
-          }
-        },
-        { rootMargin: "-50% 0px -50% 0px" },
-      );
-      beats.forEach((el) => io.observe(el));
-      const id = requestAnimationFrame(() => setFlat(true));
+    // Under the intro the page opens when the scene's first picture is ready (or when the loader's
+    // patience ends). Its code is fetched at once, but the graphics card is only woken when the
+    // logo in front has been built: starting it up would stop every other movement on the screen.
+    // Where the network is the slow part, the scene's files matter more, and it starts at once.
+    const intro = introCollecting(), steps: (() => void)[] = [];
+    if (intro) for (let i = 0; i < 4; i++) trackReady(new Promise<void>((done) => steps.push(done)));
+    sceneArrived();
+    const begin = () => {
+      const tier = chooseTier();
+      if (tier === 0) {
+        steps.splice(0).forEach((done) => done());
+        // Stills: show the one whose beat is nearest the middle of the screen.
+        const imgs = Array.from(s.querySelectorAll<HTMLImageElement>("img[data-still]"));
+        // Each is fetched when it is next in line, never all at once.
+        const fetch_ = (i?: HTMLImageElement) => {
+          if (!i || i.getAttribute("src")) return;
+          const q = i.previousElementSibling as HTMLSourceElement | null;
+          if (q?.dataset.srcset) q.srcset = q.dataset.srcset;
+          if (i.dataset.src) i.src = i.dataset.src;
+        };
+        const show = (n: string) => {
+          const k = imgs.findIndex((i) => i.dataset.still === n);
+          fetch_(imgs[k]);
+          fetch_(imgs[k + 1]);
+          imgs.forEach((i, j) => i.toggleAttribute("data-on", j === k));
+        };
+        // A beat without a picture of its own keeps the last one before it, however you got there.
+        const beats = Array.from(r.querySelectorAll<HTMLElement>("[data-beat]"));
+        const io = new IntersectionObserver(
+          (es) => {
+            for (const e of es) {
+              if (!e.isIntersecting) continue;
+              const n = beats.slice(0, beats.indexOf(e.target as HTMLElement) + 1).reverse().map((b) => b.dataset.beat ?? "").find((b) => stills.includes(b));
+              if (n) show(n);
+            }
+          },
+          { rootMargin: "-50% 0px -50% 0px" },
+        );
+        beats.forEach((el) => io.observe(el));
+        const id = requestAnimationFrame(() => setFlat(true));
+        return () => {
+          cancelAnimationFrame(id);
+          io.disconnect();
+        };
+      }
+      let dead = false;
+      let handle: { dispose: () => void } | null = null;
+      const canvas = mountCanvas(h);
+      const start = () =>
+        import("./runtime")
+          .then(({ createWorld }) => {
+            if (dead) return;
+            handle = createWorld({
+              name, root: r, stage: s, canvas, tier,
+              onStep: () => {
+                performance.mark("cn:scene-step");
+                steps.shift()?.();
+              },
+              onLater: () => steps.splice(0).forEach((done) => done()),
+              onReady: () => {
+                steps.splice(0).forEach((done) => done());
+                if (!dead) setLive(true);
+              },
+            });
+          })
+          .catch(() => steps.splice(0).forEach((done) => done()));
+      const idle = !intro && "requestIdleCallback" in window;
+      const id = intro ? window.setTimeout(start) : idle ? window.requestIdleCallback(start, { timeout: 900 }) : window.setTimeout(start, 200);
       return () => {
-        cancelAnimationFrame(id);
-        io.disconnect();
+        dead = true;
+        if (idle) window.cancelIdleCallback(id);
+        else window.clearTimeout(id);
+        handle?.dispose();
+        canvas.remove();
+        setLive(false);
       };
-    }
-    let dead = false;
-    let handle: { dispose: () => void } | null = null;
-    const canvas = mountCanvas(h);
-    const start = () =>
-      import("./runtime")
-        .then(({ createWorld }) => {
-          if (dead) return;
-          handle = createWorld({ name, root: r, stage: s, canvas, tier, onReady: () => !dead && setLive(true) });
-        })
-        .catch(() => {});
-    const idle = "requestIdleCallback" in window;
-    const id = idle ? window.requestIdleCallback(start, { timeout: 900 }) : window.setTimeout(start, 200);
+    };
+    let gone = false;
+    let end: (() => void) | undefined;
+    const slow = ((navigator as Navigator & { connection?: { effectiveType?: string } }).connection?.effectiveType ?? "4g") !== "4g";
+    if (intro && !slow) {
+      void import("./runtime").then((m) => m.fetchWorld(name)).catch(() => {});
+      void calm().then(() => {
+        if (!gone) end = begin();
+      });
+    } else end = begin();
     return () => {
-      dead = true;
-      if (idle) window.cancelIdleCallback(id);
-      else window.clearTimeout(id);
-      handle?.dispose();
-      canvas.remove();
-      setLive(false);
+      gone = true;
+      steps.splice(0).forEach((done) => done());
+      end?.();
     };
     // `stills` is a literal in every page.
     // eslint-disable-next-line react-hooks/exhaustive-deps

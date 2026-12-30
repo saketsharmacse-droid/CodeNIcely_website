@@ -10,7 +10,11 @@ import { HalfFloatType, LinearFilter, LinearMipmapLinearFilter, Matrix4, type Ob
 export const MIRRORED = 1;
 
 /** While the runtime only asks a world where its camera stands, no mirror draws. */
-export const mirrors = { asleep: false };
+export const mirrors = {
+  asleep: false,
+  /** Eyes that see only part of a scene: they leave its lights out, so what they see needs shaders of its own. */
+  eyes: [] as PerspectiveCamera[],
+};
 
 /** `mirrored(p, lift, blur)`: rgb is the reflection seen at world point p, a is how much of it there is. */
 export const MIRROR_GLSL = /* glsl */ `
@@ -22,7 +26,10 @@ export function createMirror(renderer: WebGLRenderer, o: { y: number; scale: num
   const target = new WebGLRenderTarget(4, 4, { type: HalfFloatType, generateMipmaps: true, minFilter: LinearMipmapLinearFilter, magFilter: LinearFilter });
   const eye = new PerspectiveCamera(), matrix = new Matrix4(), plane = new Plane(), clip = new Vector4(), q = new Vector4();
   const at = new Vector3(), to = new Vector3(), up = new Vector3(), size = new Vector4(), was = new Color();
-  if (!o.all) eye.layers.set(MIRRORED);
+  if (!o.all) {
+    eye.layers.set(MIRRORED);
+    mirrors.eyes.push(eye);
+  }
   return {
     uniforms: { tMirror: { value: target.texture }, uMirror: { value: matrix } },
     /** Moves the surface: a river first, a wet street later. */

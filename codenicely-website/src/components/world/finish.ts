@@ -347,6 +347,15 @@ export function createFinish(renderer: WebGLRenderer, air: Air, look: Look, o: F
 
   return {
     target: main,
+    /** Starts building the shaders of every pass, so that the first picture does not wait for them. */
+    warm() {
+      for (const m of [march, gather, corners, evened, bright, blur, spots, join]) {
+        if (!m) continue;
+        quad.material = m;
+        renderer.setRenderTarget(m === join ? null : main);
+        renderer.compile(quad, cam);
+      }
+    },
     /** Tells the picture where words stand: each box in shares of the screen from its top left, and how much it needs. */
     words(list: { x0: number; y0: number; x1: number; y1: number; pale: boolean; need: number }[]) {
       const box = spots.uniforms.uBox.value as Vector4[], need = spots.uniforms.uNeed.value as Vector2[], a = u.uAspect.value, n = Math.min(WORDS, list.length);

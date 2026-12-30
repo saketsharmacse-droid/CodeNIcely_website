@@ -16,6 +16,7 @@ import {
   type Material,
   Matrix4,
   Mesh,
+  type MeshStandardMaterial,
   NoToneMapping,
   type Object3D,
   PCFShadowMap,
@@ -32,6 +33,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { loadGsap } from "@/lib/gsap";
 import { frameTime } from "@/lib/lenis";
+import { calm, introCollecting, introOver } from "@/lib/readiness";
 import { releaseContext } from "@/lib/webgl";
 import type { Finish } from "./finish";
 import { type Block, readBlocks } from "./legible";
@@ -174,6 +176,51 @@ const smooth = (a: number, b: number, x: number) => {
   return t * t * (3 - 2 * t);
 };
 
+/** The code of each world, fetched only when its page is open. */
+const PLACES = {
+  forest: () => import("./worlds/forest").then((m) => m.forest),
+  metropolis: () => import("./worlds/metropolis").then((m) => m.metropolis),
+  door: () => import("./worlds/door").then((m) => m.door),
+  engine: () => import("./worlds/engine").then((m) => m.engine),
+  coast: () => import("./worlds/coast").then((m) => m.coast),
+  bazaar: () => import("./worlds/bazaar").then((m) => m.bazaar),
+  workshop: () => import("./worlds/workshop").then((m) => m.workshop),
+  studio: () => import("./worlds/studio").then((m) => m.studio),
+  cableway: () => import("./worlds/cableway").then((m) => m.cableway),
+  years: () => import("./worlds/years").then((m) => m.years),
+  origin: () => import("./worlds/origin").then((m) => m.origin),
+  ledger: () => import("./worlds/ledger").then((m) => m.ledger),
+  ghat: () => import("./worlds/ghat").then((m) => m.ghat),
+  dispensary: () => import("./worlds/dispensary").then((m) => m.dispensary),
+  files: () => import("./worlds/files").then((m) => m.files),
+  isles: () => import("./worlds/isles").then((m) => m.isles),
+  circuit: () => import("./worlds/circuit").then((m) => m.circuit),
+  swarm: () => import("./worlds/swarm").then((m) => m.swarm),
+  house: () => import("./worlds/house").then((m) => m.house),
+  viaduct: () => import("./worlds/viaduct").then((m) => m.viaduct),
+  planet: () => import("./worlds/planet").then((m) => m.planet),
+  coilhall: () => import("./worlds/coilhall").then((m) => m.coilhall),
+  freight: () => import("./worlds/freight").then((m) => m.freight),
+  river: () => import("./worlds/river").then((m) => m.river),
+  blueprint: () => import("./worlds/blueprint").then((m) => m.blueprint),
+  constellation: () => import("./worlds/constellation").then((m) => m.constellation),
+  podcast: () => import("./worlds/podcast").then((m) => m.podcast),
+  circle: () => import("./worlds/circle").then((m) => m.circle),
+  archive: () => import("./worlds/archive").then((m) => m.archive),
+  gallery: () => import("./worlds/gallery").then((m) => m.gallery),
+  vault: () => import("./worlds/vault").then((m) => m.vault),
+  clock: () => import("./worlds/clock").then((m) => m.clock),
+  observatory: () => import("./worlds/observatory").then((m) => m.observatory),
+  london: () => import("./worlds/london").then((m) => m.london),
+  highway: () => import("./worlds/highway").then((m) => m.highway),
+  spark: () => import("./worlds/spark").then((m) => m.spark),
+  dive: () => import("./worlds/dive").then((m) => m.dive),
+  fabrication: () => import("./worlds/fabrication").then((m) => m.fabrication),
+};
+
+/** Everything a world needs that is not work for the graphics card. */
+export const fetchWorld = (name: WorldName) => Promise.all([PLACES[name](), loadGsap()]);
+
 export function createWorld(o: {
   name: WorldName;
   root: HTMLElement;
@@ -181,6 +228,10 @@ export function createWorld(o: {
   canvas: HTMLCanvasElement;
   tier: 1 | 2;
   onReady: () => void;
+  /** Called as it gets further: made, uploaded, first picture. */
+  onStep?: () => void;
+  /** Its shaders are new to this browser and will take seconds: open the page on the still picture meanwhile. */
+  onLater?: () => void;
 }) {
   const { root, stage, canvas, tier } = o;
   const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, stencil: false, depth: false, powerPreference: "high-performance" });
@@ -585,46 +636,7 @@ export function createWorld(o: {
   document.addEventListener("visibilitychange", run);
 
   // ---- start ----
-  const build = {
-    forest: () => import("./worlds/forest").then((m) => m.forest),
-    metropolis: () => import("./worlds/metropolis").then((m) => m.metropolis),
-    door: () => import("./worlds/door").then((m) => m.door),
-    engine: () => import("./worlds/engine").then((m) => m.engine),
-    coast: () => import("./worlds/coast").then((m) => m.coast),
-    bazaar: () => import("./worlds/bazaar").then((m) => m.bazaar),
-    workshop: () => import("./worlds/workshop").then((m) => m.workshop),
-    studio: () => import("./worlds/studio").then((m) => m.studio),
-    cableway: () => import("./worlds/cableway").then((m) => m.cableway),
-    years: () => import("./worlds/years").then((m) => m.years),
-    origin: () => import("./worlds/origin").then((m) => m.origin),
-    ledger: () => import("./worlds/ledger").then((m) => m.ledger),
-    ghat: () => import("./worlds/ghat").then((m) => m.ghat),
-    dispensary: () => import("./worlds/dispensary").then((m) => m.dispensary),
-    files: () => import("./worlds/files").then((m) => m.files),
-    isles: () => import("./worlds/isles").then((m) => m.isles),
-    circuit: () => import("./worlds/circuit").then((m) => m.circuit),
-    swarm: () => import("./worlds/swarm").then((m) => m.swarm),
-    house: () => import("./worlds/house").then((m) => m.house),
-    viaduct: () => import("./worlds/viaduct").then((m) => m.viaduct),
-    planet: () => import("./worlds/planet").then((m) => m.planet),
-    coilhall: () => import("./worlds/coilhall").then((m) => m.coilhall),
-    freight: () => import("./worlds/freight").then((m) => m.freight),
-    river: () => import("./worlds/river").then((m) => m.river),
-    blueprint: () => import("./worlds/blueprint").then((m) => m.blueprint),
-    constellation: () => import("./worlds/constellation").then((m) => m.constellation),
-    podcast: () => import("./worlds/podcast").then((m) => m.podcast),
-    circle: () => import("./worlds/circle").then((m) => m.circle),
-    archive: () => import("./worlds/archive").then((m) => m.archive),
-    gallery: () => import("./worlds/gallery").then((m) => m.gallery),
-    vault: () => import("./worlds/vault").then((m) => m.vault),
-    clock: () => import("./worlds/clock").then((m) => m.clock),
-    observatory: () => import("./worlds/observatory").then((m) => m.observatory),
-    london: () => import("./worlds/london").then((m) => m.london),
-    highway: () => import("./worlds/highway").then((m) => m.highway),
-    spark: () => import("./worlds/spark").then((m) => m.spark),
-    dive: () => import("./worlds/dive").then((m) => m.dive),
-    fabrication: () => import("./worlds/fabrication").then((m) => m.fabrication),
-  }[o.name];
+  const build = PLACES[o.name];
 
   Promise.all([build(), loadGsap()])
     .then(async ([make, { gsap, ScrollTrigger }]) => {
@@ -636,15 +648,67 @@ export function createWorld(o: {
       ticker = gsap.ticker;
       resize();
       measure();
-      // Upload and compile before the first frame is due, a little at a time.
+      o.onStep?.();
+      // Compile and upload before the first frame is due, a little at a time. Shaders are built on
+      // threads of their own, all at once; uploads and draws wait until the intro in front of them
+      // stands still.
+      const seen = new Set<number>(Object.values(made.keys).flatMap((k) => (typeof k === "number" ? [k] : [k[0]])));
+      const stops = [...seen].sort((a, b) => a - b);
+      const drawn = (at: number): Frame => ({ at, speed: 0, dt: 0.05, time: 0, aspect: w / h, wide: spots.length > 0, px: 0, py: 0, beats: [] });
+      const built = () => {
+        // Nothing is drawn meanwhile, so nothing else would send the work on its way.
+        renderer.getContext().flush();
+        return (renderer.info.programs as { isReady?: () => boolean }[] | null)?.every((p) => p.isReady?.() ?? true) ?? true;
+      };
+      if (introCollecting()) {
+        // A browser keeps the shaders it has built. One of them tells whether it has been here before:
+        // if so the rest are a moment's work, and the page opens on the living scene. If not, nobody
+        // is kept waiting for them, and they are not built while the screen is opening either.
+        let one: Object3D | undefined;
+        made.scene.traverseVisible((x) => {
+          if (!one && (x as Mesh).isMesh && ((x as Mesh).material as MeshStandardMaterial).isMeshStandardMaterial) one = x;
+        });
+        await calm();
+        if (one) {
+          renderer.setRenderTarget(made.finish.target);
+          renderer.compile(one, made.camera, made.scene);
+          const from = performance.now();
+          while (!built() && performance.now() - from < 60) await new Promise((r) => setTimeout(r, 6));
+          if (dead) return;
+          if (!built()) {
+            o.onLater?.();
+            await introOver();
+            if (dead) return;
+          }
+        }
+      }
+      made.finish.warm();
+      const eyes = mirrors.eyes.splice(0);
+      for (const j of stops.flatMap((k) => [k, k + 0.5])) {
+        // A light or a shadow switched off at a stop means another version of every material.
+        mirrors.asleep = true;
+        made.frame({ ...drawn(j), probe: true });
+        mirrors.asleep = false;
+        renderer.setRenderTarget(made.finish.target);
+        for (const eye of eyes) made.scene.traverse((x) => x.layers.test(eye.layers) && !x.children.length && renderer.compile(x, eye, made.scene));
+        renderer.compile(made.scene, made.camera);
+        renderer.getContext().flush();
+        await new Promise((r) => setTimeout(r));
+        if (dead) return;
+      }
+      await calm();
       for (const t of textures) {
         renderer.initTexture(t);
         await new Promise((r) => setTimeout(r));
         if (dead) return;
       }
-      renderer.setRenderTarget(made.finish.target);
-      await renderer.compileAsync(made.scene, made.camera);
-      if (dead) return;
+      o.onStep?.();
+      // Anything still being built is waited for here, not inside a draw.
+      for (let i = 0; i < 400 && !built(); i++) {
+        await new Promise((r) => setTimeout(r, 10));
+        if (dead) return;
+      }
+      o.onStep?.();
       ctx = gsap.context(() => {
         gsap.fromTo(state, { p: 0 }, { p: 1, ease: "none", scrollTrigger: { trigger: root, start: "top top", end: "bottom bottom", scrub: true } });
       });
@@ -653,20 +717,15 @@ export function createWorld(o: {
       state.p = Math.min(1, Math.max(0, (window.scrollY - top) / span));
       measure();
       // Draw every stop once behind the still: buffers and shaders reach the GPU now, not mid-scroll.
-      const seen = new Set<number>(Object.values(made.keys).flatMap((k) => (typeof k === "number" ? [k] : [k[0]])));
-      for (const k of [...seen].sort((a, b) => a - b)) {
+      for (const k of stops) {
         for (const j of [k, k + 0.5]) {
-          const still: Frame = { at: j, speed: 0, dt: 0.05, time: 0, aspect: w / h, wide: spots.length > 0, px: 0, py: 0, beats: [] };
           mirrors.asleep = true;
-          made.frame({ ...still, probe: true });
+          made.frame({ ...drawn(j), probe: true });
           mirrors.asleep = false;
-          // A light or a shadow switched off at this stop means another version of every material: built off the main thread, not in the draw.
-          renderer.setRenderTarget(made.finish.target);
-          await renderer.compileAsync(made.scene, made.camera);
-          if (dead) return;
-          made.frame(still);
+          made.frame(drawn(j));
           made.finish.render(made.scene, made.camera);
         }
+        await calm();
         await new Promise((r) => setTimeout(r));
         if (dead) return;
       }

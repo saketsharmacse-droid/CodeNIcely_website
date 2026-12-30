@@ -1,52 +1,51 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import styles from "./LogoLoader.module.css";
 import { INTRO_EVENT } from "@/lib/motion";
-import { onReadiness, readiness, trackReady, type BootProgress } from "@/lib/readiness";
+import { expectScene, introMoves, onReadiness, readiness, trackReady, type BootProgress } from "@/lib/readiness";
 import { cn } from "@/lib/cn";
 
 /*
   The intro is a brand introduction, not a loading screen: the CodeNicely
-  logo is built from its own artwork, WE CODE NICELY. rises under it as the
-  last strokes land, and then the round of the logo opens like a lens onto
-  the page while the badge flies to its place in the header. No percentage,
-  no status lines.
+  logo is built from its own artwork, WE CODE NICELY. rises under it, and
+  the rule in the logo carries on to both edges of the screen as the page
+  loads. When the page is ready the screen parts along that line, and the
+  badge goes to its place in the header. No percentage, no status lines.
 
   The badge is never redrawn or re-lettered. Its PNG was separated once into
   two layers (scripts/badge-layers.py): the green ground with the white
   marks filled in by the ground's own gradient, and the white marks alone.
-  Each part of the logo is a window onto those real pixels, opened in turn:
-  the disc opens from its centre and the panel slides out from behind it,
-  the C sweeps round as a pen would draw it, the N is stroked up, across and
-  up, then the rule draws across, CODE rises off it and NICELY drops from it,
-  letter by letter, and the mark settles to its exact size. In the last
-  moment the untouched artwork is laid over the top, so what the visitor ends
-  up seeing is the original file.
+  Each part of the logo is a window onto those real pixels with the artwork
+  sliding or turning into it. In the last moment the untouched artwork is
+  laid over the top, so what the visitor ends up seeing is the original file.
 
-  Everything up to there is a function of --ld-p (0..1), set by the boot
-  script in app/layout.tsx from the first paint: it moves at the designed
-  pace (1.25 s for the whole build) but never passes the page's real loading
-  progress (lib/readiness.ts), which stays internal. A page that is ready
-  sees the whole intro in about 2.4 s, with the page showing from 1.6 s; a
-  slow page sees the build wait at the step its loading has reached. Any key,
-  wheel, touch or click plays the rest quickly and opens the page.
+  The build is plain CSS and only ever moves things by transform and opacity,
+  so the graphics card plays it evenly however busy the page is with its own
+  loading. The one thing that could still disturb it is that same card being
+  given a whole 3D scene to prepare. So the two take turns (introMoves in
+  lib/readiness.ts): the logo is built, then stands still while the scene is
+  made ready and the line grows, and only then does the screen part. Any key,
+  wheel, touch or click opens the page at once.
 */
 
 const SIGNATURE = "WE CODE NICELY.";
-/** Share of the bar the boot script's download estimate may fill. */
+/** Share of the line the boot script's download estimate may fill. */
 const BOOT_SHARE = 0.6;
 /** Never hold the page longer than this from navigation start, ready or not. */
-const CEILING_MS = 4500;
+const CEILING_MS = 4000;
 /** Images in the first viewport worth waiting for (decoded), at most. */
 const MAX_IMAGES = 6;
+/** The line reaches both edges before the screen parts (ms). */
+const REACH_MS = 280;
+/** How long the screen takes to part and the badge to reach the header (ms). */
+const OPEN_MS = 960;
 
-type Phase = "run" | "hold" | "open" | "handoff" | "done";
+type Phase = "run" | "open" | "handoff" | "done";
 
 /** Boxes of the badge's marks in its own pixels (936 × 497), measured from the artwork. */
 const W = 936;
 const H = 497;
-const RULE = { x0: 365, x1: 869, y0: 233, y1: 264 };
 const CODE = [
   [404, 481],
   [513, 600],
@@ -61,17 +60,43 @@ const NICELY = [
   [696, 743],
   [744, 814],
 ] as const;
-/** Build position at which each letter of the logotype starts to rise (CODE) or drop (NICELY). */
-const CODE_AT = [0.79, 0.805, 0.82, 0.835];
-const NICELY_AT = [0.8, 0.816, 0.832, 0.848, 0.864, 0.88];
-/** The whole build at the designed pace; the boot script in app/layout.tsx uses the same figure (ms). */
-const BUILD_MS = 1250;
-/** How long the finished mark and its words rest before the page opens (ms). */
-const HOLD_MS = 340;
-/** How long the lens takes to open and the badge to reach the header (ms). */
-const OPEN_MS = 820;
 
-const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
+const GROUND = "/brand/badge-ground.webp";
+const MARKS = "/brand/badge-marks.webp";
+/** Pieces cut out in advance (scripts/badge-cuts.py): a clip or a mask is slow the first time a browser draws one. */
+const DISC = "/brand/badge-disc.webp";
+const RING = "/brand/badge-ring.webp";
+const DIAGONAL = "/brand/badge-diag.webp";
+
+/** The artwork, laid out so that its frame shows the right part of it. */
+function Art({ src }: { src: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className={styles.layer} src={src} alt="" width={W} height={H} decoding="sync" />;
+}
+
+/** A window onto the artwork, in percentages of it: x, y, width, height. */
+function Pane({ at, i, className, src = MARKS }: { at: readonly [number, number, number, number]; i?: number; className?: string; src?: string }) {
+  const style = { "--x": at[0], "--y": at[1], "--w": at[2], "--h": at[3], "--i": i } as CSSProperties;
+  return (
+    <span className={cn(styles.window, className)} style={style}>
+      <span>
+        <Art src={src} />
+      </span>
+    </span>
+  );
+}
+
+const share = (x0: number, x1: number, y0: number, y1: number) => [(x0 / W) * 100, (y0 / H) * 100, ((x1 - x0) / W) * 100, ((y1 - y0) / H) * 100] as const;
+
+const half = (which: string): ReactNode => (
+  <span className={cn(styles.half, which)}>
+    <span className={styles.turn}>
+      <span className={styles.face}>
+        <Art src={RING} />
+      </span>
+    </span>
+  </span>
+);
 
 declare global {
   interface Window {
@@ -83,6 +108,7 @@ export function LogoLoader() {
   const [phase, setPhase] = useState<Phase>("run");
   const rootRef = useRef<HTMLDivElement>(null);
   const markRef = useRef<HTMLDivElement>(null);
+  const badgeRef = useRef<HTMLImageElement>(null);
   const dockRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -91,77 +117,72 @@ export function LogoLoader() {
     if (!html.classList.contains("intro-run")) return;
     const root = rootRef.current;
     if (!root) return;
-    const L: BootProgress =
-      window.__cnLd ?? (window.__cnLd = { target: 0, shown: 0, own: false, fast: false, stop: false });
+    const L: BootProgress = window.__cnLd ?? (window.__cnLd = { target: 0, own: false });
 
     let finished = false;
     let leaving = false;
-    let quick = false;
+    let gone = false;
     const timers: number[] = [];
     const frames: number[] = [];
     const cleanups: (() => void)[] = [];
-    const later = (ms: number, f: () => void) => timers.push(window.setTimeout(f, quick ? ms * 0.6 : ms));
+    const later = (ms: number, f: () => void) => timers.push(window.setTimeout(f, ms));
+    /** The line's length; it glides there by itself. */
+    const reach = (v: number) => {
+      L.target = Math.max(L.target, v);
+      root.style.setProperty("--ld", L.target.toFixed(3));
+    };
 
     const finish = () => {
       if (finished) return;
       finished = true;
-      L.stop = true;
-      html.style.removeProperty("--ld-p");
-      html.classList.remove("intro-run", "intro-open");
+      html.classList.remove("intro-run", "intro-built", "intro-open");
       html.classList.add("intro-done");
       window.dispatchEvent(new Event(INTRO_EVENT));
       // The badge stays over the header's logo until the header has faded in
       // under it, so the logo never blinks out during the hand-over.
       setPhase("handoff");
-      timers.push(window.setTimeout(() => setPhase("done"), 700));
+      introMoves(false);
+      later(700, () => setPhase("done"));
     };
 
-    const leave = () => {
+    const open = () => {
+      if (gone || finished) return;
+      gone = true;
+      // The badge flies to where the header shows the same artwork.
+      const mark = markRef.current;
+      const dock = document.querySelector<HTMLElement>('header a[aria-label="CodeNicely home"] img') ?? dockRef.current;
+      if (mark && dock) {
+        const m = mark.getBoundingClientRect();
+        const d = dock.getBoundingClientRect();
+        if (m.width > 0 && d.width > 0)
+          mark.style.setProperty(
+            "--fly",
+            `translate3d(${(d.left - m.left).toFixed(2)}px, ${(d.top - m.top).toFixed(2)}px, 0) scale(${(d.width / m.width).toFixed(4)})`,
+          );
+      }
+      performance.mark("cn:loader-open");
+      introMoves(true);
+      // The page beneath, already mounted and laid out, begins its entrance in the same moment, so
+      // there is never an empty frame between the two: html.intro-open releases the held entrances
+      // (CSS), and cn:intro-opening starts the scripted ones (the hero wires).
+      setPhase("open");
+      html.classList.add("intro-open");
+      window.dispatchEvent(new Event("cn:intro-opening"));
+      later(OPEN_MS, finish);
+    };
+
+    const leave = (quick = false) => {
+      if (quick) root.getAnimations({ subtree: true }).forEach((a) => a.updatePlaybackRate(3));
       if (leaving) return;
       leaving = true;
       performance.mark("cn:loader-leave");
-      L.target = 1;
-      if (quick) L.fast = true;
-      // The build plays out to its end at the designed pace (it never runs
-      // ahead of the real progress, which has now reached the end). The cap
-      // is the longest the remaining build can take, plus a little.
-      const t0 = performance.now();
-      const cap = (1 - L.shown) * (quick ? BUILD_MS / 4 : BUILD_MS) + 200;
-      const waitBuilt = () => {
-        if (L.shown < 0.999 && performance.now() - t0 < cap) {
-          frames.push(requestAnimationFrame(waitBuilt));
-          return;
-        }
-        L.shown = 1;
-        html.style.setProperty("--ld-p", "1");
-        // The badge flies to where the header shows the same artwork.
-        const mark = markRef.current;
-        const dock =
-          document.querySelector<HTMLElement>('header a[aria-label="CodeNicely home"] img') ?? dockRef.current;
-        if (mark && dock) {
-          const m = mark.getBoundingClientRect();
-          const d = dock.getBoundingClientRect();
-          if (m.width > 0 && d.width > 0)
-            mark.style.setProperty(
-              "--fly",
-              `translate3d(${(d.left - m.left).toFixed(2)}px, ${(d.top - m.top).toFixed(2)}px, 0) scale(${(d.width / m.width).toFixed(4)})`,
-            );
-        }
-        // A light passes across the finished badge while it rests.
-        setPhase("hold");
-        const rest = quick ? 0 : HOLD_MS;
-        // The lens opens where the logo's round was. The page beneath, already mounted and laid
-        // out, begins its entrance in the same moment, so there is never an empty frame between
-        // the two: html.intro-open releases the held entrances (CSS), and cn:intro-opening
-        // starts the scripted ones (the hero wires).
-        later(rest, () => {
-          setPhase("open");
-          html.classList.add("intro-open");
-          window.dispatchEvent(new Event("cn:intro-opening"));
-        });
-        later(rest + OPEN_MS, finish);
-      };
-      waitBuilt();
+      reach(1);
+      // The build always plays to its end; the badge laid over it is its last step.
+      const built = badgeRef.current?.getAnimations()[0]?.finished ?? Promise.resolve();
+      const line = new Promise((r) => later(quick ? 80 : REACH_MS, () => r(0)));
+      void Promise.all([Promise.resolve(built).catch(() => {}), line]).then(open);
+      // Whatever happens to the animations (a tab in the background pauses them), the page opens.
+      later(2200, open);
     };
 
     const ready = () => {
@@ -171,18 +192,26 @@ export function LogoLoader() {
     };
 
     performance.mark("cn:loader-hydrated");
+    // The badge laid over the build is its last step: from then on the logo stands still.
+    void Promise.resolve(badgeRef.current?.getAnimations()[0]?.finished)
+      .catch(() => {})
+      .then(() => {
+        if (gone) return;
+        html.classList.add("intro-built");
+        introMoves(false);
+      });
     // From here React reports progress: what the boot script measured, plus
-    // the share of first-screen work that has settled. It is never shown;
-    // it only limits how far the build may go.
+    // the share of first-screen work that has settled.
     L.own = true;
     const base = Math.max(L.target, BOOT_SHARE);
     const update = () => {
       const { total, done } = readiness();
-      L.target = Math.max(L.target, base + (1 - base) * (total ? done / total : 1) * 0.999);
+      reach(base + (1 - base) * (total ? done / total : 1) * 0.94);
       if (total > 0 && done >= total) ready();
     };
     cleanups.push(onReadiness(update));
 
+    expectScene();
     // Fonts the first screen uses.
     if (document.fonts) trackReady(document.fonts.ready, { timeout: 1800 });
     // Images already in the first viewport (lazy ones below the fold are not waited for).
@@ -211,16 +240,13 @@ export function LogoLoader() {
     // A hard ceiling: slow assets keep loading behind the page.
     timers.push(window.setTimeout(ready, Math.max(0, CEILING_MS - performance.now())));
 
-    // Any intent to interact plays the rest quickly and opens the page.
-    const skip = () => {
-      quick = true;
-      L.fast = true;
-      leave();
-    };
+    // Any intent to interact opens the page.
+    const skip = () => leave(true);
     window.addEventListener("keydown", skip, { once: true });
     window.addEventListener("wheel", skip, { once: true, passive: true });
     window.addEventListener("touchstart", skip, { once: true, passive: true });
     root.addEventListener("click", skip, { once: true });
+    if (L.skip) skip();
 
     return () => {
       timers.forEach((t) => clearTimeout(t));
@@ -237,84 +263,66 @@ export function LogoLoader() {
 
   if (phase === "done") return null;
 
-  const letters = Array.from(SIGNATURE);
-  const count = letters.filter((c) => c !== " ").length;
   let li = 0;
 
   return (
-    <div ref={rootRef} className={styles.root} data-phase={phase} aria-hidden="true" data-surface="forge" data-overlay>
-      <div className={styles.sheet} />
-
-      {/* The badge, built from its own artwork. */}
-      <div ref={markRef} className={styles.mark}>
-        {/* eslint-disable @next/next/no-img-element */}
-        <div className={styles.build}>
-          <img className={cn(styles.layer, styles.disc)} src="/brand/badge-ground.webp" alt="" width={W} height={H} />
-          <img className={cn(styles.layer, styles.panel)} src="/brand/badge-ground.webp" alt="" width={W} height={H} />
-          <img className={cn(styles.layer, styles.ring)} src="/brand/badge-marks.webp" alt="" width={W} height={H} />
-          <img className={cn(styles.layer, styles.stemL)} src="/brand/badge-marks.webp" alt="" width={W} height={H} />
-          <img className={cn(styles.layer, styles.diag)} src="/brand/badge-marks.webp" alt="" width={W} height={H} />
-          <img className={cn(styles.layer, styles.stemR)} src="/brand/badge-marks.webp" alt="" width={W} height={H} />
-          <img className={cn(styles.layer, styles.rule)} src="/brand/badge-marks.webp" alt="" width={W} height={H} />
-          {CODE.map(([x0, x1], i) => (
-            <span
-              key={`c${i}`}
-              className={cn(styles.window, styles.up)}
-              style={
-                {
-                  "--wx0": pct(x0 - 3, W),
-                  "--wx1": pct(W - x1 - 3, W),
-                  "--wy0": pct(110, H),
-                  "--wy1": pct(H - RULE.y0, H),
-                  "--at": CODE_AT[i],
-                } as CSSProperties
-              }
-            >
-              <img className={styles.layer} src="/brand/badge-marks.webp" alt="" width={W} height={H} />
-            </span>
-          ))}
-          {NICELY.map(([x0, x1], i) => (
-            <span
-              key={`n${i}`}
-              className={cn(styles.window, styles.down)}
-              style={
-                {
-                  "--wx0": pct(x0 - 3, W),
-                  "--wx1": pct(W - x1 - 3, W),
-                  "--wy0": pct(RULE.y1, H),
-                  "--wy1": pct(H - 386, H),
-                  "--at": NICELY_AT[i],
-                } as CSSProperties
-              }
-            >
-              <img className={styles.layer} src="/brand/badge-marks.webp" alt="" width={W} height={H} />
-            </span>
-          ))}
-        </div>
-        {/* The untouched artwork, laid over the top as the build completes. */}
-        <img className={styles.badge} src="/brand/codenicely-badge.webp" alt="" width={W} height={H} />
-        <span className={styles.shine} />
-        {/* eslint-enable @next/next/no-img-element */}
-      </div>
-      {/* Where the header's logo sits, if the header cannot be measured. */}
-      <span ref={dockRef} className={styles.dock} />
-
-      <div className={styles.rig}>
+    <div ref={rootRef} id="cn-loader" className={styles.root} data-phase={phase} aria-hidden="true" data-surface="forge" data-overlay suppressHydrationWarning>
+      <div className={cn(styles.leaf, styles.top)} />
+      <div className={cn(styles.leaf, styles.bottom)}>
         <p className={cn("t-claim", styles.signature)}>
-          {letters.map((ch, i) => {
-            if (ch === " ") return <span key={i} className={styles.space} />;
-            const k = li++ / (count - 1);
-            return (
+          {Array.from(SIGNATURE).map((ch, i) =>
+            ch === " " ? (
+              <span key={i} className={styles.space} />
+            ) : (
               <span key={i} className={styles.cell}>
-                <span className={cn(styles.letter, ch === "." && styles.stop)} style={{ ["--k" as string]: k.toFixed(4) }}>
+                <span className={cn(styles.letter, ch === "." && styles.stop)} style={{ "--i": li++ } as CSSProperties}>
                   {ch}
                 </span>
               </span>
-            );
-          })}
+            ),
+          )}
         </p>
       </div>
+      <span className={cn(styles.line, styles.left)}>
+        <i />
+      </span>
+      <span className={cn(styles.line, styles.right)}>
+        <i />
+      </span>
 
+      {/* The badge, built from its own artwork. */}
+      <div ref={markRef} className={styles.mark}>
+        <div className={styles.art}>
+          <div className={styles.build}>
+            <Pane at={[41, 0, 59, 100]} className={styles.panel} src={GROUND} />
+            <span className={styles.disc}>
+              <Art src={DISC} />
+            </span>
+            <span className={styles.ring}>
+              {half(styles.first)}
+              {half(styles.second)}
+            </span>
+            <Pane at={[19.231, 32.193, 3.632, 35.413]} className={styles.stemL} />
+            <Pane at={[19.231, 32.193, 14.743, 35.211]} className={styles.diag} src={DIAGONAL} />
+            <Pane at={[30.235, 32.193, 3.633, 35.413]} className={styles.stemR} />
+            <Pane at={[38.889, 46.479, 54.06, 7.243]} className={styles.rule} />
+            {CODE.map(([x0, x1], i) => (
+              <Pane key={x0} at={share(x0 - 3, x1 + 3, 110, 233)} i={i} className={styles.up} />
+            ))}
+            {NICELY.map(([x0, x1], i) => (
+              <Pane key={x0} at={share(x0 - 3, x1 + 3, 264, 386)} i={i} className={styles.down} />
+            ))}
+          </div>
+          {/* The untouched artwork, laid over the top as the build completes. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img ref={badgeRef} className={styles.badge} src="/brand/codenicely-badge.webp" alt="" width={W} height={H} decoding="sync" />
+          <span className={styles.shine}>
+            <i />
+          </span>
+        </div>
+      </div>
+      {/* Where the header's logo sits, if the header cannot be measured. */}
+      <span ref={dockRef} className={styles.dock} />
     </div>
   );
 }
