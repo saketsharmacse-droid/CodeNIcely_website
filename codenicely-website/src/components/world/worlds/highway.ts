@@ -10,6 +10,7 @@
  * 7 work, 8 to 11 the products, 12 questions, 13 close. Parts: tools/worlds/highway.py.
  */
 import { CatmullRomCurve3, Matrix4, TubeGeometry, Vector3 } from "three";
+import { FACADE_GLSL } from "../facade";
 import type { Thing, World, WorldKit } from "../runtime";
 import { alongRGB, clamp, createSet, during, mix, seeded, smooth, type V3, view } from "../set";
 
@@ -47,7 +48,9 @@ export async function highway(kit: WorldKit): Promise<World> {
     stops: STOPS,
     far: 1500,
     sway: 0.3,
-    decl: "uniform float uDay, uNeon, uWake;",
+    decl: `uniform float uDay, uNeon, uWake; ${FACADE_GLSL}
+      /** The streets between the blocks: how far to the middle of the nearest one each way. */
+      vec2 streets(vec2 p) { return vec2(abs(mod(abs(p.x) + 18.0, 40.0) - 20.0), abs(mod(-p.y - 489.0, 42.0) - 21.0)); }`,
     uniforms: { uDay: day, uNeon: neon, uWake: wake },
     // uDay: 0 sundown, 1 night, 2 morning.
     sky: /* glsl */ `vec3 skyIn(vec3 d) {
@@ -63,7 +66,7 @@ export async function highway(kit: WorldKit): Promise<World> {
     ground: [0.12, 0.08, 0.06],
     dresses: {
       asphalt: { colour: 0x2a2726, rough: 0.8, grain: "{ float x = abs(vWorld.x); float g = n2(vWorld.xz * 22.0), wear = n2(vWorld.xz * vec2(0.9, 0.06)); diffuseColor.rgb *= 0.72 + 0.4 * g; diffuseColor.rgb *= 1.0 - 0.22 * smoothstep(0.9, 0.2, abs(x - 2.1)) * wear; float w = fwidth(vWorld.x) + 0.01; float edge = smoothstep(0.07 + w, 0.07, abs(x - 4.25)); float mid = smoothstep(0.065 + w, 0.065, abs(x - 0.13)) * (vWorld.x > 0.0 ? 1.0 : step(fract(vWorld.z / 9.0), 0.36)); vec3 paint = mix(vec3(0.62, 0.60, 0.55), vec3(0.72, 0.40, 0.06), step(x, 1.0)); diffuseColor.rgb = mix(diffuseColor.rgb, paint, max(edge, mid) * (0.6 + 0.4 * n2(vWorld.xz * 6.0))); }", flat: true },
-      sand: { colour: 0x9a6240, flat: true, grain: "{ float s = clamp(1.0 - normalize(vNormal).y, 0.0, 1.0); vec3 q = vWorld; float hgt = q.y + 1.6 * n2(q.xz * 0.09) + 0.5 * n2(q.xz * 0.6); float band = n2(vec2(hgt * 0.55, 2.0)) * 0.6 + n2(vec2(hgt * 1.7, 7.0)) * 0.4; vec3 rock = mix(vec3(0.30, 0.10, 0.055), vec3(0.56, 0.28, 0.16), band); float up = smoothstep(3.0, 9.0, q.y); diffuseColor.rgb = mix(diffuseColor.rgb * (0.72 + 0.45 * n2(q.xz * 0.7) * (0.6 + 0.6 * n2(q.xz * 7.0))), rock * (0.75 + 0.4 * n2(vec2(q.x + q.z, 0.0) * 0.6)), up); }" },
+      sand: { colour: 0x9a6240, flat: true, grain: "{ float s = clamp(1.0 - normalize(vNormal).y, 0.0, 1.0); vec3 q = vWorld; float hgt = q.y + 1.6 * n2(q.xz * 0.09) + 0.5 * n2(q.xz * 0.6); float band = n2(vec2(hgt * 0.55, 2.0)) * 0.6 + n2(vec2(hgt * 1.7, 7.0)) * 0.4; vec3 rock = mix(vec3(0.30, 0.10, 0.055), vec3(0.56, 0.28, 0.16), band); float up = smoothstep(3.0, 9.0, q.y); diffuseColor.rgb = mix(diffuseColor.rgb * (0.72 + 0.45 * n2(q.xz * 0.7) * (0.6 + 0.6 * n2(q.xz * 7.0))), rock * (0.75 + 0.4 * n2(vec2(q.x + q.z, 0.0) * 0.6)), up); if (q.z < -462.0) { vec2 st = streets(q.xz); float road = smoothstep(6.2, 5.8, min(st.x, st.y)); vec2 c = q.xz; float line = step(min(st.x, st.y), 0.14) * step(0.5, fract((st.x < st.y ? c.y : c.x) / 7.0)); diffuseColor.rgb = mix(vec3(0.17, 0.155, 0.14) * (0.8 + 0.3 * n2(c * 0.6)), mix(vec3(0.05, 0.048, 0.047), vec3(0.5, 0.42, 0.25), line), road); } }", glow: "{ if (vWorld.z < -462.0) { vec2 p = vWorld.xz, st = streets(p); float up = step(st.x, st.y), a = up > 0.5 ? p.y : p.x, side = min(st.x, st.y), eve = smoothstep(0.15, 0.8, uDay) * uWake; float post = abs(fract(a / 15.0) - 0.5) * 15.0; own = diffuseColor.rgb * vec3(5.2, 2.4, 0.85) * exp(-(post * post + (side - 5.0) * (side - 5.0)) * 0.035) * eve; float lane = floor(a / 17.0 - uTime * 0.6), at = fract(a / 17.0 - uTime * 0.6), back = floor(a / 17.0 + uTime * 0.5), at2 = fract(a / 17.0 + uTime * 0.5); own += (vec3(3.0, 2.3, 1.5) * step(0.45, h1(lane + floor(p.x * 0.02) * up)) * smoothstep(0.045, 0.01, abs(at - 0.5)) * smoothstep(0.9, 0.4, abs(side - 1.7)) + vec3(2.6, 0.16, 0.05) * step(0.45, h1(back + 9.0)) * smoothstep(0.04, 0.01, abs(at2 - 0.5)) * smoothstep(0.8, 0.4, abs(side - 3.6))) * eve; } }" },
       paint: { colour: 0xa8381c, rough: 0.35, shine: 1.1 },
       glass: { colour: 0x0b0f12, rough: 0.1, shine: 1.5 },
       dark: { colour: 0x0c0b0a },
@@ -85,8 +88,9 @@ export async function highway(kit: WorldKit): Promise<World> {
       cable: { colour: 0x6b1c10 },
       tower: {
         colour: 0x6f675c, rough: 0.6, flat: true,
-        grain: "vec3 wd; { float t = h2(vOwn.xz); vec2 cell = mix(vec2(1.9, 3.3), vec2(1.35, 3.5), step(0.5, t)); wd = windows(vMetre + vec2(0.0, 0.4), cell, vec2(mix(0.85, 0.3, step(0.62, t)), 1.35)); wd.y = h2(floor((vMetre + vec2(0.0, 0.4)) / cell) + floor(vOwn.xz)); vec3 wall = mix(vec3(0.42, 0.30, 0.22), mix(vec3(0.50, 0.46, 0.40), vec3(0.22, 0.26, 0.30), step(0.62, t)), step(0.3, t)); diffuseColor.rgb = mix(wall * (0.85 + 0.2 * n2(vMetre * 0.35)), vec3(0.035, 0.045, 0.06), wd.x); }",
-        glow: "{ float row = h2(vec2(floor(vMetre.y / 3.4), vOwn.x)); float on = step(1.0 - (0.16 + 0.34 * step(0.62, row)) * uWake, wd.y) * wd.x; float shop = smoothstep(5.0, 3.5, vMetre.y) * wd.x; vec3 c = mix(vec3(1.9, 1.05, 0.42), vec3(1.0, 0.92, 0.75), step(0.7, h1(wd.y * 91.0))); own = c * (on * (0.3 + 0.9 * h1(wd.y * 33.0)) + shop * uWake * 0.9) * smoothstep(0.15, 0.8, uDay); own += skyIn(d) * wd.x * (0.10 + 0.6 * f) * smoothstep(0.9, 2.0, uDay); }",
+        grain: "vec4 wd; float gl; diffuseColor.rgb = facade(vMetre, vOwn.xz, wd, gl);",
+        // The rooms, the shops at the pavement, the glow of the street on the lowest storeys, and the sky in the glass.
+        glow: "{ float up = vWorld.y + 7.4, shop = smoothstep(4.6, 3.9, vMetre.y) * smoothstep(0.4, 0.8, vMetre.y), bay = floor(vMetre.x / 5.0), eve = smoothstep(0.15, 0.8, uDay), kind = h1(bay * 7.0 + vOwn.x); own = indoors(wd, vMetre, vOwn.xz, 0.05 + 0.17 * uWake) * eve; own = mix(own, mix(vec3(1.7, 0.92, 0.38), vec3(1.0, 0.95, 0.80), step(0.6, kind)) * step(0.25, kind) * (0.35 + 0.5 * h1(bay + vOwn.z)) * smoothstep(0.5, 0.42, abs(fract(vMetre.x / 5.0) - 0.5)) * uWake * eve, shop); own += diffuseColor.rgb * vec3(1.5, 0.78, 0.34) * exp(-up * 0.10) * uWake * eve * 1.1; own += diffuseColor.rgb * vec3(2.6, 1.6, 0.85) * step(104.0, vMetre.y) * exp(-mod(vMetre.y - 104.0, 14.0) * 0.12) * eve * (0.3 + 0.7 * uWake); own += skyIn(d) * wd.x * (0.05 + 0.75 * f + 0.22 * gl * smoothstep(0.9, 2.0, uDay)); }",
       },
       crown: { colour: 0x4c463f, flat: true },
       tank: { colour: 0x8d8375, rough: 0.6, grain: "diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.55, 0.13, 0.06), smoothstep(0.25, 0.27, abs(fract(vWorld.y * 0.0) - 0.5) - 0.24) * 0.0); diffuseColor.rgb *= 0.75 + 0.35 * n2(vec2(vMetre.x * 2.0, vMetre.y * 0.3));" },
@@ -141,7 +145,9 @@ export async function highway(kit: WorldKit): Promise<World> {
   for (let i = 0; i < 13; i++) for (let j = 0; j < 9; j++) {
     const x = (i - 6) * 40 + (rnd() - 0.5) * 6 + (i >= 6 ? 22 : -22) - 0, z = -486 - j * 42 - rnd() * 6, mid = Math.exp(-((x * x) / 16000 + ((z + 620) * (z + 620)) / 14000)), r = rnd();
     const k = mid > 0.5 ? (r < 0.3 ? 0 : r < 0.65 ? 1 : 2) : mid > 0.18 ? (r < 0.4 ? 1 : r < 0.7 ? 2 : 3) : 3;
-    lots[k].push([x, -7.4, z, rnd() < 0.5 ? 0 : Math.PI / 2, 1, (0.55 + 0.75 * mid + rnd() * 0.3) * (k === 3 ? 0.7 + rnd() : 1)]);
+    const turn = rnd() < 0.5 ? 0 : Math.PI / 2, tall = rnd(), wide = rnd();
+    // A few towers stand well above the rest and most keep low, so the skyline has peaks and gaps.
+    lots[k].push([x, -7.4, z, turn, 0.78 + 0.3 * wide, (0.42 + 0.62 * mid + (tall > 0.8 ? 0.42 : tall * 0.3)) * (k === 3 ? 0.6 + 1.2 * wide : 1)]);
   }
   // Nearest first, so what stands behind is not drawn twice.
   kinds.forEach((k, i) => T.place(k, lots[i].sort((a, b) => b[2] - a[2]), false));

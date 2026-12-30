@@ -12,8 +12,9 @@
  * and `v` metres to the side of it; the camera is described flat and wrapped round.
  * Parts: tools/worlds/planet.py.
  */
-import { AdditiveBlending, BackSide, BufferGeometry, Float32BufferAttribute, IcosahedronGeometry, InstancedMesh, Matrix4, Mesh, Quaternion, ShaderMaterial, SphereGeometry, Vector3 } from "three";
+import { AdditiveBlending, BackSide, BufferGeometry, Float32BufferAttribute, Matrix4, Mesh, Quaternion, ShaderMaterial, SphereGeometry, Vector3 } from "three";
 import { AIR_GLSL, airUniforms } from "../air";
+import { createPuffs } from "../puffs";
 import type { Thing, World, WorldKit } from "../runtime";
 import { along, clamp, createSet, during, mix, seeded, smooth, steady, view } from "../set";
 
@@ -127,13 +128,12 @@ export async function planet(kit: WorldKit): Promise<World> {
   [[q(3, -17), -9.6, Math.PI], [q(3, 19), -9.4, 0], [q(3, -26), 11, 0], [q(0, 15.6), -8.6, 0], [q(0, 18.4), -8.6, Math.PI], [q(1, -19.4), -9, 0.1], [q(3, 4), -6.2, Math.PI / 2]].forEach(([u, v, ry], i) => cars.set(CARS + i, stand(u, v, 0, ry)));
   const birds = T.flock({ count: 22, at: [0, 0, 0], round: 16, size: 0.6, colour: [0.12, 0.11, 0.10] });
 
-  // ---- clouds: heaped shapes with soft edges, and the thin air seen edge on ----
-  const cloud = (seed: number) => { const g = new IcosahedronGeometry(1, big ? 10 : 8), p = g.getAttribute("position"), r = seeded(seed), b = Array.from({ length: 26 }, (_, i) => { const w = i / 25 - 0.5; return [w * 3.6 + (r() - 0.5) * 0.5, (r() * 0.95 + 0.05) * (1 - Math.abs(w) * 1.6), (r() - 0.5) * 1.5, 0.3 + r() * 0.42 * (1.15 - Math.abs(w))]; }), d = new Vector3();
-    for (let i = 0; i < p.count; i++) { d.fromBufferAttribute(p, i).normalize(); let o = 0.35; for (const [x, y, z, s] of b) { const t = d.x * x + d.y * y + d.z * z, q2 = x * x + y * y + z * z - t * t; if (t > 0 && q2 < s * s) o = Math.max(o, t + Math.sqrt(s * s - q2)); } p.setXYZ(i, d.x * o, Math.max(d.y * o, -0.22), d.z * o); } g.computeVertexNormals(); return g; };
-  const puffMat = new ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ...airUniforms(air), ...T.shared },
-    vertexShader: "varying vec3 vWorld, vN; void main() { vec4 w = instanceMatrix * vec4(position, 1.0); vWorld = w.xyz; vN = normalize(mat3(instanceMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }",
-    fragmentShader: `varying vec3 vWorld, vN; ${AIR_GLSL} ${T.GLSL} void main() { vec3 n = normalize(vN), v = normalize(cameraPosition - vWorld); float a = dot(n, v), day = 1.0 - dark(vWorld), l = clamp(dot(n, uToSun) * 0.6 + 0.4, 0.0, 1.0), e = dot(normalize(vWorld), uToSun); vec3 c = mix(vec3(0.56, 0.62, 0.66), mix(vec3(1.05, 0.62, 0.40), vec3(1.0, 0.95, 0.87), smoothstep(0.05, 0.4, e)), l) * day + vec3(0.012, 0.016, 0.026) + vec3(0.05, 0.03, 0.015) * (1.0 - day); gl_FragColor = vec4(throughAir(c, vWorld), smoothstep(0.12, 0.80, a - 0.22 * (1.0 - fbm(vWorld.xy * 0.8 + vWorld.z * 0.6 + uTime * 0.03))) * 0.86); }` });
-  const shrink = new Vector3(), puffs = [3, 8].map((s) => { const m = new InstancedMesh(cloud(s), puffMat, 11); m.frustumCulled = false; m.renderOrder = 4; scene.add(m); return m; });
+  // ---- clouds with a body, and the thin air seen edge on ----
+  const heaps = createPuffs(22, {
+    steps: big ? 18 : 10, uniforms: { ...airUniforms(air), ...T.shared }, glsl: T.GLSL,
+    lit: `vec3 cloudSun(vec3 w) { float e = dot(normalize(w), uToSun), rim = pow(max(dot(normalize(w - cameraPosition), uToSun), 0.0), 5.0); return mix(vec3(1.25, 0.60, 0.34), vec3(1.16, 1.08, 0.96), smoothstep(0.05, 0.4, e)) * (1.0 + 0.7 * rim) * (1.0 - dark(w)) + skyIn(normalize(w - cameraPosition)) * (1.0 - uSpace) * dark(w) * 1.25; }
+      vec3 cloudShade(vec3 w) { float e = dot(normalize(w), uToSun); vec3 deep = mix(vec3(0.74, 0.42, 0.40), vec3(0.56, 0.63, 0.68), smoothstep(0.05, 0.4, e)) * (1.0 - dark(w)) + vec3(0.03, 0.03, 0.035); return mix(skyIn(normalize(w - cameraPosition)) * vec3(0.84, 0.82, 0.88), deep, max(uSpace, smoothstep(0.05, 0.4, e))); }`,
+  }), puffs = heaps.mesh, shrink = new Vector3(); scene.add(puffs);
   const PUFF = Array.from({ length: 22 }, (_, i) => ({ u: (i / 22) * ROUND + rnd() * 9, v: (i % 3 === 0 ? 1 : -1) * mix(26, 74, rnd()), h: mix(15, 23, rnd()), k: mix(2.2, 4.4, rnd()), s: mix(0.25, 0.5, rnd()) }));
   const limb = new Mesh(new SphereGeometry(R * 1.32, 64, 40), new ShaderMaterial({ side: BackSide, transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...airUniforms(air), ...T.shared, uRimGain: { value: 1 } },
     vertexShader: "varying vec3 vWorld; void main() { vWorld = position; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0); }",
@@ -180,7 +180,7 @@ export async function planet(kit: WorldKit): Promise<World> {
       for (let i = 0; i < CARS; i++) { const w = i % 2 ? 1 : -1; cars.set(i, stand((((i + 0.47) * ROUND) / CARS + w * clock * 4.6 + ROUND * 9) % ROUND, w * 1.75, 0, -w * Math.PI / 2)); }
       // From far off the words of `how` stand over the near side of the planet: no cloud passes behind them.
       const clear = during(5.3, 5.8, 6.2, 6.7, s);
-      PUFF.forEach((p, i) => { const q = stand(p.u + t * p.s, p.v, p.h, i, p.k, p.k * 0.8); if (clear > 0) { const e = q.elements, k = Math.max(0.001, 1 - clear * (1 - smooth(88, 112, Math.hypot(e[12] - T.camera.position.x, e[13] - T.camera.position.y, e[14] - T.camera.position.z)))); q.scale(shrink.setScalar(k)); } puffs[i % 2].setMatrixAt(i >> 1, q); }); puffs.forEach((m) => { m.instanceMatrix.needsUpdate = true; });
+      PUFF.forEach((p, i) => { const q = stand(p.u + t * p.s, p.v, p.h, i, p.k * 1.15, p.k * 0.62); if (clear > 0) { const e = q.elements, k = Math.max(0.001, 1 - clear * (1 - smooth(88, 112, Math.hypot(e[12] - T.camera.position.x, e[13] - T.camera.position.y, e[14] - T.camera.position.z)))); q.scale(shrink.setScalar(k)); } puffs.setMatrixAt(i, q); }); puffs.instanceMatrix.needsUpdate = true;
       stand(turn * R, -20, 14); birds.mesh.position.copy(P); birds.mesh.quaternion.copy(Q); birds.mesh.visible = day > 0.2 && far < 0.3; (limb.material as ShaderMaterial).uniforms.uRimGain.value = mix(0.12 + 0.3 * eve, 1, sp);
 
       sun.shadow.needsUpdate = f.probe || beat++ % 2 === 0;
@@ -189,6 +189,6 @@ export async function planet(kit: WorldKit): Promise<World> {
       look.exposure = mix(1.12, 1.0, day); look.contrast = 0.36; look.saturation = 1.1; look.vignette = 0.14 * (1 - pale);
       stand(q(4, 0), -5.4, 6.2); T.lamp(0, P.x, P.y, P.z, 1.4, 0.8, 0.36, 0.05);
     },
-    dispose: () => { puffs.forEach((m) => m.geometry.dispose()); puffMat.dispose(); limb.geometry.dispose(); (limb.material as ShaderMaterial).dispose(); T.dispose(); },
+    dispose: () => { heaps.dispose(); limb.geometry.dispose(); (limb.material as ShaderMaterial).dispose(); T.dispose(); },
   };
 }

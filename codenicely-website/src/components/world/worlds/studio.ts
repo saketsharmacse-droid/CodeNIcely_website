@@ -41,7 +41,17 @@ export async function studio(kit: WorldKit): Promise<World> {
     far: 400,
     sway: 0.12,
     decl: `uniform float uLight, uDusk, uTurn, uBeam, uWork; uniform float uLit[3];
-      vec3 swept(vec3 p) { vec2 q = p.xz; float r = length(q), a = atan(q.y, q.x) - uTurn; a = abs(mod(a + 1.5708, 3.14159) - 1.5708) * r; return vec3(1.5, 1.08, 0.62) * uBeam * smoothstep(0.62, 0.1, a) * smoothstep(0.95, 0.2, abs(p.y - 2.03)) * smoothstep(0.5, 2.0, r); }`,
+      vec3 swept(vec3 p) { vec2 q = p.xz; float r = length(q), a = atan(q.y, q.x) - uTurn; a = abs(mod(a + 1.5708, 3.14159) - 1.5708) * r; return vec3(1.5, 1.08, 0.62) * uBeam * smoothstep(0.62, 0.1, a) * smoothstep(0.95, 0.2, abs(p.y - 2.03)) * smoothstep(0.5, 2.0, r); }
+      vec3 blocks(vec3 c, vec3 mist, float az, float y, float many, vec2 tall, float fine, float air) {
+        float k = az * many, i = floor(k), q = abs(fract(k) - 0.5) * 2.0 / mix(0.78, 1.0, h1(i + 2.0)), r = h1(i + many), t = h1(i + 5.0 + many), px = fwidth(y) + 0.0006;
+        float top = tall.x + (tall.y) * r * r, lift = t < 0.4 ? (q < 0.34 ? 1.0 : q < 0.64 ? 0.90 : 0.76) : t < 0.7 ? (q < 0.8 ? 1.0 : 0.94) : (q < 0.5 ? 1.0 : 0.87);
+        float h = q < 1.0 ? top * lift : tall.x * 0.7; if (t < 0.22 && q < 0.035) h = top * 1.22;
+        float in_ = 1.0 - smoothstep(h - px, h + px, y); if (in_ <= 0.0) return c;
+        vec2 cell = vec2(fine * mix(0.55, 1.1, h1(i + 8.0)), fine * 0.72), g = vec2(az, y) * cell, w = fwidth(g) + 1e-4, f = fract(g), n = floor(g), open = t < 0.5 ? vec2(0.52, 0.56) : vec2(0.88, 0.46), e = clamp((open * 0.5 - abs(f - 0.5)) / w + 0.5, 0.0, 1.0);
+        e = mix(e, open, smoothstep(0.5, 1.2, w)); float pane = e.x * e.y * step(y, h - 0.006) * step(q, 0.94), storey = h2(vec2(n.y, i)), room = h2(vec2(floor(n.x / 3.0), n.y + i * 7.0)), on = max(step(0.86, storey) * step(0.3, room), step(0.90, h2(n + i))) * (1.0 - uLight);
+        vec3 brick = mix(vec3(0.50, 0.41, 0.34), vec3(0.42, 0.29, 0.22), h1(i + 3.0)) * (0.72 + 0.3 * h1(i + 6.0)) * (q < 0.34 || t >= 0.4 ? 1.0 : 0.9), wall = mix(vec3(0.020, 0.022, 0.036), brick, clamp(uLight + 0.2 * uDusk, 0.0, 1.0)), glass = mix(vec3(0.012, 0.015, 0.026), brick * 0.62 + mist * 0.12, uLight);
+        wall = mix(wall, glass, pane); wall += vec3(0.16, 0.085, 0.04) * exp(-max(y, 0.0) * 26.0) * (1.0 - uLight) * 0.55;
+        return mix(c, mix(wall, mist, air) + mix(vec3(1.0, 0.60, 0.27), vec3(0.85, 0.86, 0.78), step(0.75, room)) * on * pane * (0.35 + 0.65 * room) * (1.0 - air * 0.55), in_); }`,
     uniforms: { uLight: light, uDusk: dusk, uTurn: turn, uBeam: beam, uLit: lit, uWork: work },
     sky: /* glsl */ `vec3 skyIn(vec3 d) {
       float y = max(d.y, 0.0), az = atan(d.x, -d.z), to = max(dot(normalize(vec3(d.x, 0.001, d.z)), normalize(vec3(uToSun.x, 0.0, uToSun.z))), 0.0);
@@ -50,11 +60,9 @@ export async function studio(kit: WorldKit): Promise<World> {
       vec3 low = mix(mix(vec3(1.35, 0.62, 0.27), vec3(0.72, 0.42, 0.42), smoothstep(0.0, 0.2, y)), vec3(0.16, 0.22, 0.40), smoothstep(0.1, 0.6, y)) * (0.55 + 0.6 * to);
       vec3 c = mix(night, noon, uLight); c = mix(c, low, uDusk * (0.25 + 0.6 * smoothstep(0.0, 0.25, uLight + 0.12)));
       c = mix(c, mix(vec3(0.10, 0.10, 0.15), mix(vec3(1.25, 0.72, 0.5), vec3(1.05), smoothstep(0.3, 0.9, uLight)), clamp(uLight + uDusk * 0.5, 0.0, 1.0)), 0.6 * clouds(d, 0.42, uTime * 0.003));
-      float i = floor(az * 15.0), f = fract(az * 15.0), h = 0.05 + 0.10 * h1(i) + 0.03 * (1.0 - abs(f - 0.5) * 2.0) * step(0.45, h1(i + 9.0)); float w = fwidth(d.y) + 0.0008, roof = 1.0 - smoothstep(h - w, h + w, d.y);
-      vec2 q = vec2(az * 150.0, d.y * 105.0), g = fract(q); float pane = smoothstep(0.22, 0.3, g.x) * smoothstep(0.22, 0.3, g.y), on = step(0.74, h2(floor(q) + i)) * (1.0 - uLight);
-      vec3 wall = mix(vec3(0.030, 0.030, 0.046), mix(vec3(0.56, 0.44, 0.36), vec3(0.46, 0.30, 0.23), h1(i + 3.0)) * (0.7 + 0.3 * h1(i + 5.0)), clamp(uLight + 0.2 * uDusk, 0.0, 1.0));
-      wall = mix(wall, wall * 0.55 + vec3(1.0, 0.58, 0.24) * on, pane);
-      return mix(c, wall, roof); }`,
+      // The town outside, three rows deep: towers that step back as they rise, each row paler in the air than the one before it.
+      vec3 mist = c; c = blocks(c, mist, az + 0.31, d.y, 21.0, vec2(0.105, 0.135), 380.0, 0.64); c = blocks(c, mist, az, d.y, 12.5, vec2(0.075, 0.120), 270.0, 0.34); c = blocks(c, mist, az + 0.17, d.y, 7.5, vec2(0.030, 0.062), 175.0, 0.07);
+      return c; }`,
     ground: [0.12, 0.09, 0.07],
     dresses: {
       plaster: { colour: 0xdcd0ba, grain: "diffuseColor.rgb *= 0.86 + 0.2 * fbm(vMetre * 0.9) + 0.05 * n2(vMetre * 30.0);", glow: "own = diffuseColor.rgb * swept(vWorld);" },
