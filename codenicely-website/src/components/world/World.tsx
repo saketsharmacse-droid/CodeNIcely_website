@@ -3,6 +3,7 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { ambience } from "@/lib/ambience";
+import { getLenis } from "@/lib/lenis";
 import { chooseTier } from "@/lib/quality";
 import { calm, introCollecting, sceneArrived, trackReady } from "@/lib/readiness";
 import { mountCanvas } from "@/lib/webgl";
@@ -131,7 +132,20 @@ export function World({ name, stills, className, children }: { name: WorldName; 
   useEffect(() => {
     if (!live || !window.location.hash) return;
     const el = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
-    if (el && root.current?.contains(el) && Math.abs(el.getBoundingClientRect().top) < window.innerHeight * 0.2) el.scrollIntoView({ behavior: "smooth" });
+    // Only if the visitor is still where the browser put them.
+    if (!el || !root.current?.contains(el) || Math.abs(el.getBoundingClientRect().top) > window.innerHeight * 0.25) return;
+    // Its place in the page, not on the screen: a held section and the scene both move it about.
+    const held: HTMLElement[] = [];
+    for (let n = el.parentElement; n; n = n.parentElement) if (getComputedStyle(n).position === "sticky") held.push(n);
+    held.forEach((n) => (n.style.cssText += ";position:relative!important;inset:auto!important"));
+    let y = 0;
+    for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null) y += n.offsetTop;
+    held.forEach((n) => ["position", "inset"].forEach((k) => n.style.removeProperty(k)));
+    y -= (parseFloat(getComputedStyle(el).scrollMarginTop) || 0) + (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
+    if (Math.abs(y - window.scrollY) < 4) return;
+    const now = introCollecting(), lenis = getLenis();
+    if (lenis) lenis.scrollTo(y, { immediate: now });
+    else window.scrollTo({ top: y, behavior: now ? "instant" : "smooth" });
   }, [live]);
 
   return (
