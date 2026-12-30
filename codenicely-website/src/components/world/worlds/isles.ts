@@ -12,9 +12,9 @@
  * Metres; island k lies at z = -64 k, its gate at z = -64 k + 21, the causeway on
  * x = 0. Parts: tools/worlds/isles.py.
  */
-import { Matrix4, PlaneGeometry, Quaternion, Vector3 } from "three";
+import { Matrix4, Quaternion, Vector3 } from "three";
 import type { Thing, World, WorldKit } from "../runtime";
-import { along, clamp, createSet, during, mix, seeded, smooth, type V3, view } from "../set";
+import { along, clamp, createSet, during, mix, seeded, smooth, tuft, type V3, view } from "../set";
 
 const STEP = 64, at = (k: number) => -STEP * k, gateZ = (k: number) => at(k) + 21;
 const go = (k: number, eye: V3, see: V3, put: number, fov: number, tall?: { eye?: V3; at?: V3; fov?: number }) => {
@@ -92,6 +92,7 @@ export async function isles(kit: WorldKit): Promise<World> {
     sun: { dir: [0.4, 0.2, -1], colour: 0xffd9a8, power: 3, reach: 26 },
     fill: { sky: 0x9fb6c4, ground: 0x5a5140, power: 0.8 },
     lamps: 5,
+    stones: 9,
     mirror: { y: -0.7, scale: big ? 0.42 : 0.26 },
     finish: { bloom: 0.42, knee: 1.15 },
   });
@@ -124,8 +125,9 @@ export async function isles(kit: WorldKit): Promise<World> {
   put(6, "twins", [[-7, on(6, -7, -2) - 0.1, -2, 0.4, 1.05]]); put(6, "bench", [[-4.2, on(6, -4.2, 2.4), 2.4, 0.5], [3.6, 0.0, -21, 0.2]]);
   [0, 1, 4, 5, 6].forEach((k) => put(k, "rock", scatter(k, 22, 4.5, () => 0.25 + rnd() ** 3 * 1.5)));
   // Grass by the blade, in tufts.
-  { const g = new PlaneGeometry(0.09, 1, 1, 3).translate(0, 0.5, 0), p = g.getAttribute("position"); for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) * (1 - 0.85 * p.getY(i))); T.parts.set("grass", [{ geometry: g, material: "grass" }]);
-    ([[0, 900], [1, 260], [5, 2600], [6, 2200]] as const).forEach(([k, n]) => put(k, "grass", scatter(k, big ? n : n >> 1, 2.9, () => 0.4 + rnd() * 0.5), false)); }
+  { const g = tuft(big ? 11 : 7, 0.16);
+    T.parts.set("grass", [{ geometry: g, material: "grass" }]);
+    ([[0, 1900], [1, 300], [5, 3000], [6, 2600]] as const).forEach(([k, n]) => put(k, "grass", scatter(k, big ? n : n >> 1, 2.9, () => 0.4 + rnd() * 0.5), false)); }
   const gears = [T.many("gear_a", 3), T.many("gear_b", 4), T.many("gear_c", 4)];
   const WHEELS: { g: number; i: number; y: number; z: number; x: number; v: number }[] = [
     { g: 0, i: 0, x: 8.0, y: 3.3, z: 1.6, v: 1 }, { g: 1, i: 0, x: 8.0, y: 5.6, z: -1.85, v: -1.82 }, { g: 1, i: 1, x: 8.0, y: 1.5, z: -1.95, v: -1.82 }, { g: 2, i: 0, x: 8.0, y: 3.45, z: -3.3, v: 3.3 }, { g: 0, i: 1, x: 9.6, y: 4.1, z: -4.4, v: -1 }, { g: 2, i: 1, x: 8.0, y: 6.3, z: 3.35, v: -3.3 },

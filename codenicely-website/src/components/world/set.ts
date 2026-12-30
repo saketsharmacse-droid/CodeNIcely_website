@@ -15,6 +15,7 @@ import {
   Float32BufferAttribute,
   FrontSide,
   HemisphereLight,
+  IcosahedronGeometry,
   InstancedMesh,
   LineSegments,
   type Material,
@@ -113,6 +114,53 @@ export type Dress = {
   relief?: number;
 };
 
+/** A boulder: broken planes first, then weathering on them. Fills the box of the plain stone it stands in for. */
+function boulder(plain: BufferGeometry, detail: number, seed: number) {
+  const g = new IcosahedronGeometry(1, detail), p = g.getAttribute("position"), rnd = seeded(seed), v = new Vector3(), box = plain.boundingBox ?? (plain.computeBoundingBox(), plain.boundingBox!), size = box.getSize(new Vector3()), mid = box.getCenter(new Vector3());
+  // Where the stone split: each plane cuts off what stands past it.
+  const cuts = Array.from({ length: 11 }, () => ({ n: new Vector3(rnd() * 2 - 1, rnd() * 1.6 - 0.6, rnd() * 2 - 1).normalize(), d: 0.62 + rnd() * 0.24 }));
+  const w = (a: number, b: number, c: number) => Math.sin(a * 2.1 + seed) * Math.cos(b * 2.7 - seed) + 0.5 * Math.sin(c * 5.3 + a * 3.1) * Math.cos(b * 4.9 + c) + 0.25 * Math.sin(a * 11 + b * 7) * Math.cos(c * 13 - a * 5);
+  const uv = new Float32Array(p.count * 2), sh = new Float32Array(p.count * 2);
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i).normalize();
+    let far = 1;
+    for (const c of cuts) { const k = v.dot(c.n); if (k > 0.01) far = Math.min(far, c.d / k); }
+    // The strata wear unevenly, which leaves shallow ledges.
+    const y = v.y * far, ledge = 0.018 * Math.sin(y * 21 + 2.2 * w(v.x, v.y, v.z));
+    v.multiplyScalar(far * (1 + 0.045 * w(v.x * 1.6, v.y * 1.6, v.z * 1.6)) + ledge);
+    p.setXYZ(i, mid.x + v.x * size.x * 0.6, mid.y + v.y * size.y * 0.6, mid.z + v.z * size.z * 0.6);
+    uv[i * 2] = p.getX(i) + p.getZ(i) * 0.7; uv[i * 2 + 1] = p.getY(i) - p.getZ(i) * 0.4;
+    sh[i * 2 + 1] = 0.55 * clamp(0.5 - v.y * 1.1);
+  }
+  g.deleteAttribute("normal");
+  g.setAttribute("uv", new Float32BufferAttribute(uv, 2));
+  g.setAttribute("shade", new Float32BufferAttribute(sh, 2));
+  // The sphere comes in loose triangles: joined where they meet, so its light runs over the edges.
+  const at = new Map<string, number>(), ix: number[] = [], keep: number[] = [];
+  for (let i = 0; i < p.count; i++) { const k = `${p.getX(i).toFixed(4)},${p.getY(i).toFixed(4)},${p.getZ(i).toFixed(4)}`; let j = at.get(k); if (j === undefined) { j = keep.length; at.set(k, j); keep.push(i); } ix.push(j); }
+  const out = new BufferGeometry();
+  for (const n of ["position", "uv", "shade"]) { const a = g.getAttribute(n), q = new Float32Array(keep.length * a.itemSize); keep.forEach((i, j) => { for (let c = 0; c < a.itemSize; c++) q[j * a.itemSize + c] = a.getComponent(i, c); }); out.setAttribute(n, new Float32BufferAttribute(q, a.itemSize)); }
+  out.setIndex(ix);
+  out.computeVertexNormals();
+  return out;
+}
+
+/** A tuft of grass: blades of different heights, each bowing its own way. uv.y runs from root to tip. */
+export function tuft(blades: number, spread: number, seed = 7) {
+  const rnd = seeded(seed), p: number[] = [], u: number[] = [], n: number[] = [], ix: number[] = [];
+  for (let b = 0; b < blades; b++) {
+    const a = rnd() * 6.283, r = spread * Math.sqrt(rnd()), x = Math.cos(a) * r, z = Math.sin(a) * r, turn = rnd() * 6.283, h = 0.45 + 0.55 * rnd(), bow = (0.12 + 0.4 * rnd()) * h, w = 0.012 + 0.014 * rnd(), cx = Math.cos(turn), cz = Math.sin(turn), o = p.length / 3;
+    for (let k = 0; k <= 3; k++) { const t = k / 3, q = bow * t * t, wide = w * (1 - t * t * 0.96); for (const s of [-1, 1]) { p.push(x + cx * q - cz * wide * s, h * t * (1 - 0.14 * t), z + cz * q + cx * wide * s); u.push(b / blades, t); n.push(cx * 0.3, 1, cz * 0.3); } }
+    for (let k = 0; k < 3; k++) { const i = o + k * 2; ix.push(i, i + 1, i + 2, i + 2, i + 1, i + 3); }
+  }
+  const g = new BufferGeometry();
+  g.setAttribute("position", new Float32BufferAttribute(p, 3));
+  g.setAttribute("uv", new Float32BufferAttribute(u, 2));
+  g.setAttribute("normal", new Float32BufferAttribute(n, 3));
+  g.setIndex(ix);
+  return g;
+}
+
 export type SetOptions = {
   stops: StopAt[];
   dresses: Record<string, Dress>;
@@ -128,6 +176,8 @@ export type SetOptions = {
   lamps?: number;
   mirror?: { y: number; scale?: number };
   finish?: { shafts?: number; density?: string; bloom?: number; knee?: number; reach?: number };
+  /** How finely loose stones are shaped, where they are seen from close by. */
+  stones?: number;
   far?: number;
   fov?: number;
   /** How far the pointer moves the camera, in metres. */
@@ -143,6 +193,7 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
   const parts = file ? await kit.meshes(file) : new Map<string, { geometry: BufferGeometry; material: string }[]>();
   // GLB files count texture height from the top; everything here counts it from the ground up.
   for (const p of [...parts.values()].flat()) { const u = p.geometry.getAttribute("uv"); if (u) for (let i = 0; i < u.count; i++) u.setY(i, 1 - u.getY(i)); }
+  for (const [k, list] of parts) if (/^rock/.test(k)) parts.set(k, list.map((q, i) => ({ ...q, geometry: boulder(q.geometry, tier === 2 ? (o.stones ?? 5) : 3, 3 + i * 4 + k.length) })));
   const scene = new Scene(), camera = new PerspectiveCamera(o.fov ?? 42, 1.6, 0.1, o.far ?? 900);
   const air = createAir(), look = createLook();
   const toSun = new Vector3(...o.sun.dir).normalize();
@@ -169,6 +220,10 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
   `;
   /** People, leaves and paper stay as they are: nothing on them is weathered. */
   const TENDER = /skin|hair|face|shirt|cloth|coat|trouser|sari|leaf|leaves|grass|paper|screen|photo|sail|flag|map|cards|books|water|wire/;
+  const LEAFY = /^(leaf|bush|hedge|far)$/;
+  // One modelled leaf is drawn as a sprig: leaflets in pairs along a stem, slanting forward. A fir bough gets its fringe of needles the same way. Far off, where they would shimmer, both close up again.
+  const SPRIG = `if (vBlade > 0.05) { float v = vMetre.y, t = v * 6.0 - vBlade * 1.3, f = abs(fract(t) - 0.5) * 2.0, q = vBlade / max(v < 0.4 ? v / 0.4 : (1.0 - v) / 0.6, 0.02); if (f > mix(sqrt(max(1.0 - q * q, 0.0)) * 0.80 + 0.12, 1.1, smoothstep(0.35, 0.8, fwidth(v) * 6.0))) discard; }`;
+  const FRINGE = `{ float q = abs(vMetre.x * 2.0 - 1.0), t = vMetre.y * 15.0 - q * 2.2; if (q > 0.12 && abs(fract(t) - 0.5) * 2.0 > mix(1.08 - 0.8 * q, 1.1, smoothstep(0.35, 0.8, fwidth(vMetre.y) * 15.0))) discard; }`;
   const VARY = "varying float vAo; varying vec2 vMetre; varying vec3 vOwn;";
 
   const dress = (key: string, d: Dress): Material => {
@@ -176,14 +231,15 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
     m.side = d.sides || d.thin ? DoubleSide : FrontSide;
     m.shadowSide = DoubleSide;
     const worn = tier === 2 && !d.glass && !d.thin && !d.metal && !TENDER.test(key) ? (d.relief ?? ((d.shine ?? 0) > 0.9 || d.glow || d.mirror ? 0 : 1)) : 0;
+    const leafy = !!d.thin && LEAFY.test(key), cut = leafy ? SPRIG : d.thin && key === "pine" ? FRINGE : "";
     if (d.glass) { m.transparent = true; m.opacity = d.glass; m.depthWrite = false; }
     return inAir(m, air, {
       key: `${name}-${key}`,
-      vert: `attribute vec2 shade; ${VARY} ${d.vert ?? ""}`,
-      move: `vAo = ${d.flat ? "max(1.0 - shade.y, 0.86)" : "(1.0 - shade.y)"}; vMetre = uv; vOwn = toWorld[3].xyz; ${d.move ?? ""}`,
-      frag: `${VARY} ${worn ? "float gRise = 0.0;" : ""} ${GLSL} ${d.mirror ? MIRROR_GLSL : ""}`,
+      vert: `attribute vec2 shade; ${leafy ? "attribute float blade; varying float vBlade;" : ""} ${VARY} ${d.vert ?? ""}`,
+      move: `${leafy ? "vBlade = blade;" : ""} vAo = ${d.flat ? "max(1.0 - shade.y, 0.86)" : "(1.0 - shade.y)"}; vMetre = uv; vOwn = toWorld[3].xyz; ${d.move ?? ""}`,
+      frag: `${VARY} ${leafy ? "varying float vBlade;" : ""} ${worn ? "float gRise = 0.0;" : ""} ${GLSL} ${d.mirror ? MIRROR_GLSL : ""}`,
       // Years of weather: broad stains that wander, and dirt that settles where the light doesn't reach.
-      colour: `${d.grain ?? ""} ${worn ? `{ float l = dot(diffuseColor.rgb, vec3(0.3333)), px = max(fwidth(vMetre.x), fwidth(vMetre.y)); gRise = l / (l + 0.12) * 0.012 + 0.0035 * n2(vMetre * 31.0) * clamp(1.4 - px * 60.0, 0.0, 1.0);
+      colour: `${cut} ${d.grain ?? ""} ${worn ? `{ float l = dot(diffuseColor.rgb, vec3(0.3333)), px = max(fwidth(vMetre.x), fwidth(vMetre.y)); gRise = l / (l + 0.12) * 0.012 + 0.0035 * n2(vMetre * 31.0) * clamp(1.4 - px * 60.0, 0.0, 1.0);
         vec2 q = vMetre * 0.55; q += 1.4 * (vec2(n2(q * 1.7 + 2.0), n2(q * 1.7 + 6.0)) - 0.5); float stain = n2(q) * 0.65 + n2(q * 3.3 + 5.0) * 0.35; diffuseColor.rgb *= 1.0 + (stain - 0.5) * ${(0.34 * worn).toFixed(2)};
         diffuseColor.rgb *= mix(vec3(1.0), vec3(0.74, 0.63, 0.52), clamp((1.0 - vAo) * (0.35 + 1.1 * stain), 0.0, 1.0) * ${(0.7 * worn).toFixed(2)}); }` : ""} diffuseColor.rgb *= mix(0.5, 1.0, vAo);`,
       // What is drawn darker lies deeper: joints, reveals and boards catch the light on their edges.
@@ -206,7 +262,17 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
     if (!made.has(k)) made.set(k, dress(k, o.dresses[k] ?? { colour: 0xff00ff }));
     return made.get(k) as Material;
   };
-  const shaded = (g: BufferGeometry) => {
+  /** Marks the wide corners of every leaf, so the shader knows how far out from its stem it is. */
+  const bladed = (g: BufferGeometry) => {
+    const u = g.getAttribute("uv"), ix = g.index, n = u.count, b = new Float32Array(n), near = (i: number, v: number) => Math.abs(u.getY(i) - v) < 0.03;
+    for (let i = 0, m = ix ? ix.count : n; i < m; i += 3) {
+      const t = [0, 1, 2].map((k) => (ix ? ix.getX(i + k) : i + k)), side = t.find((q) => near(q, 0.4));
+      if (side !== undefined && t.some((q) => near(q, 0)) && t.some((q) => near(q, 1))) b[side] = 1;
+    }
+    g.setAttribute("blade", new Float32BufferAttribute(b, 1));
+  };
+  const shaded = (g: BufferGeometry, material = "") => {
+    if (LEAFY.test(material) && !g.getAttribute("blade")) bladed(g);
     if (!g.getAttribute("shade")) g.setAttribute("shade", g.getAttribute("uv1") ?? new Float32BufferAttribute(new Float32Array(g.getAttribute("position").count * 2), 2));
     return g;
   };
@@ -215,7 +281,7 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
   /** A part in many places. */
   const many = (part: string, count: number, cast = true, into: Object3D = scene) => {
     const set = (parts.get(part) ?? []).map((p) => {
-      const m = new InstancedMesh(shaded(p.geometry), skin(p.material), count);
+      const m = new InstancedMesh(shaded(p.geometry, p.material), skin(p.material), count);
       m.castShadow = cast && !o.dresses[p.material]?.glow && !o.dresses[p.material]?.glass;
       m.receiveShadow = true;
       m.frustumCulled = false;
@@ -240,7 +306,7 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
   const one = (part: string, into: Object3D = scene, cast = true) => {
     const g = new Mesh();
     for (const p of parts.get(part) ?? []) {
-      const m = new Mesh(shaded(p.geometry), skin(p.material));
+      const m = new Mesh(shaded(p.geometry, p.material), skin(p.material));
       m.castShadow = cast && !o.dresses[p.material]?.glow && !o.dresses[p.material]?.glass;
       m.receiveShadow = true;
       g.add(m);
