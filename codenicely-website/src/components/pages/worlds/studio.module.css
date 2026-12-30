@@ -15,12 +15,12 @@
 .night {
   --ground: #16110e;
   --ink-2: #dccfbc;
-  --mark-ink: #f0a07c;
+  --mark-ink: #f4b090;
 }
 .day {
   --ground: #ece2d1;
   --ink-2: #3f372e;
-  --mark-ink: #7a2a0e;
+  --mark-ink: #6b230a;
 }
 .phase h4 {
   margin-top: 1.3rem;
@@ -163,7 +163,7 @@
   .room > * {
     position: relative;
   }
-  .room::before {
+  :global([data-flat]) .room::before {
     content: "";
     position: absolute;
     inset: 30svh 0 0;

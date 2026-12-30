@@ -32,11 +32,11 @@
 /* Hide the header while the brand intro owns the screen. */
 :global(html.intro-run) .header {
   opacity: 0;
-  animation: header-failsafe 0.6s 11s forwards;
+  animation: header-failsafe 0.6s 7s forwards;
 }
 :global(html.intro-done) .header {
   opacity: 1;
-  transition: opacity 0.6s var(--ease-out) 0.2s;
+  transition: opacity 0.45s var(--ease-out) 0.05s;
 }
 /* The header's frame comes in under the loader's badge (which covers its
    logo until the hand-over); the navigation and tools settle after the
@@ -45,15 +45,15 @@
   :global(html.intro-run) .header > div > :not(.logo) {
     opacity: 0;
     transform: translate3d(0, -6px, 0);
-    animation: header-failsafe 0.6s 11s forwards;
+    animation: header-failsafe 0.6s 7s forwards;
   }
   :global(html.intro-done) .header > div > :not(.logo) {
     transition:
-      opacity 0.7s var(--ease-out) 0.55s,
-      transform 0.8s var(--ease-out) 0.55s;
+      opacity 0.6s var(--ease-out) 0.2s,
+      transform 0.7s var(--ease-out) 0.2s;
   }
   :global(html.intro-done) .header > div > :last-child {
-    transition-delay: 0.68s;
+    transition-delay: 0.3s;
   }
 }
 @keyframes header-failsafe {

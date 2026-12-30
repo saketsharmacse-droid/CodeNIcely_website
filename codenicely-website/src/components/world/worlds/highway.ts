@@ -174,7 +174,7 @@ export async function highway(kit: WorldKit): Promise<World> {
       day.value = d;
       const night = smooth(0, 1, d) * smooth(2, 1.15, d), dawn = smooth(1.25, 2, d);
       air.sun.value.set(mix(0.16, 0.9, dawn), mix(mix(0.055, 0.3, night), 0.2, dawn), mix(-1, -0.55, dawn)).normalize();
-      const m = T.ride(f, { side: mix(0.86, 0.84, dawn), foot: 0.9, near: 3.5, far: mix(18, 50, smooth(0.6, 6, s0)), colour: alongRGB([[0.15, 0.052, 0.036], [0.075, 0.034, 0.032], [0.024, 0.02, 0.028], [0.018, 0.017, 0.026], [0.018, 0.017, 0.026], [0.014, 0.016, 0.027], [0.014, 0.016, 0.027], [0.012, 0.016, 0.028], [0.012, 0.016, 0.028], [0.014, 0.018, 0.03], [0.03, 0.03, 0.042], [0.060, 0.044, 0.05], [0.80, 0.70, 0.60], [0.80, 0.68, 0.55]], s0), left: [0.34, 0.68], right: [0.4, 0.58], low: [0.42, 0.66] });
+      const m = T.ride(f);
       const s = m.s;
 
       sun.color.setRGB(mix(1, 1, dawn), mix(mix(0.5, 0.62, night), 0.76, dawn), mix(mix(0.24, 0.9, night), 0.55, dawn));
@@ -188,7 +188,6 @@ export async function highway(kit: WorldKit): Promise<World> {
       look.contrast = 0.4;
       look.saturation = 1.06;
       look.vignette = 0.14 * (1 - dawn);
-      look.veilColour.setRGB(...(alongRGB([[0.13, 0.07, 0.06], [0.07, 0.065, 0.085], [0.93, 0.87, 0.78]], d)));
 
       if (!f.probe) {
         speed += ((0.9 + fanThing.hover * 2) - speed) * Math.min(1, m.dt * 0.6);

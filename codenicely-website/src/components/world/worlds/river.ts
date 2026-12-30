@@ -185,14 +185,14 @@ export async function river(kit: WorldKit): Promise<World> {
       gate.put(0, gx - 0.56, py, gz, 0.95 + 0.42 * Math.sin(swing) * (0.45 + 0.55 * push));
 
       // ---- the light ----
-      const pale = 1 - smooth(0.25, 0.6, n), fly = during(3.4, 3.95, 4.1, 4.6, s) + during(8.4, 8.95, 9.1, 9.6, s) + 1 - smooth(0.2, 0.75, s), bankOf: V3 = [mix(0.0105, 0.82, pale), mix(0.0085, 0.75, pale), mix(0.0075, 0.625, pale)];
+      const pale = 1 - smooth(0.25, 0.6, n), fly = during(3.4, 3.95, 4.1, 4.6, s) + during(8.4, 8.95, 9.1, 9.6, s) + 1 - smooth(0.2, 0.75, s);
       air.sun.value.set(along(DIR[0], s), along(DIR[1], s), along(DIR[2], s)).normalize();
-      T.ride(f, { side: 0.95, foot: 0.94, near: mix(mix(0.6, 0.2, smooth(9.6, 9.95, s)), 14, clamp(fly)), far: mix(mix(9, 1.6, smooth(9.6, 9.95, s)), 80, clamp(fly)), colour: bankOf, left: [mix(0.37, 0.44, smooth(9.5, 9.95, s)), mix(0.62, 0.66, smooth(9.5, 9.95, s))], right: [0.37, 0.62], low: [0.24, 0.40] });
+      T.ride(f);
       const e = air.sun.value.y, gold = 1 - smooth(0.1, 0.42, e); if (n > 0.6) sun.position.copy(sun.target.position).add(P.set(-50, 80, 46));
       sun.intensity = mix(mix(3.7, 3.3, gold), mix(0.55, 0.95, snow.value), smooth(0.3, 0.8, n)) * (1 - 0.75 * during(0.35, 0.55, 0.6, 0.85, n)); sun.color.setRGB(mix(1, 0.56, n), mix(mix(0.93, 0.72, gold), 0.68, n), mix(mix(0.80, 0.44, gold), 1, n));
       fill.intensity = mix(1.12, 0.9, n); fill.color.setRGB(mix(0.66, 0.42, n), mix(0.77, 0.46, n), mix(0.84, 0.64, n)); fill.groundColor.setRGB(mix(0.42, 0.20, n), mix(0.40, 0.17, n), mix(0.28, 0.15, n));
       const soft = 1 - 0.6 * clamp(fly); air.body.value.set(mix(0.0034, 0.0046, n) * soft, 0.03, 0, 16); air.colour.value.setRGB(mix(0.72, 0.13, n), mix(0.74, 0.12, n), mix(0.69, 0.16, n)); air.glow.value.setRGB(mix(1, 0.5, n), mix(mix(0.86, 0.66, gold), 0.22, n), mix(mix(0.66, 0.34, gold), 0.13, n));
-      look.exposure = mix(1.0, 1.16, n); look.contrast = 0.36; look.saturation = 1.08; look.vignette = 0.15 * (1 - pale); look.veilColour.setRGB(mix(0.0105, 0.83, pale), mix(0.0085, 0.765, pale), mix(0.0075, 0.65, pale));
+      look.exposure = mix(1.0, 1.16, n); look.contrast = 0.36; look.saturation = 1.08; look.vignette = 0.15 * (1 - pale);
       const g = during(2.4, 2.8, 3.3, 3.7, s), o = during(6.4, 6.8, 7.3, 7.7, s), r = during(7.4, 7.8, 8.3, 8.6, s); if (g > 0) { T.lamp(0, gx - 4.6, py + 3.2, gz - 0.9, 2.6 * g, 1.5 * g, 0.6 * g, 0.09); T.lamp(1, px + 1, py + 0.4, GATE - 3, 0.10 * g, 1.1 * g, 1.2 * g, 0.10); T.lamp(2, 0, -99, 0, 0, 0, 0); } else { const [a, b, c] = o > 0 ? [0, 1, 2].map((i) => { const [z, side] = piers[i]; return [cx(z) + (hw(z) - 2.6) * (side ? 1 : -1), 1.7, z]; }) : [[lakeX + 5, 3.4, -342], [lakeX - 6, 1.7, -333], [lakeX - 6, 1.7, -350]]; const p = Math.max(o, r); [a, b, c].forEach((q, i) => T.lamp(i, q[0], q[1], q[2], 2.4 * p, 1.25 * p, 0.46 * p, 0.07)); }
       sun.shadow.needsUpdate = f.probe || beat++ % 2 === 0; T.reflect([water, petals.mesh, falling.mesh, flakes.mesh]);
     },

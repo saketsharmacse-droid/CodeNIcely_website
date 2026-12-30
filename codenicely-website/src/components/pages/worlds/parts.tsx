@@ -9,10 +9,12 @@ export { stage, styles as words };
 /**
  * One stop of a world: a stretch of page during which the camera stands
  * somewhere and these words stand there with it. `set`: how many metres away.
+ * `ground`: whether the picture is dark or light here, where that differs from the
+ * section around it.
  */
-export function Stop({ beat, side = "left", set = 6, long, brief, as: As = "div", at, className, words, children, style }: { beat: string; side?: "left" | "right" | "wide"; set?: number; long?: boolean; brief?: boolean; as?: "div" | "article" | "li" | "section"; at?: "top" | "low" | "mid"; className?: string; words?: string; children: ReactNode; style?: CSSProperties }) {
+export function Stop({ beat, side = "left", set = 6, long, brief, as: As = "div", at, ground, className, words, children, style }: { beat: string; side?: "left" | "right" | "wide"; set?: number; long?: boolean; brief?: boolean; as?: "div" | "article" | "li" | "section"; at?: "top" | "low" | "mid"; ground?: "carbon" | "bone"; className?: string; words?: string; children: ReactNode; style?: CSSProperties }) {
   return (
-    <As data-beat={beat} data-side={side} className={cn(stage.stop, long && stage.long, brief && styles.brief, className)} style={style}>
+    <As data-beat={beat} data-side={side} data-surface={ground} className={cn(stage.stop, long && stage.long, brief && styles.brief, className)} style={style}>
       <div data-hold className={cn(stage.hold, side === "right" && styles.right, side === "wide" && styles.wide)}>
         <div data-set={set} className={cn(styles.words, at === "low" && styles.low, at === "mid" && styles.mid, words)}>
           {children}

@@ -11,12 +11,12 @@
 .night {
   --ground: var(--dark, #14100d);
   --ink-2: #ddd2c2;
-  --mark-ink: #f0a07c;
+  --mark-ink: #f4b090;
 }
 .day {
   --ground: var(--pale, #ece2d1);
   --ink-2: #3b342b;
-  --mark-ink: #7a2a0e;
+  --mark-ink: #6b230a;
 }
 .ledger {
   --in-x: 0.8em;

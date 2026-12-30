@@ -80,16 +80,16 @@ export const viewport: Viewport = {
  * downloading, from Resource Timing. That estimate fills the first 60%; the
  * loader itself reports the rest. Progress is never shown as a number: it only
  * limits how far the logo's build may go. --ld-p is the build's position, which
- * moves at the designed pace (2.6 s for the whole build) but never passes the
+ * moves at the designed pace (1.25 s for the whole build) but never passes the
  * real progress, so a fast page sees the full sequence and a slow page sees
  * the build wait at the step the loading has reached.
  *
  * Failsafe: entrances held under the loader wait for html.intro-open (added
- * by LogoLoader as its signature lifts). If the app's scripts never run, this
- * inline script adds it at 11 s, when the loader also leaves on its own
+ * by LogoLoader as the page opens). If the app's scripts never run, this
+ * inline script adds it at 7 s, when the loader also leaves on its own
  * (LogoLoader.module.css), so nothing on the page can stay hidden.
  */
-const boot = `(function(){var d=document.documentElement;d.classList.add('js');var run=false;try{run=!window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}d.classList.add(run?'intro-run':'intro-skip');if(!run)return;setTimeout(function(){if(d.classList.contains('intro-run'))d.classList.add('intro-open')},11000);var L=window.__cnLd={target:0,shown:0,own:false,fast:false,stop:false},last=0;function tick(now){if(!L.own){var s=document.querySelectorAll('script[src]'),n=s.length,k=0,seen={};try{var r=performance.getEntriesByType('resource');for(var i=0;i<r.length;i++)seen[r[i].name]=1}catch(e){}for(var j=0;j<n;j++)if(seen[s[j].src])k++;var f=document.readyState==='complete'?1:(n?k/n:0);L.target=Math.max(L.target,f*0.6)}var dt=last?Math.min((now-last)/1000,0.05):0;last=now;L.shown=Math.min(L.target,L.shown+dt/2.6*(L.fast?4:1));d.style.setProperty('--ld-p',L.shown.toFixed(4));if(!L.stop)requestAnimationFrame(tick)}requestAnimationFrame(tick)})();`;
+const boot = `(function(){var d=document.documentElement;d.classList.add('js');var run=false;try{run=!window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}d.classList.add(run?'intro-run':'intro-skip');if(!run)return;setTimeout(function(){if(d.classList.contains('intro-run'))d.classList.add('intro-open')},7000);var L=window.__cnLd={target:0,shown:0,own:false,fast:false,stop:false},last=0;function tick(now){if(!L.own){var s=document.querySelectorAll('script[src]'),n=s.length,k=0,seen={};try{var r=performance.getEntriesByType('resource');for(var i=0;i<r.length;i++)seen[r[i].name]=1}catch(e){}for(var j=0;j<n;j++)if(seen[s[j].src])k++;var f=document.readyState==='complete'?1:(n?k/n:0);L.target=Math.max(L.target,f*0.6)}var dt=last?Math.min((now-last)/1000,0.05):0;last=now;L.shown=Math.min(L.target,L.shown+dt/1.25*(L.fast?4:1));d.style.setProperty('--ld-p',L.shown.toFixed(4));if(!L.stop)requestAnimationFrame(tick)}requestAnimationFrame(tick)})();`;
 
 const orgJsonLd = {
   "@context": "https://schema.org",

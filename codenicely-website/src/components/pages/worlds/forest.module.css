@@ -5,8 +5,13 @@
  */
 .world {
   --ground: #141a15;
-  --mark-ink: #f0946c;
+  --mark-ink: #f4b090;
   --ink-2: #ddd8c8;
+  --say: #f1eadd;
+}
+/* Out on the sunlit meadow the words are ink. */
+.world :is([data-beat="plan"], [data-beat="questions"]) {
+  --say: #17130f;
 }
 .head {
   min-height: 100svh;
@@ -18,7 +23,7 @@
 }
 .words {
   width: 100%;
-  color: #f1eadd;
+  color: var(--say);
 }
 .claim {
   font-family: var(--font-claim);
@@ -41,7 +46,7 @@
 }
 .words .kicker {
   margin: 0 0 0.6rem;
-  color: #f0946c;
+  color: var(--mark-ink);
   font-family: var(--font-claim);
   font-weight: 700;
   font-size: 1.25rem;
@@ -92,7 +97,7 @@
   align-items: stretch;
   justify-content: flex-end;
   gap: 2rem;
-  color: #f1eadd;
+  color: var(--say);
 }
 .steps ol {
   display: grid;
@@ -114,7 +119,7 @@
   line-height: 1.5;
 }
 .when {
-  color: #f0946c;
+  color: var(--mark-ink);
   font-family: var(--font-claim);
   font-weight: 700;
   font-size: 1.25rem;
@@ -275,11 +280,11 @@
 .how {
   display: block;
   margin-bottom: 0.3rem;
-  color: #f0946c;
+  color: var(--mark-ink);
   font-size: 0.9375rem;
 }
 .ask {
-  color: #f1eadd;
+  color: var(--say);
 }
 .ask .claim {
   font-size: clamp(2.6rem, 6vw, 6rem);

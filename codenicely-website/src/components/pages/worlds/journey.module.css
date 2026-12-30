@@ -14,12 +14,12 @@
 .night {
   --ground: #10111a;
   --ink-2: #d8d3cb;
-  --mark-ink: #f0a07c;
+  --mark-ink: #f4b090;
 }
 .day {
   --ground: #ebe3d6;
   --ink-2: #3b3630;
-  --mark-ink: #7a2a0e;
+  --mark-ink: #6b230a;
 }
 .note {
   margin-top: 1.5rem;
@@ -75,6 +75,8 @@
 @media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
   .pair > div {
     padding-top: 30svh;
+  }
+  :global([data-flat]) .pair > div {
     background: linear-gradient(to bottom, transparent 12svh, var(--ground) 44svh);
   }
 }

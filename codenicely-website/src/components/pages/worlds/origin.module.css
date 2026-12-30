@@ -14,12 +14,12 @@
 .night {
   --ground: #110d0b;
   --ink-2: #ddd2c2;
-  --mark-ink: #f0a07c;
+  --mark-ink: #f4b090;
 }
 .day {
   --ground: #ece2d1;
   --ink-2: #3b342b;
-  --mark-ink: #7a2a0e;
+  --mark-ink: #6b230a;
 }
 .stop {
   position: relative;
@@ -165,7 +165,7 @@
   }
 }
 @media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
-  .stop > div::before {
+  :global([data-flat]) .stop > div::before {
     content: "";
     position: absolute;
     inset: 30svh 0 0;
@@ -182,7 +182,7 @@
   .stop > div > * {
     max-width: 58%;
   }
-  .stop > div::before {
+  :global([data-flat]) .stop > div::before {
     inset: 0;
     background: linear-gradient(to right, var(--ground) 34%, transparent 76%);
   }

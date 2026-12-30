@@ -191,8 +191,8 @@ export async function years(kit: WorldKit): Promise<World> {
       const a = (row("az", s) * Math.PI) / 180, e = (row("el", s) * Math.PI) / 180;
       dir.set(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e));
       air.sun.value.copy(dir);
-      const pale = smooth(0.35, 0.62, d) * (1 - gy), wideNow = during(13.3, 13.8, 14.2, 14.7, s);
-      const m = T.ride(f, { side: 0.95, foot: 0.94, near: mix(1.5, 4, wideNow), far: mix(mix(7.6, 7, near), 15, wideNow), colour: [mix(0.032, 0.80, pale), mix(0.032, 0.745, pale), mix(0.038, 0.65, pale)], left: [0.36, 0.64], right: [0.36, 0.64], low: [0.27, 0.43] });
+      const pale = smooth(0.35, 0.62, d) * (1 - gy);
+      const m = T.ride(f);
       if (!f.probe) {
         level.v += ((level.off ? 0.06 : 1) - level.v) * (1 - Math.exp(-m.dt * 6));
         shake = Math.max(0, shake - m.dt * 0.3);
@@ -211,7 +211,6 @@ export async function years(kit: WorldKit): Promise<World> {
       look.contrast = 0.34;
       look.saturation = mix(1.1, 0.9, gy);
       look.vignette = 0.22 * (1 - pale);
-      look.veilColour.setRGB(mix(0.040, 0.86, pale), mix(0.038, 0.79, pale), mix(0.042, 0.68, pale));
       drops.gain.value = rainy;
       drops.mesh.visible = rainy > 0.01;
       petals.gain.value = 0.55 * bloom.value * (1 - gy) * smooth(0.15, 0.5, d) + shake;

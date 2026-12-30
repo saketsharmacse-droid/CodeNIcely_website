@@ -27,7 +27,7 @@ export function PlanetPage() {
 
       <ol>
         {industries.map((ind, i) => {
-          const night = i > 1;
+          const night = i > 2;
           return (
             <li key={ind.slug} data-surface={night ? "carbon" : "bone"} className={night ? styles.night : styles.day}>
               <Stop as="article" beat={beats[ind.slug]} side={i % 2 ? "right" : "left"} set={26} long>
@@ -47,7 +47,7 @@ export function PlanetPage() {
         })}
       </ol>
 
-      <section data-surface="carbon" className={styles.night}>
+      <section data-surface="bone" className={styles.day}>
         <Stop beat="unlisted" set={22}>
           <h2 className={words.claim}>{c.notListedTitle}</h2>
           <p>

@@ -1,7 +1,7 @@
 /* A bright hall: ink on tile and daylight. The four pods stand on the floor, each under its own engine. */
 .world {
   --ground: #e9e0cf;
-  --mark-ink: #7a2a0e;
+  --mark-ink: #6b230a;
   --ink-2: #433b31;
   --on-surface-2: #433b31;
 }
@@ -46,13 +46,13 @@
 .answer > span {
   display: block;
   margin-bottom: 0.3rem;
-  color: #7a2a0e;
+  color: #6b230a;
   font-weight: 400;
   font-size: 0.9375rem;
 }
 .words > .sector {
   margin: 0 0 0.5rem;
-  color: #7a2a0e;
+  color: #6b230a;
   font-family: var(--font-claim);
   font-weight: 600;
   font-size: 1.5rem;
@@ -260,19 +260,23 @@
 @media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
   .head {
     padding-top: 42svh;
+  }
+  :global([data-flat]) .head {
     background: linear-gradient(to bottom, transparent 30svh, var(--ground) 47svh);
   }
   .head h1 {
     max-width: none;
     font-size: clamp(2.4rem, 10.4vw, 5rem);
   }
-  .close > section > div:first-child {
+  :global([data-flat]) .close > section > div:first-child {
     background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--ground) 82%, transparent) 30%, var(--ground) 62%);
   }
 }
 @media (max-width: 63.99rem) and (max-height: 31rem) and (orientation: landscape) {
   .head {
     padding-top: 0;
+  }
+  :global([data-flat]) .head {
     background: linear-gradient(to right, var(--ground) 30%, transparent 62%);
   }
   .head h1 {
@@ -290,14 +294,14 @@
   .head :global(.measure-lead) {
     max-width: 44vw;
   }
-  .close > section > div:first-child {
+  :global([data-flat]) .close > section > div:first-child {
     background: linear-gradient(to right, var(--ground) 40%, transparent 88%);
   }
 }
 
 .four .skills {
   margin-top: 0.7rem;
-  color: #7a2a0e;
+  color: #6b230a;
   font-size: 0.9375rem;
 }
 .four .skills + ul {
@@ -310,6 +314,8 @@
     max-width: none;
     margin-top: 0;
     padding-top: 3rem;
+  }
+  :global([data-flat]) .close > section > div:last-child {
     background: var(--ground);
   }
 }

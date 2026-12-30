@@ -24,7 +24,7 @@
   .hold > * {
     position: relative;
   }
-  .hold::before {
+  :global([data-flat]) .hold::before {
     content: "";
     position: absolute;
     inset: 30svh 0 0;
@@ -39,7 +39,7 @@
   .hold > * {
     max-width: 58%;
   }
-  .hold::before {
+  :global([data-flat]) .hold::before {
     inset: 0;
     background: linear-gradient(to right, var(--ground, #14110e) 34%, transparent 76%);
   }

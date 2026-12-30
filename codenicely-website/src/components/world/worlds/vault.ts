@@ -62,11 +62,11 @@ export async function vault(kit: WorldKit): Promise<World> {
       const swing = 1 - smooth(0, 0.62, shut), lock = smooth(0.66, 1, shut); hinge.rotation.y = 1.92 * swing + 0.03 * Math.sin(f.time * 0.5) * swing; wheel.rotation.z = -turned - 4.2 * lock;
       const out = clamp(mix(0.55, 1, lock) * mix(1, lock, 1 - swing) + 0.12 * Math.sin(Math.min(Math.PI, Math.abs(spin - turned)))); for (let i = 0; i < 16; i++) { const a = (Math.PI * 2 * (i + 0.5)) / 16; Q.setFromAxisAngle(Z, a); P.set(Math.cos(a) * (0.90 + 0.13 * out), Math.sin(a) * (0.90 + 0.13 * out), -0.32); bolts.set(i, M.compose(P, Q, K)); }
 
-      T.ride(f, { side: 0.95, foot: 0.95, near: 2, far: 5.6, colour: [0.0105, 0.0085, 0.0075], left: [0.38, 0.60] });
+      T.ride(f);
       sun.target.position.set(0, 1, 0); sun.position.set(-5.5, 8, 6.2); fill.intensity = 0.7;
       T.lamp(0, 0, 2.2, -2.6, 1.9, 1.05, 0.44, 0.26); const spill = swing; T.lamp(1, 0, 1.5, 0.5, 1.3 * spill, 0.62 * spill, 0.22 * spill, 0.35); T.lamp(2, 2.6, 3.0, 3.2, 0.55, 0.36, 0.2, 0.2);
       air.body.value.set(0.004, 0, 0, 4); air.colour.value.setRGB(0.035, 0.040, 0.050); air.glow.value.setRGB(0.06, 0.07, 0.09);
-      look.exposure = 1.35; look.contrast = 0.34; look.saturation = 1.04; look.vignette = 0.22; look.veilColour.setRGB(0.0105, 0.0085, 0.0075); sun.shadow.needsUpdate = f.probe || beat++ % 2 === 0;
+      look.exposure = 1.35; look.contrast = 0.34; look.saturation = 1.04; look.vignette = 0.22; sun.shadow.needsUpdate = f.probe || beat++ % 2 === 0;
     },
     dispose: T.dispose,
   };

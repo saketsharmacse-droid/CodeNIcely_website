@@ -45,6 +45,21 @@
   position: relative;
   z-index: 1;
 }
+/* Words that stand straight on a scene are set in stronger second tones than on plain paper, and a stop in other light than the section around it brings its own. */
+.page :global(:is([data-surface="carbon"], [data-surface="forge"]):not([data-solid], [data-solid] *)) {
+  --ground: #16110e;
+  --ink-2: #ddd2c2;
+  --mark-ink: #f4b090;
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
+.page :global([data-surface="bone"]:not([data-solid], [data-solid] *)) {
+  --ground: #ebe2d1;
+  --ink-2: #352e26;
+  --mark-ink: #6b230a;
+  --on-surface-2: var(--ink-2);
+  --accent-text: var(--mark-ink);
+}
 /* Sections over the world keep their ink and their header tone, not their fill. */
 .page :global([data-surface]:not([data-solid], [data-solid] *)) {
   background-color: transparent;

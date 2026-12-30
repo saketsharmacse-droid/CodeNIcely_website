@@ -119,9 +119,6 @@ export async function metropolis(kit: WorldKit): Promise<World> {
   const air = createAir();
   air.sun.value.set(0, 0.06, -1).normalize();
   air.focus.value = 3;
-  air.bankAt.value.set(16, 60, 1, 1);
-  air.bankColour.value.setRGB(0.0045, 0.0065, 0.011);
-  air.bankEdge.value.set(0.36, 0.8);
 
   const moon = new DirectionalLight(0x9db6e0, 0.62);
   moon.position.set(-0.5, 0.7, 0.35);
@@ -259,7 +256,7 @@ export async function metropolis(kit: WorldKit): Promise<World> {
         k += vec3(0.115, 0.052, 0.024) * exp(-y * 7.0) + cloud * vec3(0.050, 0.030, 0.022) * exp(-y * 2.2);
         k += uDawn * a * a * (vec3(1.25, 0.42, 0.13) * exp(-y * 9.0) + vec3(0.22, 0.13, 0.15) * exp(-y * 3.0) * (0.6 + 0.8 * cloud));
         float st = step(0.9975, h2(floor(d.xy / (1.0 + d.z * 0.1) * 420.0))) * (1.0 - cloud) * smoothstep(0.12, 0.4, y); k += st * 0.32 * (1.0 - uDawn);
-        gl_FragColor = vec4(banked(k, 999.0), 1.0); }`,
+        gl_FragColor = vec4(k, 1.0); }`,
     }),
   );
   sky.renderOrder = -1;
@@ -296,7 +293,7 @@ export async function metropolis(kit: WorldKit): Promise<World> {
   dots.setAttribute("facing", dotDir);
   dots.setAttribute("kind", dotKind);
   const size = { value: 900 };
-  const lights = new Points(dots, new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...airUniforms(air), uSize: size }, vertexShader: "attribute vec3 facing; attribute float kind; uniform float uSize; varying float vA; varying float vK; varying vec3 vWorld; void main() { vWorld = position; vec4 v = viewMatrix * vec4(position, 1.0); float d = -v.z; vK = kind; vec3 c = normalize(cameraPosition - position); vA = smoothstep(-0.1, 0.6, dot(c, facing)) * smoothstep(14.0, 60.0, d); gl_PointSize = clamp(uSize * 1.7 / d, 1.6, 26.0); gl_Position = projectionMatrix * v; }", fragmentShader: `varying float vA; varying float vK; varying vec3 vWorld; ${AIR_GLSL} void main() { float r = length(gl_PointCoord - 0.5) * 2.0; float a = exp(-r * r * 5.0) * vA; vec3 c = vK < 0.5 ? vec3(2.6, 2.1, 1.5) : vec3(2.2, 0.12, 0.03); gl_FragColor = vec4(c * a * (1.0 - 0.75 * airAmount(vWorld)) * (1.0 - 0.8 * bankShare(gl_FragCoord.xy / uBankAt.zw)), 1.0); }` }));
+  const lights = new Points(dots, new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...airUniforms(air), uSize: size }, vertexShader: "attribute vec3 facing; attribute float kind; uniform float uSize; varying float vA; varying float vK; varying vec3 vWorld; void main() { vWorld = position; vec4 v = viewMatrix * vec4(position, 1.0); float d = -v.z; vK = kind; vec3 c = normalize(cameraPosition - position); vA = smoothstep(-0.1, 0.6, dot(c, facing)) * smoothstep(14.0, 60.0, d); gl_PointSize = clamp(uSize * 1.7 / d, 1.6, 26.0); gl_Position = projectionMatrix * v; }", fragmentShader: `varying float vA; varying float vK; varying vec3 vWorld; ${AIR_GLSL} void main() { float r = length(gl_PointCoord - 0.5) * 2.0; float a = exp(-r * r * 5.0) * vA; vec3 c = vK < 0.5 ? vec3(2.6, 2.1, 1.5) : vec3(2.2, 0.12, 0.03); gl_FragColor = vec4(c * a * (1.0 - 0.75 * airAmount(vWorld)), 1.0); }` }));
   lights.frustumCulled = false;
   scene.add(lights);
 
@@ -318,7 +315,7 @@ export async function metropolis(kit: WorldKit): Promise<World> {
   const cable = (a: Vector3, b: Vector3, from: number, to: number) => {
     const mid = a.clone().lerp(b, 0.5);
     mid.y += Math.min(26, a.distanceTo(b) * 0.16);
-    const m = new Mesh(new TubeGeometry(new CatmullRomCurve3([a, a.clone().lerp(mid, 0.55).setY(mix(a.y, mid.y, 0.76)), mid, b.clone().lerp(mid, 0.55).setY(mix(b.y, mid.y, 0.76)), b]), 36, 0.2, 5), new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...airUniforms(air), uLink: link, uSpan: { value: [from, to] } }, vertexShader: "varying vec2 vU; varying vec3 vWorld; uniform vec2 uSpan; void main() { vU = vec2(mix(uSpan.x, uSpan.y, uv.x), uv.x); vWorld = position; vec3 n = normal; float d = distance(position, cameraPosition); gl_Position = projectionMatrix * viewMatrix * vec4(position + n * max(0.0, d * 0.0009 - 0.12), 1.0); }", fragmentShader: `varying vec2 vU; varying vec3 vWorld; uniform float uLink; ${AIR_GLSL} void main() { float on = smoothstep(uLink, uLink - 0.012, vU.x), head = exp(-abs(vU.x - uLink) * 90.0) * step(0.002, uLink) * step(uLink, 0.999); float run = pow(0.5 + 0.5 * sin(vU.y * 9.0 - uTime * 2.6), 14.0); vec3 c = vec3(1.0, 0.27, 0.07) * (0.75 + 2.6 * run) * on + vec3(1.0, 0.6, 0.3) * 5.0 * head; gl_FragColor = vec4(c * (1.0 - 0.6 * airAmount(vWorld)) * (1.0 - 1.0 * smoothstep(0.0, 0.34, bankShare(gl_FragCoord.xy / uBankAt.zw))), 1.0); }` }));
+    const m = new Mesh(new TubeGeometry(new CatmullRomCurve3([a, a.clone().lerp(mid, 0.55).setY(mix(a.y, mid.y, 0.76)), mid, b.clone().lerp(mid, 0.55).setY(mix(b.y, mid.y, 0.76)), b]), 36, 0.2, 5), new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...airUniforms(air), uLink: link, uSpan: { value: [from, to] } }, vertexShader: "varying vec2 vU; varying vec3 vWorld; uniform vec2 uSpan; void main() { vU = vec2(mix(uSpan.x, uSpan.y, uv.x), uv.x); vWorld = position; vec3 n = normal; float d = distance(position, cameraPosition); gl_Position = projectionMatrix * viewMatrix * vec4(position + n * max(0.0, d * 0.0009 - 0.12), 1.0); }", fragmentShader: `varying vec2 vU; varying vec3 vWorld; uniform float uLink; ${AIR_GLSL} void main() { float on = smoothstep(uLink, uLink - 0.012, vU.x), head = exp(-abs(vU.x - uLink) * 90.0) * step(0.002, uLink) * step(uLink, 0.999); float run = pow(0.5 + 0.5 * sin(vU.y * 9.0 - uTime * 2.6), 14.0); vec3 c = vec3(1.0, 0.27, 0.07) * (0.75 + 2.6 * run) * on + vec3(1.0, 0.6, 0.3) * 5.0 * head; gl_FragColor = vec4(c * (1.0 - 0.6 * airAmount(vWorld)), 1.0); }` }));
     m.frustumCulled = false;
     scene.add(m);
   };
@@ -331,7 +328,7 @@ export async function metropolis(kit: WorldKit): Promise<World> {
   const mast = new BufferGeometry();
   const masts = [...put.shard, ...put.deco, ...put.slab].map((q) => new Vector3().setFromMatrixPosition(q.m).setY((put.deco.includes(q) ? 226 : put.shard.includes(q) ? 184 : 122) * q.m.elements[5]));
   mast.setAttribute("position", new Float32BufferAttribute(masts.flatMap((v) => v.toArray()), 3));
-  const beacons = new Points(mast, new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...airUniforms(air), ...shared, uSize: size }, vertexShader: "uniform float uSize, uTime; uniform vec4 uCity; varying float vA; void main() { vec4 v = viewMatrix * vec4(position, 1.0); float own = fract(sin(dot(position.xz, vec2(12.9, 78.2))) * 437.0); vA = pow(0.5 + 0.5 * sin(uTime * 1.9 + own * 6.28 * (1.0 - uCity.y)), 6.0); gl_PointSize = clamp(uSize * 2.6 / -v.z, 2.0, 18.0); gl_Position = projectionMatrix * v; }", fragmentShader: `varying float vA; ${AIR_GLSL} void main() { float r = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(vec3(2.4, 0.10, 0.04) * exp(-r * r * 5.0) * vA * (1.0 - 0.8 * bankShare(gl_FragCoord.xy / uBankAt.zw)), 1.0); }` }));
+  const beacons = new Points(mast, new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...airUniforms(air), ...shared, uSize: size }, vertexShader: "uniform float uSize, uTime; uniform vec4 uCity; varying float vA; void main() { vec4 v = viewMatrix * vec4(position, 1.0); float own = fract(sin(dot(position.xz, vec2(12.9, 78.2))) * 437.0); vA = pow(0.5 + 0.5 * sin(uTime * 1.9 + own * 6.28 * (1.0 - uCity.y)), 6.0); gl_PointSize = clamp(uSize * 2.6 / -v.z, 2.0, 18.0); gl_Position = projectionMatrix * v; }", fragmentShader: `varying float vA; ${AIR_GLSL} void main() { float r = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(vec3(2.4, 0.10, 0.04) * exp(-r * r * 5.0) * vA, 1.0); }` }));
   beacons.frustumCulled = false;
   scene.add(beacons);
 
@@ -340,7 +337,7 @@ export async function metropolis(kit: WorldKit): Promise<World> {
   const rotor = { value: 0 };
   for (const p of parts.get("heli") ?? []) heli.add(new Mesh(p.geometry, p.material === "paint" ? inAir(new MeshLambertMaterial({ color: 0x8a3a20 }), air, { key: "heli", light: "reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(1.0, 0.72, 0.5) * 0.22;\n" }) : p.material === "lit" ? lit : inAir(new MeshLambertMaterial({ color: 0x2a2b2e }), air, { key: "blade", vert: "uniform float uRotor;", move: "if (position.y > 3.0) { float a = uRotor; vec2 q = transformed.xz - vec2(0.0, -0.1); transformed.xz = mat2(cos(a), sin(a), -sin(a), cos(a)) * q + vec2(0.0, -0.1); }", uniforms: { uRotor: rotor } })));
   scene.add(heli);
-  const cone = new Mesh(new ConeGeometry(1, 1, 28, 1, true).translate(0, -0.5, 0), new ShaderMaterial({ transparent: true, depthWrite: false, side: BackSide, blending: AdditiveBlending, uniforms: { ...airUniforms(air) }, vertexShader: "varying float vH; varying vec3 vWorld; varying vec3 vN; void main() { vH = -position.y; vec4 w = modelMatrix * vec4(position, 1.0); vWorld = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }", fragmentShader: `varying float vH; varying vec3 vWorld; varying vec3 vN; ${AIR_GLSL} void main() { float e = abs(dot(normalize(vN), normalize(cameraPosition - vWorld))); gl_FragColor = vec4(vec3(1.0, 0.90, 0.74) * e * e * e * pow(1.0 - vH, 1.6) * 0.15 * (1.0 - 0.9 * bankShare(gl_FragCoord.xy / uBankAt.zw)), 1.0); }` }));
+  const cone = new Mesh(new ConeGeometry(1, 1, 28, 1, true).translate(0, -0.5, 0), new ShaderMaterial({ transparent: true, depthWrite: false, side: BackSide, blending: AdditiveBlending, uniforms: { ...airUniforms(air) }, vertexShader: "varying float vH; varying vec3 vWorld; varying vec3 vN; void main() { vH = -position.y; vec4 w = modelMatrix * vec4(position, 1.0); vWorld = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }", fragmentShader: `varying float vH; varying vec3 vWorld; varying vec3 vN; ${AIR_GLSL} void main() { float e = abs(dot(normalize(vN), normalize(cameraPosition - vWorld))); gl_FragColor = vec4(vec3(1.0, 0.90, 0.74) * e * e * e * pow(1.0 - vH, 1.6) * 0.15, 1.0); }` }));
   cone.frustumCulled = false;
   scene.add(cone);
 
@@ -355,14 +352,13 @@ export async function metropolis(kit: WorldKit): Promise<World> {
   rainGeo.setAttribute("position", new Float32BufferAttribute(drops, 3));
   rainGeo.setAttribute("tail", new Float32BufferAttribute(tail, 1));
   const fall = { value: 0 };
-  const rain = new LineSegments(rainGeo, new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...airUniforms(air), uFall: fall }, vertexShader: "attribute float tail; uniform float uTime; varying float vA; void main() { vec3 box = vec3(34.0, 20.0, 34.0), p = position * box; p.y -= uTime * (15.0 + position.x * 4.0); p.x += uTime * 1.1; p = mod(p - cameraPosition, box) - box * 0.5 + cameraPosition; p.y += tail * 0.55; p.x -= tail * 0.04; vec4 v = viewMatrix * vec4(p, 1.0); vA = smoothstep(17.0, 5.0, -v.z) * smoothstep(1.0, 3.0, -v.z) * (1.0 - 0.8 * tail); gl_Position = projectionMatrix * v; }", fragmentShader: `varying float vA; uniform float uFall; ${AIR_GLSL} void main() { gl_FragColor = vec4(vec3(0.62, 0.58, 0.54) * vA * uFall * 0.30 * (1.0 - 0.85 * bankShare(gl_FragCoord.xy / uBankAt.zw)), 1.0); }` }));
+  const rain = new LineSegments(rainGeo, new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...airUniforms(air), uFall: fall }, vertexShader: "attribute float tail; uniform float uTime; varying float vA; void main() { vec3 box = vec3(34.0, 20.0, 34.0), p = position * box; p.y -= uTime * (15.0 + position.x * 4.0); p.x += uTime * 1.1; p = mod(p - cameraPosition, box) - box * 0.5 + cameraPosition; p.y += tail * 0.55; p.x -= tail * 0.04; vec4 v = viewMatrix * vec4(p, 1.0); vA = smoothstep(17.0, 5.0, -v.z) * smoothstep(1.0, 3.0, -v.z) * (1.0 - 0.8 * tail); gl_Position = projectionMatrix * v; }", fragmentShader: `varying float vA; uniform float uFall; ${AIR_GLSL} void main() { gl_FragColor = vec4(vec3(0.62, 0.58, 0.54) * vA * uFall * 0.30, 1.0); }` }));
   rain.frustumCulled = false;
   scene.add(rain);
 
   // ---- picture ----
   const look = createLook();
   look.shade = new Color(0.004, 0.007, 0.012);
-  look.veilColour.set(0x0c0f14);
   const finish = createFinish(renderer, air, look, { steps: 0, reach: 0, detail: tier === 2 ? 0.8 : 0.8, bloom: true, knee: 1.0 });
 
   // ---- what answers the pointer: whole towers, the trains, the helicopter ----
@@ -446,17 +442,6 @@ export async function metropolis(kit: WorldKit): Promise<World> {
       look.saturation = 1.08;
       look.contrast = 0.3;
       look.vignette = 0.3;
-      if (f.wide) {
-        air.bank.value.set(Math.max(l * 0.86, all * 0.66), r * 0.86, all * 0.88, all * 0.1);
-        air.bankAt.value.x = mix(16, 2, street);
-        air.bankAt.value.y = mix(60, 9, street);
-        air.bankEdge.value.set(0.36 + 0.16 * all, 0.8 + 0.12 * all);
-        look.veil.set(0, 0, 0, 0);
-      } else {
-        air.bank.value.set(0, 0, 0, 0);
-        const own = f.beats.reduce((m, b) => (b.name === "arrival" || b.name === "close" ? Math.max(m, b.weight) : m), 0);
-        look.veil.set(own * (1 - portrait) * 0.9, 0, own * portrait * 0.94, 0);
-      }
 
       if (f.probe) return;
       size.value = renderer.domElement.height * 0.9;

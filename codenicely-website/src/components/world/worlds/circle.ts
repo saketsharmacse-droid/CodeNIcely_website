@@ -116,15 +116,14 @@ export async function circle(kit: WorldKit): Promise<World> {
       for (const q of seats) { const u = smooth(q.when, q.when + 0.62, s), a = q.a + q.from[0] * (1 - u) * 0.5, r = mix(q.from[1], q.r, u); kinds[q.k].set(q.n, M.compose(P.set(Math.sin(a) * r, 0.05 * Math.sin(Math.PI * u) * (u < 1 ? 1 : 0), Math.cos(a) * r), Q.setFromAxisAngle(UP, a + Math.PI + q.turn + q.from[2] * (1 - u)), K.setScalar(1))); }
       fire.value = (0.42 + 0.33 * smooth(0.5, 1.6, s) + 0.25 * smooth(2.2, 3, s) + 0.45 * warm) * (1 - 0.35 * d); lit.value = Math.max(0.06, 0.10 + 0.95 * smooth(2.25, 3.05, s)) + 0.5 * warm; const open = 0.62 * smooth(3.5, 4.0, s) * (1 - 0.4 * smooth(4.2, 4.7, s)) + 0.5 * nudge; lid.rotation.x = -open;
 
-      const box = during(3.4, 3.9, 4.1, 4.5, s), over = during(1.4, 1.9, 2.1, 2.6, s) + smooth(0.6, 0.2, s) + smooth(4.4, 5, s);
-      T.ride(f, { side: 0.96, foot: 0.95, near: mix(mix(mix(0.8, 3, over), 0.35, box), 0.3, d), far: mix(mix(mix(6, 13, over), 1.7, box), 2.2, d), colour: [mix(0.0105, 0.82, d), mix(0.0085, 0.75, d), mix(0.0075, 0.625, d)], left: [mix(0.40, 0.27, over), mix(0.65, 0.46, over)], right: [0.42, 0.64] });
+      T.ride(f);
       const east = smooth(4.25, 5, s); sunAt.value.set(0.17, mix(-0.01, 0.105, east), -1).normalize();
       if (d < 0.35) { sun.color.setRGB(0.46, 0.58, 0.95); sun.intensity = 1.7 * (1 - d / 0.35); sun.target.position.set(0, 0, 0); sun.position.set(-18, 25, 10); } else { sun.color.setRGB(1.0, 0.60, 0.30); sun.intensity = 4.2 * smooth(0.35, 1, d); sun.target.position.set(0, 0, 1); sun.position.copy(sunAt.value).multiplyScalar(40).add(P.set(0, 4.2, 1)); }
       fill.color.setRGB(mix(0.12, 0.66, d), mix(0.18, 0.56, d), mix(0.38, 0.56, d)); fill.groundColor.setRGB(mix(0.035, 0.42, d), mix(0.035, 0.28, d), mix(0.055, 0.20, d)); fill.intensity = mix(1.35, 1.25, d);
       const w = fire.value * (0.9 + 0.1 * Math.sin(t * 11) * Math.sin(t * 7.3)) * (1 - 0.5 * d), l = clamp(lit.value) * (1 - 0.6 * d); T.lamp(0, 0, 1.0, 0, 4.4 * w, 1.75 * w, 0.48 * w, 0.16); T.lamp(1, 0, 3.3, 0, 1.5 * l, 0.85 * l, 0.36 * l, 0.05); const c = during(3.5, 4, 4.1, 4.6, s); T.lamp(2, -0.5, 1.3, 2.7, 1.6 * c, 0.95 * c, 0.5 * c, 0.7);
       air.body.value.set(mix(0.0021, 0.0011, d), 0.012, SEA, 14); air.colour.value.setRGB(mix(0.060, 0.52, d), mix(0.082, 0.36, d), mix(0.140, 0.32, d)); air.glow.value.setRGB(mix(0.10, 1.0, d), mix(0.06, 0.55, d), mix(0.055, 0.24, d));
       flown.mesh.visible = d > 0.05 || s < 0.6;
-      look.exposure = mix(1.5, 0.98, d); look.contrast = 0.30; look.saturation = 1.06; look.vignette = mix(0.24, 0.12, d); look.veilColour.setRGB(mix(0.0105, 0.83, d), mix(0.0085, 0.765, d), mix(0.0075, 0.65, d)); sun.shadow.needsUpdate = f.probe || beat++ % 2 === 0;
+      look.exposure = mix(1.5, 0.98, d); look.contrast = 0.30; look.saturation = 1.06; look.vignette = mix(0.24, 0.12, d); sun.shadow.needsUpdate = f.probe || beat++ % 2 === 0;
     },
     dispose: T.dispose,
   };

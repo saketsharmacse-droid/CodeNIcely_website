@@ -173,8 +173,7 @@ export async function coast(kit: WorldKit): Promise<World> {
       day.value = noon;
       eve.value = dusk;
       air.sun.value.set(mix(mix(0.34, 0.9, noon), -0.75, dusk), mix(mix(0.13, 0.42, noon), 0.07, dusk), mix(mix(-1, 0.18, noon), -0.72, dusk)).normalize();
-      const pale = alongRGB([[0.80, 0.62, 0.45], [0.76, 0.62, 0.48], [0.74, 0.64, 0.52]], Math.min(2, now * 0.6));
-      const m = T.ride(f, { side: 0.93, foot: 0.93, near: 4, far: mix(20, 60, smooth(5.8, 7.6, now)), colour: [mix(pale[0], 0.034, dusk), mix(pale[1], 0.026, dusk), mix(pale[2], 0.036, dusk)], left: [0.36, 0.64], right: [0.36, 0.64], low: [0.42, 0.66] });
+      const m = T.ride(f);
       const s = m.s, t = m.time;
       sun.color.setRGB(1, mix(mix(0.74, 0.86, noon), 0.42, dusk), mix(mix(0.5, 0.66, noon), 0.2, dusk));
       sun.intensity = mix(mix(3.6, 5.2, noon), 1.5, dusk);
@@ -187,7 +186,6 @@ export async function coast(kit: WorldKit): Promise<World> {
       look.contrast = mix(mix(0.28, 0.42, noon), 0.4, dusk);
       look.saturation = 1.1;
       look.vignette = 0.12 * dusk;
-      look.veilColour.setRGB(...(alongRGB([[0.86, 0.76, 0.63], [0.85, 0.77, 0.65], [0.04, 0.03, 0.04]], noon + dusk)));
 
       if (!f.probe) {
         rock = Math.max(0, rock - m.dt * 0.35);

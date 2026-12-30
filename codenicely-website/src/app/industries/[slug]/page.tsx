@@ -13,7 +13,7 @@ const staging: Record<string, Staging> = {
     plan: ["plan", "left"],
     scope: [["cost", "right"], ["margin", "left"], ["remnants", "right"], ["filed", "left"]],
     how: ["how", "left"],
-    dark: ["arrival", "gut", "landed", "certs", "plan"],
+    dark: ["arrival", "gut", "landed", "certs", "plan", "close"],
     set: 7,
   },
   "logistics-trucking": {
@@ -22,7 +22,7 @@ const staging: Record<string, Staging> = {
     plan: ["plan", "left"],
     scope: [["board", "right"], ["driver", "left"], ["live", "right"], ["delivered", "left"]],
     how: ["how", "wide"],
-    dark: ["arrival", "phones", "nostatus", "paper", "plan", "board", "driver"],
+    dark: ["arrival", "phones", "nostatus", "plan", "board"],
     set: 12,
   },
   "property-community-management": {
@@ -31,7 +31,7 @@ const staging: Record<string, Staging> = {
     plan: ["plan", "left"],
     scope: [["intake", "right"], ["visits", "left"], ["orders", "right"], ["report", "left"]],
     how: ["how", "right"],
-    dark: ["gate", "orders", "report"],
+    dark: ["arrival", "plan", "close"],
     set: 8,
   },
 };

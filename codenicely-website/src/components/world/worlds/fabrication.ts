@@ -174,7 +174,6 @@ export async function fabrication(kit: WorldKit): Promise<World> {
   const air = createAir();
   air.sun.value.set(1, 0.17, 0.32).normalize();
   air.focus.value = 3;
-  air.bankColour.value.setRGB(0.0045, 0.0062, 0.0068);
   air.extra = { uLit: lit, uDoor: door };
 
   // ---- materials ----
@@ -391,7 +390,6 @@ export async function fabrication(kit: WorldKit): Promise<World> {
   const look = createLook();
   look.shade = new Color(0.006, 0.009, 0.011);
   // Phones only: the foot of the picture sinks into the dark, or the morning mist, where the words are.
-  look.veil.set(0, 0, 0, 0);
   const finish = createFinish(renderer, air, look, {
     steps: tier === 2 ? 14 : 8,
     reach: 26,
@@ -577,20 +575,6 @@ export async function fabrication(kit: WorldKit): Promise<World> {
       }
 
       // ---- picture ----
-      const last = f.beats.reduce((m, b) => (b.name === "close" ? Math.max(m, b.weight) : m), 0);
-      // Behind the lettering the far side of the shop sinks into the dark; what is near stays.
-      const bank = air.bank.value.set(0, 0, 0, 0);
-      if (f.wide && s < 8.6) for (const b of f.beats) if (b.name !== "mark") {
-        if (b.side === "left") bank.x = Math.max(bank.x, b.weight * 0.9);
-        if (b.side === "right") bank.y = Math.max(bank.y, b.weight * 0.9);
-      }
-      air.bankAt.value.x = mix(4.4, 5.6, smooth(3.2, 4, s));
-      air.bankAt.value.y = mix(6.5, 8.6, smooth(3.2, 4, s));
-      const words = !f.wide ? f.beats.reduce((m, b) => (b.name === "mark" || b.name === "close" ? Math.max(m, b.weight) : m), 0) : 0;
-      look.veil.z = portrait ? words * 0.96 : 0;
-      look.veil.x = portrait ? 0 : Math.max(words * 0.9, last * 0.5);
-      look.veil.w = portrait && s > 9.4 ? words * 0.62 : 0;
-      look.veilColour.set(s < 5 ? 0x100f0e : 0xe6ddd0);
       // Upright, the empty level is all there is to see before the lamps come on, so the eye opens for it.
       look.exposure = mix(mix(3.4 + (portrait ? 3.4 * smooth(0.5, 1, s) * (1 - smooth(1.1, 1.8, s)) : 0), 2.75, on), 0.98, out);
       look.shafts = mix(0.16, 0.14, smooth(7.6, 7.9, s));
@@ -600,10 +584,7 @@ export async function fabrication(kit: WorldKit): Promise<World> {
       look.contrast = mix(0.3, 0.12, out);
       look.vignette = mix(0.34, 0.12, out);
       if (f.probe) return;
-      const l = bank.x, r = bank.y;
-      bank.set(0, 0, 0, 0); // measured in the picture's own pixels, not the mirror's
       mirror?.render(scene, camera, [floorMesh, slabMesh]);
-      bank.set(l, r, 0, 0);
     },
     dispose: () => mirror?.dispose(),
   };

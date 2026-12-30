@@ -105,12 +105,12 @@ export async function archive(kit: WorldKit): Promise<World> {
       ladders[0].position.set(2.75, 0, mix(-1.2, -9.9, smooth(1.4, 3, s))); ladders[1].position.set(-2.75, 0, mix(-3, 1.4, smooth(0, 1.4, s)));
 
       drawers.show(s > 2.9 && s < 5);
-      const shelf = during(2.5, 2.95, 3.05, 3.5, s), close = during(1.5, 1.95, 2.05, 2.5, s) + during(3.5, 3.95, 4.05, 4.5, s) + shelf, nook = during(4.5, 4.95, 5.05, 5.5, s), full6 = smooth(5.5, 6, s);
-      T.ride(f, { side: 0.95, foot: 0.95, near: mix(mix(2.2, 0.7, full6), 0.3, clamp(close + nook)), far: mix(mix(9, 5, full6), 2.0, clamp(close + nook)), colour: [0.97, 0.845, 0.655], left: [0.39, 0.64], right: [0.42, 0.64], low: [0.30, 0.46] });
+      const shelf = during(2.5, 2.95, 3.05, 3.5, s), close = during(1.5, 1.95, 2.05, 2.5, s) + during(3.5, 3.95, 4.05, 4.5, s) + shelf, nook = during(4.5, 4.95, 5.05, 5.5, s);
+      T.ride(f);
       const c = T.camera.position; sun.target.position.set(0, 0, clamp(c.z - 8, -12, 1)); sun.position.set(7, 22, 0).add(P.set(0, 0, sun.target.position.z + 6)); sun.intensity = 3.4 + 0.35 * Math.sin(t * 0.12); fill.intensity = 1.3;
       T.lamp(0, 0, 5.2, END + 0.8, 1.7, 1.65, 1.5, 0.05); T.lamp(1, c.x * 0.4, 2.4, c.z - 1.2, 0.35, 0.32, 0.27, 0.2); T.lamp(2, SEAT[0] + 0.72, 1.4, SEAT[2] - 0.7, 1.2 * nook, 0.8 * nook, 0.42 * nook, 0.8);
       air.body.value.set(0.0035, 0, 0, 4); air.colour.value.setRGB(0.78, 0.70, 0.57); air.glow.value.setRGB(1.0, 0.86, 0.62);
-      look.exposure = 0.92; look.contrast = 0.32; look.saturation = 1.06; look.vignette = 0.10; look.shafts = big ? 0.018 * (1 - 0.7 * clamp(close)) : 0; look.veilColour.setRGB(0.83, 0.765, 0.65); sun.shadow.needsUpdate = f.probe || beat++ % 3 === 0;
+      look.exposure = 0.92; look.contrast = 0.32; look.saturation = 1.06; look.vignette = 0.10; look.shafts = big ? 0.018 * (1 - 0.7 * clamp(close)) : 0; sun.shadow.needsUpdate = f.probe || beat++ % 3 === 0;
     },
     dispose: T.dispose,
   };

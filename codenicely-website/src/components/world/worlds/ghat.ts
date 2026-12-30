@@ -234,8 +234,7 @@ export async function ghat(kit: WorldKit): Promise<World> {
       sling.visible = s < 1.4; sling.position.set(-6.2 + 0.06 * Math.sin(t * 0.6), 1.75 + 2.4 * (0.5 + 0.5 * Math.sin(t * 0.35)) * (1 - smooth(0.1, 0.5, s)) + 3.5 * smooth(0.2, 0.7, s), 48.3 + 0.05 * Math.sin(t * 0.8)); sling.rotation.y = 0.25 * Math.sin(t * 0.3);
       for (let k = 0; k < OTHERS; k++) { const L = LONG - 30, a = (((k * 137.3 + (k / OTHERS) * L + t * (7.6 + 0.4 * (k % 3))) % L) + L) % L, mm = L - a; onRoad(mm, -1.75 - 15 * smooth(BEND, BEND - 46, mm), q, DIR); stand(k, M.compose(q, Q.setFromEuler(E.set(-Math.asin(DIR.y), Math.atan2(DIR.x, DIR.z), 0)), one)); }
 
-      const day = Math.max(noon, dawn * 0.0);
-      T.ride(f, { side: 0.94, foot: 0.92, near: mix(1.5, 8, smooth(6, 7, s) * (1 - smooth(8.2, 8.8, s)) + smooth(10.4, 11, s)), far: mix(mix(9, 60, smooth(6, 7, s) * (1 - smooth(8.2, 8.8, s)) + smooth(10.4, 11, s)), 15, during(2, 3, 5.4, 6, s)), colour: [mix(mix(0.010, 0.05, dawn), 0.80, day), mix(mix(0.017, 0.06, dawn), 0.755, day), mix(mix(0.024, 0.075, dawn), 0.66, day)], left: [0.36, 0.64], right: [0.38, 0.64] }, (w) => {
+      T.ride(f, (w) => {
         follow(w, p);
         // Never into the hillside: the ground pushes the camera up, softly.
         const lift = Math.max(0, ground(w.eye.x, w.eye.z) + 1.0 - w.eye.y); low = f.probe ? lift : mix(low, lift, 1 - Math.exp(-w.dt * 6)); w.eye.y += Math.max(low, lift);
@@ -253,7 +252,6 @@ export async function ghat(kit: WorldKit): Promise<World> {
       air.glow.value.setRGB(0.05 * night + 0.88 * dawn * (1 - 0.45 * high) + 0.98 * noon + 0.74 * dusk, 0.075 * night + 0.50 * dawn * (1 - 0.45 * high) + 0.88 * noon + 0.29 * dusk, 0.10 * night + 0.33 * dawn * (1 - 0.35 * high) + 0.70 * noon + 0.13 * dusk);
       look.exposure = mix(1.12, 1, noon); look.contrast = 0.34; look.saturation = 1.08; look.vignette = 0.28 * (1 - noon);
       look.shafts = 0;
-      look.veilColour.setRGB(mix(0.007, 0.80, day), mix(0.012, 0.755, day), mix(0.017, 0.66, day));
       birds.mesh.visible = s > 5.2 && s < 9.6; birds.at.set(s > 8.5 ? 40 : 30, s > 8.5 ? 34 : 74, s > 8.5 ? -640 : -230);
       const W = night + 0.4 * dawn, far = s > 6 ? 1 : 0;
       T.lamp(0, far ? p.x - 4.4 : -10, 4.4, far ? p.z : 44, 5.2 * W + 1.4 * dusk, 3.2 * W + 0.8 * dusk, 1.5 * W + 0.4 * dusk, 0.055);

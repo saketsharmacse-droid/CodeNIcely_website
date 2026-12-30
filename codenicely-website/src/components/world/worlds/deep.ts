@@ -164,7 +164,7 @@ export function createJellies(air: Air, water: string, homes: Vector3[]) {
       void main() { vec3 v = cameraPosition - vWorld; float d = length(v); v /= d; float f = 1.0 - abs(dot(normalize(vN), v)); vec3 cold = vec3(0.32, 0.72, 0.66), warm = vec3(1.0, 0.42, 0.16);
         float a; if (vPart.y < 0.5) { a = 0.10 + 0.55 * pow(f, 2.2) + 0.16 * smoothstep(0.75, 1.0, sin(vA * 16.0)) * vPart.x + 0.35 * smoothstep(0.93, 1.0, vPart.x); a += 0.5 * smoothstep(0.30, 0.12, abs(length(vec2(vPart.x - 0.3, sin(vA * 2.0) * 0.12)) - 0.12)) * 0.5; }
         else a = (vPart.y > 1.5 ? 0.20 : 0.30) * (1.0 - vPart.x) * (0.7 + 0.3 * sin(vPart.x * 60.0));
-        vec3 c = mix(cold, warm, clamp(vGlow, 0.0, 1.0)) * a * (0.5 + 2.4 * vGlow) * (0.35 + uRise * 0.3); float bk = banked(vec3(1.0), d).g; gl_FragColor = vec4(c * exp(-d * 0.085) * smoothstep(0.02, 1.0, bk), 1.0); }`,
+        vec3 c = mix(cold, warm, clamp(vGlow, 0.0, 1.0)) * a * (0.5 + 2.4 * vGlow) * (0.35 + uRise * 0.3); gl_FragColor = vec4(c * exp(-d * 0.085), 1.0); }`,
   });
   const mesh = new InstancedMesh(g, m, homes.length), M = new Matrix4(), Q = new Quaternion(), S1 = new Vector3(), up = new Vector3(0, 0, 1);
   mesh.frustumCulled = false;

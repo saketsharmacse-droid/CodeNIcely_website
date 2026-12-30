@@ -246,7 +246,7 @@ export function OriginPage() {
         </div>
       </section>
 
-      <section data-surface="bone" className={styles.day} aria-labelledby="people-title">
+      <section data-surface="carbon" className={styles.night} aria-labelledby="people-title">
         <Stop beat="people" side="left" set={22} words={styles.big}>
           <h2 id="people-title" data-rattle className={words.claim}>
             Built by people you can <span className="mark" data-draw>meet</span>.

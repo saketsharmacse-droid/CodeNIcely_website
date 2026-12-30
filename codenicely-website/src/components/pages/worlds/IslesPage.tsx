@@ -46,13 +46,13 @@ export function IslesPage() {
           <Tally items={o.numbers} />
           <p>{o.method}</p>
         </Stop>
-        <Stop beat="core" set={10}>
+        <Stop beat="core" ground="bone" set={10}>
           <h2 className={words.claim}>{o.offeringsTitle}</h2>
           <p>{o.offeringsIntro}</p>
         </Stop>
       </section>
-      {offerings.map((q, i) => (
-        <section key={q.code} data-surface={i ? "bone" : "carbon"} className={i ? styles.day : styles.night}>
+      {offerings.map((q) => (
+        <section key={q.code} data-surface="bone" className={styles.day}>
           <Stop as="article" beat={`offer-${q.code}`} side={RIGHT.includes(q.code) ? "right" : "left"} set={10} long words={styles.offer}>
             <h3 id={`offering-${q.code.toLowerCase()}`} className={words.claim}>
               {q.title}

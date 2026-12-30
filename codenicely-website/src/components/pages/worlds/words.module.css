@@ -216,22 +216,28 @@
 @media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
   .head {
     padding-top: 40svh;
+  }
+  :global([data-flat]) .head {
     background: linear-gradient(to bottom, transparent 28svh, var(--ground) 45svh);
   }
   .head h1 {
     font-size: clamp(2.2rem, 9.4vw, 4.6rem);
   }
   .flow {
-    background: linear-gradient(to bottom, transparent, var(--ground) 14svh, var(--ground) calc(100% - 14svh), transparent);
     padding-block: 18svh;
   }
-  .close > section > div:first-child {
+  :global([data-flat]) .flow {
+    background: linear-gradient(to bottom, transparent, var(--ground) 14svh, var(--ground) calc(100% - 14svh), transparent);
+  }
+  :global([data-flat]) .close > section > div:first-child {
     background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--ground) 82%, transparent) 30%, var(--ground) 62%);
   }
 }
 @media (max-width: 63.99rem) and (max-height: 31rem) and (orientation: landscape) {
   .head {
     padding-top: 0;
+  }
+  :global([data-flat]) .head {
     background: linear-gradient(to right, var(--ground) 34%, transparent 70%);
   }
   .head h1 {
@@ -250,10 +256,10 @@
   .flow > div {
     max-width: 62%;
   }
-  .flow {
+  :global([data-flat]) .flow {
     background: linear-gradient(to right, var(--ground) 48%, transparent 82%);
   }
-  .close > section > div:first-child {
+  :global([data-flat]) .close > section > div:first-child {
     background: linear-gradient(to right, var(--ground) 40%, transparent 88%);
   }
 }
@@ -372,6 +378,8 @@
     max-width: none;
     margin-top: 0;
     padding-top: 3rem;
+  }
+  :global([data-flat]) .close > section > div:last-child {
     background: var(--ground);
   }
 }

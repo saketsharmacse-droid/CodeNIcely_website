@@ -14,7 +14,7 @@
  */
 import { BoxGeometry, BufferGeometry, CatmullRomCurve3, Float32BufferAttribute, Matrix4, Quaternion, Vector2, Vector3 } from "three";
 import type { Thing, World, WorldKit } from "../runtime";
-import { along, clamp, createSet, during, mix, seeded, smooth, steady, type V3, view } from "../set";
+import { along, clamp, createSet, during, mix, seeded, smooth, steady, view } from "../set";
 
 const S = [
   { at: view([-66, 4.5, 62], [20, 15, 6], 0.36, { fov: 46, tall: { eye: [-52, 5, 84], at: [16, 14, 4], fov: 56 } }), hour: 0.16, u: 0, wet: 0 }, // arrival
@@ -156,8 +156,8 @@ export async function freight(kit: WorldKit): Promise<World> {
       const ML = mway.getLength(); for (let i = 0; i < CARS; i++) { const way = i % 2 ? 1 : -1, lane = (i >> 1) % 2 ? 10.6 : 4.4, v = lane > 8 ? 25 : 31, q = ((i * 137.5 + way * t * v) % ML + ML) % ML; const p = mway.getPointAt(q / ML, P), tn = mway.getTangentAt(q / ML, D), l = Math.hypot(tn.x, tn.z), x = p.x + (tn.z / l) * -lane * way, z = p.z + (tn.x / l) * lane * way; cars.put(i, x, 0.03, z, Math.atan2(-tn.x * way, -tn.z * way)); }
       for (let i = ROAD; i < N; i++) { const way = i % 2 ? 1 : -1, q = ((i * 211 + way * t * 22) % ML + ML) % ML, p = mway.getPointAt(q / ML, P), tn = mway.getTangentAt(q / ML, D), l = Math.hypot(tn.x, tn.z); artic(i, p.x + (tn.z / l) * -10.8 * way, 0.03, p.z + (tn.x / l) * 10.8 * way, Math.atan2(-tn.x * way, -tn.z * way)); }
 
-      const lit = s > 6.5 && s < 9.7, bank: V3 = [mix(0.0105, 0.82, lit || s >= 9.7 ? smooth(6.5, 6.85, s) : 0), mix(0.0085, 0.75, smooth(6.5, 6.85, s)), mix(0.0075, 0.625, smooth(6.5, 6.85, s))], pale = smooth(6.5, 6.85, s), wide = during(3.5, 4, 5.3, 5.7, s) + during(6.4, 7, 7.3, 7.7, s) + during(8.4, 9, 9.3, 9.7, s), one = during(2.5, 2.9, 3.1, 3.5, s) + inside;
-      T.ride(f, { side: 0.95, foot: 0.94, near: mix(mix(1.5, 16, clamp(wide)), 0.3, clamp(one)), far: mix(mix(11, 90, clamp(wide)), 2.2, clamp(one)), colour: bank, left: [0.37, 0.62], right: [0.37, 0.62], low: [0.24, 0.40] }, (m) => {
+      const pale = smooth(6.5, 6.85, s), wide = during(3.5, 4, 5.3, 5.7, s) + during(6.4, 7, 7.3, 7.7, s) + during(8.4, 9, 9.3, 9.7, s);
+      T.ride(f, (m) => {
         if (inside <= 0) return; const c = Math.cos(head), n = Math.sin(head), loc = (x: number, h: number, z: number, o: Vector3) => o.set(at.x + x * c + z * n, y + h, at.z - x * n + z * c);
         m.eye.lerp(loc(-0.46, 2.86 + 0.006 * Math.sin(t * 9), -3.3, E), inside); m.aim.lerp(loc(m.portrait > 0.5 ? -0.16 : -0.34, 2.72 + 0.24 * m.portrait, -4.3, A), inside); });
       seat.visible = aboard; if (aboard) { seat.position.set(at.x + -0.46 * Math.cos(head) + -3.3 * Math.sin(head), y + 2.86, at.z + 0.46 * Math.sin(head) + -3.3 * Math.cos(head)); seat.rotation.y = head; }
@@ -167,7 +167,7 @@ export async function freight(kit: WorldKit): Promise<World> {
       const m = smooth(0.3, 0.72, d), n = 1 - smooth(0.28, 0.62, d); air.sun.value.set(-0.62, mix(0.10, 0.34, smooth(0.5, 1, d)), mix(0.5, 0.62, m)).normalize(); if (s > 9.5) air.sun.value.set(-0.66, 0.15, 0.7).normalize();
       if (n > 0.55) sun.position.copy(sun.target.position).add(E.set(-46, 78, 62)); sun.intensity = mix(1.15, 3.6, m); sun.color.setRGB(mix(0.55, 1, m), mix(0.68, mix(0.72, 0.88, smooth(0.7, 1, d)), m), mix(0.95, mix(0.42, 0.68, smooth(0.7, 1, d)), m)); fill.intensity = mix(0.62, 1.05, m); fill.color.setRGB(mix(0.42, 0.72, m), mix(0.50, 0.76, m), mix(0.66, 0.80, m)); fill.groundColor.setRGB(mix(0.22, 0.42, m), mix(0.17, 0.35, m), mix(0.12, 0.27, m));
       const soft = 1 - clamp(wide) * 0.75; air.body.value.set(mix(mix(0.0042, 0.012, w), 0.0026, m) * soft, 0.02, 0, 14); air.colour.value.setRGB(mix(0.055, 0.66, m), mix(0.058, 0.56, m), mix(0.070, 0.48, m)); air.glow.value.setRGB(mix(0.30, 1.0, m), mix(0.17, 0.72, m), mix(0.09, 0.44, m));
-      look.exposure = mix(1.18, 1.0, m); look.contrast = 0.36; look.saturation = 1.08; look.vignette = 0.16 * (1 - pale); look.veilColour.setRGB(mix(0.0105, 0.83, pale), mix(0.0085, 0.765, pale), mix(0.0075, 0.65, pale));
+      look.exposure = mix(1.18, 1.0, m); look.contrast = 0.36; look.saturation = 1.08; look.vignette = 0.16 * (1 - pale);
       const k = during(0.3, 0.8, 1.2, 1.7, s), q = 1 - smooth(0.3, 0.6, s); if (q > 0) T.lamp(0, -6, 26, 62, 5.2 * q, 3.9 * q, 2.5 * q, 0.00035); else T.lamp(0, 7.6, 5.8, -139.6, 3.6 * k, 2.4 * k, 1.2 * k, 0.12); const c = during(2.3, 2.8, 3.2, 3.6, s); T.lamp(1, 31.6, 4.2, -151.2, 5.5 * c, 3.7 * c, 2.0 * c, 0.14); T.lamp(2, 13.6, 2.6, -184, 2.4 * hazard.value * during(1.5, 1.9, 2.2, 2.6, s), 0.8 * hazard.value * during(1.5, 1.9, 2.2, 2.6, s), 0.1, 0.05);
       sun.shadow.needsUpdate = f.probe || beat++ % 2 === 0;
       const sea = T.camera.position.z > -30; water.visible = sea || s > 8.4; if (sea) T.reflect([water, rain.mesh]);

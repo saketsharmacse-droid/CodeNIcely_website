@@ -13,9 +13,9 @@ type Beat = "arrival" | "figures" | "context" | "challenge" | "needs" | "solutio
 /** Where each study takes place, where its words stand, and which of its stops are after dark. */
 const PLACE: Record<string, { world: WorldName; theme: string; right?: Beat[]; night: Beat[]; set: number }> = {
   vahak: { world: "ghat", theme: styles.ghat, right: ["needs", "features"], night: ["arrival", "figures", "context", "challenge", "needs", "solution", "features", "engineering", "impact", "close"], set: 14 },
-  healthpotli: { world: "dispensary", theme: styles.dispensary, right: ["needs", "features"], night: ["quote", "close"], set: 3 },
-  cashpo: { world: "files", theme: styles.files, right: ["needs", "features"], night: ["arrival", "figures", "context", "challenge", "needs", "quote", "close"], set: 5 },
-  gimbooks: { world: "ledger", theme: styles.ledger, right: ["needs", "features"], night: ["arrival", "figures", "context", "challenge", "quote", "close"], set: 1.4 },
+  healthpotli: { world: "dispensary", theme: styles.dispensary, right: ["needs", "features"], night: ["features", "engineering", "impact", "quote", "close"], set: 3 },
+  cashpo: { world: "files", theme: styles.files, right: ["needs", "features"], night: ["arrival", "figures", "context", "challenge"], set: 5 },
+  gimbooks: { world: "ledger", theme: styles.ledger, right: ["needs", "features"], night: ["arrival", "figures", "context", "challenge", "needs", "solution", "features", "engineering", "impact", "built", "quote", "close"], set: 1.4 },
 };
 const BEATS: Beat[] = ["arrival", "figures", "context", "challenge", "needs", "solution", "features", "engineering", "impact", "built", "quote", "close"];
 

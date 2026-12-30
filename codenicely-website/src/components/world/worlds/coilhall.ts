@@ -109,7 +109,7 @@ export async function coilhall(kit: WorldKit): Promise<World> {
       const s = now, t = f.time, dt = f.probe ? 0 : f.dt, d = along(LIFT, s), pale = smooth(4.35, 4.75, s);
       kick.forEach((_, i) => { kick[i] = Math.max(0, kick[i] - dt * 0.4); }); lampOn.value += (desk - lampOn.value) * Math.min(1, dt * 5); look1.value = Math.sin(Math.min(1, kick[2] * 1.2) * Math.PI * 0.5);
       day.value = smooth(0.1, 0.9, d); known.value = along(KNOWN, s);
-      T.ride(f, { side: 0.95, foot: 0.93, near: 0.5, far: 7, colour: [mix(0.0105, 0.82, pale), mix(0.0085, 0.75, pale), mix(0.0075, 0.625, pale)], left: [0.38, 0.63], right: [0.38, 0.63] });
+      T.ride(f);
       const cz = T.camera.position.z; swap(cz);
 
       // ---- the crane: it waits over the arrival, then keeps ahead of the reader ----
@@ -130,7 +130,7 @@ export async function coilhall(kit: WorldKit): Promise<World> {
       const on = lampOn.value; T.lamp(0, 3.0, 1.45, -24.0, 5.0 * on, 2.7 * on, 1.1 * on, 0.55); const g = over * (1 - landed * 0) * smooth(4.75, 5, s) * (1 - smooth(5.5, 5.8, s)); T.lamp(1, -3.4, 1.5, -82.2, 2.6 * g, 0.9 * g, 0.28 * g, 0.4); const p = during(5.4, 5.8, 6.4, 6.8, s); T.lamp(2, 0, 2.9, -100.6, 0.5 * p, 2.0 * p, 1.5 * p, 0.3); T.lamp(3, 2.4, 3.2, mix(-8, -45, smooth(2.4, 2.9, s)), 1.5 * (1 - v), 0.95 * (1 - v), 0.52 * (1 - v), 0.14);
       dust.mesh.position.set(0, 4, cz - 11); dust.gain.value = mix(0.25, 0.9, v);
       air.body.value.set(mix(0.014, 0.0042, v), 0, 0, 5); air.colour.value.setRGB(mix(0.040, 0.52, v), mix(0.050, 0.46, v), mix(0.066, 0.38, v)); air.glow.value.setRGB(mix(0.12, 0.95, v), mix(0.13, 0.76, v), mix(0.16, 0.52, v));
-      look.exposure = mix(1.18, 0.98, v); look.contrast = 0.36; look.saturation = 1.08; look.vignette = 0.16 * (1 - pale); look.veilColour.setRGB(mix(0.0105, 0.83, pale), mix(0.0085, 0.765, pale), mix(0.0075, 0.65, pale));
+      look.exposure = mix(1.18, 0.98, v); look.contrast = 0.36; look.saturation = 1.08; look.vignette = 0.16 * (1 - pale);
       sun.shadow.needsUpdate = f.probe || turn++ % 2 === 0;
       T.reflect();
     },

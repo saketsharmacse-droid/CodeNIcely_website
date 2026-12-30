@@ -157,7 +157,7 @@ export async function isles(kit: WorldKit): Promise<World> {
       if (!f.probe) { rush = Math.max(0, rush - f.dt * 0.5); gust = Math.max(0, gust - f.dt * 0.35); flare = Math.max(0, flare - f.dt * 0.6); turn += f.dt * (0.16 + rush * 0.9 + things[1].hover * 0.2); }
 
       const over = during(9.25, 9.9, 10.1, 10.75, s);
-      T.ride(f, { side: 0.94, foot: 0.9, near: mix(1.6, 14, over), far: mix(mix(8.5, 26, smooth(12.3, 13, s)), 80, over), colour: [mix(mix(0.012, 0.10, rise), 0.80, Math.max(noon, gold * 0.95, smooth(0.5, 0.8, hr) * (1 - late))), mix(mix(0.022, 0.09, rise), 0.755, Math.max(noon, gold * 0.95, smooth(0.5, 0.8, hr) * (1 - late))), mix(mix(0.030, 0.09, rise), 0.66, Math.max(noon, gold * 0.95, smooth(0.5, 0.8, hr) * (1 - late)))], left: [0.37, 0.64], right: [0.38, 0.64], low: [0.2, 0.36] }, (m) => {
+      T.ride(f, (m) => {
         // Through the gates, never through their stones.
         if (s < 9.4) for (let k = 0; k < 7; k++) { const w = smooth(8, 2, Math.abs(m.eye.z - gateZ(k))); m.eye.x = mix(m.eye.x, m.eye.x * 0.12, w); m.eye.y = mix(m.eye.y, 2.1, w); }
       });
@@ -189,7 +189,6 @@ export async function isles(kit: WorldKit): Promise<World> {
       air.colour.value.setRGB(0.075 * dark + 0.42 * rise + 0.52 * noon + 0.40 * gold, 0.115 * dark + 0.40 * rise + 0.64 * noon + 0.42 * gold, 0.155 * dark + 0.43 * rise + 0.68 * noon + 0.46 * gold);
       air.glow.value.setRGB(0.20 * dark + 0.98 * rise + 0.92 * noon + 1.0 * gold, 0.155 * dark + 0.66 * rise + 0.90 * noon + 0.60 * gold, 0.135 * dark + 0.45 * rise + 0.82 * noon + 0.30 * gold);
       look.exposure = 1; look.contrast = 0.33; look.saturation = 1.08; look.vignette = 0.24 * dark;
-      const pale = Math.max(noon, gold * 0.95, smooth(0.5, 0.8, hr) * (1 - late)); look.veilColour.setRGB(mix(0.008, 0.82, pale), mix(0.014, 0.775, pale), mix(0.019, 0.68, pale));
       motes.gain.value = 0.5 * dark + 0.12; snow.gain.value = smooth(6.35, 6.75, s) * (1 - smooth(7.35, 7.7, s)) * 0.9; snow.mesh.visible = snow.gain.value > 0.01;
       birds.mesh.visible = s > 4.5 && s < 10.8;
       const F = (1 + flare * 1.6 + things[0].hover * 0.4) * dark; T.lamp(0, 6, 4.4, -2, 0.9 * F, 2.5 * F, 2.0 * F, 0.05); T.lamp(1, -7.5, 4, -6, 0.6 * F, 1.7 * F, 1.4 * F, 0.06);

@@ -85,8 +85,8 @@ export function ViaductPage() {
         </div>
       </section>
 
-      <div data-beat="close" data-side="left" className={cn(styles.day, words.close)}>
-        <ClosingCta surface="bone" title={c.closing.title} body={c.closing.body} />
+      <div data-beat="close" data-side="left" data-surface="carbon" className={words.close}>
+        <ClosingCta surface="carbon" title={c.closing.title} body={c.closing.body} />
       </div>
     </World>
   );

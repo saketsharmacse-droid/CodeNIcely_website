@@ -39,7 +39,7 @@ export function BlueprintPage() {
         </ol>
       </section>
 
-      <section data-surface="carbon" className={styles.night}>
+      <section data-surface="bone" className={styles.day}>
         <Stop beat="promise" side="left" set={9} long>
           <h2 className={words.claim}>{p.promise}</h2>
           <p>{m.promise[0]}</p>
@@ -55,7 +55,7 @@ export function BlueprintPage() {
         </div>
       </section>
 
-      <section data-surface="carbon" className={styles.night}>
+      <section data-surface="bone" className={styles.day}>
         <Stop beat="mission" side="wide" set={40} at="low" long words={styles.mission}>
           <p className={styles.kicker}>{p.mission}</p>
           <h2 className={words.claim} data-rattle>

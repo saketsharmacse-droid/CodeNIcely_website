@@ -118,7 +118,7 @@ export function ForestPage({ a }: { a: Audience }) {
       </section>
 
       <section data-surface="patina">
-        <div data-beat="plan" data-side="wide" className={cn(stage.stop, stage.long, styles.plan)}>
+        <div data-beat="plan" data-surface="bone" data-side="wide" className={cn(stage.stop, stage.long, styles.plan)}>
           <div data-hold className={cn(stage.hold, styles.steps)}>
             <div data-set="4.2" className={cn(styles.words, styles.lead)}>
               <h2 className={styles.claim}>{plan.title}</h2>
@@ -140,7 +140,7 @@ export function ForestPage({ a }: { a: Audience }) {
       </section>
 
       {/* At the edge of the wood: what is still being made, and the questions everybody asks. */}
-      <section data-surface="patina" data-beat="questions" data-side="left" className={cn(words.flow, styles.ask)}>
+      <section data-surface="bone" data-beat="questions" data-side="left" className={cn(words.flow, styles.ask)}>
         <div>
           <h2 className={styles.claim}>{faq.title}</h2>
           <div className="mt-10">

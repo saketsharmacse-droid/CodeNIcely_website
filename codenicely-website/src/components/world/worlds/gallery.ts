@@ -80,13 +80,13 @@ export async function gallery(kit: WorldKit): Promise<World> {
       open.value = 1;
 
       const topic = smooth(0.5, 1, s), first = smooth(0.75, 0.2, s);
-      T.ride(f, { side: 0.95, foot: 0.95, near: mix(8, 2.6, topic), far: mix(19, 6.6, topic), colour: [0.0105, 0.0085, 0.0075], left: [mix(0.30, 0.39, topic), mix(0.52, 0.56, topic)] });
+      T.ride(f);
       const r = clamp(Math.round(s - 1), 0, 4), cx = T.camera.position.x; sun.target.position.set(cx, 0, 2); sun.position.set(cx + 0.4, 14, 7); sun.intensity = 0.8; fill.intensity = mix(1.5, 0.75, topic);
       // The three pictures of the room one is standing before throw their light on the wall.
       for (let k = 0; k < 3; k++) { const i = r * 3 + k, p = HANG[i], w = on.value[i] * clamp(1.6 - Math.abs(s - 1 - r) * 3) * (s > 5.5 ? 0 : 1); T.lamp(k, p[0], p[1] + 0.5, 0.42, 1.5 * w, 1.0 * w, 0.55 * w, 1.6); }
       const e = smooth(5.3, 5.9, s); if (e > 0) T.lamp(3, X(5) + 1.3, 3.4, 2.9, 3.0 * e, 2.2 * e, 1.35 * e, 0.25); else T.lamp(3, mix(cx + 1.4, X(0) + 2.4, first), 3.6, 3.0, mix(0.75, 3.4, first), mix(0.55, 2.5, first), mix(0.36, 1.5, first), mix(0.16, 0.07, first));
       air.body.value.set(0.003, 0, 0, 6); air.colour.value.setRGB(0.035, 0.032, 0.032); air.glow.value.setRGB(0.08, 0.06, 0.05);
-      look.exposure = 1.35; look.contrast = 0.32; look.saturation = 1.06; look.vignette = 0.2; look.veilColour.setRGB(0.0105, 0.0085, 0.0075); sun.shadow.autoUpdate = false; sun.shadow.needsUpdate = f.probe || beat++ % 2 === 0;
+      look.exposure = 1.35; look.contrast = 0.32; look.saturation = 1.06; look.vignette = 0.2; sun.shadow.autoUpdate = false; sun.shadow.needsUpdate = f.probe || beat++ % 2 === 0;
     },
     dispose: () => { art.value.dispose(); T.dispose(); },
   };

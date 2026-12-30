@@ -14,6 +14,8 @@
 }
 .formStop {
   padding: 46svh var(--margin) 5rem;
+}
+:global([data-flat]) .formStop {
   background: linear-gradient(to bottom, transparent 6svh, var(--ground) 44svh);
 }
 .form {
@@ -28,7 +30,7 @@
   width: 100%;
 }
 .ask {
-  color: #a23b17;
+  color: var(--mark-ink, #a23b17);
   font-family: var(--font-claim);
   font-weight: 600;
   font-size: 1.5rem;
@@ -55,11 +57,11 @@
 }
 .ways dt {
   margin-bottom: 0.4rem;
-  color: #7a2a0e;
+  color: #6b230a;
   font-size: 0.9375rem;
 }
 .ways dd :global(.t-note) {
-  color: #51483c;
+  color: #3b342b;
 }
 .full {
   grid-column: 1 / -1;
@@ -67,6 +69,8 @@
 .table {
   position: relative;
   padding: 50svh var(--margin) 4rem;
+}
+:global([data-flat]) .table {
   background: linear-gradient(to bottom, transparent 14svh, var(--ground) 50svh);
 }
 .answer p:last-child {
@@ -98,6 +102,9 @@
   .formStop,
   .table {
     padding-top: 24svh;
+  }
+  :global([data-flat]) .formStop,
+  :global([data-flat]) .table {
     background: linear-gradient(to right, var(--ground) 62%, transparent 96%);
   }
   .form,

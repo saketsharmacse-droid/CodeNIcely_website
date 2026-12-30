@@ -97,14 +97,14 @@ export async function podcast(kit: WorldKit): Promise<World> {
       const j = smooth(3.55, 4.0, s); if (Math.abs(j - joined) > 0.002) { joined = j; P.copy(aside).lerp(to, smooth(0, 1, j)); P.z += 0.10 * Math.sin(j * Math.PI) * 0.4; plugs.set(11, M.makeTranslation(P)); last.geometry.dispose(); const g = cable(from, P); g.setAttribute("shade", new Float32BufferAttribute(new Float32Array(g.getAttribute("position").count * 2), 2)); last.geometry = g; }
       turn += dt * (0.25 + 0.6 * during(3.4, 4, 4.4, 5, s)); reels.forEach((r) => { r.rotation.z = -turn; }); platter.rotation.y = -t * 0.10;
 
-      const bay4 = during(3.5, 3.9, 4.1, 4.5, s), wide = during(5.5, 5.95, 6.05, 6.5, s), near = during(4.6, 4.95, 5.05, 5.4, s), close = during(0.5, 0.95, 1.05, 1.5, s) + smooth(6.5, 6.95, s);
-      T.ride(f, { side: 0.95, foot: 0.94, near: mix(mix(0.6, 0.02, near), 0.3, clamp(close + bay4)), far: mix(mix(3.6, 0.16, near), 1.2, clamp(close + bay4)), colour: [0.0105, 0.0085, 0.0075], left: [0.38, 0.63], right: [0.42, 0.64], low: [0.26, 0.42] });
+      const wide = during(5.5, 5.95, 6.05, 6.5, s), near = during(4.6, 4.95, 5.05, 5.4, s);
+      T.ride(f);
       // The one hard light hangs over the table; the rest are where the reader is.
       sun.target.position.set(0, 0.6, -2.8); sun.position.set(0.7, 9, -1.4); sun.intensity = 1.5 * (1 - 0.5 * near); fill.intensity = 0.42 + 0.2 * wide;
       T.lamp(0, 0, 2.7, -2.4, 2.6, 1.55, 0.78, 0.32); T.lamp(1, -2.2 + 4.4 * smooth(1, 6, s) * 0.5, 3.9, -6.0, mix(2.0, 3.8, wide), mix(1.05, 2.1, wide), mix(0.42, 0.92, wide), 0.10);
       const q = s < 2.5 ? 0 : s < 3.5 ? 1 : s < 4.5 ? 2 : 3, at = [[2.4, 2.4, 0.6], [2.9, 2.5, -4.2], [-3.4, 2.4, -2.9], [-3.4, 1.8, -6.9]][q], g = Math.min(1, 2.2 * Math.abs(s - Math.round(s - 0.5) - 0.5)), m = [0.8, 2.2, 2.4, 1.0][q] * g; T.lamp(2, at[0], at[1], at[2], 1.0 * m, 0.72 * m, 0.46 * m, 0.4); T.lamp(3, 2.05, 2.5, -6.2, 1.2 * kick, 0.08 * kick, 0.03 * kick, 0.6);
       air.body.value.set(0.010, 0, 0, 3); air.colour.value.setRGB(0.050, 0.032, 0.020); air.glow.value.setRGB(0.3, 0.16, 0.07); dust.mesh.visible = near < 0.5;
-      look.exposure = 1.32; look.contrast = 0.34; look.saturation = 1.06; look.vignette = 0.24; look.shafts = big ? 0.03 * (1 - near) : 0; look.veilColour.setRGB(0.0105, 0.0085, 0.0075); sun.shadow.needsUpdate = f.probe || beat++ % 4 === 0;
+      look.exposure = 1.32; look.contrast = 0.34; look.saturation = 1.06; look.vignette = 0.24; look.shafts = big ? 0.03 * (1 - near) : 0; sun.shadow.needsUpdate = f.probe || beat++ % 4 === 0;
     },
     dispose: T.dispose,
   };

@@ -159,8 +159,7 @@ export async function dispensary(kit: WorldKit): Promise<World> {
       for (let k = 0; k < ROUND; k++) { const lane = k % 5, dir = k % 2 ? 1 : -1, L = 170, a = (((k * 47 + t * (4.2 + (k % 3)) * dir) % L) + L) % L, z = lane === 0 ? 2.9 : -43 - 27 * (lane - 1) + dir * 1.2, on = s > 7.6 && (lane !== 0 || s > 9.6) ? 1 : 0.0001; M.compose(p.set(44 + a, 0, z), Q.setFromAxisAngle(Y, dir > 0 ? 0 : Math.PI), q.setScalar(on)); bikes.set(k, M); riders.set(k, M); for (const [j, wx] of [-0.64, 0.62].entries()) rims.set(k * 2 + j, M.compose(p.set(44 + a + dir * wx, 0.235, z), Q, q)); }
       for (const g of inn) g.visible = indoors; wheel.visible = s > 4 && indoors; for (const g of sets) g.show(indoors); others.show(indoors); for (const g of town) g.show(s > 6.9); goods.show(indoors);
 
-      const pale = 1 - smooth(1.3, 1.8, hr), wide = smooth(10.3, 11, s);
-      T.ride(f, { side: 0.95, foot: 0.93, near: mix(mix(0.8, 1.6, out), 8, wide), far: mix(mix(2.6, 6, out), 34, wide), colour: [mix(0.032, 0.84, pale), mix(0.030, 0.815, pale), mix(0.036, 0.735, pale)], left: [0.37, 0.64], right: [0.38, 0.64] }, (w) => follow(w, here));
+      T.ride(f, (w) => follow(w, here));
       // Indoors the sun stands behind the high windows; out in the street it comes along the houses.
       air.sun.value.set(mix(0.35, mix(-0.55, -1, dusk), out), mix(0.72, mix(0.62, 0.16, dusk), out), mix(-1, mix(0.75, 0.42, dusk), out)).normalize();
       sun.color.setRGB(1, mix(0.93, 0.56, dusk), mix(0.80, 0.28, dusk)); sun.intensity = mix(4.6, 1.7, dusk);
@@ -168,7 +167,6 @@ export async function dispensary(kit: WorldKit): Promise<World> {
       air.body.value.set(mix(0.003, 0.0035, dusk), 0.03, 0, 20);
       air.colour.value.setRGB(mix(0.86, 0.22, dusk), mix(0.86, 0.19, dusk), mix(0.80, 0.24, dusk)); air.glow.value.setRGB(mix(1.0, 0.85, dusk), mix(0.94, 0.38, dusk), mix(0.80, 0.18, dusk));
       look.exposure = 1; look.contrast = 0.32; look.saturation = 1.06; look.vignette = 0.2 * dusk; look.shafts = big ? 0.02 * (1 - out) : 0;
-      look.veilColour.setRGB(mix(0.012, 0.86, pale), mix(0.010, 0.835, pale), mix(0.012, 0.755, pale));
       dust.gain.value = 0.4 * (1 - out);
       const L = 0.5 + dusk; T.lamp(0, -3.6, 1.55, -0.95, 1.5, 1.0, 0.5, 0.9);
       T.lamp(1, 117.85, 2.35, -4.95, 3.2 * dusk * (1 + 0.5 * things[3].hover), 1.95 * dusk, 0.85 * dusk, 0.45);

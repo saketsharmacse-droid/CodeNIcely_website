@@ -57,7 +57,7 @@ export function WorkshopPage() {
         <Cols beat="build" set={44} title={build.title} intro={build.intro} items={build.groups} />
       </section>
 
-      <section data-surface="bone" className={styles.morning}>
+      <section data-surface="carbon" className={styles.night}>
         <Stop beat="why" side="left" set={6} long words={styles.why}>
           <h2 className={words.claim}>{why.title}</h2>
           <p>{why.intro}</p>

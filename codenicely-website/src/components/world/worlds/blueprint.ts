@@ -144,14 +144,14 @@ export async function blueprint(kit: WorldKit): Promise<World> {
       bob.rotation.z = 0; dust.gain.value = during(5.5, 5.9, 6.1, 6.4, s) * 0.5; dust.mesh.visible = dust.gain.value > 0.01; birds.mesh.visible = s < 5.4;
 
       // ---- the light ----
-      const pale = 1 - smooth(5.35, 5.7, s), fly = 1 - smooth(0.2, 0.8, s) + during(6.4, 6.9, 7.1, 7.6, s), pit = during(4.5, 4.9, 5.1, 5.5, s), room = during(5.55, 5.85, 6.15, 6.4, s), bank: V3 = [mix(0.0105, 0.82, pale), mix(0.0085, 0.75, pale), mix(0.0075, 0.625, pale)];
+      const pale = 1 - smooth(5.35, 5.7, s), fly = 1 - smooth(0.2, 0.8, s) + during(6.4, 6.9, 7.1, 7.6, s), room = during(5.55, 5.85, 6.15, 6.4, s);
       air.sun.value.set(along(DIR[0], s), along(DIR[1], s), along(DIR[2], s)).normalize();
-      T.ride(f, { side: 0.95, foot: 0.94, near: mix(mix(0.8, 10, clamp(fly + pit)), 0.3, room), far: mix(mix(12, 70, clamp(fly + pit * 0.6)), 7, room), colour: bank, left: [0.38, 0.63], right: [0.37, 0.62], low: [mix(0.24, 0.31, smooth(6.4, 6.9, s)), mix(0.40, 0.47, smooth(6.4, 6.9, s))] }, (m) => { m.eye.y += 13 * during(4.05, 4.4, 4.6, 4.95, s); m.eye.z += 5 * during(5.05, 5.4, 5.5, 5.9, s); });
+      T.ride(f, (m) => { m.eye.y += 13 * during(4.05, 4.4, 4.6, 4.95, s); m.eye.z += 5 * during(5.05, 5.4, 5.5, 5.9, s); });
       const h = air.sun.value.y, gold = 1 - smooth(0.16, 0.5, h); if (n > 0.6) sun.position.copy(sun.target.position).add(P.set(60, 80, 56));
       sun.intensity = mix(mix(4.1, 3.8, gold), 0.62, smooth(0.35, 0.8, n)) * (1 - 0.7 * during(0.4, 0.55, 0.6, 0.8, n)) * mix(1, 1.25, room); sun.color.setRGB(mix(1, 0.56, n), mix(mix(0.93, 0.76, gold), 0.68, n), mix(mix(0.82, 0.50, gold), 1, n));
       fill.intensity = mix(mix(0.72, 0.72, n), 0.42, room); fill.color.setRGB(mix(0.70, 0.40, n), mix(0.77, 0.45, n), mix(0.82, 0.62, n)); fill.groundColor.setRGB(mix(0.56, 0.22, n), mix(0.49, 0.18, n), mix(0.40, 0.15, n));
       air.body.value.set(mix(0.0016, 0.0024, n) * (1 - 0.4 * clamp(fly)) * (1 - room), 0.02, 0, 24); air.colour.value.setRGB(mix(0.80, 0.11, n), mix(0.76, 0.095, n), mix(0.69, 0.13, n)); air.glow.value.setRGB(mix(1, 0.62, n), mix(mix(0.88, 0.72, gold), 0.24, n), mix(mix(0.72, 0.42, gold), 0.10, n));
-      look.exposure = mix(mix(0.86, 1.2, n), 1.1, room); look.contrast = mix(0.46, 0.36, n); look.saturation = 1.14; look.vignette = 0.16 * (1 - pale); look.shafts = big ? 0.045 * room : 0; look.veilColour.setRGB(mix(0.0105, 0.83, pale), mix(0.0085, 0.765, pale), mix(0.0075, 0.65, pale));
+      look.exposure = mix(mix(0.86, 1.2, n), 1.1, room); look.contrast = mix(0.46, 0.36, n); look.saturation = 1.14; look.vignette = 0.16 * (1 - pale); look.shafts = big ? 0.045 * room : 0;
       if (room > 0) { T.lamp(0, 1.3, 15, HALL, 2.6 * room, 2.0 * room, 1.3 * room, 0.03); T.lamp(1, 0.7, 4.4, HALL - 0.3, 1.1 * room, 0.6 * room, 0.22 * room, 0.35); T.lamp(2, 0, 3.4, HALL - 1, 1.5 * room, 1.15 * room, 0.75 * room, 0.05); }
       else { const l = n * smooth(6.4, 6.8, s); T.lamp(0, 0, 9, HALL + 4, 5 * l, 2.6 * l, 0.95 * l, 0.02); T.lamp(1, 0, 8, -26, 3.0 * l, 1.6 * l, 0.62 * l, 0.012); T.lamp(2, 0, 4.6, 8, 2.8 * l, 1.45 * l, 0.55 * l, 0.035); }
       sun.shadow.needsUpdate = f.probe || beat++ % 2 === 0;

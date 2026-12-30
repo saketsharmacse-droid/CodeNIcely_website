@@ -10,12 +10,12 @@
  */
 import { Object3D, Vector3 } from "three";
 import type { Thing, World, WorldKit } from "../runtime";
-import { clamp, createSet, mix, smooth, type StopAt, view } from "../set";
+import { createSet, smooth, type StopAt, view } from "../set";
 
 const DIAL = [0.35, 3.2, -2], AT = [1.0, 0.95, 0.1];
 const S: StopAt[] = [
   view([-1.5, 1.75, 5.6], [0.7, 2.62, -0.6], 0.34, { fov: 46, tall: { eye: [0.6, 1.9, 6.6], at: [0.6, 2.2, -0.6], fov: 52 } }),
-  view([0.1, 2.75, 3.1], [0.95, 2.62, 0.1], 0.4, { fov: 42, tall: { eye: [0.7, 2.8, 3.6], at: [0.92, 2.45, 0], fov: 46 } }),
+  view([1.5, 2.75, 3.1], [0.95, 2.62, 0.1], 0.5, { fov: 42, tall: { eye: [0.7, 2.8, 3.6], at: [0.92, 2.45, 0], fov: 46 } }),
 ];
 
 export async function clock(kit: WorldKit): Promise<World> {
@@ -52,7 +52,7 @@ export async function clock(kit: WorldKit): Promise<World> {
   const start2 = fit(mesh2 + Math.PI, 16) + pitch(16) * 0.5, start3 = fit(mesh3 + Math.PI, 16) + pitch(16) * 0.5;
   T.motes({ count: big ? 150 : 70, box: [5, 4, 5], size: 0.006, colour: [1, 0.88, 0.62], drift: [0.012, 0.01, 0.008], wander: 0.15, gain: 0.4 });
 
-  let now = 0, push = 0, beat = 0;
+  let push = 0, beat = 0;
   const things: Thing[] = [{ at: new Vector3(AT[0] - 0.1, 1.3, AT[2]), r: 1.3, hover: 0, act: () => { push = 1; } }];
   sun.shadow.autoUpdate = false;
 
@@ -63,16 +63,15 @@ export async function clock(kit: WorldKit): Promise<World> {
     things,
     keys: { arrival: 0, close: 1 },
     frame(f) {
-      now = clamp(f.at, 0, 1);
-      const s = now, t = f.time; push = Math.max(0, push - (f.probe ? 0 : f.dt) * 0.18);
+      const t = f.time; push = Math.max(0, push - (f.probe ? 0 : f.dt) * 0.18);
       const step = Math.floor(t) + smooth(0, 0.14, t % 1), e = -(step * Math.PI) / 30, m2 = -(e * 16) / 72, m1 = -(m2 * 16) / 96; a3.rotation.z = e + start3; a2.rotation.z = m2 + start2; a1.rotation.z = m1; const w = Math.sin(Math.PI * (t + 0.43)) * (0.058 + 0.05 * push); a4.rotation.z = w; bob.rotation.z = 0;
       const d = new Date(), mm = d.getMinutes() + d.getSeconds() / 60, hh = (d.getHours() % 12) + mm / 60; minute.rotation.z = (mm / 60) * Math.PI * 2; hour.rotation.z = (hh / 12) * Math.PI * 2;
 
-      T.ride(f, { side: 0.95, foot: 0.95, near: mix(2.2, 1.2, s), far: mix(6.4, 4.2, s), colour: [0.92, 0.82, 0.655], left: [0.38, 0.60] });
+      T.ride(f);
       sun.target.position.set(0.35, 1.2, 1.2); sun.position.set(0.95, 7.4, -10.6); fill.intensity = 0.85;
       T.lamp(0, 0.35, 3.2, -1.2, 1.3, 1.02, 0.62, 0.10); T.lamp(1, -0.6, 3.2, 3.4, 0.75, 0.62, 0.44, 0.14);
       air.body.value.set(0.006, 0, 0, 4); air.colour.value.setRGB(0.62, 0.51, 0.37); air.glow.value.setRGB(0.9, 0.7, 0.42);
-      look.exposure = 0.98; look.contrast = 0.34; look.saturation = 1.05; look.vignette = 0.12; look.shafts = big ? 0.03 : 0; look.veilColour.setRGB(0.83, 0.765, 0.65); sun.shadow.needsUpdate = f.probe || beat++ % 2 === 0;
+      look.exposure = 0.98; look.contrast = 0.34; look.saturation = 1.05; look.vignette = 0.12; look.shafts = big ? 0.03 : 0; sun.shadow.needsUpdate = f.probe || beat++ % 2 === 0;
     },
     dispose: T.dispose,
   };

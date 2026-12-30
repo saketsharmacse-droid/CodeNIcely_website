@@ -249,7 +249,7 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
     depthWrite: false,
     uniforms: { ...airUniforms(air), ...shared },
     vertexShader: "varying vec3 vDir; void main() { vDir = position; vec4 p = projectionMatrix * mat4(mat3(viewMatrix)) * vec4(position, 1.0); gl_Position = p; }",
-    fragmentShader: `varying vec3 vDir; ${AIR_GLSL} ${GLSL} void main() { vec3 d = normalize(vDir); gl_FragColor = vec4(banked(skyIn(d), 400.0), 1.0); }`,
+    fragmentShader: `varying vec3 vDir; ${AIR_GLSL} ${GLSL} void main() { vec3 d = normalize(vDir); gl_FragColor = vec4(skyIn(d), 1.0); }`,
   }));
   dome.frustumCulled = false;
   // After everything solid, so the sky is only worked out where it shows.
@@ -289,7 +289,7 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
       blending: c.solid ? NormalBlending : AdditiveBlending,
       uniforms: { ...airUniforms(air), uBox: { value: new Vector3(...c.box) }, uDrift: { value: new Vector3(...c.drift) }, uGain: gain, uPx: px, uTint: { value: new Color(...c.colour) } },
       vertexShader: `uniform float uTime, uGain, uPx; uniform vec3 uBox, uDrift; varying float vA; void main() { vec3 p = position * uBox + uDrift * uTime * (0.6 + 0.8 * position.yzx) + ${(c.wander ?? 0.3).toFixed(2)} * sin(uTime * (0.3 + position.zxy) + position * 40.0); p = cameraPosition + mod(p - cameraPosition + uBox * 0.5, uBox) - uBox * 0.5; vec4 v = viewMatrix * vec4(p, 1.0); vec3 e = abs(p - cameraPosition) / uBox * 2.0; vA = uGain * smoothstep(0.4, 1.5, -v.z) * (1.0 - smoothstep(0.7, 1.0, max(e.x, max(e.y, e.z)))) * (0.4 + 0.6 * position.x); gl_PointSize = clamp(uPx * ${c.size.toFixed(4)} * (0.5 + position.y) / max(-v.z, 0.1), 1.0, 60.0); gl_Position = projectionMatrix * v; }`,
-      fragmentShader: `varying float vA; uniform vec3 uTint; ${AIR_GLSL} void main() { float r = length(gl_PointCoord - 0.5) * 2.0; float a = smoothstep(1.0, 0.25, r) * vA * (1.0 - bankShare(gl_FragCoord.xy / uBankAt.zw)); gl_FragColor = vec4(uTint${c.solid ? "" : " * a"}, ${c.solid ? "a" : "1.0"}); }`,
+      fragmentShader: `varying float vA; uniform vec3 uTint; ${AIR_GLSL} void main() { float r = length(gl_PointCoord - 0.5) * 2.0; float a = smoothstep(1.0, 0.25, r) * vA; gl_FragColor = vec4(uTint${c.solid ? "" : " * a"}, ${c.solid ? "a" : "1.0"}); }`,
     }));
     m.frustumCulled = false;
     m.onBeforeRender = () => { px.value = renderer.domElement.height; };
@@ -302,7 +302,7 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
     for (let i = 0; i < count; i++) { const a = [rnd(), rnd(), rnd()]; p.push(...a, ...a); e.push(0, 1); }
     g.setAttribute("position", new Float32BufferAttribute(p, 3));
     g.setAttribute("aEnd", new Float32BufferAttribute(e, 1));
-    const m = new LineSegments(g, new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...airUniforms(air), uGain: gain }, vertexShader: `attribute float aEnd; uniform float uTime, uGain; varying float vA; void main() { vec3 B = vec3(${box.join(",")}); vec3 p = position * B + vec3(${lean.toFixed(2)}, -1.0, 0.04) * uTime * (9.0 + 3.0 * position.x); p = cameraPosition + mod(p - cameraPosition + B * 0.5, B) - B * 0.5; p += vec3(${lean.toFixed(2)}, -1.0, 0.04) * aEnd * (0.28 + 0.25 * position.z); vec4 v = viewMatrix * vec4(p, 1.0); vA = uGain * smoothstep(0.6, 2.5, -v.z) * (1.0 - smoothstep(0.35, 0.5, length((p - cameraPosition).xz) / B.x)) * mix(0.15, 1.0, aEnd); gl_Position = projectionMatrix * v; }`, fragmentShader: `varying float vA; ${AIR_GLSL} void main() { gl_FragColor = vec4(vec3(${colour.join(",")}) * vA * (1.0 - 0.8 * bankShare(gl_FragCoord.xy / uBankAt.zw)), 1.0); }` }));
+    const m = new LineSegments(g, new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...airUniforms(air), uGain: gain }, vertexShader: `attribute float aEnd; uniform float uTime, uGain; varying float vA; void main() { vec3 B = vec3(${box.join(",")}); vec3 p = position * B + vec3(${lean.toFixed(2)}, -1.0, 0.04) * uTime * (9.0 + 3.0 * position.x); p = cameraPosition + mod(p - cameraPosition + B * 0.5, B) - B * 0.5; p += vec3(${lean.toFixed(2)}, -1.0, 0.04) * aEnd * (0.28 + 0.25 * position.z); vec4 v = viewMatrix * vec4(p, 1.0); vA = uGain * smoothstep(0.6, 2.5, -v.z) * (1.0 - smoothstep(0.35, 0.5, length((p - cameraPosition).xz) / B.x)) * mix(0.15, 1.0, aEnd); gl_Position = projectionMatrix * v; }`, fragmentShader: `varying float vA; ${AIR_GLSL} void main() { gl_FragColor = vec4(vec3(${colour.join(",")}) * vA, 1.0); }` }));
     m.frustumCulled = false;
     scene.add(m);
     return { mesh: m, gain };
@@ -342,11 +342,8 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
   const fovs = o.stops.map((q) => q.fov ?? o.fov ?? 42), fovsTall = o.stops.map((q) => q.tall?.fov ?? Math.min(70, (q.fov ?? o.fov ?? 42) * 1.42));
   const eye = new Vector3(), aim = new Vector3(), e2 = new Vector3(), a2 = new Vector3();
   const now: Moment = { s: 0, portrait: 0, dt: 0, time: 0, left: 0, right: 0, all: 0, eye, aim };
-  /**
-   * Where the camera is this moment, and how much of the picture the words need.
-   * `bank`: how strongly the ground behind them gathers on wide screens.
-   */
-  const ride = (f: Frame, bank: { side?: number; foot?: number; near?: number; far?: number; colour: V3; left?: [number, number]; right?: [number, number]; low?: [number, number] }, move?: (m: Moment) => void) => {
+  /** Where the camera is this moment. */
+  const ride = (f: Frame, move?: (m: Moment) => void) => {
     const s = clamp(f.at, 0, LAST), portrait = clamp((1.05 - f.aspect) / 0.3);
     Object.assign(now, { s, portrait, dt: Math.min(f.dt, 0.05), time: f.time });
     air.time.value = f.time;
@@ -369,22 +366,6 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
     const fov = mix(along(fovs, s), along(fovsTall, s), portrait);
     if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
     camera.updateMatrixWorld();
-    air.bankColour.value.setRGB(...bank.colour);
-    if (f.wide) {
-      const side = bank.side ?? 0.82;
-      air.bank.value.set(now.left * side, now.right * side, now.all * (bank.foot ?? 0.86), 0);
-      air.bankAt.value.x = bank.near ?? 2;
-      air.bankAt.value.y = bank.far ?? 7;
-      const e = now.right > now.left ? (bank.right ?? [0.44, 0.62]) : (bank.left ?? [0.4, 0.6]);
-      air.bankEdge.value.set(e[0], e[1]);
-      const low = bank.low ?? [0.44, 0.62];
-      air.bankFoot.value.set(low[0], low[1]);
-      look.veil.set(0, 0, 0, 0);
-    } else {
-      air.bank.value.set(0, 0, 0, 0);
-      const owned = f.beats.reduce((m, b) => (b.name === "arrival" || b.name === "close" ? Math.max(m, b.weight) : m), 0);
-      look.veil.set(owned * (1 - portrait) * 0.95, 0, owned * portrait * 0.97, 0);
-    }
     const c = sun.target.position.copy(aim).sub(eye).setY(0).normalize().multiplyScalar(reach * 0.55).add(eye);
     // In whole steps of a shadow texel or so, or edges crawl as the camera moves.
     c.set(Math.round(c.x), Math.round(aim.y > 0 && aim.y < reach ? 0 : aim.y), Math.round(c.z));

@@ -72,7 +72,6 @@ export async function door({ tier, renderer, meshes, map }: WorldKit): Promise<W
   air.body.value.set(0.004, 0.05, 0, 6);
   air.colour.value.setRGB(0.72, 0.74, 0.76);
   air.glow.value.setRGB(1.0, 0.86, 0.66);
-  air.bankEdge.value.set(0.42, 0.68);
 
   // ---- light: a low sun over your left shoulder, through a tree ----
   const TO_SUN = new Vector3(-0.52, 0.66, 0.6).normalize();
@@ -300,7 +299,7 @@ export async function door({ tier, renderer, meshes, map }: WorldKit): Promise<W
   scene.add(strung);
 
   // ---- sky above the wall, and light beyond the garden ----
-  const sky = new Mesh(new SphereGeometry(90, 24, 16), new ShaderMaterial({ side: BackSide, depthWrite: false, uniforms: { ...airUniforms(air) }, vertexShader: "varying vec3 vWorld; void main() { vWorld = position; gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0); }", fragmentShader: `varying vec3 vWorld; ${AIR_GLSL} void main() { vec3 d = normalize(vWorld); gl_FragColor = vec4(banked(mix(vec3(1.05, 1.0, 0.82), vec3(0.42, 0.62, 0.92), smoothstep(0.02, 0.6, d.y)), 90.0), 1.0); }` }));
+  const sky = new Mesh(new SphereGeometry(90, 24, 16), new ShaderMaterial({ side: BackSide, depthWrite: false, uniforms: { ...airUniforms(air) }, vertexShader: "varying vec3 vWorld; void main() { vWorld = position; gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0); }", fragmentShader: `varying vec3 vWorld; ${AIR_GLSL} void main() { vec3 d = normalize(vWorld); gl_FragColor = vec4(mix(vec3(1.05, 1.0, 0.82), vec3(0.42, 0.62, 0.92), smoothstep(0.02, 0.6, d.y)), 1.0); }` }));
   sky.renderOrder = -1;
   scene.add(sky);
 
@@ -318,14 +317,13 @@ export async function door({ tier, renderer, meshes, map }: WorldKit): Promise<W
   const dustGeo = new BufferGeometry();
   dustGeo.setAttribute("position", new Float32BufferAttribute(Array.from({ length: DUST * 3 }, () => rnd()), 3));
   const size = { value: 900 };
-  const dust = new Points(dustGeo, new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...airUniforms(air), uSize: size }, vertexShader: "uniform float uTime, uSize; varying float vA; void main() { vec3 p = vec3(-0.5 + position.x * 4.8, 0.4 + fract(position.y + uTime * 0.006 * (position.z - 0.5)) * 3.0, -0.4 - position.z * 11.0); p.xz += 0.12 * vec2(sin(uTime * 0.2 + position.y * 40.0), cos(uTime * 0.17 + position.x * 50.0)); vec4 v = viewMatrix * vec4(p, 1.0); vA = (0.3 + 0.7 * position.x) * smoothstep(0.2, 1.0, -v.z); gl_PointSize = clamp(uSize * 0.008 / -v.z, 1.0, 7.0); gl_Position = projectionMatrix * v; }", fragmentShader: `varying float vA; ${AIR_GLSL} void main() { float r = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(vec3(1.0, 0.86, 0.62) * exp(-r * r * 4.0) * vA * 0.32 * (1.0 - bankShare(gl_FragCoord.xy / uBankAt.zw)), 1.0); }` }));
+  const dust = new Points(dustGeo, new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...airUniforms(air), uSize: size }, vertexShader: "uniform float uTime, uSize; varying float vA; void main() { vec3 p = vec3(-0.5 + position.x * 4.8, 0.4 + fract(position.y + uTime * 0.006 * (position.z - 0.5)) * 3.0, -0.4 - position.z * 11.0); p.xz += 0.12 * vec2(sin(uTime * 0.2 + position.y * 40.0), cos(uTime * 0.17 + position.x * 50.0)); vec4 v = viewMatrix * vec4(p, 1.0); vA = (0.3 + 0.7 * position.x) * smoothstep(0.2, 1.0, -v.z); gl_PointSize = clamp(uSize * 0.008 / -v.z, 1.0, 7.0); gl_Position = projectionMatrix * v; }", fragmentShader: `varying float vA; ${AIR_GLSL} void main() { float r = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(vec3(1.0, 0.86, 0.62) * exp(-r * r * 4.0) * vA * 0.32, 1.0); }` }));
   dust.frustumCulled = false;
   inside.add(dust);
 
   const look = createLook();
   look.shaftColour.setRGB(1, 0.84, 0.6);
   look.tint.setRGB(1, 0.99, 0.965);
-  look.veilColour.setRGB(0.83, 0.755, 0.64);
   const finish = createFinish(renderer, air, look, { steps: tier === 2 ? 12 : 0, reach: 9, detail: 0.85, bloom: true, knee: 1.15, light: sun, density: "float density(vec3 p) { return step(p.z, -0.05) * smoothstep(-5.0, -3.0, p.z) * smoothstep(3.6, 3.0, p.y); }" });
 
   // ---- what answers ----
@@ -382,20 +380,6 @@ export async function door({ tier, renderer, meshes, map }: WorldKit): Promise<W
       }
       camera.updateMatrixWorld();
 
-      if (f.wide) {
-        // Words are on the wall: it only has to be a quiet piece of wall.
-        air.bank.value.set(Math.max(l * mix(0.86, 0.84, within), all * 0.62), 0, all * 0.3, 0);
-        air.bankColour.value.setRGB(mix(0.84, 0.74, within), mix(0.70, 0.62, within), mix(0.52, 0.455, within));
-        air.bankAt.value.x = mix(1, 0.6, within);
-        air.bankAt.value.y = mix(3, 2.4, within);
-        const near = smooth(0.2, 0.8, s);
-        air.bankEdge.value.set(mix(mix(0.36, 0.5, near), 0.42, within), mix(mix(0.56, 0.63, near), 0.7, within));
-        look.veil.set(0, 0, 0, 0);
-      } else {
-        air.bank.value.set(0, 0, 0, 0);
-        const own = f.beats.reduce((m, b) => (b.name === "arrival" ? Math.max(m, b.weight) : m), 0);
-        look.veil.set(own * (1 - portrait) * 0.95, 0, own * portrait * 0.97, 0);
-      }
       look.exposure = mix(1.0, 1.12, within) + 0.6 * smooth(4.8, 5.8, s) * (1 - 0.25 * smooth(6.2, 6.9, s));
       look.shafts = tier === 2 ? 0.05 * smooth(1.3, 2, s) * (1 - smooth(3.1, 4, s)) : 0;
       look.bloom = mix(0.16, 0.32, within);

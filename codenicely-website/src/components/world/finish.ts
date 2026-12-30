@@ -4,8 +4,8 @@
  *   1. light in the air, marched through the sun's own shadow map at half size,
  *      so a shaft falls exactly where the canopy lets it through;
  *   2. a soft bloom from what is brighter than white (lamps, arcs, the sun);
- *   3. one pass that joins them, exposes, grades, and lets the page's mist drift
- *      over the side where the words are, so they can always be read.
+ *   3. one pass that joins them, exposes and grades. Right behind the words, and only
+ *      there, it holds the picture's brightness to what the letters can be read against.
  */
 import {
   Color,
@@ -31,7 +31,7 @@ import {
   WebGLRenderTarget,
   Matrix4,
 } from "three";
-import { AIR_GLSL, airUniforms, type Air, BANK_GLSL } from "./air";
+import { AIR_GLSL, airUniforms, type Air } from "./air";
 
 export type Look = {
   exposure: number;
@@ -45,12 +45,6 @@ export type Look = {
   shade: Color;
   tint: Color;
   vignette: number;
-  /** Mist behind the words, 0..1: left, right, below, everywhere. */
-  veil: Vector4;
-  /** Its colour, in display space (the page's own surface). */
-  veilColour: Color;
-  /** Fades the whole picture to the veil colour. */
-  fade: number;
 };
 
 export const createLook = (): Look => ({
@@ -63,9 +57,6 @@ export const createLook = (): Look => ({
   shade: new Color(0, 0, 0),
   tint: new Color(1, 1, 1),
   vignette: 0.2,
-  veil: new Vector4(),
-  veilColour: new Color(1, 1, 1),
-  fade: 0,
 });
 
 const halton = (i: number, b: number) => {
@@ -160,12 +151,8 @@ void main() {
 const JOIN = /* glsl */ `
 varying vec2 vUv;
 uniform sampler2D tScene, tShafts, tBloomA, tBloomB; uniform vec2 uHalf; uniform float uAspect, uTime;
-${BANK_GLSL}
-uniform float uExposure, uShafts, uBloom, uSaturation, uContrast, uVignette, uFade; uniform vec3 uShaftColour, uShade, uTint, uVeilColour; uniform vec4 uVeil;
+uniform float uExposure, uShafts, uBloom, uSaturation, uContrast, uVignette; uniform vec3 uShaftColour, uShade, uTint; uniform sampler2D tWords;
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
-float drift(vec2 p) { return noise(p) * 0.55 + noise(p * 2.1 + 7.0) * 0.3 + noise(p * 4.3 + 3.0) * 0.15; }
 vec3 film(vec3 x) { // ACES (Hill), as three.js has it
   x = mat3(0.59719, 0.07600, 0.02840, 0.35458, 0.90834, 0.13383, 0.04823, 0.01566, 0.83777) * x;
   x = (x * (x + 0.0245786) - 0.000090537) / (x * (0.983729 * x + 0.4329510) + 0.238081);
@@ -173,14 +160,20 @@ vec3 film(vec3 x) { // ACES (Hill), as three.js has it
 }
 void main() {
   vec3 c = texture2D(tScene, vUv).rgb;
-  // light in the air and bloom stay out of the shade the words stand in
-  float open = 1.0 - bankShare(vUv) * (1.0 - smoothstep(0.1, 0.4, uBankColour.g)); open *= open;
+  vec2 words = texture2D(tWords, vUv).rg;
+  // Behind small print the picture goes a touch out of focus, as a lens would leave it: everything is still there, its finest edges don't cross the letters.
+  float near = max(words.r, words.g);
+  if (near > 0.02) {
+    vec3 sum = min(c, vec3(8.0)); vec2 r = vec2(1.0 / uAspect, 1.0) * SOFT * near;
+    for (int i = 1; i < 14; i++) { float a = float(i) * 2.39996; sum += min(texture2D(tScene, vUv + vec2(cos(a), sin(a)) * r * sqrt(float(i) / 13.0)).rgb, vec3(8.0)); }
+    c = mix(c, sum / 14.0, smoothstep(0.02, 0.2, near));
+  }
   #ifdef SHAFTS
     float s = 0.0; for (int x = 0; x < 4; x++) for (int y = 0; y < 4; y++) s += texture2D(tShafts, vUv + (vec2(x, y) - 1.5) * uHalf).r;
-    c += uShaftColour * s / 16.0 * uShafts * open;
+    c += uShaftColour * s / 16.0 * uShafts * (1.0 - words.r * 0.6);
   #endif
   #ifdef BLOOM
-    c += (texture2D(tBloomA, vUv).rgb * 0.6 + texture2D(tBloomB, vUv).rgb * 0.4) * uBloom * mix(1.0, open, 0.7);
+    c += (texture2D(tBloomA, vUv).rgb * 0.6 + texture2D(tBloomB, vUv).rgb * 0.4) * uBloom * (1.0 - words.r * 0.6);
   #endif
   c = film(c * uExposure / 0.6);
   c = mix(c * 12.92, 1.055 * pow(max(c, 1e-5), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
@@ -189,14 +182,25 @@ void main() {
   c = mix(c, c * c * (3.0 - 2.0 * c), uContrast);
   c = c * uTint + uShade * (1.0 - l) * (1.0 - l);
   vec2 q = vUv - 0.5; c *= 1.0 - uVignette * smoothstep(0.25, 0.95, length(q * vec2(min(uAspect, 1.6), 1.15)));
-  // the mist behind the words: its edge is ragged and it drifts
-  vec2 m = vec2(vUv.x * uAspect, vUv.y); float d = drift(m * 2.2 + vec2(uTime * 0.035, -uTime * 0.012)) - 0.5;
-  float left = 1.0 - smoothstep(0.24, 0.74, vUv.x + d * 0.34), right = smoothstep(0.26, 0.76, vUv.x + d * 0.34);
-  float below = 1.0 - smoothstep(0.42, 0.86, vUv.y + d * 0.22);
-  float v = max(max(left * uVeil.x, right * uVeil.y), max(below * uVeil.z, uVeil.w * (0.94 + d * 0.12)));
-  c = mix(c, uVeilColour, clamp(max(v, uFade), 0.0, 1.0));
+  // Behind pale letters nothing gets brighter than they can bear, behind dark ones nothing darker.
+  // What is already quiet hardly changes, so the scene stays whole behind the text.
+  l = clamp(dot(c, vec3(0.2126, 0.7152, 0.0722)), 1e-3, 0.999);
+  c *= mix(1.0, LOW * (1.0 - exp(-l / LOW)) / l, words.r);
+  c = 1.0 - (1.0 - c) * mix(1.0, HIGH * (1.0 - exp(-(1.0 - l) / HIGH)) / (1.0 - l), words.g);
   c += (hash(gl_FragCoord.xy) - 0.5) / 255.0;
   gl_FragColor = vec4(c, 1.0);
+}`;
+
+/** Drawn very small: how much each part of the picture has to give way, to pale letters (r) and to dark ones (g). */
+const WORDS = 18;
+const SPOTS = /* glsl */ `
+varying vec2 vUv; uniform vec4 uBox[${WORDS}]; uniform vec2 uNeed[${WORDS}]; uniform float uAspect; uniform int uCount;
+void main() {
+  vec2 p = vec2(vUv.x * uAspect, vUv.y), most = vec2(0.0);
+  for (int i = 0; i < ${WORDS}; i++) { if (i >= uCount) break;
+    vec2 q = max(abs(p - uBox[i].xy) - uBox[i].zw, 0.0); float s = 1.0 - smoothstep(0.0, 0.34, length(q)); s *= s;
+    most = max(most, uNeed[i] * s); }
+  gl_FragColor = vec4(most, 0.0, 1.0);
 }`;
 
 export type FinishOptions = {
@@ -245,13 +249,15 @@ export function createFinish(renderer: WebGLRenderer, air: Air, look: Look, o: F
   let tick = 0, fresh = true;
   const bright = pass(BRIGHT, { tScene: { value: null as unknown }, uTexel: { value: new Vector2() }, uKnee: { value: o.knee ?? 1.1 } });
   const blur = pass(BLUR, { tMap: { value: null }, uDir: { value: new Vector2() } });
+  const small = new WebGLRenderTarget(128, 80, { depthBuffer: false, minFilter: LinearFilter, magFilter: LinearFilter });
   const u = {
     tScene: { value: null as unknown }, tShafts: { value: shafts?.texture ?? null }, tBloomA: { value: a1.texture }, tBloomB: { value: b1.texture },
-    uBank: air.bank, uBankAt: air.bankAt, uBankColour: air.bankColour, uBankEdge: air.bankEdge, uBankFoot: air.bankFoot, uHalf: { value: new Vector2() }, uAspect: { value: 1 }, uTime: air.time,
-    uExposure: { value: 1 }, uShafts: { value: 0 }, uBloom: { value: 0 }, uSaturation: { value: 1 }, uContrast: { value: 0 }, uVignette: { value: 0 }, uFade: { value: 0 },
-    uShaftColour: { value: look.shaftColour }, uShade: { value: new Vector3() }, uTint: { value: new Vector3(1, 1, 1) }, uVeilColour: { value: new Vector3(1, 1, 1) }, uVeil: { value: look.veil },
+    tWords: { value: small.texture }, uHalf: { value: new Vector2() }, uAspect: { value: 1 }, uTime: air.time,
+    uExposure: { value: 1 }, uShafts: { value: 0 }, uBloom: { value: 0 }, uSaturation: { value: 1 }, uContrast: { value: 0 }, uVignette: { value: 0 },
+    uShaftColour: { value: look.shaftColour }, uShade: { value: new Vector3() }, uTint: { value: new Vector3(1, 1, 1) },
   };
-  const join = pass(JOIN, u, { ...(shafts ? { SHAFTS: 1 } : {}), ...(o.bloom ? { BLOOM: 1 } : {}) });
+  const spots = pass(SPOTS, { uBox: { value: Array.from({ length: WORDS }, () => new Vector4()) }, uNeed: { value: Array.from({ length: WORDS }, () => new Vector2()) }, uCount: { value: 0 }, uAspect: u.uAspect });
+  const join = pass(JOIN, u, { LOW: "0.28", HIGH: "0.55", SOFT: "0.0055", ...(shafts ? { SHAFTS: 1 } : {}), ...(o.bloom ? { BLOOM: 1 } : {}) });
 
   const draw = (m: ShaderMaterial, to: WebGLRenderTarget | null) => {
     quad.material = m;
@@ -274,11 +280,19 @@ export function createFinish(renderer: WebGLRenderer, air: Air, look: Look, o: F
 
   return {
     target: main,
+    /** Tells the picture where words stand: each box in shares of the screen from its top left, and how much it needs. */
+    words(list: { x0: number; y0: number; x1: number; y1: number; pale: boolean; need: number }[]) {
+      const box = spots.uniforms.uBox.value as Vector4[], need = spots.uniforms.uNeed.value as Vector2[], a = u.uAspect.value, n = Math.min(WORDS, list.length);
+      for (let i = 0; i < n; i++) {
+        const q = list[i];
+        box[i].set(((q.x0 + q.x1) / 2) * a, 1 - (q.y0 + q.y1) / 2, ((q.x1 - q.x0) / 2) * a, (q.y1 - q.y0) / 2);
+        need[i].set(q.pale ? q.need : 0, q.pale ? 0 : q.need);
+      }
+      spots.uniforms.uCount.value = n;
+    },
     resize(w: number, h: number) {
       const sw = Math.round(w * o.detail), sh = Math.round(h * o.detail);
       main.setSize(sw, sh);
-      air.bankAt.value.z = sw;
-      air.bankAt.value.w = sh;
       keep.setSize(w, h);
       prev.setSize(w, h);
       gather.uniforms.uSmall.value.set(1 / sw, 1 / sh);
@@ -338,16 +352,15 @@ export function createFinish(renderer: WebGLRenderer, air: Air, look: Look, o: F
       u.uSaturation.value = look.saturation;
       u.uContrast.value = look.contrast;
       u.uVignette.value = look.vignette;
-      u.uFade.value = look.fade;
       srgb(look.shade, u.uShade.value);
       srgb(look.tint, u.uTint.value);
-      srgb(look.veilColour, u.uVeilColour.value);
+      draw(spots, small);
       draw(join, null);
     },
     dispose() {
-      for (const t of [main, keep, prev, shafts, a1, a2, b1, b2]) t?.dispose();
+      for (const t of [main, keep, prev, shafts, a1, a2, b1, b2, small]) t?.dispose();
       depth.dispose();
-      for (const m of [march, gather, bright, blur, join]) m?.dispose();
+      for (const m of [march, gather, bright, blur, spots, join]) m?.dispose();
       tri.dispose();
     },
   };

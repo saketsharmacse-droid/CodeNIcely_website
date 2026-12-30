@@ -15,7 +15,7 @@
 import { AdditiveBlending, BackSide, BufferGeometry, Float32BufferAttribute, IcosahedronGeometry, InstancedMesh, Matrix4, Mesh, Quaternion, ShaderMaterial, SphereGeometry, Vector3 } from "three";
 import { AIR_GLSL, airUniforms } from "../air";
 import type { Thing, World, WorldKit } from "../runtime";
-import { along, clamp, createSet, during, mix, seeded, smooth, steady, type V3, view } from "../set";
+import { along, clamp, createSet, during, mix, seeded, smooth, steady, view } from "../set";
 
 const R = 64, RAD = Math.PI / 180, ROUND = 2 * Math.PI * R;
 /** Where each quarter stands on the road, in degrees; the last is the open land. */
@@ -137,7 +137,7 @@ export async function planet(kit: WorldKit): Promise<World> {
   const PUFF = Array.from({ length: 22 }, (_, i) => ({ u: (i / 22) * ROUND + rnd() * 9, v: (i % 3 === 0 ? 1 : -1) * mix(26, 74, rnd()), h: mix(15, 23, rnd()), k: mix(2.2, 4.4, rnd()), s: mix(0.25, 0.5, rnd()) }));
   const limb = new Mesh(new SphereGeometry(R * 1.32, 64, 40), new ShaderMaterial({ side: BackSide, transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...airUniforms(air), ...T.shared, uRimGain: { value: 1 } },
     vertexShader: "varying vec3 vWorld; void main() { vWorld = position; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0); }",
-    fragmentShader: `varying vec3 vWorld; uniform float uRimGain; ${AIR_GLSL} ${T.GLSL} void main() { vec3 d = normalize(vWorld - cameraPosition), c = cameraPosition - d * dot(cameraPosition, d); float b = length(c), e = dot(normalize(c), uToSun), s = max(dot(d, uToSun), 0.0); float g = exp(-max(b - ${R}.0, 0.0) / 3.4) + 0.35 * exp(-max(b - ${R}.0, 0.0) / 9.0); g *= smoothstep(${(R * 1.32).toFixed(1)}, ${(R * 1.12).toFixed(1)}, b); vec3 k = mix(vec3(1.0, 0.36, 0.11), vec3(0.24, 0.52, 0.62), smoothstep(0.0, 0.5, e)) * smoothstep(-0.75, 0.35, e) + vec3(1.0, 0.45, 0.16) * pow(s, 6.0) * 1.5; gl_FragColor = vec4(k * g * uRimGain * (1.0 - bankShare(gl_FragCoord.xy / uBankAt.zw)), 1.0); }` }));
+    fragmentShader: `varying vec3 vWorld; uniform float uRimGain; ${AIR_GLSL} ${T.GLSL} void main() { vec3 d = normalize(vWorld - cameraPosition), c = cameraPosition - d * dot(cameraPosition, d); float b = length(c), e = dot(normalize(c), uToSun), s = max(dot(d, uToSun), 0.0); float g = exp(-max(b - ${R}.0, 0.0) / 3.4) + 0.35 * exp(-max(b - ${R}.0, 0.0) / 9.0); g *= smoothstep(${(R * 1.32).toFixed(1)}, ${(R * 1.12).toFixed(1)}, b); vec3 k = mix(vec3(1.0, 0.36, 0.11), vec3(0.24, 0.52, 0.62), smoothstep(0.0, 0.5, e)) * smoothstep(-0.75, 0.35, e) + vec3(1.0, 0.45, 0.16) * pow(s, 6.0) * 1.5; gl_FragColor = vec4(k * g * uRimGain, 1.0); }` }));
   limb.frustumCulled = false; limb.renderOrder = 3; scene.add(limb);
 
   let now = 0, spin = 0, spun = 0, lit = 0; const kick = [0, 0, 0, 0, 0];
@@ -170,8 +170,7 @@ export async function planet(kit: WorldKit): Promise<World> {
 
       // The hour where the reader is: the height of the sun over this side.
       const e = rise.value.dot(air.sun.value), day = smooth(0.06, 0.34, e), eve = during(-0.3, -0.04, 0.1, 0.4, e), sp = space.value, pale = smooth(0.2, 0.34, e) * (1 - sp);
-      const bank: V3 = [mix(0.0105, 0.82, pale), mix(0.0085, 0.75, pale), mix(0.0075, 0.625, pale)];
-      T.ride(f, { side: 0.95, foot: 0.93, near: mix(3, 60, far), far: mix(30, 190, far), colour: bank, left: [0.36, 0.62], right: [0.36, 0.62], low: [0.25, 0.41] }, (m) => { wrap(m.eye); wrap(m.aim); });
+      T.ride(f, (m) => { wrap(m.eye); wrap(m.aim); });
       const g = sun.target.position; stand(turn * R, -6); g.copy(P).round(); if (far > 0.5) g.set(0, 0, 0); const moon = e < -0.2 && far < 0.5; if (moon) sun.position.copy(rise.value).multiplyScalar(0.8).add(X.set(c * 0.4, -n * 0.4, 0.5)).normalize(); else sun.position.copy(air.sun.value); sun.position.multiplyScalar(120).add(g);
       const reach = far > 0.5 ? 92 : 38; if (sun.shadow.camera.right !== reach) { Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, far: 260 }); sun.shadow.camera.updateProjectionMatrix(); }
 
@@ -187,7 +186,7 @@ export async function planet(kit: WorldKit): Promise<World> {
       sun.shadow.needsUpdate = f.probe || beat++ % 2 === 0;
       const up = Math.max(day, sp); sun.intensity = moon ? 0.75 * smooth(-0.2, -0.4, e) : mix(0, mix(3.6, 3.4, day), Math.max(smooth(-0.12, 0.1, e), sp)); sun.color.setRGB(1, mix(0.62, 0.93, up), mix(0.36, 0.80, up)); if (moon) sun.color.setRGB(0.55, 0.72, 1); fill.position.copy(rise.value); fill.intensity = mix(mix(mix(1.0, 1.15, day), 1.35, eve), 0.4, sp); fill.color.setRGB(mix(0.42, 0.68, day) + 0.2 * eve, mix(0.52, 0.78, day), mix(0.74, 0.84, day)); fill.groundColor.setRGB(mix(0.20, 0.44, day), mix(0.17, 0.38, day), mix(0.14, 0.28, day));
       air.body.value.set(mix(0.0026, 0, smooth(0.15, 0.6, far)), 0, 0, 16); air.colour.value.setRGB(mix(mix(0.05, 0.74, day), 0.46, eve), mix(mix(0.06, 0.78, day), 0.29, eve), mix(mix(0.09, 0.76, day), 0.29, eve)); air.glow.value.setRGB(1.0, mix(0.55, 0.88, day), mix(0.26, 0.72, day)).multiplyScalar(Math.max(0.1, Math.max(day, eve)));
-      look.exposure = mix(1.12, 1.0, day); look.contrast = 0.36; look.saturation = 1.1; look.vignette = 0.14 * (1 - pale); look.veilColour.setRGB(mix(0.0105, 0.83, pale), mix(0.0085, 0.765, pale), mix(0.0075, 0.65, pale));
+      look.exposure = mix(1.12, 1.0, day); look.contrast = 0.36; look.saturation = 1.1; look.vignette = 0.14 * (1 - pale);
       stand(q(4, 0), -5.4, 6.2); T.lamp(0, P.x, P.y, P.z, 1.4, 0.8, 0.36, 0.05);
     },
     dispose: () => { puffs.forEach((m) => m.geometry.dispose()); puffMat.dispose(); limb.geometry.dispose(); (limb.material as ShaderMaterial).dispose(); T.dispose(); },

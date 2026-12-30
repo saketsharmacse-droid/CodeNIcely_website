@@ -40,7 +40,7 @@ import {
   Vector3,
   Vector4,
 } from "three";
-import { airUniforms, BANK_GLSL, createAir, inAir, type Patch } from "../air";
+import { airUniforms, createAir, inAir, type Patch } from "../air";
 import { createFinish, createLook } from "../finish";
 import { createMirror, MIRROR_GLSL, MIRRORED } from "../mirror";
 import { curve, type Thing, type World, type WorldKit } from "../runtime";
@@ -69,7 +69,6 @@ const LAMPS = 6;
 
 const WATER = /* glsl */ `
 uniform vec3 uAirSun, uAirGlow, uAbsorb, uFall, uDeep, uShallow, uForward; uniform vec4 uAirBody; uniform float uTime, uRise;
-${BANK_GLSL}
 float sea(vec2 p) { return ${WAVES.map(([kx, kz, a, w]) => `${a.toFixed(3)} * sin(${kx.toFixed(2)} * p.x + ${kz.toFixed(2)} * p.y + ${w.toFixed(2)} * uTime)`).join(" + ")}; }
 float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }
@@ -90,7 +89,7 @@ vec3 throughAir(vec3 c, vec3 wp) {
   vec3 v = wp - cameraPosition; float d = length(v); v /= d;
   vec3 wet = c * exp(-uAbsorb * d) + airColour(v) * (1.0 - exp(-uAirBody.x * d));
   vec3 dry = mix(c, sky(normalize(vec3(v.x, 0.01, v.z))), 1.0 - exp(-max(d - 14.0, 0.0) * 0.011));
-  return banked(mix(dry, wet, beneath(v)), d);
+  return mix(dry, wet, beneath(v));
 }
 float caustic(vec2 p) {
   p *= 0.62; vec2 i = p; float c = 1.0, t = uTime * 0.42;
@@ -99,7 +98,7 @@ float caustic(vec2 p) {
 }`;
 
 /** The same for vertex shaders, which have no pixel to look behind. */
-const WATER_V = WATER.replace(BANK_GLSL, "vec3 banked(vec3 c, float d) { return c; }");
+const WATER_V = WATER;
 
 const LIT = /* glsl */ `
 { vec3 d = dim(vWorld.y); float open_ = vShade.y;
@@ -143,8 +142,6 @@ export async function dive(kit: WorldKit): Promise<World> {
   scene.add(sun, sun.target, new HemisphereLight(0xbfe0d2, 0x27443c, 2.1));
 
   const skylight = { value: new Vector3(HOLE.x, HOLE.y, 0) };
-  air.bankAt.value.set(1.6, 6.5, 1, 1);
-  air.bankColour.value.setRGB(0.0045, 0.0125, 0.0125);
 
   // ---- materials ----
   const SHADE_V = "attribute vec2 uv1;\nvarying vec2 vShade;\nvarying vec3 vUp;\n";
@@ -359,7 +356,7 @@ export async function dive(kit: WorldKit): Promise<World> {
           n = -n; vec3 t = refract(v, n, 1.333); float k = max(dot(-v, n), 0.0);
           if (dot(t, t) > 0.0) { float f = 0.02 + 0.98 * pow(1.0 - max(dot(t, -n), 0.0), 5.0); c = mix(sky(normalize(vec3(t.x, abs(t.y), t.z))) * vec3(0.85, 1.0, 0.92) * 1.7, airColour(reflect(v, n)), clamp(f, 0.0, 1.0)); }
           else c = airColour(reflect(v, n)) * 1.05;
-          c = banked(c * exp(-uAbsorb * d * 0.8) + airColour(v) * (1.0 - exp(-uAirBody.x * d * 0.75)), d);
+          c = c * exp(-uAbsorb * d * 0.8) + airColour(v) * (1.0 - exp(-uAirBody.x * d * 0.75));
         }
         gl_FragColor = vec4(c, 1.0); }`,
   });
@@ -372,7 +369,7 @@ export async function dive(kit: WorldKit): Promise<World> {
       side: BackSide,
       depthWrite: false,
       vertexShader: "varying vec3 vDir; void main() { vDir = position; gl_Position = projectionMatrix * viewMatrix * vec4(cameraPosition + position, 1.0); }",
-      fragmentShader: `varying vec3 vDir; ${WATER} void main() { vec3 d = normalize(vDir); gl_FragColor = vec4(banked(beneath(d) > 0.5 ? airColour(d) : sky(d), 999.0), 1.0); }`,
+      fragmentShader: `varying vec3 vDir; ${WATER} void main() { vec3 d = normalize(vDir); gl_FragColor = vec4(beneath(d) > 0.5 ? airColour(d) : sky(d), 1.0); }`,
     }),
   );
   dome.renderOrder = -1;
@@ -464,7 +461,7 @@ export async function dive(kit: WorldKit): Promise<World> {
       depthWrite: false,
       blending: AdditiveBlending,
       vertexShader: "varying vec3 vWorld; varying vec3 vN; varying float vH; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vH = -position.y / 9.5; vWorld = w.xyz; vN = normalize(vec3(position.x, 0.0, position.z)); gl_Position = projectionMatrix * viewMatrix * w; }",
-      fragmentShader: `varying vec3 vWorld; varying vec3 vN; varying float vH; uniform float uOn; ${WATER} void main() { vec3 v = normalize(cameraPosition - vWorld); float e = abs(dot(normalize(vN.xz), normalize(v.xz))); float a = smoothstep(0.0, 0.75, e) * smoothstep(0.0, 0.10, vH) * (1.0 - smoothstep(0.25, 1.0, vH)) * (0.55 + 0.45 * sin(atan(vN.z, vN.x) * 9.0 + uTime * 0.3) * sin(atan(vN.z, vN.x) * 4.0 - uTime * 0.21)); float bk = banked(vec3(1.0), length(cameraPosition - vWorld)).g; gl_FragColor = vec4(vec3(0.42, 0.86, 0.70) * a * uOn * 0.13 * bk, 1.0); }`,
+      fragmentShader: `varying vec3 vWorld; varying vec3 vN; varying float vH; uniform float uOn; ${WATER} void main() { vec3 v = normalize(cameraPosition - vWorld); float e = abs(dot(normalize(vN.xz), normalize(v.xz))); float a = smoothstep(0.0, 0.75, e) * smoothstep(0.0, 0.10, vH) * (1.0 - smoothstep(0.25, 1.0, vH)) * (0.55 + 0.45 * sin(atan(vN.z, vN.x) * 9.0 + uTime * 0.3) * sin(atan(vN.z, vN.x) * 4.0 - uTime * 0.21)); float bk = vec3(1.0).g; gl_FragColor = vec4(vec3(0.42, 0.86, 0.70) * a * uOn * 0.13 * bk, 1.0); }`,
     }),
   );
   ray.position.set(HOLE.x, -29.2, HOLE.y);
@@ -511,7 +508,6 @@ export async function dive(kit: WorldKit): Promise<World> {
 
   // ---- finish ----
   const look = createLook();
-  look.veilColour.set(0x0f1c19);
   look.shade = new Color(0.004, 0.010, 0.010);
   look.shaftColour = new Color(0.62, 0.95, 0.78);
   const finish = createFinish(kit.renderer, air, look, {
@@ -526,7 +522,6 @@ export async function dive(kit: WorldKit): Promise<World> {
 
   let turn = 0;
   const eye = new Vector3(), aim = new Vector3(), up = new Vector3(0, 1, 0);
-  const veil = { l: 0, r: 0, b: 0 };
 
   return {
     scene,
@@ -546,9 +541,6 @@ export async function dive(kit: WorldKit): Promise<World> {
         if (q.side === "wide") haze = Math.max(haze, q.weight * 0.72);
       }
       turn += ((l - r) * (1 - portrait) - turn) * dt;
-      veil.l = l * (1 - portrait);
-      veil.r = r * (1 - portrait);
-      veil.b = Math.max(l, r) * portrait;
 
       // A slow drift, as if held by the water.
       const float = under * 0.09;
@@ -590,15 +582,6 @@ export async function dive(kit: WorldKit): Promise<World> {
       look.saturation = mix(0.96, 1.12, under);
       look.contrast = mix(0.12, 0.3, under);
       look.vignette = mix(0.12, 0.3, under);
-      // Wide: the words stand in a bank of darker water, with the reef's nearest things in front of it.
-      if (f.wide) {
-        air.bank.value.set(veil.l * 0.9 * under, veil.r * 0.9 * under, 0, haze * 1.1 * under);
-        look.veil.set(veil.l * 0.35 * under, veil.r * 0.35 * under, 0, haze * 0.5 * under);
-      } else {
-        air.bank.value.set(0, 0, 0, 0);
-        const v = under * last * 0.96;
-        look.veil.set(veil.l * v, 0, veil.b * v, Math.max(haze * 1.18, last * portrait * 0.55) * under);
-      }
 
       studies.forEach((k, i) => {
         const on = smooth(k.stop - 0.75, k.stop - 0.2, s);

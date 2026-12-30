@@ -81,8 +81,6 @@ export async function forest(kit: WorldKit): Promise<World> {
   air.colour.value.set(0xcfcdc0);
   air.glow.value.setRGB(1.3, 1.12, 0.87);
   air.focus.value = 6;
-  air.bankAt.value.set(0.4, 2.6, 1, 1);
-  air.bankEdge.value.set(0.38, 0.82);
 
   // ---- light ----
   const HIGH = air.sun.value.clone(), LOW = new Vector3(0.34, 0.235, -0.9).normalize();
@@ -306,7 +304,7 @@ export async function forest(kit: WorldKit): Promise<World> {
     fragmentShader: /* glsl */ `varying vec3 vWorld; ${AIR_GLSL}
       void main() { vec3 d = normalize(vWorld - cameraPosition); float far = length(vWorld - cameraPosition);
         float a = mix(0.62, 0.9, smoothstep(140.0, 330.0, far)); a = max(a, 1.0 - smoothstep(-30.0, -8.0, vWorld.y));
-        gl_FragColor = vec4(banked(mix(vec3(0.05, 0.062, 0.05), airColour(d), a), far), 1.0); }`,
+        gl_FragColor = vec4(mix(vec3(0.05, 0.062, 0.05), airColour(d), a), 1.0); }`,
     side: DoubleSide,
   });
   const beyond = new Group();
@@ -319,7 +317,7 @@ export async function forest(kit: WorldKit): Promise<World> {
       fragmentShader: /* glsl */ `varying vec3 vDir; ${AIR_GLSL} ${SKY_GLSL}
         void main() { vec3 d = normalize(vDir); vec3 c = mix(airColour(d), physicalSky(vec3(d.x, max(d.y, 0.02), d.z), uAirSun, 6.0) * 0.9, smoothstep(0.0, 0.42, d.y) * 0.9);
           float s = max(dot(d, uAirSun), 0.0); c += vec3(1.0, 0.82, 0.55) * (pow(s, 40.0) * 0.5 + pow(s, 420.0) * 1.6 + smoothstep(0.99975, 0.99985, s) * 14.0);
-          gl_FragColor = vec4(banked(c, 999.0), 1.0); }`,
+          gl_FragColor = vec4(c, 1.0); }`,
       side: BackSide,
       depthWrite: false,
     }),
@@ -409,7 +407,6 @@ export async function forest(kit: WorldKit): Promise<World> {
   // ---- finish ----
   const look = createLook();
   look.shaftColour = new Color(1.0, 0.78, 0.5);
-  look.veilColour.set(0xeee8dd);
   look.shade = new Color(0.012, 0.012, 0.016);
   look.tint = new Color(1, 0.985, 0.955);
   const finish = createFinish(kit.renderer, air, look, {
@@ -495,7 +492,6 @@ export async function forest(kit: WorldKit): Promise<World> {
   const lampThings: Thing[] = lamps.map((k) => ({ at: k.pos, r: 0.26, hover: 0, on: () => Math.abs(k.at - walked) < 16, act: () => (k.flare = 1) }));
   let walked = 0;
 
-  const veil = { l: 0, r: 0, b: 0 };
 
   return {
     scene,
@@ -513,19 +509,13 @@ export async function forest(kit: WorldKit): Promise<World> {
       const portrait = clamp((1.05 - f.aspect) / 0.3);
 
       // Which side the words are on: look a little away from them.
-      let l = 0, r = 0, haze = 0, foot_ = 0;
+      let l = 0, r = 0;
       for (const b of f.beats) {
         if (b.side === "left" || (b.side === "wide" && !f.wide)) l = Math.max(l, b.weight);
-        if (b.side === "wide") haze = b.weight * (f.wide ? 0.76 : 0.5);
         if (b.side === "right") r = Math.max(r, b.weight);
-        // On small screens a stop brings its own ground (stage.module.css); the first and last do not.
-        if (b.name === "trailhead" || b.name === "vision") foot_ = Math.max(foot_, b.weight);
       }
       const ease = Math.min(1, f.dt * 2.5);
       turn += ((l - r) * (1 - portrait) - turn) * (f.dt > 0.04 ? 1 : ease);
-      veil.l = l * (1 - portrait);
-      veil.r = r * (1 - portrait);
-      veil.b = foot_ * portrait;
 
       // Eye height, with the slight rise and fall of a walk (none at rest).
       const gait = clamp(Math.abs(f.speed) / 3) * 0.022;
@@ -561,19 +551,6 @@ export async function forest(kit: WorldKit): Promise<World> {
       look.saturation = 1.1;
       look.contrast = 0.35;
       look.vignette = f.wide ? 0.07 : mix(0.26, 0.12, out);
-      // On wide screens the words stand in the shade of the trees, which stay visible all
-      // through it (`banked` in air.ts), and in open light at the lookout. Small screens
-      // have the words below the picture.
-      const open = smooth(92, 97, s);
-      air.bankColour.value.setRGB(mix(0.0105, 0.93, open), mix(0.0165, 0.86, open), mix(0.0125, 0.74, open));
-      if (f.wide) {
-        air.bank.value.set(veil.l * mix(0.88, 0.55, open), veil.r * 0.88, 0, haze);
-        look.veil.set(0, 0, 0, 0);
-      } else {
-        air.bank.value.set(0, 0, 0, 0);
-        look.veilColour.set(s < 50 ? 0x141a15 : 0xe9e1d2);
-        look.veil.set(foot_ * (1 - portrait) * 0.93, 0, veil.b * 0.95, haze * 0.4);
-      }
 
       // ---- the living part ----
       // The stag stands while you read and moves on when you do.

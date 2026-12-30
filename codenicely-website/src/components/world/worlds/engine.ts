@@ -209,20 +209,19 @@ export async function engine({ tier, renderer, meshes }: WorldKit): Promise<Worl
   scene.add(pipes);
 
   // ---- sky beyond the glass ----
-  const sky = new Mesh(new SphereGeometry(150, 24, 16), new ShaderMaterial({ side: BackSide, depthWrite: false, uniforms: { ...airUniforms(air), uGold: gold }, vertexShader: "varying vec3 vWorld; void main() { vWorld = position; gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0); }", fragmentShader: `varying vec3 vWorld; uniform float uGold; ${AIR_GLSL} void main() { vec3 d = normalize(vWorld); float h = smoothstep(-0.02, 0.6, d.y); gl_FragColor = vec4(banked(mix(mix(vec3(1.05, 1.02, 0.92), vec3(0.56, 0.74, 0.92), h), mix(vec3(1.35, 0.78, 0.36), vec3(0.72, 0.62, 0.62), h), uGold), 150.0), 1.0); }` }));
+  const sky = new Mesh(new SphereGeometry(150, 24, 16), new ShaderMaterial({ side: BackSide, depthWrite: false, uniforms: { ...airUniforms(air), uGold: gold }, vertexShader: "varying vec3 vWorld; void main() { vWorld = position; gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0); }", fragmentShader: `varying vec3 vWorld; uniform float uGold; ${AIR_GLSL} void main() { vec3 d = normalize(vWorld); float h = smoothstep(-0.02, 0.6, d.y); gl_FragColor = vec4(mix(mix(vec3(1.05, 1.02, 0.92), vec3(0.56, 0.74, 0.92), h), mix(vec3(1.35, 0.78, 0.36), vec3(0.72, 0.62, 0.62), h), uGold), 1.0); }` }));
   sky.renderOrder = -1;
   scene.add(sky);
 
   // ---- steam off the first cylinder, while it is still working too hard ----
   const PUFFS = 44, puffGeo = new BufferGeometry(), leak = { value: 1 }, size = { value: 900 };
   puffGeo.setAttribute("position", new Float32BufferAttribute(Array.from({ length: PUFFS * 3 }, () => rnd()), 3));
-  const steam = new Points(puffGeo, new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...airUniforms(air), uLeak: leak, uSize: size }, vertexShader: "uniform float uTime, uLeak, uSize; varying float vA; void main() { float a = fract(uTime * (0.30 + 0.15 * position.x) + position.y); vec3 p = vec3(0.2 + (position.x - 0.5) * 1.1 * a, 4.15 + a * 1.9 + a * a * 0.6, 0.62 + a * (0.5 + position.z)); vec4 v = viewMatrix * vec4(p, 1.0); vA = uLeak * smoothstep(0.0, 0.12, a) * (1.0 - a) * (1.0 - a); gl_PointSize = clamp(uSize * (0.12 + 0.8 * a) / -v.z, 2.0, 220.0); gl_Position = projectionMatrix * v; }", fragmentShader: `varying float vA; ${AIR_GLSL} void main() { float r = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(vec3(1.0, 0.98, 0.94) * exp(-r * r * 3.5) * smoothstep(1.0, 0.7, r) * vA * 0.24 * (1.0 - bankShare(gl_FragCoord.xy / uBankAt.zw)), 1.0); }` }));
+  const steam = new Points(puffGeo, new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...airUniforms(air), uLeak: leak, uSize: size }, vertexShader: "uniform float uTime, uLeak, uSize; varying float vA; void main() { float a = fract(uTime * (0.30 + 0.15 * position.x) + position.y); vec3 p = vec3(0.2 + (position.x - 0.5) * 1.1 * a, 4.15 + a * 1.9 + a * a * 0.6, 0.62 + a * (0.5 + position.z)); vec4 v = viewMatrix * vec4(p, 1.0); vA = uLeak * smoothstep(0.0, 0.12, a) * (1.0 - a) * (1.0 - a); gl_PointSize = clamp(uSize * (0.12 + 0.8 * a) / -v.z, 2.0, 220.0); gl_Position = projectionMatrix * v; }", fragmentShader: `varying float vA; ${AIR_GLSL} void main() { float r = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(vec3(1.0, 0.98, 0.94) * exp(-r * r * 3.5) * smoothstep(1.0, 0.7, r) * vA * 0.24, 1.0); }` }));
   steam.frustumCulled = false;
   scene.add(steam);
 
   const look = createLook();
   look.shaftColour.setRGB(1, 0.95, 0.84);
-  look.veilColour.setRGB(0.86, 0.82, 0.74);
   const finish = createFinish(renderer, air, look, { steps: tier === 2 ? 14 : 0, reach: 26, detail: 0.85, bloom: true, knee: 1.3, light: sun, density: "float density(vec3 p) { return smoothstep(-6.6, -6.0, p.z) * (0.5 + 0.5 * smoothstep(11.0, 2.0, p.y)); }" });
 
   // ---- what answers ----
@@ -274,19 +273,6 @@ export async function engine({ tier, renderer, meshes }: WorldKit): Promise<Worl
 
       gold.value = smooth(6.4, 10.6, s);
       const g = gold.value;
-      if (f.wide) {
-        air.bank.value.set(l * 0.8, r * 0.8, all * 0.86, 0);
-        air.bankColour.value.setRGB(mix(0.82, 0.84, g), mix(0.755, 0.68, g), mix(0.64, 0.49, g));
-        air.bankAt.value.x = 1.5;
-        air.bankAt.value.y = 5;
-        air.bankEdge.value.set(r > l ? 0.45 : 0.36, r > l ? 0.60 : 0.53);
-        air.bankFoot.value.set(0.46, 0.60);
-        look.veil.set(0, 0, 0, 0);
-      } else {
-        air.bank.value.set(0, 0, 0, 0);
-        const own = f.beats.reduce((m, b) => (b.name === "arrival" || b.name === "close" ? Math.max(m, b.weight) : m), 0);
-        look.veil.set(own * (1 - portrait) * 0.95, 0, own * portrait * 0.97, 0);
-      }
       look.exposure = 0.98;
       look.shafts = tier === 2 ? 0.009 + 0.006 * g : 0;
       look.bloom = 0.16 + 0.2 * g;

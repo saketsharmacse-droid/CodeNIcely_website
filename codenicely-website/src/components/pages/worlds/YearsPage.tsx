@@ -17,8 +17,8 @@ import { cn } from "@/lib/cn";
 import { Cols, High, Stop, Tally, words } from "./parts";
 import styles from "./years.module.css";
 
-/** Which chapters fall in the dark: the rain of August 2017, and the nights of 2019 to 2021. */
-const DARK = [0, 3];
+/** Which chapters fall in the dark: the nights of 2019 to 2021. */
+const DARK = [3];
 
 /**
  * /why-codenicely, "The moments that built us": one gate, one tree, one house,
@@ -27,8 +27,9 @@ const DARK = [0, 3];
 export function YearsPage() {
   return (
     <World name="years" stills={["arrival", "mission", "leadership", "founder-0", "founder-1", "belief", "story", ...history.chapters.map((_, i) => `year-${i}`), "team", "philosophy", "compare", "designed", "close"]} className={cn(words.page, styles.world)}>
-      <div data-beat="arrival" data-side="left" className={styles.day}>
+      <div data-beat="arrival" data-side="left" className={styles.night}>
         <PageHeader
+          surface="carbon"
           className={words.head}
           title={
             <>
@@ -40,7 +41,7 @@ export function YearsPage() {
       </div>
 
       <section data-surface="bone" className={styles.day}>
-        <Stop beat="mission" side="left" set={12} long words={styles.mission}>
+        <Stop beat="mission" ground="carbon" side="left" set={12} long words={styles.mission}>
           <h2 className={words.tag}>{a.mission.title}</h2>
           <p className={words.claim}>{a.mission.body}</p>
           <Tally items={figures.map((f) => ({ value: `${f.value}${f.suffix}`, label: f.label }))} className={styles.four} />
@@ -144,7 +145,7 @@ export function YearsPage() {
 
       <section data-surface="bone" className={styles.day}>
         <Cols beat="philosophy" set={14} title={a.philosophy.title} intro={a.philosophy.subtitle} items={a.philosophy.items} className={styles.three} />
-        <Stop beat="compare" side="left" set={12} long words={styles.compare}>
+        <Stop beat="compare" ground="carbon" side="left" set={12} long words={styles.compare}>
           <h2 className={words.claim}>{a.compare.title}</h2>
           <p>{a.compare.subtitle}</p>
           <table>
@@ -174,7 +175,7 @@ export function YearsPage() {
             </tbody>
           </table>
         </Stop>
-        <Stop beat="designed" side="left" set={12} long words={styles.designed}>
+        <Stop beat="designed" ground="carbon" side="left" set={12} long words={styles.designed}>
           <h2 className={words.claim}>{a.designedFor.title}</h2>
           <p>{a.designedFor.subtitle}</p>
           <dl>

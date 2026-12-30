@@ -212,9 +212,9 @@ export async function cableway(kit: WorldKit): Promise<World> {
     keys: { arrival: 0, first: 1, supported: 2, comein: 3, framework: [3.95, 4.05], pillars: 5, "pillar-0": [5.95, 6.05], "pillar-1": [6.95, 7.05], "pillar-2": [7.95, 8.05], "pillar-3": [8.95, 9.05], "pillar-4": [9.95, 10.05], journey: [10.95, 11.05], support: [11.95, 12.05], bootstrapped: 13, movement: 14, close: 15 },
     frame(f) {
       now = clamp(f.at, 0, T.last);
-      const s = now, d = smooth(6.9, 8.0, s), inside = during(6.75, 7.25, 7.45, 7.95, s), wideNow = during(10.3, 10.8, 11.2, 11.7, s);
+      const s = now, d = smooth(6.9, 8.0, s), inside = during(6.75, 7.25, 7.45, 7.95, s);
       day.value = d;
-      const m = T.ride(f, { side: 0.95, foot: 0.94, near: mix(mix(1.6, 5, smooth(0.3, 1, s)), 9, wideNow), far: mix(mix(7, 17, smooth(0.3, 1, s)), 60, clamp(wideNow + smooth(11.2, 12, s) * 0.2)), colour: [mix(0.030, 0.80, d), mix(0.030, 0.76, d), mix(0.042, 0.70, d)], left: [0.36, 0.62], right: [0.36, 0.62], low: [0.26, 0.42] });
+      const m = T.ride(f);
       if (!f.probe) {
         swing.v = Math.max(0, swing.v - m.dt * 0.25);
         hurry.v = Math.max(0, hurry.v - m.dt * 0.3);
@@ -238,7 +238,6 @@ export async function cableway(kit: WorldKit): Promise<World> {
       look.contrast = 0.32;
       look.saturation = 1.08;
       look.vignette = 0.22 * (1 - d);
-      look.veilColour.setRGB(...alongRGB([[0.045, 0.045, 0.060], [0.86, 0.82, 0.74]], d));
       flakes.gain.value = 0.75 * (1 - smooth(7.6, 8.3, s)) + 0.12;
       forest.forEach((g) => g.show(s < 8.7 || s > 14.4));
       footOf.forEach((g) => g.show(s < 6.3));

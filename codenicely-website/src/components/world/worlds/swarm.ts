@@ -149,7 +149,7 @@ export async function swarm(kit: WorldKit): Promise<World> {
         p *= uFit.x; vec4 v = viewMatrix * vec4(p + vec3(0.0, uFit.w + ${HANG}, 0.0), 1.0); float w = mix(a.w, b.w, k), near = max(-v.z, 0.3);
         gl_PointSize = clamp(uPx * (0.0024 + 0.0030 * r.y * r.y + 0.0012 * w) / near * uFine * 5.2, 1.0, 14.0); gl_Position = projectionMatrix * v;
         vTint = mix(mix(vec3(0.95, 0.30, 0.09), vec3(1.0, 0.74, 0.46), r.z), vec3(0.42, 1.0, 0.82), w) * (0.22 + 0.5 * r.y) * (0.8 + 0.2 * sin(uTime * (0.6 + r.x * 2.0) + r.y * 60.0)) * (1.0 + 0.7 * go) * (1.0 + 0.5 * w); }`,
-    fragmentShader: /* glsl */ `varying vec3 vTint; ${AIR_GLSL} void main() { float r = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(vTint * smoothstep(1.0, 0.1, r) * (1.0 - bankShare(gl_FragCoord.xy / uBankAt.zw)), 1.0); }`,
+    fragmentShader: /* glsl */ `varying vec3 vTint; ${AIR_GLSL} void main() { float r = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(vTint * smoothstep(1.0, 0.1, r), 1.0); }`,
   }));
   dust.frustumCulled = false; dust.renderOrder = 4; dust.onBeforeRender = (r) => { U.uPx.value = r.domElement.height; }; scene.add(dust);
 
@@ -172,7 +172,7 @@ export async function swarm(kit: WorldKit): Promise<World> {
       const face = (j: number) => TH[j] + (TURNS[j] ? spin * TURNS[j] : 0.1 * Math.sin(t * 0.3 + j)) + (f.wide ? f.px * 0.16 : 0);
       U.uA.value = maps[i]; U.uB.value = maps[i + 1]; U.uMix.value = k; U.uTurn.value.set(face(i), face(i + 1), 0, 0); U.uBurst.value = burst * burst * (3 - 2 * burst); U.uWave.value = hover; U.uFine.value = big ? 1 : 1.3; if (f.wide) U.uFit.value.set(1, 0, 0, 0); else U.uFit.value.set(0.74, i === 2 ? 1 : 0, i === 1 ? 1 : 0, -0.22);
 
-      T.ride(f, { side: 0.94, foot: 0.93, near: 2.2, far: 9, colour: [0.0125, 0.0125, 0.0115], left: [0.37, 0.65], right: [0.37, 0.65], low: [0.22, 0.38] });
+      T.ride(f);
 
       // ---- four arms, each reaching for its own place on the swarm ----
       // They travel round their rail with the reader, so none ever stands in the way.
@@ -194,7 +194,7 @@ export async function swarm(kit: WorldKit): Promise<World> {
       const mood = along(MOOD, s), lit = mood * (1 + burst * 0.8 + 0.25 * hover + 0.35 * Math.sin(Math.PI * k)); glow.value = (0.75 + 0.25 * Math.sin(t * 0.8)) * mood;
       sun.color.setRGB(1, 0.80, 0.60); sun.intensity = 1.1; air.sun.value.set(0.16, 1, 0.12).normalize(); fill.color.setRGB(0.36, 0.43, 0.47); fill.groundColor.setRGB(0.34, 0.24, 0.15); fill.intensity = mix(0.62, 0.95, smooth(9, 10, s));
       air.body.value.set(0.012, 0.05, 0, 5); air.colour.value.setRGB(0.030, 0.030, 0.028); air.glow.value.setRGB(0.075, 0.05, 0.03);
-      look.exposure = 1.04; look.contrast = 0.36; look.saturation = 1.08; look.vignette = 0.3; look.veilColour.setRGB(0.0105, 0.0105, 0.0095);
+      look.exposure = 1.04; look.contrast = 0.36; look.saturation = 1.08; look.vignette = 0.3;
       T.lamp(0, 0, HANG, 0, 3.0 * lit, 1.5 * lit, 0.7 * lit, 0.1); T.lamp(1, 0, 6.3, 0, 1.0, 0.56, 0.28, 0.1); const a = TH[Math.round(s)] + 2.6; T.lamp(2, Math.sin(a) * 9, 5, Math.cos(a) * 9, 1.6, 0.8, 0.32, 0.05); T.lamp(3, Math.sin(a + 1.2) * 9, 2, Math.cos(a + 1.2) * 9, 0.35, 0.95, 0.75, 0.07);
       T.reflect();
     },

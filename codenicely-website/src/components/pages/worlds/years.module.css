@@ -14,12 +14,12 @@
 .night {
   --ground: #121318;
   --ink-2: #d9d2c6;
-  --mark-ink: #f0a07c;
+  --mark-ink: #f4b090;
 }
 .day {
   --ground: #ece2d1;
   --ink-2: #3b342b;
-  --mark-ink: #7a2a0e;
+  --mark-ink: #6b230a;
 }
 .mission > blockquote,
 .belief blockquote {
@@ -146,6 +146,8 @@
 @media (max-width: 63.99rem), (max-aspect-ratio: 1/1) {
   .story > div {
     padding-top: 54svh;
+  }
+  :global([data-flat]) .story > div {
     background: linear-gradient(to bottom, transparent 30svh, var(--ground) 56svh);
   }
 }

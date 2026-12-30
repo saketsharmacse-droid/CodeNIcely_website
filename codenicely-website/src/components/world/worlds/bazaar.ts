@@ -237,8 +237,7 @@ export async function bazaar(kit: WorldKit): Promise<World> {
       up.value = day;
       // It rises ahead of the road and has come round behind the shoulder by the time the lane is reached.
       air.sun.value.set(mix(0.2, -0.75, day), mix(0.14, 0.72, day), mix(-1, 0.42, day)).normalize();
-      const pale = alongRGB([[0.80, 0.60, 0.44], [0.80, 0.70, 0.56]], day);
-      const m = T.ride(f, { side: 0.95, foot: 0.93, near: mix(2.4, 2, smooth(0, 1, now)), far: mix(13, 7, smooth(0, 1, now)) + 20 * smooth(10.2, 11.4, now), colour: pale, left: [0.36, 0.66], right: [0.36, 0.66], low: [0.42, 0.66] });
+      const m = T.ride(f);
       const s = m.s, t = m.time;
       sun.color.setRGB(1, mix(0.70, 0.93, day), mix(0.44, 0.80, day));
       sun.intensity = mix(3.4, 4.6, day);
@@ -251,7 +250,6 @@ export async function bazaar(kit: WorldKit): Promise<World> {
       look.contrast = mix(0.28, 0.4, day);
       look.saturation = 1.08;
       look.vignette = 0;
-      look.veilColour.setRGB(...(alongRGB([[0.85, 0.74, 0.60], [0.86, 0.79, 0.67]], day)));
 
       if (!f.probe) {
         const drop = (v: number, k: number) => Math.max(0, v - m.dt * k);

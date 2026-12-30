@@ -98,8 +98,6 @@ export async function spark({ tier, renderer, meshes, map }: WorldKit): Promise<
   const scene = new Scene(), camera = new PerspectiveCamera(46, 1.6, 0.01, 4200);
   const air = createAir();
   air.focus.value = 6;
-  air.bankColour.value.setRGB(0.006, 0.0045, 0.0036);
-  air.bankEdge.value.set(0.36, 0.8);
 
   // ---- light ----
   const ember = new PointLight(0xffffff, 0.1, 0, 2);
@@ -284,14 +282,14 @@ export async function spark({ tier, renderer, meshes, map }: WorldKit): Promise<
     uniforms: { ...airUniforms(air), uHeat: heat },
     vertexShader: `varying vec3 vO; varying vec3 vN; varying vec3 vWorld; ${NOISE} void main() { vO = position * 118.0; vec3 p = position * (1.0 + 0.55 * (n2(vO.xy * 1.6 + vO.z * 1.9) - 0.5) + 0.22 * (n2(vO.yz * 4.1 + vO.x * 3.0) - 0.5)); p.y *= 0.72; vN = normalize(normalMatrix * normal); vec4 w = modelMatrix * vec4(p, 1.0); vWorld = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
     fragmentShader: `varying vec3 vO; varying vec3 vN; varying vec3 vWorld; uniform float uHeat; ${AIR_GLSL} ${NOISE} void main() { float a = n2(vO.xy * 2.3 + vO.z * 2.0) * 0.55 + n2(vO.yz * 5.7 - vO.x * 3.0) * 0.3 + n2(vO.xz * 13.0) * 0.15; float breath = 0.5 + 0.5 * sin(uTime * 0.9 + a * 9.0); float hot = smoothstep(0.80 - uHeat * 0.24 - breath * 0.10, 0.52 - uHeat * 0.26, a); float ash = n2(vO.xz * 9.0 + 3.0);
-      vec3 c = mix(vec3(0.020, 0.014, 0.012) + ash * vec3(0.05, 0.045, 0.042), vec3(3.4, 0.62, 0.07), hot); c += vec3(3.2, 1.35, 0.32) * smoothstep(0.55, 1.0, hot) * (0.3 + 0.9 * uHeat) * (0.7 + 0.3 * breath); gl_FragColor = vec4(c * (0.7 + 0.3 * vN.z) * (1.0 - bankShare(gl_FragCoord.xy / uBankAt.zw)), 1.0); }`,
+      vec3 c = mix(vec3(0.020, 0.014, 0.012) + ash * vec3(0.05, 0.045, 0.042), vec3(3.4, 0.62, 0.07), hot); c += vec3(3.2, 1.35, 0.32) * smoothstep(0.55, 1.0, hot) * (0.3 + 0.9 * uHeat) * (0.7 + 0.3 * breath); gl_FragColor = vec4(c * (0.7 + 0.3 * vN.z), 1.0); }`,
   }));
   scene.add(coal);
   const FLAME = "vec2 p = vU; float up = p.y, t = uTime * 5.0 + vK * 40.0; p.x += (n2(vec2(p.y * 3.0 - t * 0.55, vK * 9.0)) - 0.5) * 0.55 * up; float w = 0.44 * pow(1.0 - up, 0.75) * smoothstep(-0.05, 0.22, up); float e = abs(p.x - 0.5) / max(w, 1e-3); float b = smoothstep(1.0, 0.15, e) * smoothstep(1.0, 0.75, up); float tongue = 0.6 + 0.6 * n2(vec2(p.x * 5.0 + vK * 7.0, p.y * 4.0 - t)); vec3 c = mix(vec3(1.0, 0.24, 0.03), vec3(1.0, 0.66, 0.28), b * (1.0 - up * 0.6)) * b * tongue + vec3(0.06, 0.16, 0.5) * smoothstep(0.25, 0.0, up) * b * 0.8;";
   const lick = new Mesh(new PlaneGeometry(0.03, 0.062).translate(0, 0.031, 0), new ShaderMaterial({
     transparent: true, depthWrite: false, side: DoubleSide, blending: AdditiveBlending, uniforms: { ...airUniforms(air), uFlame: flame },
     vertexShader: "varying vec2 vU; varying float vK; varying vec3 vWorld; uniform float uFlame; void main() { vU = uv; vK = 0.0; vec4 o = modelMatrix * vec4(0.0, 0.0, 0.0, 1.0); float s = length(modelMatrix[1].xyz); vec3 r = normalize(cross(vec3(0.0, 1.0, 0.0), cameraPosition - o.xyz)); vec3 w = o.xyz + (r * position.x + vec3(0.0, position.y * (0.4 + 0.6 * uFlame), 0.0)) * s; vWorld = w; gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0); }",
-    fragmentShader: `varying vec2 vU; varying float vK; varying vec3 vWorld; uniform float uFlame; ${AIR_GLSL} ${NOISE} void main() { ${FLAME} gl_FragColor = vec4(c * 4.0 * uFlame * (1.0 - bankShare(gl_FragCoord.xy / uBankAt.zw)), 1.0); }`,
+    fragmentShader: `varying vec2 vU; varying float vK; varying vec3 vWorld; uniform float uFlame; ${AIR_GLSL} ${NOISE} void main() { ${FLAME} gl_FragColor = vec4(c * 4.0 * uFlame, 1.0); }`,
   }));
   lick.position.y = 0.075;
   ship.add(lick);
@@ -300,7 +298,7 @@ export async function spark({ tier, renderer, meshes, map }: WorldKit): Promise<
   const sparks = new Points(sparkGeo, new ShaderMaterial({
     transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...airUniforms(air), uFire: fire, uSize: size, uSpit: spit, uSpan: span },
     vertexShader: "uniform float uTime, uSize, uSpit, uSpan; uniform vec4 uFire; varying float vA; void main() { float life = 2.2 + position.x * 3.4, a = fract(uTime / life + position.y), t = a * life; float g = 6.28 * position.z; vec2 out_ = vec2(cos(g), sin(g)) * (0.012 + 0.03 * position.x); vec3 p = uFire.xyz + uSpan * vec3(out_.x * t + 0.012 * sin(t * 3.1 + g * 5.0) * t, 0.006 + t * (0.045 + 0.06 * position.y) * (1.0 + uSpit * 1.5), out_.y * t + 0.012 * cos(t * 2.6 + g * 3.0) * t); vec4 v = viewMatrix * vec4(p, 1.0); vA = pow(1.0 - a, 1.6) * smoothstep(0.0, 0.06, a) * step(position.x * 0.9 + 0.05, 0.42 + uSpit) * (0.6 + 0.4 * sin(uTime * 21.0 + g * 9.0)); gl_PointSize = clamp(uSize * 0.0023 * uSpan / -v.z * (0.5 + position.y), 1.5, 22.0); gl_Position = projectionMatrix * v; }",
-    fragmentShader: `varying float vA; ${AIR_GLSL} void main() { float r = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(vec3(3.4, 1.05, 0.22) * exp(-r * r * 4.5) * vA * (1.0 - 0.85 * bankShare(gl_FragCoord.xy / uBankAt.zw)), 1.0); }`,
+    fragmentShader: `varying float vA; ${AIR_GLSL} void main() { float r = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(vec3(3.4, 1.05, 0.22) * exp(-r * r * 4.5) * vA, 1.0); }`,
   }));
   sparks.frustumCulled = false;
   scene.add(sparks);
@@ -415,7 +413,7 @@ export async function spark({ tier, renderer, meshes, map }: WorldKit): Promise<
   const fires = new BufferGeometry(), fireAt = new Float32BufferAttribute(new Float32Array(MANY * 3), 3), fireOwn = new Float32BufferAttribute(new Float32Array(MANY), 1);
   fires.setAttribute("position", fireAt);
   fires.setAttribute("lit", fireOwn);
-  const burners = new Points(fires, new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...airUniforms(air), uSize: size }, vertexShader: "attribute float lit; uniform float uSize; varying float vA; void main() { vec4 v = viewMatrix * vec4(position, 1.0); vA = lit; gl_PointSize = clamp(uSize * 3.4 / -v.z, 2.0, 60.0); gl_Position = projectionMatrix * v; }", fragmentShader: `varying float vA; ${AIR_GLSL} void main() { float r = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(vec3(3.6, 1.5, 0.42) * exp(-r * r * 9.0) * vA * (1.0 - bankShare(gl_FragCoord.xy / uBankAt.zw)), 1.0); }` }));
+  const burners = new Points(fires, new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...airUniforms(air), uSize: size }, vertexShader: "attribute float lit; uniform float uSize; varying float vA; void main() { vec4 v = viewMatrix * vec4(position, 1.0); vA = lit; gl_PointSize = clamp(uSize * 3.4 / -v.z, 2.0, 60.0); gl_Position = projectionMatrix * v; }", fragmentShader: `varying float vA; ${AIR_GLSL} void main() { float r = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(vec3(3.6, 1.5, 0.42) * exp(-r * r * 9.0) * vA, 1.0); }` }));
   burners.frustumCulled = false;
   outside.add(fleet, baskets, burners);
 
@@ -429,7 +427,7 @@ export async function spark({ tier, renderer, meshes, map }: WorldKit): Promise<
       vec3 c = mix(night, physicalSky(d, uSun, 3.0) * vec3(0.30, 0.255, 0.33) + vec3(0.03, 0.05, 0.10) * smoothstep(0.05, 0.6, y), smoothstep(0.12, 0.9, uDay));
       vec2 q = d.xz / (y + 0.16); float n = n2(q * vec2(1.1, 2.0) + uTime * 0.004) * 0.46 + n2(q * vec2(2.7, 5.2)) * 0.27 + n2(q * vec2(6.1, 12.0)) * 0.16 + n2(q * vec2(14.0, 27.0)) * 0.11, band = smoothstep(0.48, 0.80, n) * smoothstep(0.015, 0.10, y) * smoothstep(0.75, 0.2, y);
       c = mix(c, mix(vec3(0.016, 0.020, 0.034), mix(vec3(0.42, 0.30, 0.32), vec3(1.7, 0.80, 0.42), pow(toward, 5.0)), smoothstep(0.1, 0.85, uDay)), band * 0.62);
-      float k = bankShare(gl_FragCoord.xy / uBankAt.zw); gl_FragColor = vec4(mix(banked(c, 1e4), uBankColour, k * k * 0.5), 1.0); }` }));
+      gl_FragColor = vec4(c, 1.0); }` }));
   sky.frustumCulled = false;
   sky.renderOrder = -1;
   scene.add(sky);
@@ -437,7 +435,6 @@ export async function spark({ tier, renderer, meshes, map }: WorldKit): Promise<
   const look = createLook();
   look.shade.setRGB(0.0011, 0.0008, 0.0010);
   look.tint.setRGB(1, 0.985, 0.955);
-  look.veilColour.setRGB(0.008, 0.006, 0.005);
   const finish = createFinish(renderer, air, look, { steps: 0, reach: 0, detail: 0.85, bloom: true, knee: 1.0 });
 
   // ---- what answers the pointer ----
@@ -571,19 +568,6 @@ export async function spark({ tier, renderer, meshes, map }: WorldKit): Promise<
       look.saturation = 1.05;
       look.contrast = 0.28;
       look.vignette = mix(0.5, 0.26, out);
-      if (f.wide) {
-        air.bank.value.set(Math.max(l * 0.9, all * 0.74), r * 0.9, all * 0.86, 0);
-        const g = mix(0.02, 1, out);
-        air.bankAt.value.x = 14 * g * mix(0.1, 1, out);
-        air.bankAt.value.y = mix(0.12, 46, out);
-        air.bankColour.value.setRGB(mix(0.006, 0.0085, out), mix(0.0045, 0.0085, out), mix(0.0036, 0.0125, out));
-        air.bankEdge.value.set(0.36 + 0.1 * all, 0.8 + 0.08 * all);
-        look.veil.set(0, 0, 0, 0);
-      } else {
-        air.bank.value.set(0, 0, 0, 0);
-        const ownWords = f.beats.reduce((m, b) => (b.name === "arrival" || b.name === "close" ? Math.max(m, b.weight) : m), 0);
-        look.veil.set(ownWords * (1 - portrait) * 0.9, 0, ownWords * portrait * 0.94, 0);
-      }
       if (f.probe) return;
       size.value = renderer.domElement.height;
 

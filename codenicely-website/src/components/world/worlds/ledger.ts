@@ -142,7 +142,7 @@ export async function ledger(kit: WorldKit): Promise<World> {
       air.sun.value.copy(dir.set(Math.sin(a) * Math.cos(el), Math.sin(el), -Math.cos(a) * Math.cos(el)));
       const pale = smooth(0.62, 0.9, d) * (1 - out);
       // The counter is close and the street is far: what gathers behind the words starts just past the counter's edge.
-      T.ride(f, { side: 0.95, foot: 0.93, near: mix(0.06, 1.2, out), far: mix(mix(0.34, 1.5, smooth(5.6, 7, s)), 5.5, out), colour: [mix(0.034, 0.80, pale), mix(0.026, 0.735, pale), mix(0.022, 0.63, pale)], left: [0.36, 0.64], right: [0.36, 0.64] }, (m) => {
+      T.ride(f, (m) => {
         // On the way out the camera clears the paper house and the lamps.
         const over = during(10.0, 10.35, 10.55, 10.85, s);
         m.eye.x += -0.55 * over; m.eye.y += 0.12 * over;
@@ -161,7 +161,6 @@ export async function ledger(kit: WorldKit): Promise<World> {
       air.glow.value.setRGB(mix(0.10, 1.0, d), mix(0.07, mix(0.85, 0.55, g), d), mix(0.06, mix(0.66, 0.28, g), d));
       look.exposure = 1; look.contrast = 0.34; look.saturation = 1.06; look.vignette = 0.26 * (1 - pale);
       look.shafts = big ? mix(0.13, 0.03, smooth(0.55, 1, d)) * inside : 0;
-      look.veilColour.setRGB(mix(0.012, 0.86, pale), mix(0.009, 0.79, pale), mix(0.008, 0.68, pale));
       dust.gain.value = 0.6 * inside;
 
       if (Math.abs(open - wasOpen) > 1e-4) { wasOpen = open; for (let i = 0; i < N; i++) { const y = -0.98 + i * 0.0705 + open * 2.42; slats.put(i, 0, y, -2.5, 0, y < 1.5 ? 1 : 0.0001); } }

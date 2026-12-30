@@ -104,7 +104,7 @@ export function DoorPage() {
         </aside>
       </section>
 
-      <section data-surface="bone" data-beat="ask" data-side="left" className={styles.table} aria-labelledby="ask-title">
+      <section data-surface="carbon" data-beat="ask" data-side="left" className={styles.table} aria-labelledby="ask-title">
         <div className={styles.answer}>
           <p className={styles.ask}>Not sure what to ask for?</p>
           <h2 id="ask-title" className={styles.claim}>
@@ -115,7 +115,7 @@ export function DoorPage() {
             yourself, or not at all.
           </p>
         </div>
-        <div className={styles.chat}>
+        <div data-solid data-surface="bone" className={styles.chat}>
           <AssistantChat variant="inline" />
         </div>
       </section>

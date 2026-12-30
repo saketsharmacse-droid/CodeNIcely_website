@@ -16,13 +16,22 @@
     0.79–0.97 CODE rises off the rule, NICELY drops from it, letter by letter
     0.90–1.00 the mark settles to its exact size
     0.965–0.995 the untouched artwork is laid over the top
-  Coordinates are percentages of the artwork (936 × 497). The signature and
-  the leaving are choreographed by data-phase.
+    0.60–0.96 WE CODE NICELY. rises beneath it, letter by letter
+  Coordinates are percentages of the artwork (936 × 497). The leaving is
+  choreographed by data-phase: hold, open, handoff.
 */
+
+/* The lens: how far the sheet has opened. Registered, so it can be animated. */
+@property --iris {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
 
 .root {
   display: none;
   --p: var(--ld-p, 0);
+  --mh: min(27svh, 250px, 44vw);
 }
 /* data-surface would paint the root in the surface colour (globals.css) in
    every phase: only the sheet may be opaque, or the root keeps covering the
@@ -41,20 +50,31 @@
   cursor: progress;
   color: var(--color-bone);
   /* Safety net: if the app's JavaScript never arrives, leave on our own. */
-  animation: ld-autoleave 0.6s var(--ease-in-out) 11s forwards;
+  animation: ld-autoleave 0.6s var(--ease-in-out) 7s forwards;
 }
 
 .sheet {
   position: absolute;
   inset: 0;
   background: var(--color-forge);
-  transition: opacity 0.6s var(--ease-in-out);
+}
+/* It opens from the centre of the logo's round, with a thin ember rim. */
+.root[data-phase="open"] .sheet {
+  --at: calc(50% - var(--mh) * 0.4427) calc(44% - var(--mh) * 0.5);
+  --iris: calc(62vw + 52svh);
+  background: radial-gradient(
+    circle at var(--at),
+    transparent var(--iris),
+    var(--color-ember) calc(var(--iris) + 1px),
+    var(--color-ember) calc(var(--iris) + min(5px, var(--iris) * 0.03)),
+    var(--color-forge) calc(var(--iris) + min(5px, var(--iris) * 0.03) + 1px)
+  );
+  animation: ld-iris 0.82s cubic-bezier(0.62, 0, 0.3, 1) backwards;
 }
 
 /* ----- The badge ----- */
 .mark {
   /* The badge is the centre of the screen; the signature sits beneath it. */
-  --mh: min(27svh, 250px, 44vw);
   position: absolute;
   left: 50%;
   top: calc(44% - var(--mh));
@@ -63,7 +83,7 @@
   margin-left: calc(var(--mh) * -468 / 497);
   transform-origin: 0 0;
   transition:
-    transform 0.78s var(--ease-in-out),
+    transform 0.74s cubic-bezier(0.55, 0, 0.2, 1),
     opacity 0.25s linear;
   /* The settle: a touch large while it is built, exact once it is complete. */
   --sk: clamp(0, (var(--p) - 0.9) / 0.1, 1);
@@ -188,7 +208,7 @@
   }
 }
 
-/* ----- WE CODE NICELY., rising letter by letter once the mark has settled ----- */
+/* ----- WE CODE NICELY., rising letter by letter as the last strokes land ----- */
 .rig {
   position: absolute;
   left: 0;
@@ -206,8 +226,8 @@
   line-height: 0.86;
   white-space: nowrap;
   transition:
-    opacity 0.5s var(--ease-out),
-    transform 0.6s var(--ease-out);
+    opacity 0.24s linear,
+    transform 0.4s var(--ease-in-out);
 }
 .cell {
   display: inline-block;
@@ -219,56 +239,39 @@
   width: 0.2em;
 }
 .letter {
+  --t: clamp(0, (var(--p) - 0.6 - var(--k, 0) * 0.2) / 0.16, 1);
+  --e: calc(1 - (1 - var(--t)) * (1 - var(--t)) * (1 - var(--t)));
   display: inline-block;
-  transform: translate3d(0, 108%, 0);
-  color: var(--color-ember-light);
-  transition:
-    transform 0.6s var(--ease-out) calc(var(--k, 0) * 420ms),
-    color 0.9s var(--ease-out) calc(180ms + var(--k, 0) * 420ms);
+  transform: translate3d(0, calc((1 - var(--e)) * 108%), 0);
+  color: color-mix(in srgb, var(--color-bone) calc(var(--t) * 100%), var(--color-ember-light));
 }
 .letter.stop {
   color: var(--color-ember);
 }
-.root:is([data-phase="sign"], [data-phase="shine"], [data-phase="lift"], [data-phase="glide"]) .letter {
-  transform: none;
-}
-.root:is([data-phase="sign"], [data-phase="shine"], [data-phase="lift"], [data-phase="glide"]) .letter:not(.stop) {
-  color: var(--color-bone);
+/* Once built, the words stay whatever --ld-p does. */
+.root:not([data-phase="run"]) .letter {
+  --t: 1;
 }
 
 /* ----- Leaving ----- */
-.root[data-phase="shine"] .shine,
-.root[data-phase="lift"] .shine,
-.root[data-phase="glide"] .shine {
-  animation: ld-shine 0.9s var(--ease-in-out) forwards;
+.root:is([data-phase="hold"], [data-phase="open"]) .shine {
+  animation: ld-shine 0.7s var(--ease-in-out) forwards;
 }
-.root[data-phase="lift"] .signature,
-.root[data-phase="glide"] .signature {
+.root[data-phase="open"] .signature {
   opacity: 0;
-  transform: translate3d(0, -0.28em, 0);
+  transform: translate3d(0, 0.35em, 0);
 }
-.root[data-phase="glide"] .sheet {
-  opacity: 0;
-}
-.root[data-phase="shine"] .mark,
-.root[data-phase="lift"] .mark,
-.root[data-phase="glide"] .mark,
-.root[data-phase="handoff"] .mark {
+.root:is([data-phase="open"], [data-phase="handoff"]) .mark {
   transform: var(--fly, none);
 }
-.root[data-phase="sign"] .badge,
-.root[data-phase="shine"] .badge,
-.root[data-phase="lift"] .badge,
-.root[data-phase="glide"] .badge,
-.root[data-phase="handoff"] .badge {
+.root:not([data-phase="run"]) .badge {
   opacity: 1;
 }
 /* Once built, the mark is exact whatever --ld-p does (it is cleared at the hand-over). */
 .root:not([data-phase="run"]) .mark {
   --settle: 1;
 }
-.root[data-phase="handoff"] .build,
-.root[data-phase="glide"] .build {
+.root:is([data-phase="open"], [data-phase="handoff"]) .build {
   visibility: hidden;
 }
 
@@ -288,11 +291,16 @@
   display: none;
 }
 /* No fade: the badge covers the identical header logo, pixel for pixel, and
-   is removed once the header is fully in (LogoLoader holds it 1s). */
-.root[data-phase="glide"] {
+   is removed once the header is fully in (LogoLoader holds it 0.7 s). */
+.root[data-phase="open"] {
   pointer-events: none;
 }
 
+@keyframes ld-iris {
+  from {
+    --iris: 0px;
+  }
+}
 @keyframes ld-shine {
   0% {
     opacity: 1;

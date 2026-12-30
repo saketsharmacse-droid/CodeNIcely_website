@@ -95,7 +95,7 @@ export function FabricationPage({ ind }: { ind: Industry }) {
       <section data-surface="bone" aria-labelledby="terms">
         <div data-beat="frame" className={cn(stage.stop, stage.long, styles.yard)}>
           <div className={stage.hold}>
-            <h2 id="terms" data-place="fascia" data-px="1240" className={styles.fascia}>
+            <h2 id="terms" data-place="fascia" data-px="1240" data-surface="carbon" className={styles.fascia}>
               {copy.how}
             </h2>
             <ol className={styles.bays}>

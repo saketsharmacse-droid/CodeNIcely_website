@@ -211,7 +211,7 @@ export async function london(kit: WorldKit): Promise<World> {
       street.value = wet;
       T.mirror?.level(now < 3.5 ? RIVER : 0);
       air.sun.value.set(0.55, 0.36, -0.75).normalize();
-      const m = T.ride(f, { side: 0.95, foot: 0.95, near: mix(3, 1.4, indoors), far: mix(14, 4, indoors), colour: [0.034, 0.028, 0.028], left: [0.36, 0.66], right: [0.36, 0.66], low: [0.42, 0.68] });
+      const m = T.ride(f);
       const s = m.s, t = m.time;
       sun.color.setRGB(1, 0.86, 0.72);
       sun.intensity = mix(1.7, 0.1, late) * (1 - indoors);
@@ -225,7 +225,6 @@ export async function london(kit: WorldKit): Promise<World> {
       look.contrast = 0.36;
       look.saturation = 1.08;
       look.vignette = 0.22;
-      look.veilColour.setRGB(0.045, 0.036, 0.034);
       drops.gain.value = (0.55 + 0.6 * wet) * (1 - smooth(8.4, 8.9, s));
       drops.mesh.visible = drops.gain.value > 0.01;
 

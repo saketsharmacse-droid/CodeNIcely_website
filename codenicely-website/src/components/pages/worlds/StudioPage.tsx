@@ -39,7 +39,7 @@ export function StudioPage() {
         </PageHeader>
       </div>
 
-      <section data-surface="carbon" className={styles.night}>
+      <section data-surface="bone" className={styles.day}>
         <Stop beat="journey" side="right" set={6} brief words={styles.title}>
           <h2 className={words.claim}>{whole(w.journey.title)}</h2>
           <p>{w.journey.intro}</p>
@@ -93,7 +93,7 @@ export function StudioPage() {
       </section>
 
       <section data-surface="carbon" className={styles.night}>
-        <Stop beat="support" side="right" set={5} long words={styles.support}>
+        <Stop beat="support" ground="bone" side="right" set={5} long words={styles.support}>
           <h2 className={words.claim}>{w.support.title}</h2>
           <p>{w.support.intro}</p>
           <dl>

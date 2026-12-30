@@ -146,8 +146,7 @@ export async function files(kit: WorldKit): Promise<World> {
         E.set(t * 0.5 + i, t * 0.4 + i * 2, t * 0.3 + i * 3); loose.set(i, M.compose(P.set(HEART[0] + Math.cos(a) * rr, 1 + c * 5.4 + lift, HEART[2] + Math.sin(a) * rr), Q.setFromEuler(E), Z.setScalar(k * 0.9)));
       }
 
-      const high = during(4.4, 5, 5.3, 5.8, s) + during(6.3, 7, 7.2, 7.8, s) + during(8.3, 8.9, 9.2, 9.7, s) + smooth(10.3, 11, s) * 1.2;
-      T.ride(f, { side: 0.95, foot: 0.93, near: mix(0.6, 3, high), far: mix(2.4, 11, high), colour: [mix(0.026, 0.83, pale), mix(0.021, 0.795, pale), mix(0.017, 0.70, pale)], left: [0.37, 0.64], right: [0.38, 0.64] }, (m) => {
+      T.ride(f, (m) => {
         // Over the stacks, not through them.
         const over = during(4.1, 4.4, 4.7, 5, s) * 1.6 + during(7.1, 7.4, 7.55, 7.95, s) * 0.8; m.eye.y += over;
       });
@@ -157,7 +156,6 @@ export async function files(kit: WorldKit): Promise<World> {
       air.body.value.set(mix(0.022, 0.0025, light), 0.05, 0, 6);
       air.colour.value.setRGB(mix(0.030, mix(0.82, 0.20, dusk), light), mix(0.026, mix(0.80, 0.13, dusk), light), mix(0.026, mix(0.72, 0.11, dusk), light)); air.glow.value.setRGB(mix(0.10, mix(1.0, 0.85, dusk), light), mix(0.07, mix(0.93, 0.36, dusk), light), mix(0.05, mix(0.76, 0.14, dusk), light));
       look.exposure = 1.04; look.contrast = 0.34; look.saturation = 1.06; look.vignette = 0.26 * (1 - pale); look.shafts = big ? mix(0.02, mix(0.006, 0.006, dusk), light) : 0;
-      look.veilColour.setRGB(mix(0.010, 0.85, pale), mix(0.008, 0.815, pale), mix(0.006, 0.72, pale));
       dust.gain.value = mix(0.8, 0.25, light);
       const W = mix(1, 0.12, light) + 0.35 * dusk;
       T.lamp(0, 1.05, 1.15, 9.7, 1.7 * W, 1.05 * W, 0.48 * W, 0.5); T.lamp(1, 0, 4.6, 8.2, 5.4 * W, 3.4 * W, 1.6 * W, 0.10); T.lamp(2, 0, 4.9, 1, 5.4 * W, 3.4 * W, 1.6 * W, 0.10); T.lamp(3, 0, 4.9, -8, 4 * W, 2.5 * W, 1.2 * W, 0.10);

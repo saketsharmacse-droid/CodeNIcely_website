@@ -167,7 +167,7 @@ export async function circuit(kit: WorldKit): Promise<World> {
       const passed = (d: number) => { const u = phase - d / gap; return u - Math.floor(u); };
       eye.value = on * Math.max(0, 1 - Math.min(passed(m.lanes - 0.7), 1 - passed(m.lanes - 0.7)) * 5) * smooth(m.stone, m.lanes, reach);
 
-      T.ride(f, { side: 0.93, foot: 0.93, near: mix(1.2, 3, over), far: mix(7, 20, over), colour: [0.80, 0.755, 0.66], left: [0.36, 0.63], right: [0.37, 0.63], low: [0.22, 0.36] });
+      T.ride(f);
 
       // ---- the wheel: every cup and its piece of rim is changed for a new one while it turns ----
       const done = clamp((s - 1.6) / 0.75) * 28;
@@ -213,7 +213,7 @@ export async function circuit(kit: WorldKit): Promise<World> {
       air.sun.value.set(mix(-0.5, 0.62, late), mix(0.7, 0.42, late), -0.72).normalize();
       sun.color.setRGB(1, mix(0.93, 0.74, late), mix(0.82, 0.48, late)); sun.intensity = 3.5; fill.color.setRGB(mix(0.90, 0.92, late), mix(0.90, 0.80, late), mix(0.87, 0.68, late)); fill.groundColor.setRGB(0.70, 0.60, 0.46); fill.intensity = mix(1.02, 0.86, late);
       air.body.value.set(0.0028, 0.02, 0, 12); air.colour.value.setRGB(0.74, mix(0.68, 0.58, late), mix(0.58, 0.42, late)); air.glow.value.setRGB(0.9, mix(0.92, 0.76, late), mix(0.78, 0.50, late));
-      look.exposure = 0.94; look.contrast = 0.4; look.saturation = 1.16; look.vignette = 0; look.veilColour.setRGB(0.82, 0.775, 0.68);
+      look.exposure = 0.94; look.contrast = 0.4; look.saturation = 1.16; look.vignette = 0;
       T.lamp(0, READ, 6, 0, 1.6 * eye.value, 0.8 * eye.value, 0.3 * eye.value, 0.3); T.lamp(1, LIFT, 7, 2.6, 0.5 * late, 0.3 * late, 0.12 * late, 0.1);
       T.reflect();
     },

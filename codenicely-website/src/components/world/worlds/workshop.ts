@@ -25,7 +25,7 @@ const STOPS = [
   view([34, 1.7, 1.8], [36.4, 1.6, -5.4], 0.42, { fov: 44, tall: { eye: [36.4, 1.7, 1.6] } }),
   view([24, 7.4, 43], [24, 3.7, -2], 0, { fov: 40, up: 0.02, tall: { eye: [24, 7, 62], fov: 50 } }),
   view([16.9, UP + 1.75, 2.6], [20.2, UP + 1.5, -4.4], 0.42, { fov: 44, tall: { eye: [20, UP + 1.7, 2.4] } }),
-  view([-3, 2.1, 22], [20, 4.4, -1], 0.36, { fov: 42, tall: { eye: [10, 2.2, 27], fov: 52 } }),
+  view([-14, 2.3, 27], [14, 4.6, -1], 0.38, { fov: 42, tall: { eye: [10, 2.2, 27], fov: 52 } }),
 ];
 const LIGHTS = [4.6, 12.3, 20.2, 28.4, 36.3, 43.6];
 
@@ -150,7 +150,7 @@ export async function workshop(kit: WorldKit): Promise<World> {
       const morning = smooth(6.15, 6.9, now), out = during(5.35, 5.95, 6.1, 6.7, now) + smooth(7.3, 7.9, now);
       dawn.value = morning;
       far.value = clamp(out);
-      const m = T.ride(f, { side: 0.95, foot: 0.93, near: mix(1.6, now > 7 ? 2.4 : 14, clamp(out)), far: mix(4.5, now > 7 ? 13 : 34, clamp(out)), colour: [mix(0.030, 0.80, morning), mix(0.023, 0.73, morning), mix(0.019, 0.62, morning)], left: [0.36, 0.66], right: [0.36, 0.66], low: [0.3, 0.46] });
+      const m = T.ride(f);
       const s = m.s, t = m.time;
       if (!f.probe) {
         hurry.v = Math.max(0, hurry.v - m.dt * 0.35);
@@ -176,7 +176,6 @@ export async function workshop(kit: WorldKit): Promise<World> {
       look.contrast = 0.36;
       look.saturation = 1.06;
       look.vignette = 0.24 * (1 - morning);
-      look.veilColour.setRGB(...(alongRGB([[0.045, 0.036, 0.030], [0.86, 0.79, 0.68]], morning)));
       dust.gain.value = 0.55 * (1 - clamp(out));
 
       LIGHTS.forEach((x, i) => { const g = level[i] * mix(1, 0.4, morning) * (1 + 0.25 * things[i].hover); T.lamp(i, x, 2.3, i === 0 ? -2.6 : -2.4, 2.9 * g, 1.95 * g, 1.05 * g, 0.16); });

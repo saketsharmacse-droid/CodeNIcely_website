@@ -33,6 +33,7 @@ import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.j
 import { loadGsap } from "@/lib/gsap";
 import { releaseContext } from "@/lib/webgl";
 import type { Finish } from "./finish";
+import { type Block, readBlocks } from "./legible";
 import { mirrors } from "./mirror";
 
 export type WorldName = "forest" | "dive" | "fabrication" | "metropolis" | "spark" | "door" | "engine" | "highway" | "coast" | "london" | "bazaar" | "workshop" | "studio" | "cableway" | "years" | "origin" | "ledger" | "ghat" | "dispensary" | "files" | "isles" | "circuit" | "swarm" | "house" | "viaduct" | "planet" | "coilhall" | "freight" | "river" | "blueprint" | "constellation" | "podcast" | "circle" | "archive" | "gallery" | "vault" | "clock" | "observatory";
@@ -197,7 +198,8 @@ export function createWorld(o: {
   let marks: { name: string; el: HTMLElement; mid: number; half: number; side: string }[] = [];
   let solids: [number, number][] = [];
   /** Words that stand in the scene: `to` takes the element's own pixels to where they are in the world. */
-  let spots: { el: HTMLElement; box: HTMLElement; mark: string; to: Matrix4; ox: number; oy: number; on: number; d?: number }[] = [];
+  let spots: { el: HTMLElement; box: HTMLElement; mark: string; to: Matrix4; ox: number; oy: number; on: number; d?: number; m?: number[]; x?: number; y?: number }[] = [];
+  let blocks: Block[] = [];
   const poses = new Map<string, { view: Matrix4; x: number; y: number }>();
   let posed = 0, snap = false;
   let top = 0;
@@ -292,6 +294,9 @@ export function createWorld(o: {
       const d = Number(el.dataset.set) || 6, u = at.x * d, v = at.y * d;
       spots.push({ el, box, mark: name, to: new Matrix4().set((2 * u) / cw, 0, 0, ((2 * x) / cw - 1) * u, 0, (-2 * v) / ch, 0, (1 - (2 * y) / ch) * v, 0, 0, 1, -d, 0, 0, 0, 1).premultiply(at.view), ox: x, oy: y, on: -1, d });
     });
+    // Read where the lines are with the words lying flat; they are stood up again with the next frame.
+    spots.forEach((s) => (s.el.style.transform = "none"));
+    blocks = readBlocks(root);
     stops.sort((a, b) => a.a - b.a);
     stops.forEach((s, i) => {
       const before = stops[i - 1], after = stops[i + 1];
@@ -414,6 +419,9 @@ export function createWorld(o: {
         // What is not seen stays where the page put it: projected from behind the camera it would land
         // anywhere, and make the page thousands of screens long.
         if (on > 0) s.el.style.transform = to3d;
+        s.m = e.map((v) => v * q);
+        s.x = b.left + s.ox - s0.left;
+        s.y = b.top + s.oy - s0.top;
       }
       if (on === s.on) return;
       s.on = on;
@@ -425,6 +433,32 @@ export function createWorld(o: {
       // Each line's own entrance begins as the words begin to show, so both are one movement.
       s.el.toggleAttribute("data-on", on > (s.el.hasAttribute("data-on") ? 0.06 : 0.22));
     });
+  };
+
+  /** Tells the picture where the words now are, so it can keep them readable. */
+  const boxed: Parameters<Finish["words"]>[0] = [];
+  const show = () => {
+    boxed.length = 0;
+    const cw = stage.clientWidth, ch = stage.clientHeight, s0 = stage.getBoundingClientRect(), frames = new Map<HTMLElement, DOMRect>();
+    for (const b of blocks) {
+      const s = spots.find((q) => q.el === b.host);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      if (s) {
+        if (!s.m || s.on <= 0) continue;
+        const m = s.m;
+        for (const x of [b.x0, b.x1]) for (const y of [b.y0, b.y1]) {
+          const k = 1 / Math.max(1e-3, m[3] * x + m[7] * y + m[15]), u = (m[0] * x + m[4] * y + m[12]) * k + (s.x ?? 0), v = (m[1] * x + m[5] * y + m[13]) * k + (s.y ?? 0);
+          x0 = Math.min(x0, u); x1 = Math.max(x1, u); y0 = Math.min(y0, v); y1 = Math.max(y1, v);
+        }
+      } else {
+        let f = frames.get(b.host);
+        if (!f) frames.set(b.host, (f = b.host.getBoundingClientRect()));
+        x0 = f.left - s0.left + b.x0; x1 = f.left - s0.left + b.x1; y0 = f.top - s0.top + b.y0; y1 = f.top - s0.top + b.y1;
+      }
+      if (y1 < -ch * 0.15 || y0 > ch * 1.15 || x1 < 0 || x0 > cw) continue;
+      boxed.push({ x0: Math.max(-0.2, x0 / cw), x1: Math.min(1.2, x1 / cw), y0: Math.max(-0.3, y0 / ch), y1: Math.min(1.3, y1 / ch), pale: b.pale, need: b.need * (s ? s.on : 1) });
+    }
+    world?.finish.words(boxed);
   };
 
   // Tabbing to a link on a surface goes to where that surface can be read.
@@ -496,6 +530,7 @@ export function createWorld(o: {
     world.frame({ at, speed, dt: snap ? 0.05 : dt, time, aspect: w / h, wide: spots.length > 0, px, py, beats });
     snap = false;
     pin(beats);
+    show();
     world.finish.render(world.scene, world.camera);
     // Slow frames in a row: draw fewer pixels rather than fewer frames.
     // (One long frame is the browser doing something else, not the picture being too big.)

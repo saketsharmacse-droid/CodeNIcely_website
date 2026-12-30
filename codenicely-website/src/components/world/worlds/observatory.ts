@@ -135,7 +135,7 @@ export async function observatory(kit: WorldKit): Promise<World> {
   const limb = new Mesh(new SphereGeometry(R * 1.075, 96, 60), new ShaderMaterial({ side: BackSide, transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...airUniforms(air), ...T.shared },
     vertexShader: "varying vec3 vWorld; void main() { vWorld = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(vWorld, 1.0); }",
     fragmentShader: `varying vec3 vWorld; ${AIR_GLSL} ${T.GLSL} void main() { vec3 d = normalize(vWorld - cameraPosition), p = cameraPosition + d * dot(EARTH - cameraPosition, d); float h = max(length(p - EARTH) / ${R.toFixed(1)} - 1.0, 0.0) / 0.075, mu = dot(normalize(p - EARTH), uToSun), s = max(dot(d, uToSun), 0.0);
-      float thick = exp(-h * 5.2) * (1.0 - smoothstep(0.7, 1.0, h)); vec3 c = vec3(0.17, 0.42, 1.0) * smoothstep(-0.34, 0.40, mu) * 0.95 * thick; float through = pow(s, 5.0); c += (vec3(0.30, 0.55, 1.0) * thick + vec3(1.9, 0.75, 0.24) * exp(-h * 17.0)) * through * smoothstep(-0.62, 0.0, mu) * 1.7; gl_FragColor = vec4(c * (1.0 - bankShare(gl_FragCoord.xy / uBankAt.zw)), 1.0); }` }));
+      float thick = exp(-h * 5.2) * (1.0 - smoothstep(0.7, 1.0, h)); vec3 c = vec3(0.17, 0.42, 1.0) * smoothstep(-0.34, 0.40, mu) * 0.95 * thick; float through = pow(s, 5.0); c += (vec3(0.30, 0.55, 1.0) * thick + vec3(1.9, 0.75, 0.24) * exp(-h * 17.0)) * through * smoothstep(-0.62, 0.0, mu) * 1.7; gl_FragColor = vec4(c, 1.0); }` }));
   limb.position.copy(E); limb.renderOrder = 3; T.scene.add(limb);
   const specks = T.motes({ count: big ? 160 : 70, box: [7, 5, 7], size: 0.0045, colour: [1.0, 0.72, 0.42], drift: [0.012, -0.010, 0.008], wander: 0.2, gain: 0.35 });
 
@@ -191,7 +191,7 @@ export async function observatory(kit: WorldKit): Promise<World> {
       for (let i = 0; i < 5; i++) { const mine = during(i + 2.3, i + 2.75, i + 3.25, i + 3.7, s); on.value[i] = Math.max(mine, 0.55 * during(1.7, 1.95, 2.3, 2.8, s), things[i + 1].hover * 0.9, 0.14); }
       flow.value = during(1.75, 2, 7.2, 7.6, s) * (0.55 + 0.45 * during(1.8, 2, 2.3, 2.7, s));
 
-      const box = smooth(1.25, 1.9, s) * (1 - smooth(8.2, 8.8, s)); T.ride(f, { side: 0.94, foot: 0.95, near: mix(mix(1.4, 0.7, smooth(0.3, 0.9, s)), 26, box), far: mix(mix(3.6, 2.5, smooth(0.3, 0.9, s)), 90, box), colour: [0.0105, 0.0085, 0.0075], left: [0.36, 0.56], right: [0.40, 0.60] }, pose);
+ T.ride(f, pose);
       // Turn the asked-for longitude to the reader.
       const lat = north(s) * RAD, lon = (facing(s) + 0.7 * Math.sin(t * 0.05)) * RAD; Z1.set(Math.cos(lat) * Math.cos(lon), Math.sin(lat), -Math.cos(lat) * Math.sin(lon)); X1.set(-Math.sin(lon), 0, -Math.cos(lon)); Y1.crossVectors(Z1, X1); B.makeBasis(X1, Y1, Z1).transpose();
       Z1.copy(T.camera.position).sub(E).normalize(); X1.set(0.17, 1, 0).applyAxisAngle(v1.set(0, 1, 0), Math.atan2(Z1.x, Z1.z)).cross(Z1).normalize(); Y1.crossVectors(Z1, X1); globe.quaternion.setFromRotationMatrix(M.makeBasis(X1, Y1, Z1).multiply(B)); globe.updateMatrixWorld(); turn.value.setFromMatrix4(M.copy(globe.matrixWorld).setPosition(0, 0, 0).transpose());
@@ -206,7 +206,7 @@ export async function observatory(kit: WorldKit): Promise<World> {
       const l = home ? 1 : 0; T.lamp(0, 3.0, 1.35, -1.3, 2.6 * l, 1.45 * l, 0.62 * l, 0.55); T.lamp(1, 2.5, 3.2, 1.9, 1.9 * l, 1.0 * l, 0.42 * l, 0.28); T.lamp(2, -2.2, 3.2, -2.2, 1.5 * l, 0.85 * l, 0.38 * l, 0.30);
       if (home) T.lamp(3, 0, 6.2, -4.2, 0.55, 0.85, 1.35, 0.06); else { const w = 0.8 + 0.6 * warmth.value; T.lamp(3, 0, 2.2, 8.4, 2.3 * w, 1.25 * w, 0.5 * w, 0.16); }
       air.body.value.set(0, 0, 0, 1); air.colour.value.setRGB(0, 0, 0); air.glow.value.setRGB(0, 0, 0);
-      look.exposure = mix(1.5, 1.12, smooth(1.2, 1.9, s)) + 1.6 * during(1.16, 1.3, 1.46, 1.75, s); look.contrast = 0.30; look.saturation = 1.05; look.vignette = 0.2; look.veilColour.setRGB(0.0105, 0.0085, 0.0075); sun.shadow.needsUpdate = !space && (f.probe || beat++ % 2 === 0);
+      look.exposure = mix(1.5, 1.12, smooth(1.2, 1.9, s)) + 1.6 * during(1.16, 1.3, 1.46, 1.75, s); look.contrast = 0.30; look.saturation = 1.05; look.vignette = 0.2; sun.shadow.needsUpdate = !space && (f.probe || beat++ % 2 === 0);
     },
     dispose: () => { T.dispose(); (limb.material as ShaderMaterial).dispose(); limb.geometry.dispose(); },
   };

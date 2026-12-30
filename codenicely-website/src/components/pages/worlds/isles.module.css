@@ -15,12 +15,12 @@
 .night {
   --ground: #0e1517;
   --ink-2: #d6d8cd;
-  --mark-ink: #f0a07c;
+  --mark-ink: #f4b090;
 }
 .day {
   --ground: #ebe2d1;
   --ink-2: #3b342b;
-  --mark-ink: #7a2a0e;
+  --mark-ink: #6b230a;
 }
 .case {
   display: grid;

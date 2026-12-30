@@ -116,9 +116,9 @@ export async function constellation(kit: WorldKit): Promise<World> {
       if (all > 0 || Math.abs(s - 5.5) < 1.6) hang(t);
       for (let i = 0; i < MAIL; i++) { const c = ringAt[i % ringAt.length], u = (clock * 0.09 + i * 0.618) % 1, h = 5 + 2.4 * ((i * 7) % 5) / 4; const fly = (v: number, o: Vector3) => { const e = v * v * (3 - 2 * v); return o.set(mix(c[0], bowl.x, e) + Math.sin(v * Math.PI) * 2.6 * Math.sin(i * 2.4), mix(3.4, bowl.y, e) + Math.sin(v * Math.PI) * h, mix(c[2], bowl.z, e) + Math.sin(v * Math.PI) * 2.6 * Math.cos(i * 1.7)); }; fly(u, D0); fly(Math.min(1, u + 0.02), F).sub(D0).normalize(); mail.set(i, M.compose(D0, Q.setFromUnitVectors(Z, F.lengthSq() > 0.1 ? F : Z), K.setScalar(1.25 * smooth(0, 0.06, u) * smooth(1, 0.93, u)))); }
 
-      const wide = clamp(all); T.ride(f, { side: 0.95, foot: 0.94, near: mix(mix(1.2, 0.2, during(3.3, 3.8, 4.3, 4.8, s)), 14, wide), far: mix(mix(12, 2.4, during(3.3, 3.8, 4.3, 4.8, s)), 70, wide), colour: [0.0105, 0.0085, 0.0075], left: [0.38, 0.63], right: [0.46, 0.66], low: [0.24, 0.4] });
+ T.ride(f);
       // The last of the daylight is behind the far shore; what lights the four is their own.
-      sun.position.copy(sun.target.position).add(P.set(-22, 40, 44)); sun.intensity = 1.05; sun.color.setRGB(0.72, 0.80, 1); fill.intensity = 0.85; look.exposure = 1.18; look.contrast = 0.34; look.saturation = 1.1; look.vignette = 0.18; look.veilColour.setRGB(0.0105, 0.0085, 0.0075);
+      sun.position.copy(sun.target.position).add(P.set(-22, 40, 44)); sun.intensity = 1.05; sun.color.setRGB(0.72, 0.80, 1); fill.intensity = 0.85; look.exposure = 1.18; look.contrast = 0.34; look.saturation = 1.1; look.vignette = 0.18;
       air.body.value.set(0.0010, 0.02, 0, 40); air.colour.value.setRGB(0.055, 0.062, 0.080); air.glow.value.setRGB(0.42, 0.17, 0.08);
       const q = s < 0.6 || s > 8.5 ? 0 : clamp(Math.floor((s - 0.95) / 2 + 0.24), 0, 3), g = near(q);
       if (q === 0) { T.lamp(0, -4, 1.0, -31.4, 5.0 * g * lit, 2.7 * g * lit, 1.15 * g * lit, 0.045); T.lamp(1, 5.2, 1.0, -31.2, 5.2 * g * lit, 2.6 * g * lit, 1.0 * g * lit, 0.045); T.lamp(2, 5.2, 5.4, -36, 3.4 * g * lit, 1.5 * g * lit, 0.5 * g * lit, 0.08); }

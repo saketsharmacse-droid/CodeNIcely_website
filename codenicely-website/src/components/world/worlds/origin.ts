@@ -307,10 +307,8 @@ export async function origin(kit: WorldKit): Promise<World> {
       dir.set(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e));
       air.sun.value.copy(dir);
       const pale = smooth(0.35, 0.6, d);
-      const k = along([0.5, 1.6, 30, 70, 40, 50, 9, 9, 7, 9, 4, 24, 40, 40, 40, 2.6, 8, 8, 120], s), kf = along([2.2, 6, 80, 160, 110, 130, 34, 30, 20, 38, 18, 110, 110, 110, 110, 14, 60, 32, 330], s);
-      const m = T.ride(f, { side: 0.95, foot: 0.93, near: k, far: kf, colour: [mix(0.030, 0.80, pale), mix(0.025, 0.745, pale), mix(0.026, 0.65, pale)], left: [0.36, 0.64], right: [0.36, 0.64], low: [0.30, 0.46] });
+      const m = T.ride(f);
 
-      if (!f.wide && s < 0.5) look.veil.z *= 0.45;
       u.uPen.value *= 1 + 1.4 * m.portrait * smooth(1, 2, s);
 
       sun.intensity = 4.4 * smooth(0.04, 0.6, d) + 0.32 * (1 - smooth(0, 0.5, d)) * u.uOpen.value;
@@ -326,7 +324,6 @@ export async function origin(kit: WorldKit): Promise<World> {
       look.contrast = 0.34;
       look.saturation = 1.08;
       look.vignette = 0.24 * (1 - pale);
-      look.veilColour.setRGB(mix(0.010, 0.86, pale), mix(0.007, 0.79, pale), mix(0.006, 0.68, pale));
 
       // ---- the town rises, nearest the ember first ----
       if (Math.abs(rise - wasRise) > 0.2 || wasRise < 0) {
