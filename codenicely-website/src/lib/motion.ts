@@ -24,7 +24,7 @@ export function useReducedMotion() {
  * scenes start and stop alike: never at full speed, never dead.
  */
 /** How long scroll-tied movement takes to catch up, in seconds. */
-export const SCRUB = 0.9;
+export const SCRUB = 0.6;
 /** Arriving: quick under its mask, then a long settle. */
 export const SETTLE = "power2.out";
 /** Ink, light and opacity: gentle at both ends. */

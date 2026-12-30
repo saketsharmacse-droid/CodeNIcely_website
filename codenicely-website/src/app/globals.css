@@ -1039,6 +1039,12 @@ html.lenis body {
 .lenis.lenis-stopped {
   overflow: clip;
 }
+/* Something is open over the page (lib/lenis: holdScroll). On the root only:
+   on the body as well, the body would become a scroller of its own and every
+   sticky scene inside it would let go of its place. */
+html.scroll-held {
+  overflow: hidden;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,

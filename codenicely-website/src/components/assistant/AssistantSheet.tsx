@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
-import { getLenis } from "@/lib/lenis";
+import { holdScroll } from "@/lib/lenis";
 import { AssistantChat } from "./AssistantChat";
 import styles from "./Assistant.module.css";
 
@@ -17,6 +17,7 @@ export const ASK_EVENT = "cn:ask";
 export function AssistantSheet() {
   const ref = useRef<HTMLDialogElement>(null);
   const opener = useRef<Element | null>(null);
+  const letGo = useRef<(() => void) | null>(null);
   const [mounted, setMounted] = useState(false);
 
   const close = useCallback(() => ref.current?.close(), []);
@@ -28,7 +29,7 @@ export function AssistantSheet() {
       opener.current = document.activeElement;
       setMounted(true);
       d.showModal();
-      getLenis()?.stop();
+      letGo.current = holdScroll();
     };
     window.addEventListener(ASK_EVENT, open);
     return () => window.removeEventListener(ASK_EVENT, open);
@@ -38,7 +39,7 @@ export function AssistantSheet() {
     const d = ref.current;
     if (!d) return;
     const onClose = () => {
-      getLenis()?.start();
+      letGo.current?.();
       (opener.current as HTMLElement | null)?.focus?.();
     };
     d.addEventListener("close", onClose);

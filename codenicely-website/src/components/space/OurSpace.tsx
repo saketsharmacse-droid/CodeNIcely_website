@@ -7,7 +7,7 @@ import { ContextScene } from "@/components/three/ContextScene";
 import { useLoopPlayback } from "@/components/media/useLoopPlayback";
 import { prefersReducedMotion } from "@/lib/motion";
 import { chooseTier } from "@/lib/quality";
-import { getLenis } from "@/lib/lenis";
+import { holdScroll } from "@/lib/lenis";
 import { mountCanvas } from "@/lib/webgl";
 import { cn } from "@/lib/cn";
 import type { SpaceChapter, SpaceMedia } from "@/content/ourSpace";
@@ -35,6 +35,7 @@ export function OurSpace({ title, intro, chapters }: Props) {
   const [open, setOpen] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
+  const letGo = useRef<(() => void) | null>(null);
 
   const allMedia = useMemo(() => chapters.flatMap((c) => c.media), [chapters]);
 
@@ -118,20 +119,23 @@ export function OurSpace({ title, intro, chapters }: Props) {
     };
   }, [progress]);
 
+  // Leaving with a photo still open must not leave the next page held.
+  useEffect(() => () => letGo.current?.(), []);
+
   // The viewer: a modal dialog; scrolling pauses while it is open.
   useEffect(() => {
     const d = dialogRef.current;
     if (!d) return;
     if (open && !d.open) {
       d.showModal();
-      getLenis()?.stop();
+      letGo.current = holdScroll();
     } else if (!open && d.open) {
       d.close();
     }
   }, [open]);
   const onClose = () => {
     setOpen(null);
-    getLenis()?.start();
+    letGo.current?.();
     returnFocus.current?.focus?.();
   };
   const current = open ? allMedia.find((m) => m.id === open) ?? null : null;

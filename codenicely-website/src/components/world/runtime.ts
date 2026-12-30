@@ -31,6 +31,7 @@ import {
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { loadGsap } from "@/lib/gsap";
+import { frameTime } from "@/lib/lenis";
 import { releaseContext } from "@/lib/webgl";
 import type { Finish } from "./finish";
 import { type Block, readBlocks } from "./legible";
@@ -477,7 +478,7 @@ export function createWorld(o: {
   root.addEventListener("focusin", onFocus);
 
   // ---- the loop ----
-  const PULL = 6.8;
+  const PULL = 9;
   let pos = 0, vel = 0;
   let last = 0, time = 0, at = 0, speed = 0, first = true, still = 0, odd = false, slow = 0, count = 0;
   const step = (now: number, force = false) => {
@@ -552,7 +553,7 @@ export function createWorld(o: {
   // same frame. Two clocks would leave the words one frame of scrolling away from their place.
   let ticker: { add: (f: () => void) => void; remove: (f: () => void) => void } | null = null;
   let running = false;
-  const loop = () => step(performance.now());
+  const loop = () => step(frameTime());
   const run = () => {
     const on = visible && !document.hidden && !!world && !dead && !!ticker;
     if (on === running) return;
@@ -656,7 +657,7 @@ export function createWorld(o: {
         await new Promise((r) => setTimeout(r));
         if (dead) return;
       }
-      step(performance.now(), true);
+      step(frameTime(), true);
       if (process.env.NODE_ENV !== "production") Object.assign(window, { __world: { world: made, renderer, state, step, info: () => ({ at, scale, w, h, ...renderer.info.render }) } });
       o.onReady();
       run();
