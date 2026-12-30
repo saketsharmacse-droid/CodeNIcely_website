@@ -99,7 +99,9 @@ export async function river(kit: WorldKit): Promise<World> {
     for (let j = 0; j <= rows; j++) { const z = 110 - j * 2.7, h = half(z).map((v, i, a) => (i ? Math.max(v, a[i - 1] + 0.001) : v)), line = [...h.slice(1).reverse().map((v) => -v), ...h]; for (const o of line) pos.push(cx(z) + o, high(z, o), z); }
     for (let j = 0; j < rows; j++) for (let i = 0; i < cols - 1; i++) { const a = j * cols + i, b = a + cols; idx.push(a, a + 1, b, a + 1, b + 1, b); }
     const g = new BufferGeometry(); g.setAttribute("position", new Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); g.setIndex(idx); g.computeVertexNormals(); T.own(g, "land", true); }
-  const water = T.water(120, 480, 0, -190, { deep: [0.030, 0.058, 0.050], chop: 0.55, size: 0.8, flow: [0.05, 0.32], gain: "(1.0 - uNight)" });
+  const water = T.water(120, 480, 0, -190, { deep: [0.030, 0.058, 0.050], chop: 0.62, size: 0.8, flow: [0.04, 0.03],
+    // Quick in the middle and where the banks are close, slow at the edges, and nearly still in the lake.
+    current: "vec3(p.x - cx(p.y), p.y, 1.15 * (1.0 - 0.75 * pow(min(abs(p.x - cx(p.y)) / max(hw(p.y), 0.5), 1.0), 2.0)) * mix(1.0, 0.12, smoothstep(6.0, 30.0, hw(p.y))) * (0.85 + 0.3 * n2(p * 0.12)))", gain: "(1.0 - uNight)" });
 
   /** Along the bank here: the turn that faces the river from the right (or left) side. */
   const facing = (z: number, right: boolean) => Math.atan2(-1, (cx(z - 1) - cx(z + 1)) / -2) + (right ? 0 : Math.PI);

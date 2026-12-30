@@ -84,6 +84,8 @@ export async function cableway(kit: WorldKit): Promise<World> {
         float K = k == 0 ? 9.0 : 15.0, o = k == 0 ? 0.0 : 0.37, top = (k == 0 ? 0.035 : 0.004) + (k == 0 ? 0.135 : 0.075) * peaks(a + o, K), in_ = 1.0 - smoothstep(top - w, top + w, y);
         vec2 q = vec2((a + o) * 30.0 * (k == 0 ? 1.0 : 1.7) + 5.0 * y * sin((a + o) * K * 6.28), y * 9.0); float fold = abs(fbm(q + vec2(y * 9.0, 0.0)) - 0.47) * 2.0, r = fbm(q * 2.0 + vec2(0.11, 0.05)) - fbm(q * 2.0), lit = clamp(0.6 * smoothstep(-0.05, 0.06, r) + 0.4 * smoothstep(-0.5, 0.5, sin((a + o) * K * 6.28 + 1.0) + 0.8 * (fold - 0.3)), 0.0, 1.0);
         vec3 snow = mix(vec3(0.050, 0.066, 0.125), mix(vec3(0.33, 0.41, 0.60), vec3(1.0, 0.82, 0.66), lit), uDay), stone = mix(vec3(0.030, 0.036, 0.065), mix(vec3(0.17, 0.19, 0.27), vec3(0.36, 0.30, 0.28), lit), uDay);
+        // Alpenglow: the first light is red, takes the summits, and comes down the faces as the day does.
+        float first = smoothstep(0.02, 0.30, uDay) * smoothstep(1.0, 0.55, uDay), edge = mix(top * 0.94, -0.03, smoothstep(0.05, 0.85, uDay)); vec3 rose = vec3(1.35, 0.46, 0.34) * first * smoothstep(edge - 0.012, edge + 0.02, y) * (0.35 + 0.65 * lit); snow += rose; stone += rose * 0.42;
         vec3 hill = mix(snow, stone, 0.8 * smoothstep(0.50, 0.66, fbm(q * vec2(2.6, 1.6) + 5.0) + 0.9 * (0.05 - y)));
         c = mix(c, mix(hill, c, k == 0 ? 0.42 : 0.24), in_);
       }
