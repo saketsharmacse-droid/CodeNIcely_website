@@ -85,6 +85,11 @@ vec3 airColour(vec3 d) {
   vec3 l = dim(cameraPosition.y + d.y * 9.0); float up = smoothstep(-0.8, 1.0, d.y);
   return (mix(uDeep, uShallow, up * up) + uAirGlow * pow(max(dot(d, uAirSun), 0.0), 4.0)) * l * uRise;
 }
+/** How much of the haze, or of the water, stands before a point: shade in corners fades with it. */
+float airAmount(vec3 wp) {
+  vec3 v = wp - cameraPosition; float d = max(length(v), 1e-3);
+  return mix(1.0 - exp(-max(d - 14.0, 0.0) * 0.011), 1.0 - exp(-uAirBody.x * d), beneath(v / d));
+}
 vec3 throughAir(vec3 c, vec3 wp) {
   vec3 v = wp - cameraPosition; float d = length(v); v /= d;
   vec3 wet = c * exp(-uAbsorb * d) + airColour(v) * (1.0 - exp(-uAirBody.x * d));

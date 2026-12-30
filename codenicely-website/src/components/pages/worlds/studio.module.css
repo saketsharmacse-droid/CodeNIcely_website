@@ -24,7 +24,7 @@
 }
 .phase h4 {
   margin-top: 1.3rem;
-  color: var(--mark-ink);
+  color: color-mix(in srgb, var(--mark-ink) 78%, #17130f);
   font-weight: 600;
   font-size: 1rem;
 }
