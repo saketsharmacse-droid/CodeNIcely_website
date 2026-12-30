@@ -1,10 +1,13 @@
 /**
- * The finish: how a rendered frame becomes the picture on the page. Three small
+ * The finish: how a rendered frame becomes the picture on the page. A few small
  * steps after the scene itself:
  *   1. light in the air, marched through the sun's own shadow map at half size,
  *      so a shaft falls exactly where the canopy lets it through;
  *   2. a soft bloom from what is brighter than white (lamps, arcs, the sun);
- *   3. one pass that joins them, exposes and grades. Right behind the words, and only
+ *   3. the shade that gathers where things meet (corners, feet, the underside of a
+ *      ledge), worked out from the depth of the picture and dropped where the air
+ *      is thick, since haze has no corners;
+ *   4. one pass that joins them, puts what is very near or very far a little out of focus, exposes and grades. Right behind the words, and only
  *      there, it holds the picture's brightness to what the letters can be read against.
  */
 import {
@@ -21,6 +24,7 @@ import {
   BufferGeometry,
   Float32BufferAttribute,
   RedFormat,
+  RGFormat,
   type Scene,
   ShaderMaterial,
   UnsignedIntType,
@@ -45,6 +49,12 @@ export type Look = {
   shade: Color;
   tint: Color;
   vignette: number;
+  /** 0..1.5: how much shade gathers where surfaces meet. */
+  corners: number;
+  /** The height below which mist lies over everything, so nothing down there throws shade on it. */
+  mist: number;
+  /** Metres to what the camera is looking at. What is far nearer or far beyond softens; 0 keeps everything sharp. */
+  focus: number;
 };
 
 export const createLook = (): Look => ({
@@ -57,6 +67,9 @@ export const createLook = (): Look => ({
   shade: new Color(0, 0, 0),
   tint: new Color(1, 1, 1),
   vignette: 0.2,
+  corners: 1,
+  mist: -1e4,
+  focus: 0,
 });
 
 const halton = (i: number, b: number) => {
@@ -96,6 +109,36 @@ void main() {
   gl_FragColor = vec4(sum * step_ * g, 0.0, 0.0, 1.0);
 }`;
 
+/** Shade in the corners (scalable ambient obscurance): eight looks around each point, turned by a small repeating pattern the next pass averages out. */
+const CORNERS = /* glsl */ `
+varying vec2 vUv; uniform sampler2D tDepth; uniform mat4 uUnproject, uFlat; uniform vec2 uPx; uniform float uLens, uMist;
+MEDIUM
+vec3 at(vec2 uv) { vec4 p = uFlat * vec4(vec3(uv, texture2D(tDepth, uv).r) * 2.0 - 1.0, 1.0); return p.xyz / p.w; }
+void main() {
+  float z = texture2D(tDepth, vUv).r;
+  if (z >= 0.99999) { gl_FragColor = vec4(1.0); return; }
+  vec3 p = at(vUv);
+  vec3 l = p - at(vUv - vec2(uPx.x, 0.0)), r = at(vUv + vec2(uPx.x, 0.0)) - p, d = p - at(vUv - vec2(0.0, uPx.y)), u = at(vUv + vec2(0.0, uPx.y)) - p;
+  vec3 n = normalize(cross(abs(l.z) < abs(r.z) ? l : r, abs(d.z) < abs(u.z) ? d : u));
+  float far = -p.z, reach = min(0.12 + 0.045 * far, 1.1 + 0.012 * far), wide = clamp(uLens * reach / far, 6.0 * uPx.y, 0.16);
+  ivec2 c = ivec2(gl_FragCoord.xy) & 3; float turn = float((c.x * 5 + c.y * 9 + c.x * c.y * 3) & 15) / 16.0, sum = 0.0;
+  for (int i = 0; i < 8; i++) {
+    float k = (float(i) + 0.5 + turn * 0.5) / 8.5, a = (float(i) * 2.39996) + turn * 6.2831853;
+    vec3 v = at(vUv + vec2(cos(a) * uPx.x / uPx.y, sin(a)) * k * wide) - p; float vv = dot(v, v), vn = dot(v, n) - 0.0022 * far - 0.004;
+    float f = max(reach * reach - vv, 0.0); sum += f * f * f * max(vn / (0.0004 + vv), 0.0);
+  }
+  float open_ = max(0.28, 1.0 - sum * 3.4 / (pow(reach, 5.0) * 8.0));
+  vec4 w = uUnproject * vec4(vec3(vUv, z) * 2.0 - 1.0, 1.0);
+  gl_FragColor = vec4(mix(open_, 1.0, clamp(airAmount(w.xyz / w.w) * 1.25 + 1.0 - smoothstep(uMist, uMist + 5.0, w.y / w.w), 0.0, 1.0)), far, 0.0, 1.0);
+}`;
+const EVEN = /* glsl */ `
+varying vec2 vUv; uniform sampler2D tMap; uniform vec2 uPx;
+void main() {
+  vec2 m = texture2D(tMap, vUv).rg; float s = 0.0, n = 0.0;
+  for (int x = 0; x < 4; x++) for (int y = 0; y < 4; y++) { vec2 q = texture2D(tMap, vUv + (vec2(x, y) - 1.5) * uPx).rg; float w = exp(-abs(q.g - m.g) / (0.02 * m.g + 0.02)); s += q.r * w; n += w; }
+  gl_FragColor = vec4(n > 0.0 ? s / n : m.r, m.g, 0.0, 1.0);
+}`;
+
 /**
  * Anti-aliasing and upscaling in one. The scene is drawn a little smaller than the
  * page with its pixels nudged by a different fraction every frame; this gathers
@@ -104,6 +147,9 @@ void main() {
  */
 const GATHER = /* glsl */ `
 varying vec2 vUv; uniform sampler2D tNow, tPast, tDepth; uniform mat4 uBack; uniform vec2 uJitter, uSmall, uFull; uniform float uFresh;
+#ifdef CORNERS
+uniform sampler2D tCorners; uniform float uCorners;
+#endif
 vec3 squash(vec3 c) { return c / (1.0 + max(c.r, max(c.g, c.b))); }
 vec3 open_(vec3 c) { return c / max(1.0 - max(c.r, max(c.g, c.b)), 1e-3); }
 vec3 past(vec2 uv) { // Catmull-Rom in five reads, so the picture doesn't soften as it is carried over
@@ -119,6 +165,10 @@ void main() {
     vec2 q = mid + vec2(x, y) * uSmall; vec3 c = squash(max(texture2D(tNow, q).rgb, 0.0)); vec2 d = (q - at) / uSmall; float w = exp(-2.2 * dot(d, d));
     now += c * w; n += w; m1 += c; m2 += c * c; z = min(z, texture2D(tDepth, q).r);
   }
+  #ifdef CORNERS
+    // Lamps and sunlit edges keep their brightness: light fills its own corners.
+    { vec3 c = now / n; float lit = smoothstep(0.35, 0.72, max(c.r, max(c.g, c.b))), k = mix(1.0, texture2D(tCorners, at).r, uCorners * (1.0 - 0.75 * lit)); now *= k; m1 *= k; m2 *= k * k; }
+  #endif
   now /= n; m1 /= 9.0; vec3 sd = sqrt(max(m2 / 9.0 - m1 * m1, 0.0));
   vec4 b = uBack * vec4(vec3(vUv, z) * 2.0 - 1.0, 1.0); vec2 was = b.xy / b.w * 0.5 + 0.5;
   float gone = any(lessThan(was, vec2(0.0))) || any(greaterThan(was, vec2(1.0))) ? 1.0 : 0.0;
@@ -152,6 +202,9 @@ const JOIN = /* glsl */ `
 varying vec2 vUv;
 uniform sampler2D tScene, tShafts, tBloomA, tBloomB; uniform vec2 uHalf; uniform float uAspect, uTime;
 uniform float uExposure, uShafts, uBloom, uSaturation, uContrast, uVignette; uniform vec3 uShaftColour, uShade, uTint; uniform sampler2D tWords;
+#ifdef LENS
+uniform sampler2D tDepth; uniform vec2 uRange; uniform float uFocus;
+#endif
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 vec3 film(vec3 x) { // ACES (Hill), as three.js has it
   x = mat3(0.59719, 0.07600, 0.02840, 0.35458, 0.90834, 0.13383, 0.04823, 0.01566, 0.83777) * x;
@@ -162,9 +215,14 @@ void main() {
   vec3 c = texture2D(tScene, vUv).rgb;
   vec2 words = texture2D(tWords, vUv).rg;
   // Behind small print the picture goes a touch out of focus, as a lens would leave it: everything is still there, its finest edges don't cross the letters.
-  float near = max(words.r, words.g);
+  float near = max(words.r, words.g), wide = SOFT * near;
+  #ifdef LENS
+    // Things much nearer than what is looked at, or far behind it, soften. The sky stays as it is: it has nothing to be out of focus with.
+    float z = texture2D(tDepth, vUv).r;
+    if (uFocus > 0.0 && z < 0.99999) { float d = uRange.x * uRange.y / (uRange.y - z * (uRange.y - uRange.x)) / uFocus; float out_ = max(0.6 * smoothstep(0.38, 0.06, d), 0.4 * smoothstep(3.5, 14.0, d)); if (out_ * 0.0062 > wide) { wide = out_ * 0.0062; near = max(near, out_); } }
+  #endif
   if (near > 0.02) {
-    vec3 sum = min(c, vec3(8.0)); vec2 r = vec2(1.0 / uAspect, 1.0) * SOFT * near;
+    vec3 sum = min(c, vec3(8.0)); vec2 r = vec2(1.0 / uAspect, 1.0) * wide;
     for (int i = 1; i < 14; i++) { float a = float(i) * 2.39996; sum += min(texture2D(tScene, vUv + vec2(cos(a), sin(a)) * r * sqrt(float(i) / 13.0)).rgb, vec3(8.0)); }
     c = mix(c, sum / 14.0, smoothstep(0.02, 0.2, near));
   }
@@ -214,6 +272,8 @@ export type FinishOptions = {
   density?: string;
   light?: DirectionalLight;
   knee?: number;
+  /** Contact shade and depth of field; both need the stronger tier. */
+  fine?: boolean;
 };
 
 export function createFinish(renderer: WebGLRenderer, air: Air, look: Look, o: FinishOptions) {
@@ -222,6 +282,8 @@ export function createFinish(renderer: WebGLRenderer, air: Air, look: Look, o: F
   const main = new WebGLRenderTarget(4, 4, { type: HalfFloatType, samples: 0, depthTexture: depth });
   const half = () => new WebGLRenderTarget(4, 4, { type: HalfFloatType, depthBuffer: false, minFilter: LinearFilter, magFilter: LinearFilter });
   const shafts = o.steps && (o.light || o.density) ? new WebGLRenderTarget(4, 4, { type: HalfFloatType, format: RedFormat, depthBuffer: false }) : null;
+  const plain = () => new WebGLRenderTarget(4, 4, { type: HalfFloatType, format: RGFormat, depthBuffer: false, minFilter: LinearFilter, magFilter: LinearFilter });
+  const corner = o.fine ? plain() : null, even = o.fine ? plain() : null;
   let keep = half(), prev = half();
   const a1 = half(), a2 = half(), b1 = half(), b2 = half();
 
@@ -244,7 +306,11 @@ export function createFinish(renderer: WebGLRenderer, air: Air, look: Look, o: F
   const gather = pass(GATHER, {
     tNow: { value: main.texture }, tPast: { value: null }, tDepth: { value: depth }, uBack: { value: new Matrix4() },
     uJitter: { value: new Vector2() }, uSmall: { value: new Vector2() }, uFull: { value: new Vector2() }, uFresh: { value: 1 },
-  });
+    ...(even ? { tCorners: { value: even.texture }, uCorners: { value: 1 } } : {}),
+  }, even ? { CORNERS: 1 } : {});
+  const px = new Vector2(), flat = new Matrix4();
+  const corners = corner ? pass(CORNERS.replace("MEDIUM", air.glsl ?? AIR_GLSL), { ...airUniforms(air), tDepth: { value: depth }, uUnproject: { value: unproject }, uFlat: { value: flat }, uPx: { value: px }, uLens: { value: 1 }, uMist: { value: -1e4 } }) : null;
+  const evened = corner ? pass(EVEN, { tMap: { value: corner.texture }, uPx: { value: px } }) : null;
   const last = new Matrix4(), view = new Matrix4(), inverse = new Matrix4();
   let tick = 0, fresh = true;
   const bright = pass(BRIGHT, { tScene: { value: null as unknown }, uTexel: { value: new Vector2() }, uKnee: { value: o.knee ?? 1.1 } });
@@ -255,9 +321,10 @@ export function createFinish(renderer: WebGLRenderer, air: Air, look: Look, o: F
     tWords: { value: small.texture }, uHalf: { value: new Vector2() }, uAspect: { value: 1 }, uTime: air.time,
     uExposure: { value: 1 }, uShafts: { value: 0 }, uBloom: { value: 0 }, uSaturation: { value: 1 }, uContrast: { value: 0 }, uVignette: { value: 0 },
     uShaftColour: { value: look.shaftColour }, uShade: { value: new Vector3() }, uTint: { value: new Vector3(1, 1, 1) },
-  };
+    ...(o.fine ? { tDepth: { value: depth }, uRange: { value: new Vector2(0.1, 900) }, uFocus: { value: 0 } } : {}),
+  } as Record<string, { value: unknown }> & { tScene: { value: unknown }; uAspect: { value: number }; uHalf: { value: Vector2 }; uShade: { value: Vector3 }; uTint: { value: Vector3 } };
   const spots = pass(SPOTS, { uBox: { value: Array.from({ length: WORDS }, () => new Vector4()) }, uNeed: { value: Array.from({ length: WORDS }, () => new Vector2()) }, uCount: { value: 0 }, uAspect: u.uAspect });
-  const join = pass(JOIN, u, { LOW: "0.28", HIGH: "0.55", SOFT: "0.0055", ...(shafts ? { SHAFTS: 1 } : {}), ...(o.bloom ? { BLOOM: 1 } : {}) });
+  const join = pass(JOIN, u, { LOW: "0.28", HIGH: "0.55", SOFT: "0.0055", ...(o.fine ? { LENS: 1 } : {}), ...(shafts ? { SHAFTS: 1 } : {}), ...(o.bloom ? { BLOOM: 1 } : {}) });
 
   const draw = (m: ShaderMaterial, to: WebGLRenderTarget | null) => {
     quad.material = m;
@@ -299,6 +366,9 @@ export function createFinish(renderer: WebGLRenderer, air: Air, look: Look, o: F
       gather.uniforms.uFull.value.set(w, h);
       fresh = true;
       shafts?.setSize(Math.ceil(w / 2), Math.ceil(h / 2));
+      corner?.setSize(Math.ceil(sw / 2), Math.ceil(sh / 2));
+      even?.setSize(Math.ceil(sw / 2), Math.ceil(sh / 2));
+      px.set(2 / sw, 2 / sh);
       a1.setSize(Math.ceil(w / 4), Math.ceil(h / 4));
       a2.setSize(a1.width, a1.height);
       b1.setSize(Math.ceil(w / 12), Math.ceil(h / 12));
@@ -319,6 +389,20 @@ export function createFinish(renderer: WebGLRenderer, air: Air, look: Look, o: F
       P[8] = p8;
       P[9] = p9;
       view.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+      unproject.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse);
+      cam.position.copy(camera.position);
+      cam.updateMatrixWorld();
+      if (corners && evened && corner && even) {
+        gather.uniforms.uCorners.value = look.corners;
+        if (look.corners > 0.01) {
+          flat.copy(camera.projectionMatrixInverse);
+          corners.uniforms.uMist.value = look.mist;
+          corners.uniforms.uLens.value = 0.5 * camera.projectionMatrix.elements[5];
+          draw(corners, corner);
+          draw(evened, even);
+        }
+      }
+      if (o.fine) { (u.uRange.value as Vector2).set(camera.near, camera.far); u.uFocus.value = look.focus; }
       gather.uniforms.uBack.value.multiplyMatrices(last, inverse.copy(view).invert());
       gather.uniforms.uJitter.value.set(jx / main.width, jy / main.height);
       gather.uniforms.uFresh.value = fresh ? 1 : 0;
@@ -330,13 +414,8 @@ export function createFinish(renderer: WebGLRenderer, air: Air, look: Look, o: F
       [keep, prev] = [prev, keep];
       if (march && shafts && look.shafts > 0.001) {
         if (o.light) march.uniforms.tShadow.value = o.light.shadow.map?.depthTexture ?? null;
-        unproject.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse);
-        if (!o.light || march.uniforms.tShadow.value) {
-          // the march needs the scene camera's position, not the quad's
-          cam.position.copy(camera.position);
-          cam.updateMatrixWorld();
-          draw(march, shafts);
-        }
+        // The march needs the scene camera's position, not the quad's: `cam` was put there above.
+        if (!o.light || march.uniforms.tShadow.value) draw(march, shafts);
       }
       if (o.bloom && look.bloom > 0.001) {
         draw(bright, a1);
@@ -358,9 +437,9 @@ export function createFinish(renderer: WebGLRenderer, air: Air, look: Look, o: F
       draw(join, null);
     },
     dispose() {
-      for (const t of [main, keep, prev, shafts, a1, a2, b1, b2, small]) t?.dispose();
+      for (const t of [main, keep, prev, shafts, a1, a2, b1, b2, small, corner, even]) t?.dispose();
       depth.dispose();
-      for (const m of [march, gather, bright, blur, spots, join]) m?.dispose();
+      for (const m of [march, gather, bright, blur, spots, join, corners, evened]) m?.dispose();
       tri.dispose();
     },
   };

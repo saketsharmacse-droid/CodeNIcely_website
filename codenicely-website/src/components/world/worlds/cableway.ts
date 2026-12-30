@@ -13,6 +13,7 @@
  */
 import { CatmullRomCurve3, Group, Mesh, NormalBlending, PlaneGeometry, ShaderMaterial, TubeGeometry, Vector3 } from "three";
 import { AIR_GLSL, airUniforms } from "../air";
+import { createCloth } from "../cloth";
 import type { Thing, World, WorldKit } from "../runtime";
 import { along, alongRGB, clamp, createSet, during, mix, seeded, smooth, view } from "../set";
 
@@ -120,7 +121,7 @@ export async function cableway(kit: WorldKit): Promise<World> {
       coat: { colour: 0xb8401f, grain: "diffuseColor.rgb *= 0.86 + 0.2 * step(0.12, fract(vMetre.y * 9.0));" },
       coat2: { colour: 0x2f5748, grain: "diffuseColor.rgb *= 0.86 + 0.2 * step(0.12, fract(vMetre.y * 9.0));" },
       trouser: { colour: 0x23252b }, pack: { colour: 0x4b4138 }, skin: { colour: 0x9a6a4a },
-      flag: { colour: 0xd2552b, sides: true, thin: 0.5, move: "{ float k = position.x / 2.6; transformed.z += 0.28 * k * sin(position.x * 3.4 - uTime * 5.5 + vOwn.x); transformed.y += 0.09 * k * sin(position.x * 2.1 - uTime * 4.0); }" },
+      flag: { colour: 0xd2552b, sides: true, thin: 0.5 },
     },
     sun: { dir: [0.17, 0.23, 0.95], colour: 0xffd8ac, power: 1, reach: 42 },
     fill: { sky: 0x9fb4d4, ground: 0x8490a4, power: 0.4 },
@@ -167,7 +168,8 @@ export async function cableway(kit: WorldKit): Promise<World> {
 
   // ---- the top ----
   const topOf = [T.place("station", [[0, PAD, TOP]]), T.place("lodge", [[-27, PAD - 0.4, TOP + 4, 0.5], [27, PAD - 0.6, TOP - 9, -0.55], [-33, ground(-33, TOP - 18) - 0.6, TOP - 18, 0.3]])];
-  for (const x of [-13, -10.5, -8]) T.own(new PlaneGeometry(2.6, 1.5, 14, 6).translate(1.3, 0, 0), "flag").position.set(x, PAD + 7.1, TOP + 12.2);
+  // Real cloth on the poles: held along one edge, filled and dropped by the wind off the ridge.
+  const flags = [-13, -10.5, -8].map((x) => { const c = createCloth({ w: 2.6, h: 1.5, nx: 14, ny: 8, held: (u) => u === 0, weight: 0.45 }); const m = T.own(c.geometry, "flag"); m.position.set(x, PAD + 7.85, TOP + 12.2); m.frustumCulled = false; return c; }), blow = new Vector3();
 
   // ---- two on a rope ----
   const pair = [T.one("climber_a"), T.one("climber_b")];
@@ -219,6 +221,7 @@ export async function cableway(kit: WorldKit): Promise<World> {
         swing.v = Math.max(0, swing.v - m.dt * 0.25);
         hurry.v = Math.max(0, hurry.v - m.dt * 0.3);
         kick.v = Math.max(0, kick.v - m.dt * 0.5);
+        if (s > 6.4) flags.forEach((c, i) => c.step(m.dt, m.time + i * 3.7, blow.set(7.5 + 2.5 * Math.sin(m.time * 0.31 + i), 0, 1.6 * Math.sin(m.time * 0.23 + i * 2))));
         const pace = 1 + 2.4 * hurry.v;
         run += m.dt * 5 * pace;
         spin += m.dt * (5 / 3.1) * pace;

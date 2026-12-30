@@ -515,6 +515,7 @@ export async function dive(kit: WorldKit): Promise<World> {
     reach: 24,
     detail: tier === 2 ? 0.78 : 0.85,
     bloom: tier === 2,
+    fine: tier === 2,
     knee: 1.0,
     // Beams: the ripple pattern overhead, carried down along the light.
     density: "float density(vec3 p) { vec2 s = p.xz - uAirSun.xz / uAirSun.y * p.y; float n = n2(s * 0.42 + uTime * 0.05) * n2(s * 0.95 - uTime * 0.07 + 5.0); return smoothstep(0.22, 0.62, n) * dim(p.y).g * step(p.y, 0.0); }",

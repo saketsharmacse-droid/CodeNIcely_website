@@ -415,6 +415,7 @@ export async function forest(kit: WorldKit): Promise<World> {
     bloom: tier === 2,
     detail: tier === 2 ? 0.74 : 0.85,
     light: sun,
+    fine: tier === 2,
     knee: 1.25,
     density: "float density(vec3 p) { float n = sin(p.x * 0.9 + uTime * 0.12) * sin(p.z * 0.7 - uTime * 0.09) * 0.25 + 0.85; return n * exp(-max(p.y - uAirBody.z, 0.0) * 0.07); }",
   });

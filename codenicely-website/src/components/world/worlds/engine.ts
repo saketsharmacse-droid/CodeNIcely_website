@@ -222,7 +222,7 @@ export async function engine({ tier, renderer, meshes }: WorldKit): Promise<Worl
 
   const look = createLook();
   look.shaftColour.setRGB(1, 0.95, 0.84);
-  const finish = createFinish(renderer, air, look, { steps: tier === 2 ? 14 : 0, reach: 26, detail: 0.85, bloom: true, knee: 1.3, light: sun, density: "float density(vec3 p) { return smoothstep(-6.6, -6.0, p.z) * (0.5 + 0.5 * smoothstep(11.0, 2.0, p.y)); }" });
+  const finish = createFinish(renderer, air, look, { steps: tier === 2 ? 14 : 0, reach: 26, detail: 0.85, bloom: true, fine: tier === 2, knee: 1.3, light: sun, density: "float density(vec3 p) { return smoothstep(-6.6, -6.0, p.z) * (0.5 + 0.5 * smoothstep(11.0, 2.0, p.y)); }" });
 
   // ---- what answers ----
   let stop = 0, spin = 0, turn = 0, gust = 0, lookedAt = -1, whistle = 0;

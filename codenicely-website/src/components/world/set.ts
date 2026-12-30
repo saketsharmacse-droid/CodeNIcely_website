@@ -55,8 +55,25 @@ float h1(float n) { return fract(sin(n * 127.1) * 43758.5453); }
 float h2(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
 float fbm(vec2 p) { return 0.5 * n2(p) + 0.25 * n2(p * 2.03 + 7.1) + 0.125 * n2(p * 4.1 + 3.7) + 0.0625 * n2(p * 8.3 + 1.3); }
-/** Clouds seen from below, 0..1, in direction d. */
+/** Clouds seen from below, 0..1, in direction d. The dome gives them body: warped by a slower noise, built up in layers from a flat grey base, and shaded by what stands between them and the sun. Reflections use the plain version. */
+#ifdef DOME
+float gCloud = 0.0, gLit = 1.0;
+float puff(vec2 q) { return 0.5 * n2(q) + 0.25 * n2(q * 2.03 + 7.1) + 0.125 * n2(q * 4.1 + 3.7); }
+float clouds(vec3 d, float cover, float drift) {
+  float open = smoothstep(0.0, 0.16, d.y); if (open <= 0.0) return 0.0;
+  vec2 q = d.xz / (abs(d.y) + 0.14) * 1.1 + vec2(drift, drift * 0.4);
+  q += 0.42 * (vec2(n2(q * 1.2 + 3.1), n2(q * 1.2 + 8.7)) - 0.5) + 0.12 * (vec2(n2(q * 4.3 + 1.7), n2(q * 4.3 + 5.9)) - 0.5);
+  float frill = 0.35 * puff(q * 3.1 + 4.0) + 0.0625 * n2(q * 8.3 + 1.3), low = 1.0 - cover, thin = 1.0, light = 0.0, seen = 0.0;
+  vec2 to = uToSun.xz / (length(uToSun.xz) + 0.35) * 0.16;
+  for (int i = 0; i < 4; i++) { float h = float(i) / 3.0; float n = (puff(q * (1.0 + 0.10 * h)) + frill * (0.7 + 0.5 * h)) * 1.35, body = smoothstep(low + 0.06 * h, low + 0.45, n);
+    float ahead = smoothstep(low, low + 0.45, (puff(q * (1.0 + 0.10 * h) + to) + frill) * 1.35); float a = body * 0.55; light += thin * a * exp(-1.9 * ahead * (1.15 - 0.75 * h)); seen += thin * a; thin *= 1.0 - a; }
+  gCloud = max(gCloud, seen * open); gLit = seen > 0.001 ? light / seen : 1.0; return min(seen * 1.12, 1.0) * open;
+}
+/** Their shade, on whatever colour the world gave them. */
+vec3 bodied(vec3 c, vec3 d) { float edge = gCloud * (1.0 - gCloud) * 4.0; return c * mix(1.0, mix(0.70, 1.10, smoothstep(0.12, 0.85, gLit)), gCloud) * (1.0 + 0.35 * edge * pow(max(dot(d, uToSun), 0.0), 10.0)); }
+#else
 float clouds(vec3 d, float cover, float drift) { vec2 q = d.xz / (abs(d.y) + 0.14) * 1.1 + vec2(drift, drift * 0.4); float n = fbm(q) + 0.35 * fbm(q * 3.1 + 4.0); return smoothstep(1.0 - cover, 1.45 - cover, n * 1.35) * smoothstep(0.0, 0.16, d.y); }
+#endif
 float stars(vec3 d) { vec3 q = d * 190.0, i = floor(q); vec3 f = fract(q) - 0.5; float r = h2(i.xy + i.z * 17.0); return step(0.985, r) * smoothstep(0.42, 0.05, length(f + (vec3(h1(r * 91.0), h1(r * 57.0), h1(r * 23.0)) - 0.5) * 0.4)) * (0.35 + 0.65 * h1(r * 311.0)); }
 /** A drawn line on a grid of cells: 1 on the joint. Fades out before it can shimmer. */
 float joint(vec2 q, float w) { vec2 d = fwidth(q), g = abs(fract(q) - 0.5); return max(smoothstep(0.5 - w - d.x, 0.5 - w * 0.5, g.x), smoothstep(0.5 - w - d.y, 0.5 - w * 0.5, g.y)) * clamp(1.5 - max(d.x, d.y) * 2.2, 0.0, 1.0); }
@@ -92,6 +109,8 @@ export type Dress = {
   /** GLSL, 0..1: how wet it is here. */
   wet?: string;
   glass?: number;
+  /** How much its joints, boards and stains stand out of the surface as well as being drawn on it. 1 unless it is smooth. */
+  relief?: number;
 };
 
 export type SetOptions = {
@@ -148,19 +167,28 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
     vec3 lamplight(vec3 p, vec3 n) { vec3 e = vec3(0.0); ${o.lamps ? `for (int i = 0; i < ${N}; i++) { vec3 a = uLampAt[i].xyz - p; float q = dot(a, a); e += uLampOf[i] * max(dot(n, a) / sqrt(q + 1e-4) * 0.75 + 0.25, 0.0) / (1.0 + q * uLampAt[i].w); }` : ""} return e; }
     vec3 seenIn(vec3 p, vec3 d) { return mix(uUnder, skyIn(normalize(vec3(d.x, max(d.y, 0.02), d.z))), smoothstep(-0.05, 0.06, d.y)); }
   `;
+  /** People, leaves and paper stay as they are: nothing on them is weathered. */
+  const TENDER = /skin|hair|face|shirt|cloth|coat|trouser|sari|leaf|leaves|grass|paper|screen|photo|sail|flag|map|cards|books|water|wire/;
   const VARY = "varying float vAo; varying vec2 vMetre; varying vec3 vOwn;";
 
   const dress = (key: string, d: Dress): Material => {
     const m = d.rough !== undefined || d.metal ? new MeshStandardMaterial({ color: d.colour, roughness: d.rough ?? 0.5, metalness: d.metal ?? 0 }) : new MeshLambertMaterial({ color: d.colour });
     m.side = d.sides || d.thin ? DoubleSide : FrontSide;
     m.shadowSide = DoubleSide;
+    const worn = tier === 2 && !d.glass && !d.thin && !d.metal && !TENDER.test(key) ? (d.relief ?? ((d.shine ?? 0) > 0.9 || d.glow || d.mirror ? 0 : 1)) : 0;
     if (d.glass) { m.transparent = true; m.opacity = d.glass; m.depthWrite = false; }
     return inAir(m, air, {
       key: `${name}-${key}`,
       vert: `attribute vec2 shade; ${VARY} ${d.vert ?? ""}`,
       move: `vAo = ${d.flat ? "max(1.0 - shade.y, 0.86)" : "(1.0 - shade.y)"}; vMetre = uv; vOwn = toWorld[3].xyz; ${d.move ?? ""}`,
-      frag: `${VARY} ${GLSL} ${d.mirror ? MIRROR_GLSL : ""}`,
-      colour: `${d.grain ?? ""} diffuseColor.rgb *= mix(0.5, 1.0, vAo);`,
+      frag: `${VARY} ${worn ? "float gRise = 0.0;" : ""} ${GLSL} ${d.mirror ? MIRROR_GLSL : ""}`,
+      // Years of weather: broad stains that wander, and dirt that settles where the light doesn't reach.
+      colour: `${d.grain ?? ""} ${worn ? `{ float l = dot(diffuseColor.rgb, vec3(0.3333)), px = max(fwidth(vMetre.x), fwidth(vMetre.y)); gRise = l / (l + 0.12) * 0.012 + 0.0035 * n2(vMetre * 31.0) * clamp(1.4 - px * 60.0, 0.0, 1.0);
+        vec2 q = vMetre * 0.55; q += 1.4 * (vec2(n2(q * 1.7 + 2.0), n2(q * 1.7 + 6.0)) - 0.5); float stain = n2(q) * 0.65 + n2(q * 3.3 + 5.0) * 0.35; diffuseColor.rgb *= 1.0 + (stain - 0.5) * ${(0.34 * worn).toFixed(2)};
+        diffuseColor.rgb *= mix(vec3(1.0), vec3(0.74, 0.63, 0.52), clamp((1.0 - vAo) * (0.35 + 1.1 * stain), 0.0, 1.0) * ${(0.7 * worn).toFixed(2)}); }` : ""} diffuseColor.rgb *= mix(0.5, 1.0, vAo);`,
+      // What is drawn darker lies deeper: joints, reveals and boards catch the light on their edges.
+      ...(worn ? { normal: `{ vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), a = cross(sy, normal), b = cross(normal, sx); float det = dot(sx, a), px = max(length(sx), length(sy)); vec3 g = (dFdx(gRise) * a + dFdy(gRise) * b) * sign(det) / max(abs(det), 1e-9);
+        normal = normalize(normal - g / (1.0 + 1.3 * length(g)) * ${(0.75 * worn).toFixed(2)} * smoothstep(0.09, 0.02, px)); }` } : {}),
       light: `{ vec3 wn = inverseTransformDirection(normal, viewMatrix), v = normalize(vWorld - cameraPosition), d = reflect(v, wn); float f = pow(1.0 - max(dot(-v, wn), 0.0), 5.0), wet = ${d.wet ?? "1.0"};
         reflectedLight.indirectDiffuse *= vAo;
         reflectedLight.indirectDiffuse += diffuseColor.rgb * lamplight(vWorld, wn) * vAo;
@@ -249,7 +277,7 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
     depthWrite: false,
     uniforms: { ...airUniforms(air), ...shared },
     vertexShader: "varying vec3 vDir; void main() { vDir = position; vec4 p = projectionMatrix * mat4(mat3(viewMatrix)) * vec4(position, 1.0); gl_Position = p; }",
-    fragmentShader: `varying vec3 vDir; ${AIR_GLSL} ${GLSL} void main() { vec3 d = normalize(vDir); gl_FragColor = vec4(skyIn(d), 1.0); }`,
+    fragmentShader: `${o.sky.includes("clouds(") ? "#define DOME\n" : ""}varying vec3 vDir; ${AIR_GLSL} ${GLSL} void main() { vec3 d = normalize(vDir), c = skyIn(d);\n#ifdef DOME\nc = bodied(c, d);\n#endif\ngl_FragColor = vec4(c, 1.0); }`,
   }));
   dome.frustumCulled = false;
   // After everything solid, so the sky is only worked out where it shows.
@@ -333,7 +361,7 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
   const fin = o.finish ?? {};
   look.shafts = tier === 2 ? (fin.shafts ?? 0) : 0;
   look.bloom = fin.bloom ?? 0.3;
-  const finish = createFinish(renderer, air, look, { steps: tier === 2 && fin.shafts ? 14 : 0, reach: fin.reach ?? reach * 1.4, detail: 0.85, bloom: true, knee: fin.knee ?? 1.3, light: sun, ...(fin.density ? { density: fin.density } : {}) });
+  const finish = createFinish(renderer, air, look, { steps: tier === 2 && fin.shafts ? 14 : 0, reach: fin.reach ?? reach * 1.4, detail: 0.85, bloom: true, fine: tier === 2, knee: fin.knee ?? 1.3, light: sun, ...(fin.density ? { density: fin.density } : {}) });
 
   // ---- the ride ----
   const LAST = o.stops.length - 1;
@@ -366,6 +394,7 @@ export async function createSet(kit: WorldKit, name: string, o: SetOptions, file
     const fov = mix(along(fovs, s), along(fovsTall, s), portrait);
     if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
     camera.updateMatrixWorld();
+    look.focus = Math.max(1.2, eye.distanceTo(aim));
     const c = sun.target.position.copy(aim).sub(eye).setY(0).normalize().multiplyScalar(reach * 0.55).add(eye);
     // In whole steps of a shadow texel or so, or edges crawl as the camera moves.
     c.set(Math.round(c.x), Math.round(aim.y > 0 && aim.y < reach ? 0 : aim.y), Math.round(c.z));

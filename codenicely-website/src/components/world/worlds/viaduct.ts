@@ -145,7 +145,7 @@ export async function viaduct(kit: WorldKit): Promise<World> {
       const noon = during(0.05, 0.45, 0.72, 0.95, d); air.sun.value.set(mix(0.85, mix(0.25, -0.45, eve), smooth(0.1, 0.8, d)), mix(mix(0.3, 0.72, noon), 0.15, eve), mix(0.12, mix(0.62, -0.74, eve), smooth(0.1, 0.8, d))).normalize();
       sun.color.setRGB(1, mix(mix(0.80, 0.93, noon), 0.62, eve), mix(mix(0.58, 0.80, noon), 0.34, eve)); sun.intensity = mix(4.2, 3.7, noon); fill.color.setRGB(mix(0.70, 0.62, eve), mix(0.79, 0.60, eve), mix(0.85, 0.68, eve)); fill.groundColor.setRGB(0.42, 0.37, 0.28); fill.intensity = mix(1.25, 0.85, eve);
       air.body.value.set(mix(0.0042, 0.0088, smooth(0.05, 0.4, d)), 0.042, -46, 26); air.colour.value.setRGB(mix(mix(0.86, 0.62, noon), 0.62, eve), mix(mix(0.76, 0.69, noon), 0.46, eve), mix(mix(0.66, 0.70, noon), 0.40, eve)); air.glow.value.setRGB(1.0, mix(mix(0.80, 0.90, noon), 0.60, eve), mix(mix(0.60, 0.78, noon), 0.32, eve));
-      look.exposure = mix(1, 0.86, eve); look.contrast = 0.36; look.saturation = 1.1; look.vignette = 0;
+      look.exposure = mix(1, 0.86, eve); look.contrast = 0.36; look.saturation = 1.1; look.vignette = 0; look.mist = -24;
       T.lamp(0, last.x + 1, last.y + 4, last.z + 2.4, 5 * eve, 2.3 * eve, 0.8 * eve, 0.03); const lq = spot(p(26), 1); T.lamp(1, lq.x, 3.4, lq.z, 3 * eve, 1.5 * eve, 0.6 * eve, 0.05);
     },
     dispose: () => { mist.forEach((m) => { m.geometry.dispose(); (m.material as ShaderMaterial).dispose(); }); T.dispose(); },

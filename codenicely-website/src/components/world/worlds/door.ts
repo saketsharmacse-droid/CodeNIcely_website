@@ -324,7 +324,7 @@ export async function door({ tier, renderer, meshes, map }: WorldKit): Promise<W
   const look = createLook();
   look.shaftColour.setRGB(1, 0.84, 0.6);
   look.tint.setRGB(1, 0.99, 0.965);
-  const finish = createFinish(renderer, air, look, { steps: tier === 2 ? 12 : 0, reach: 9, detail: 0.85, bloom: true, knee: 1.15, light: sun, density: "float density(vec3 p) { return step(p.z, -0.05) * smoothstep(-5.0, -3.0, p.z) * smoothstep(3.6, 3.0, p.y); }" });
+  const finish = createFinish(renderer, air, look, { steps: tier === 2 ? 12 : 0, reach: 9, detail: 0.85, bloom: true, fine: tier === 2, knee: 1.15, light: sun, density: "float density(vec3 p) { return step(p.z, -0.05) * smoothstep(-5.0, -3.0, p.z) * smoothstep(3.6, 3.0, p.y); }" });
 
   // ---- what answers ----
   const buildThing: Thing = { at: TABLE.clone().add(new Vector3(0.08, 0.95, 0)), r: 0.3, hover: 0, on: () => stop > 6.3, act: () => (built = 0) };

@@ -359,7 +359,7 @@ export async function metropolis(kit: WorldKit): Promise<World> {
   // ---- picture ----
   const look = createLook();
   look.shade = new Color(0.004, 0.007, 0.012);
-  const finish = createFinish(renderer, air, look, { steps: 0, reach: 0, detail: tier === 2 ? 0.8 : 0.8, bloom: true, knee: 1.0 });
+  const finish = createFinish(renderer, air, look, { steps: 0, reach: 0, detail: tier === 2 ? 0.8 : 0.8, bloom: true, fine: tier === 2, knee: 1.0 });
 
   // ---- what answers the pointer: whole towers, the trains, the helicopter ----
   let stop = 0, sent = 0, spin = 0;

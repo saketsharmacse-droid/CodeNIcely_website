@@ -40,6 +40,11 @@ export function onSoundChange(cb: () => void) {
   return () => window.removeEventListener(EVENT, cb);
 }
 
+/** The page's one audio context; made only once sound has been switched on. */
+export function audioContext() {
+  return enabled ? ensureContext() : null;
+}
+
 function ensureContext() {
   if (ctx) {
     if (ctx.state === "suspended") void ctx.resume();

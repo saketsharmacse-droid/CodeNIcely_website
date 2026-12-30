@@ -2,6 +2,7 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
+import { ambience } from "@/lib/ambience";
 import { chooseTier } from "@/lib/quality";
 import { mountCanvas } from "@/lib/webgl";
 import type { WorldName } from "./runtime";
@@ -86,6 +87,9 @@ export function World({ name, stills, className, children }: { name: WorldName; 
     // `stills` is a literal in every page.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [name]);
+
+  // The quiet sound of the place, only for visitors who have switched sound on. It stands apart from the picture, so stills have it too.
+  useEffect(() => ambience(name), [name]);
 
   // A page opened on a link to one of its sections was placed before the stops existed: put it where its stop is.
   useEffect(() => {

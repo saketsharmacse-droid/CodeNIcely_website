@@ -10,7 +10,8 @@
  * at x = +-9. Stops: 0 arrival, 1 points, 2 to 5 the four answers, 6 work,
  * 7 to 10 four clients, 11 clients and questions, 12 close. Parts: tools/worlds/bazaar.py.
  */
-import { BufferGeometry, Float32BufferAttribute, Vector3 } from "three";
+import { BufferGeometry, CylinderGeometry, Float32BufferAttribute, Vector3 } from "three";
+import { createCloth } from "../cloth";
 import type { Thing, World, WorldKit } from "../runtime";
 import { alongRGB, clamp, createSet, during, mix, seeded, smooth, view } from "../set";
 
@@ -83,6 +84,7 @@ export async function bazaar(kit: WorldKit): Promise<World> {
       facade: { colour: 0xc3b9a8, flat: true, rough: 0.5, shine: 0.6, grain: "vec3 wd = windows(vMetre, vec2(3.4, 3.4), vec2(1.3, 1.2)); diffuseColor.rgb = mix(diffuseColor.rgb * mix(vec3(1.0, 0.92, 0.80), vec3(0.82, 0.92, 0.96), h2(vOwn.xz)) * (0.86 + 0.2 * n2(vMetre * 0.3)), vec3(0.14, 0.20, 0.24), wd.x);" },
       glazing: { colour: 0x2b5560, rough: 0.08, shine: 1.45, grain: "diffuseColor.rgb *= 0.75 + 0.4 * h2(vec2(floor(vMetre.x * 0.5), floor(vWorld.y / 3.8)));" },
       slab: { colour: 0xe6ded0, rough: 0.5, shine: 0.3 },
+      sari: { colour: 0xffffff, sides: true, thin: 0.55, grain: "{ float k = h1(floor(vOwn.z) + 3.0); vec3 c = k < 0.34 ? vec3(0.62, 0.09, 0.20) : k < 0.67 ? vec3(0.05, 0.33, 0.36) : vec3(0.80, 0.47, 0.06); float e = min(vMetre.x, 1.1 - vMetre.x), b = step(e, 0.09) + step(vMetre.y, 0.34) * step(0.35, fract(vMetre.y * 9.0)); diffuseColor.rgb = mix(c * (0.86 + 0.22 * n2(vMetre * vec2(90.0, 3.0))), vec3(0.86, 0.60, 0.20), 0.8 * clamp(b, 0.0, 1.0)); }" },
       flag: { colour: 0xffffff, sides: true, thin: 0.6, grain: "{ float r = vMetre.x; diffuseColor.rgb = r < 0.25 ? vec3(0.80, 0.18, 0.10) : r < 0.5 ? vec3(0.88, 0.56, 0.08) : r < 0.75 ? vec3(0.08, 0.42, 0.40) : vec3(0.72, 0.14, 0.34); }", move: "transformed.z += 0.13 * sin(uTime * 3.0 + position.x * 5.0 + toWorld[3].z) * vMetre.y; transformed.y += 0.06 * sin(uTime * 0.9 + position.x * 0.5);" },
       marigold: { colour: 0xe5861a, thin: 0.2, grain: "diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.88, 0.62, 0.06), n2(vWorld.xy * 9.0 + vWorld.z)) * (0.7 + 0.5 * n2(vMetre * 90.0));" },
       green: { colour: 0x2f6b3a, rough: 0.4, shine: 0.4 },
@@ -169,6 +171,14 @@ export async function bazaar(kit: WorldKit): Promise<World> {
   const strings = Array.from({ length: 13 }, (_, i) => (i < 5 ? [0, 6.6 + (i % 2) * 0.5, -54 - i * 13, 0, 1.18] : [0, 6.2 + (i % 3) * 0.5, -170 - (i - 5) * 7.6, 0, 1.18]));
   T.place("bunting", strings, false);
 
+  // Washing on lines strung between the houses' upper floors: real cloth, so it fills and falls with the morning's air.
+  const saris = [[FRONT - 1.05, 6.45, -60.6], [FRONT - 1.05, 6.45, -62.0], [FRONT - 1.05, 6.45, -63.5], [1 - FRONT, 7.5, -83.0], [1 - FRONT, 7.5, -84.5]].map(([x, y, z], i) => {
+    const c = createCloth({ w: 1.1, h: 2.5 + (i % 2) * 0.4, nx: 7, ny: 13, held: (_, v) => v === 0, weight: 0.8, slack: 0.01 }), q = T.own(c.geometry, "sari", true);
+    q.position.set(x, y, z); q.rotation.y = Math.PI / 2; q.frustumCulled = false;
+    return { ...c, mesh: q };
+  });
+  const lines = [[FRONT - 1.05, 6.46, -65.6, -58.4], [1 - FRONT, 7.51, -86.5, -81]].map(([x, y, a, b]) => { const l = T.own(new CylinderGeometry(0.008, 0.008, b - a, 4).rotateX(Math.PI / 2), "iron", false); l.position.set(x, y, (a + b) / 2); return l; }), breeze = new Vector3();
+
   // ---- what stands in the road ----
   first.push(T.place("teastall", [[7, 0, -57.4, Math.PI + 0.12]]), T.place("barrow", [[BARROW[0], 0, BARROW[1], Math.PI]]));
   T.place("bicycle", [[-6.9, 0, -66.5, 0.35], [6.4, 0, -78, 2.9], [-6.8, 0, -97, 0.2], [6.5, 0, -168.5, 3.3], [-6.6, 0, -200, 0.3], [6.7, 0, -196.4, 2.8]]);
@@ -253,6 +263,7 @@ export async function bazaar(kit: WorldKit): Promise<World> {
 
       if (!f.probe) {
         const drop = (v: number, k: number) => Math.max(0, v - m.dt * k);
+        if (s < 3.4) saris.forEach((c, i) => c.step(m.dt, m.time + i * 2.3, breeze.set(0.2, 0, 0.7 + 0.8 * Math.sin(m.time * 0.37 + i * 0.6) + 4 * honk)));
         tug = drop(tug, 0.5); honk = drop(honk, 1.3); ok = drop(ok, 0.22); fright = drop(fright, 0.2);
       }
       paid.value = during(0, 0.12, 0.85, 1, ok);
@@ -268,6 +279,8 @@ export async function bazaar(kit: WorldKit): Promise<World> {
       });
 
       first.forEach((q) => q.show(s < 5.75));
+      saris.forEach((c) => (c.mesh.visible = s < 3.6));
+      lines.forEach((l) => (l.visible = s < 3.6));
       lane.forEach((q) => q.show(s > 2.6 && s < 11.6));
       campus.forEach((q) => q.show(s > 9.4));
       // The crossing: traffic runs under the metro line, and waits at the kerb while you walk over.

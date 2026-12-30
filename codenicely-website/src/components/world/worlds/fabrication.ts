@@ -395,6 +395,7 @@ export async function fabrication(kit: WorldKit): Promise<World> {
     reach: 26,
     detail: tier === 2 ? 0.8 : 0.85,
     bloom: true,
+    fine: tier === 2,
     knee: 1.15,
     // What hangs in the air: smoke round the arc, and the morning coming in through the door.
     density: `uniform vec4 uLit; uniform float uDoor; float density(vec3 p) { vec3 a = p - vec3(${WELD}.0, 1.35, 0.1); float s = uLit.y * 0.16 / (0.10 + dot(a, a)); vec3 q = p + uAirSun * (${DOOR_X}.0 - p.x) / uAirSun.x; s += step(p.x, ${DOOR_X}.0) * uLit.z * smoothstep(0.15, -0.15, q.y - uDoor) * smoothstep(0.15, -0.15, abs(q.z) - 4.2) * 0.55; return s; }`,

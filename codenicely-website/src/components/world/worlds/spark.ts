@@ -435,7 +435,7 @@ export async function spark({ tier, renderer, meshes, map }: WorldKit): Promise<
   const look = createLook();
   look.shade.setRGB(0.0011, 0.0008, 0.0010);
   look.tint.setRGB(1, 0.985, 0.955);
-  const finish = createFinish(renderer, air, look, { steps: 0, reach: 0, detail: 0.85, bloom: true, knee: 1.0 });
+  const finish = createFinish(renderer, air, look, { steps: 0, reach: 0, detail: 0.85, bloom: true, fine: tier === 2, knee: 1.0 });
 
   // ---- what answers the pointer ----
   let stop = 0, burst = 0, flare = 0, sent = 0;
