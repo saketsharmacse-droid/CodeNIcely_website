@@ -31,7 +31,7 @@ export function WorkMap() {
             </div>
             <dl className="col-span-full grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4 lg:col-span-5 lg:col-start-7">
               {c.metrics.map((m) => (
-                <div key={m.label} className="flex flex-col-reverse gap-1 border-l border-[var(--rule)] pl-3">
+                <div key={m.label} className="flex flex-col-reverse gap-1 max-lg:justify-end border-l border-[var(--rule)] pl-3">
                   <dt className="t-note text-[var(--on-surface-2)]">{m.label}</dt>
                   <dd className="t-display t-tabular text-display-s">{m.value}</dd>
                 </div>

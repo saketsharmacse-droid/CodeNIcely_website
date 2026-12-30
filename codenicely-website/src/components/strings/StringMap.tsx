@@ -27,6 +27,9 @@ type Edge = { key: string; from: string; to: string; sag: number };
  * items it really uses on the right. Choosing one pulls its strings taut
  * and marks them; the rest hang slack. The relationships are also stated
  * in text (the detail panel), so nothing depends on seeing the lines.
+ *
+ * On a phone the two lists stand one above the other (strings.module.css) and
+ * the strings run down a channel of their own beside them, never across a word.
  */
 export function StringMap({ left, right, edges, details, leftCaption, rightCaption, label, className }: Props) {
   const [active, setActive] = useState(left[0]?.id);
@@ -35,7 +38,7 @@ export function StringMap({ left, right, edges, details, leftCaption, rightCapti
   const svgRef = useRef<SVGSVGElement>(null);
   const leftRefs = useRef(new Map<string, HTMLElement>());
   const rightRefs = useRef(new Map<string, HTMLElement>());
-  const geom = useRef(new Map<string, { x1: number; y1: number; x2: number; y2: number }>());
+  const geom = useRef(new Map<string, { x1: number; y1: number; x2: number; y2: number; bow?: number }>());
   const panelId = useId();
   const pathRefs = useRef(new Map<string, SVGPathElement>());
 
@@ -52,6 +55,12 @@ export function StringMap({ left, right, edges, details, leftCaption, rightCapti
     const g = geom.current.get(e.key);
     const path = pathRefs.current.get(e.key);
     if (!g || !path) return;
+    if (g.bow !== undefined) {
+      // Stacked: the string bows out into its channel; slack and plucks only widen the bow a little.
+      const x = Math.max(g.x1 - g.bow - sag * 0.22, -10).toFixed(1), y = (g.y2 - g.y1) * 0.12;
+      path.setAttribute("d", `M${g.x1.toFixed(1)} ${g.y1.toFixed(1)}C${x} ${(g.y1 + y).toFixed(1)} ${x} ${(g.y2 - y).toFixed(1)} ${g.x2.toFixed(1)} ${g.y2.toFixed(1)}`);
+      return;
+    }
     const dx = g.x2 - g.x1;
     path.setAttribute(
       "d",
@@ -68,10 +77,22 @@ export function StringMap({ left, right, edges, details, leftCaption, rightCapti
     if (!box || !svg) return;
     const b = box.getBoundingClientRect();
     svg.setAttribute("viewBox", `0 0 ${b.width} ${b.height}`);
+    // The stylesheet decides the layout; this only looks at where things ended up.
+    const first = leftRefs.current.get(left[0]?.id ?? "")?.getBoundingClientRect();
+    const last = leftRefs.current.get(left[left.length - 1]?.id ?? "")?.getBoundingClientRect();
+    const answers = rightRefs.current.get(right[0]?.id ?? "")?.getBoundingClientRect();
+    const stacked = !!last && !!answers && answers.top >= last.bottom;
     for (const e of edgeList) {
       const l = leftRefs.current.get(e.from)?.getBoundingClientRect();
       const r = rightRefs.current.get(e.to)?.getBoundingClientRect();
       if (!l || !r) continue;
+      if (stacked && first) {
+        // Longer strings bow wider, so they lie side by side instead of on top of each other.
+        const x = l.left - b.left - 8, y1 = l.top + l.height / 2 - b.top, y2 = r.top + r.height / 2 - b.top;
+        geom.current.set(e.key, { x1: x, y1, x2: x, y2, bow: (x + 4) * (0.35 + 0.8 * Math.min(1, (y2 - y1) / Math.max(1, b.bottom - first.top))) });
+        drawEdge(e, sagState.current.get(e.key)?.v ?? e.sag);
+        continue;
+      }
       geom.current.set(e.key, {
         x1: l.right - b.left + 6,
         y1: l.top + l.height / 2 - b.top,
@@ -80,7 +101,7 @@ export function StringMap({ left, right, edges, details, leftCaption, rightCapti
       });
       drawEdge(e, sagState.current.get(e.key)?.v ?? e.sag);
     }
-  }, [drawEdge, edgeList]);
+  }, [drawEdge, edgeList, left, right]);
 
   useLayoutEffect(() => {
     measure();
